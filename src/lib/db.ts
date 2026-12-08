@@ -52,6 +52,8 @@ type FilterableQuery = {
   eq(column: string, value: string): FilterableQuery;
   ilike(column: string, pattern: string): FilterableQuery;
   contains(column: string, value: string[]): FilterableQuery;
+  gte(column: string, value: number): FilterableQuery;
+  lte(column: string, value: number): FilterableQuery;
 };
 
 function applyFilters<Q>(query: Q, f: Omit<ProblemFilters, "page" | "view">): Q {
@@ -60,6 +62,8 @@ function applyFilters<Q>(query: Q, f: Omit<ProblemFilters, "page" | "view">): Q 
   if (f.difficulty) q = q.eq("difficulty", f.difficulty);
   if (f.q) q = q.ilike("title", `%${f.q}%`);
   if (f.tag) q = q.contains("tags", [f.tag]);
+  if (f.rmin !== undefined) q = q.gte("rating", f.rmin);
+  if (f.rmax !== undefined) q = q.lte("rating", f.rmax);
   return q as unknown as Q;
 }
 
@@ -72,7 +76,9 @@ export async function getProblemsPage(f: ProblemFilters): Promise<{ items: Probl
   let query = applyFilters(supabase.from("problems").select(problemSelect, { count: "exact" }), f);
   // Внутри одной площадки — по её рейтингу; в общем списке — по уровню, площадки вперемешку.
   const asc = f.sort !== "hard";
-  query = f.platform
+  // С диапазоном рейтинга тоже сортируем по рейтингу.
+  const byRating = f.platform || f.rmin !== undefined || f.rmax !== undefined;
+  query = byRating
     ? query.order("rating", { ascending: asc, nullsFirst: false }).order("level", { ascending: asc }).order("id")
     : query.order("level", { ascending: asc }).order("mix");
   query = query.range(from, from + PAGE_SIZE - 1);
@@ -314,4 +320,24 @@ export async function getSimilarProblems(p: Problem): Promise<Problem[]> {
       .limit(5),
   );
   return (rows as ProblemRow[]).map(toProblem);
+}
+
+// Сколько задач каталога в каждой сотне рейтинга (крайние столбцы: «до 800» и «2500+»).
+export async function getRatingHistogram(): Promise<{ from: number; count: number }[]> {
+  "use cache";
+  cacheLife("hours");
+  cacheTag("catalog");
+  const counts = new Map<number, number>();
+  for (let b = 700; b <= 2500; b += 100) counts.set(b, 0);
+  for (let from = 0; ; from += 1000) {
+    const rows = must(
+      await supabase.from("problems").select("rating").not("rating", "is", null).order("id").range(from, from + 999),
+    );
+    for (const { rating } of rows) {
+      const b = Math.min(Math.max(Math.floor(rating! / 100) * 100, 700), 2500);
+      counts.set(b, counts.get(b)! + 1);
+    }
+    if (rows.length < 1000) break;
+  }
+  return [...counts].map(([from, count]) => ({ from, count }));
 }

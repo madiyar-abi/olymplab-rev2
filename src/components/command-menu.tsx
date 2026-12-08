@@ -123,7 +123,7 @@ export function CommandMenu() {
       <dialog
         ref={dialog}
         onClick={(e) => e.target === dialog.current && dialog.current?.close()}
-        className="mx-auto mt-[12vh] w-[min(560px,calc(100vw-2rem))] overflow-hidden rounded-xl border border-border bg-surface p-0 text-fg shadow-2xl backdrop:bg-black/50 backdrop:backdrop-blur-sm open:animate-[enter_0.18s_ease-out]"
+        className="mx-auto mt-[12vh] w-[min(560px,calc(100vw-2rem))] overflow-hidden rounded-xl border border-border bg-surface p-0 text-fg shadow-2xl backdrop:bg-black/50 backdrop:backdrop-blur-sm open:animate-[enter_0.18s_ease-out] motion-reduce:open:animate-none"
       >
         <div className="flex items-center gap-2 border-b border-border px-4">
           {loading ? (

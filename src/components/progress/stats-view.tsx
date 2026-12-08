@@ -56,7 +56,7 @@ export function StatsView({ index, paths }: { index: CatalogIndex; paths: PathLi
   const maxTag = stats.topTags[0]?.solved ?? 0;
 
   return (
-    <div className="stagger flex flex-col gap-6">
+    <div className="flex flex-col gap-6">
       <div className="grid gap-3 sm:grid-cols-3">
         {[
           { value: syncedCount + manualCount, label: "решено всего", hint: "по никам и вручную" },

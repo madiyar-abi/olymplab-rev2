@@ -30,7 +30,12 @@ export function SignInButton({ className = "" }: { className?: string }) {
 export function UserMenu() {
   const { viewer, ready, canSignIn, signOut } = useAuth();
   if (!ready) return null;
-  if (!viewer) return canSignIn ? <SignInButton className="hidden sm:inline-flex" /> : null;
+  if (!viewer)
+    return canSignIn ? (
+      <span className="hidden sm:contents">
+        <SignInButton />
+      </span>
+    ) : null;
 
   return (
     <>

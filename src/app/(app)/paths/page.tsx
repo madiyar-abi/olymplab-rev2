@@ -22,10 +22,10 @@ export default async function PathsPage() {
           return (
             <section key={level}>
               <h2 className="mb-3 text-sm font-medium text-fg-muted">{level}</h2>
-              <div className="stagger grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+              <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
                 {group.map((p) => (
                   <Link key={p.slug} href={`/paths/${p.slug}`} className="group">
-                    <Card className="flex h-full flex-col gap-2 p-5 transition-[border-color,transform] duration-200 group-hover:-translate-y-0.5 group-hover:border-border-strong">
+                    <Card className="flex h-full flex-col gap-2 p-5 transition-colors duration-200 group-hover:border-border-strong">
                       <h3 className="font-medium">{p.title}</h3>
                       <p className="text-fg-muted">{p.description}</p>
                       <div className="mt-auto flex items-center justify-between pt-3 text-xs text-fg-subtle">

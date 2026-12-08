@@ -41,7 +41,7 @@ export function ProblemList({ items, filters, total }: { items: Problem[]; filte
 
   if (filters.view === "grid") {
     return (
-      <div className="stagger grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {items.map((p) => (
           <ProblemCard key={p.id} problem={p} />
         ))}
@@ -63,7 +63,7 @@ export function ProblemList({ items, filters, total }: { items: Problem[]; filte
             <th className="hidden px-4 py-2.5 font-normal md:table-cell">Теги</th>
           </tr>
         </thead>
-        <tbody className="stagger divide-y divide-border">
+        <tbody className="divide-y divide-border">
           {items.map((p) => (
             <tr key={p.id} className="transition-colors hover:bg-surface-hover">
               <td className="px-4 py-3">

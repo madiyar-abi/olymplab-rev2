@@ -49,7 +49,7 @@ export function RecentComments() {
 
   return (
     <Card className="overflow-hidden">
-      <ul className="stagger divide-y divide-border">
+      <ul className="divide-y divide-border">
         {rows.map((r) => {
           const name = r.author?.username ?? "удалённый пользователь";
           return (

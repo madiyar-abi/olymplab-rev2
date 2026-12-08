@@ -72,7 +72,7 @@ export default async function ProblemPage({ params }: PageProps<"/problems/[id]"
           className="group inline-flex h-9 items-center gap-1.5 rounded-md bg-accent px-4 font-medium text-accent-fg transition-[opacity,transform] hover:opacity-90 active:scale-95"
         >
           Решать на {p.platform.name}
-          <ArrowUpRight className="size-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+          <ArrowUpRight className="size-4 transition-transform group-hover:translate-x-0.5" />
         </a>
       </div>
 

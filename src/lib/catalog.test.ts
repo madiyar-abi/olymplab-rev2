@@ -84,3 +84,13 @@ describe("sort param", () => {
     expect(filtersToQuery(parseFilters({ sort: "hard", difficulty: "easy" }))).toBe("?difficulty=easy&sort=hard");
   });
 });
+
+describe("rating range", () => {
+  it("parses rmin/rmax, swaps reversed, drops junk, round-trips", () => {
+    expect(parseFilters({ rmin: "1200", rmax: "1399" })).toMatchObject({ rmin: 1200, rmax: 1399 });
+    expect(parseFilters({ rmin: "1600", rmax: "1200" })).toMatchObject({ rmin: 1200, rmax: 1600 });
+    expect(parseFilters({ rmin: "abc", rmax: "-5" }).rmin).toBeUndefined();
+    expect(parseFilters({ rmax: "99999" }).rmax).toBeUndefined();
+    expect(filtersToQuery(parseFilters({ rmin: "1200", rmax: "1399" }))).toBe("?rmin=1200&rmax=1399");
+  });
+});

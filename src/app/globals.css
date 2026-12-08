@@ -78,24 +78,26 @@ body {
   }
 }
 
-/* Появление страницы при переходе (см. app/(app)/template.tsx) */
+/* Появление страницы при переходе (см. app/(app)/template.tsx): короткое и тихое */
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
 .page-enter {
-  animation: enter 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: fade 0.22s ease-out both;
 }
 
-/* Дети появляются по очереди: карточки, строки таблиц */
-.stagger > * {
-  animation: enter 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+/* Лестница рейтинга на главной: столбцы один раз вырастают слева направо */
+@keyframes grow {
+  from {
+    transform: scaleY(0);
+  }
 }
-.stagger > *:nth-child(1) { animation-delay: 0.03s; }
-.stagger > *:nth-child(2) { animation-delay: 0.06s; }
-.stagger > *:nth-child(3) { animation-delay: 0.09s; }
-.stagger > *:nth-child(4) { animation-delay: 0.12s; }
-.stagger > *:nth-child(5) { animation-delay: 0.15s; }
-.stagger > *:nth-child(6) { animation-delay: 0.18s; }
-.stagger > *:nth-child(7) { animation-delay: 0.21s; }
-.stagger > *:nth-child(8) { animation-delay: 0.24s; }
-.stagger > *:nth-child(n + 9) { animation-delay: 0.27s; }
+.ladder-bar {
+  transform-origin: bottom;
+  animation: grow 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
 
 /* Смена темы — плавное перетекание через View Transitions */
 ::view-transition-old(root),
@@ -105,7 +107,7 @@ body {
 
 @media (prefers-reduced-motion: reduce) {
   .page-enter,
-  .stagger > * {
+  .ladder-bar {
     animation: none;
   }
   ::view-transition-old(root),

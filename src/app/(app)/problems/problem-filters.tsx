@@ -4,6 +4,7 @@ import { useEffect, useState, useTransition } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { LayoutGrid, List, Search, Shuffle, X } from "lucide-react";
 import { difficultyLabel, type Difficulty, type Platform } from "@/lib/data";
+import { rankBands, rangeLabel } from "@/lib/ranks";
 import { filtersToQuery, type ProblemFilters as Filters } from "@/lib/catalog";
 
 const control =
@@ -79,6 +80,26 @@ export function ProblemFilters({ filters, platforms }: { filters: Filters; platf
             {difficultyLabel[d]}
           </option>
         ))}
+      </select>
+      <select
+        value={filters.rmin !== undefined || filters.rmax !== undefined ? `${filters.rmin ?? 0}-${filters.rmax ?? 5000}` : ""}
+        onChange={(e) => {
+          const [rmin, rmax] = e.target.value ? e.target.value.split("-").map(Number) : [undefined, undefined];
+          go({ rmin, rmax });
+        }}
+        aria-label="Рейтинг"
+        className={control}
+      >
+        <option value="">Любой рейтинг</option>
+        {rankBands.map((b) => (
+          <option key={b.min} value={`${b.min}-${b.max}`}>
+            {b.label}
+          </option>
+        ))}
+        {(filters.rmin !== undefined || filters.rmax !== undefined) &&
+          !rankBands.some((b) => b.min === (filters.rmin ?? 0) && b.max === (filters.rmax ?? 5000)) && (
+            <option value={`${filters.rmin ?? 0}-${filters.rmax ?? 5000}`}>{rangeLabel(filters.rmin, filters.rmax)}</option>
+          )}
       </select>
       <select
         value={filters.sort ?? ""}

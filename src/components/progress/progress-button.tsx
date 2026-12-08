@@ -40,7 +40,7 @@ export function ProgressButton() {
       <dialog
         ref={dialog}
         onClick={(e) => e.target === dialog.current && dialog.current?.close()}
-        className="m-auto w-[min(420px,calc(100vw-2rem))] rounded-xl border border-border bg-surface p-0 text-fg shadow-2xl backdrop:bg-black/50 backdrop:backdrop-blur-sm open:animate-[enter_0.2s_ease-out]"
+        className="m-auto w-[min(420px,calc(100vw-2rem))] rounded-xl border border-border bg-surface p-0 text-fg shadow-2xl backdrop:bg-black/50 backdrop:backdrop-blur-sm open:animate-[enter_0.2s_ease-out] motion-reduce:open:animate-none"
       >
         <form onSubmit={save} className="flex flex-col gap-4 p-5">
           <div className="flex items-start justify-between gap-4">

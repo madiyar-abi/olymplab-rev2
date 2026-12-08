@@ -58,7 +58,7 @@ export function Tag({ children }: { children: React.ReactNode }) {
 
 export function ProblemCard({ problem: p }: { problem: Problem }) {
   return (
-    <Card className="flex flex-col gap-3 p-4 transition-[border-color,transform] duration-200 hover:-translate-y-0.5 hover:border-border-strong">
+    <Card className="flex flex-col gap-3 p-4 transition-colors duration-200 hover:border-border-strong">
       <div className="flex items-start justify-between gap-2">
         <span className="flex min-w-0 items-center gap-2.5">
           <SolvedMark url={p.url} />

@@ -84,6 +84,8 @@ export type ProblemFilters = {
   difficulty?: Difficulty;
   tag?: string;
   sort?: "hard"; // по умолчанию — сначала простые
+  rmin?: number; // диапазон рейтинга (Codeforces или оценка AtCoder Problems)
+  rmax?: number;
   page: number;
   view: "list" | "grid";
 };
@@ -105,6 +107,14 @@ export function parseFilters(sp: Params): ProblemFilters {
   const tag = first(sp.tag)?.slice(0, 40);
   if (tag) f.tag = tag;
   if (first(sp.sort) === "hard") f.sort = "hard";
+  const rating = (v: string | string[] | undefined) => {
+    const n = Number(first(v));
+    return Number.isInteger(n) && n >= 0 && n <= 5000 ? n : undefined;
+  };
+  let [rmin, rmax] = [rating(sp.rmin), rating(sp.rmax)];
+  if (rmin !== undefined && rmax !== undefined && rmin > rmax) [rmin, rmax] = [rmax, rmin];
+  if (rmin !== undefined) f.rmin = rmin;
+  if (rmax !== undefined) f.rmax = rmax;
   const page = Number(first(sp.page));
   if (Number.isInteger(page) && page > 1) f.page = page;
   if (first(sp.view) === "grid") f.view = "grid";
@@ -119,6 +129,8 @@ export function filtersToQuery(f: ProblemFilters, overrides: Partial<ProblemFilt
   if (merged.difficulty) p.set("difficulty", merged.difficulty);
   if (merged.tag) p.set("tag", merged.tag);
   if (merged.sort) p.set("sort", merged.sort);
+  if (merged.rmin !== undefined) p.set("rmin", String(merged.rmin));
+  if (merged.rmax !== undefined) p.set("rmax", String(merged.rmax));
   if (merged.view === "grid") p.set("view", "grid");
   if (merged.page > 1) p.set("page", String(merged.page));
   const s = p.toString();

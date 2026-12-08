@@ -36,7 +36,7 @@ export default async function PathPage({ params }: PageProps<"/paths/[slug]">) {
       <PageHeader title={path.title} description={path.description} />
       <PathProgress urls={path.items.map((i) => i.url)} />
       <Card className="overflow-hidden">
-        <ol className="stagger divide-y divide-border">
+        <ol className="divide-y divide-border">
           {path.problems.map((p, i) => (
             <li key={p.url} className="flex items-center gap-4 px-4 py-3 transition-colors hover:bg-surface-hover">
               <span className="w-5 font-mono text-xs text-fg-subtle">{i + 1}</span>
