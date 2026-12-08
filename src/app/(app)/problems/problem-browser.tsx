@@ -31,13 +31,13 @@ export function ProblemBrowser({ problems, platforms }: { problems: Problem[]; p
   return (
     <div>
       <div className="mb-4 flex flex-wrap items-center gap-2">
-        <div className="relative">
+        <div className="relative w-full sm:w-auto">
           <Search className="pointer-events-none absolute left-2.5 top-1/2 size-3.5 -translate-y-1/2 text-fg-subtle" />
           <input
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Название или тег"
-            className={`${control} w-64 pl-8 placeholder:text-fg-subtle`}
+            className={`${control} w-full pl-8 placeholder:text-fg-subtle sm:w-64`}
           />
         </div>
         <select value={platform} onChange={(e) => setPlatform(e.target.value)} className={control}>
@@ -94,7 +94,7 @@ export function ProblemBrowser({ problems, platforms }: { problems: Problem[]; p
       {filtered.length === 0 ? (
         <Card className="p-10 text-center text-fg-muted">Ничего не нашлось</Card>
       ) : view === "list" ? (
-        <Card className="overflow-hidden">
+        <Card className="overflow-x-auto">
           <table className="w-full text-left">
             <thead className="border-b border-border bg-bg-alt text-xs text-fg-muted">
               <tr>

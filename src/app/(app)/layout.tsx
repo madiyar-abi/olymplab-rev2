@@ -1,3 +1,4 @@
+import { MobileNav } from "@/components/mobile-nav";
 import { Sidebar } from "@/components/sidebar";
 import { Topbar } from "@/components/topbar";
 
@@ -8,9 +9,10 @@ export default function AppLayout({ children }: LayoutProps<"/">) {
       <div className="flex min-h-0 flex-1">
         <Sidebar />
         <main className="min-w-0 flex-1 overflow-y-auto">
-          <div className="mx-auto max-w-6xl px-6 py-10">{children}</div>
+          <div className="mx-auto max-w-6xl px-4 pb-24 pt-8 sm:px-6 md:pb-10 md:pt-10">{children}</div>
         </main>
       </div>
+      <MobileNav />
     </div>
   );
 }

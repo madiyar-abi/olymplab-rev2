@@ -25,12 +25,6 @@ export function Topbar() {
           <kbd className="ml-auto font-mono text-[11px]">⌘K</kbd>
         </button>
         <ThemeToggle />
-        <button
-          type="button"
-          className="h-8 rounded-md border border-border px-3 text-fg transition-colors hover:bg-surface-hover"
-        >
-          Войти
-        </button>
       </div>
     </header>
   );

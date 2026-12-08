@@ -13,7 +13,7 @@ export default async function OverviewPage() {
     <>
       <PageHeader title="Обзор" description="Задачи и олимпиады со всех площадок в одном месте." />
 
-      <div className="grid gap-10 lg:grid-cols-[1fr_320px]">
+      <div className="grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,1fr)_320px]">
         <section>
           <div className="mb-3 flex items-center justify-between">
             <h2 className="font-medium">Подборка на сегодня</h2>
@@ -28,7 +28,7 @@ export default async function OverviewPage() {
           </div>
         </section>
 
-        <aside>
+        <aside className="min-w-0">
           <div className="mb-3 flex items-center justify-between">
             <h2 className="font-medium">Ближайшие раунды</h2>
             <Link href="/olympiads" className="text-fg-muted hover:text-fg">
@@ -42,7 +42,7 @@ export default async function OverviewPage() {
               {upcoming.map((c) => (
                 <li key={c.id} className="flex items-center justify-between gap-3 py-3">
                   <ExternalLink href={c.url} className="min-w-0">
-                    <span className="truncate">{c.name}</span>
+                    <span className="min-w-0 truncate">{c.name}</span>
                   </ExternalLink>
                   <span className="shrink-0 font-mono text-xs text-fg-muted">
                     <LocalTime iso={c.start} />
