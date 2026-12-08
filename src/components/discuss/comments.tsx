@@ -4,30 +4,167 @@ import { useEffect, useState } from "react";
 import { Loader2 } from "lucide-react";
 import { supabaseBrowser } from "@/lib/supabase-browser";
 import { plural, timeAgo } from "@/lib/data";
-import { useAuth } from "@/components/auth/auth-provider";
+import { useAuth, type Viewer } from "@/components/auth/auth-provider";
 import { SignInButton } from "@/components/auth/user-menu";
 import { Avatar } from "./avatar";
+import { CommentBody } from "./comment-body";
 
 const MAX = 2000;
-const select = "id, body, created_at, user_id, author:profiles(username, avatar_url)";
+const select = "id, body, created_at, user_id, parent_id, author:profiles(username, avatar_url)";
 
 type Comment = {
   id: number;
   body: string;
   created_at: string;
   user_id: string;
+  parent_id: number | null;
   author: { username: string; avatar_url: string | null } | null;
 };
+
+const errorText = (message: string) =>
+  message.includes("rate_limited")
+    ? "Слишком часто — подождите несколько минут."
+    : "Не удалось отправить. Попробуйте ещё раз.";
+
+function CommentForm({
+  viewer,
+  problemId,
+  parentId = null,
+  disabled,
+  onSent,
+  onCancel,
+}: {
+  viewer: Viewer;
+  problemId: string;
+  parentId?: number | null;
+  disabled?: boolean;
+  onSent: (c: Comment) => void;
+  onCancel?: () => void;
+}) {
+  const [text, setText] = useState("");
+  const [sending, setSending] = useState(false);
+  const [error, setError] = useState("");
+
+  async function send(e?: React.FormEvent) {
+    e?.preventDefault();
+    const body = text.trim();
+    if (!body || sending || disabled) return;
+    setSending(true);
+    setError("");
+    const { data, error } = await supabaseBrowser()
+      .from("comments")
+      .insert({ problem_id: problemId, body, parent_id: parentId })
+      .select(select)
+      .single();
+    setSending(false);
+    if (error) return setError(errorText(error.message));
+    onSent(data);
+    setText("");
+  }
+
+  return (
+    <form onSubmit={send} className="flex gap-3">
+      <Avatar name={viewer.username} url={viewer.avatarUrl} size={parentId ? 24 : 28} />
+      <div className="flex-1">
+        <textarea
+          value={text}
+          onChange={(e) => setText(e.target.value.slice(0, MAX))}
+          onKeyDown={(e) => {
+            if ((e.metaKey || e.ctrlKey) && e.key === "Enter") send();
+            if (e.key === "Escape" && onCancel) onCancel();
+          }}
+          rows={parentId ? 2 : 3}
+          autoFocus={Boolean(parentId)}
+          placeholder={parentId ? "Ответ…" : "Идея, вопрос или подсказка (без полного решения)…"}
+          aria-label={parentId ? "Текст ответа" : "Текст комментария"}
+          className="w-full resize-y rounded-md border border-border bg-transparent px-3 py-2 text-fg outline-none transition-colors placeholder:text-fg-subtle hover:border-border-strong focus:border-accent"
+        />
+        <div className="mt-2 flex flex-wrap items-center gap-3">
+          {error ? (
+            <span className="text-xs text-rose-500">{error}</span>
+          ) : (
+            <span className="font-mono text-[11px] text-fg-subtle">```код``` · `код` · ||спойлер||</span>
+          )}
+          <span className="ml-auto font-mono text-[11px] text-fg-subtle">
+            {text.length > MAX - 200 && `${text.length}/${MAX}`}
+          </span>
+          {onCancel && (
+            <button type="button" onClick={onCancel} className="h-8 px-2 text-fg-muted hover:text-fg">
+              Отмена
+            </button>
+          )}
+          <button
+            type="submit"
+            disabled={!text.trim() || sending || disabled}
+            className="h-8 rounded-md bg-accent px-3.5 font-medium text-accent-fg transition-[opacity,transform] hover:opacity-90 active:scale-95 disabled:opacity-50"
+          >
+            {sending ? "Отправляем…" : parentId ? "Ответить" : "Отправить"}
+          </button>
+        </div>
+      </div>
+    </form>
+  );
+}
+
+function CommentItem({
+  c,
+  canDelete,
+  onDelete,
+  onReply,
+}: {
+  c: Comment;
+  canDelete: boolean;
+  onDelete: (id: number) => void;
+  onReply?: () => void;
+}) {
+  const [confirm, setConfirm] = useState(false);
+  const name = c.author?.username ?? "удалённый пользователь";
+  const small = c.parent_id !== null;
+  return (
+    <div className="page-enter flex gap-3">
+      <Avatar name={name} url={c.author?.avatar_url ?? null} size={small ? 24 : 28} />
+      <div className="min-w-0 flex-1">
+        <div className="flex flex-wrap items-baseline gap-x-2 text-xs">
+          <span className="font-medium text-fg">{name}</span>
+          <time dateTime={c.created_at} title={new Date(c.created_at).toLocaleString("ru-RU")} className="text-fg-subtle">
+            {timeAgo(c.created_at)}
+          </time>
+          <span className="ml-auto flex gap-3">
+            {onReply && !confirm && (
+              <button type="button" onClick={onReply} className="text-fg-subtle transition-colors hover:text-fg">
+                Ответить
+              </button>
+            )}
+            {canDelete &&
+              (confirm ? (
+                <>
+                  <button type="button" onClick={() => onDelete(c.id)} className="text-rose-500 hover:underline">
+                    {small ? "Удалить" : "Удалить с ответами"}
+                  </button>
+                  <button type="button" onClick={() => setConfirm(false)} className="text-fg-subtle hover:text-fg">
+                    Отмена
+                  </button>
+                </>
+              ) : (
+                <button type="button" onClick={() => setConfirm(true)} className="text-fg-subtle transition-colors hover:text-fg">
+                  Удалить
+                </button>
+              ))}
+          </span>
+        </div>
+        <CommentBody body={c.body} className="mt-1 text-fg" />
+      </div>
+    </div>
+  );
+}
 
 // Комментарии читаются и пишутся прямо из браузера: права проверяет RLS в базе.
 export function Comments({ problemId }: { problemId: string }) {
   const { viewer, ready, canSignIn } = useAuth();
   const [comments, setComments] = useState<Comment[] | null>(null);
   const [loadError, setLoadError] = useState(false);
-  const [text, setText] = useState("");
-  const [sending, setSending] = useState(false);
-  const [sendError, setSendError] = useState("");
-  const [confirmId, setConfirmId] = useState<number | null>(null);
+  const [replyTo, setReplyTo] = useState<number | null>(null);
+  const [isAdmin, setIsAdmin] = useState(false);
 
   useEffect(() => {
     let cancelled = false;
@@ -46,33 +183,22 @@ export function Comments({ problemId }: { problemId: string }) {
     };
   }, [problemId]);
 
-  async function send(e?: React.FormEvent) {
-    e?.preventDefault();
-    const body = text.trim();
-    if (!body || sending) return;
-    setSending(true);
-    setSendError("");
-    const { data, error } = await supabaseBrowser()
-      .from("comments")
-      .insert({ problem_id: problemId, body })
-      .select(select)
-      .single();
-    setSending(false);
-    if (error)
-      return setSendError(
-        error.message.includes("rate_limited")
-          ? "Слишком часто — подождите несколько минут."
-          : "Не удалось отправить. Попробуйте ещё раз.",
-      );
-    setComments((c) => [...(c ?? []), data]);
-    setText("");
-  }
+  // Админ видит «Удалить» у всех комментариев; право всё равно проверяет база.
+  useEffect(() => {
+    if (!viewer) return;
+    supabaseBrowser()
+      .rpc("is_admin")
+      .then(({ data }) => setIsAdmin(Boolean(data)));
+  }, [viewer]);
 
   async function remove(id: number) {
     const { error } = await supabaseBrowser().from("comments").delete().eq("id", id);
-    setConfirmId(null);
-    if (!error) setComments((c) => c?.filter((x) => x.id !== id) ?? null);
+    if (!error) setComments((cs) => cs?.filter((x) => x.id !== id && x.parent_id !== id) ?? null);
   }
+
+  const add = (c: Comment) => setComments((cs) => [...(cs ?? []), c]);
+  const top = comments?.filter((c) => c.parent_id === null) ?? [];
+  const canDelete = (c: Comment) => Boolean(viewer && (viewer.id === c.user_id || isAdmin));
 
   return (
     <section className="mt-12" aria-labelledby="discussion">
@@ -91,49 +217,37 @@ export function Comments({ problemId }: { problemId: string }) {
         <p className="text-fg-muted">Пока никто не писал. Поделитесь идеей решения или спросите, где застряли.</p>
       )}
 
-      {comments && comments.length > 0 && (
-        <ul className="flex flex-col gap-5">
-          {comments.map((c) => {
-            const name = c.author?.username ?? "удалённый пользователь";
+      {top.length > 0 && (
+        <ul className="flex flex-col gap-6">
+          {top.map((c) => {
+            const replies = comments!.filter((r) => r.parent_id === c.id);
             return (
-              <li key={c.id} className="page-enter flex gap-3">
-                <Avatar name={name} url={c.author?.avatar_url ?? null} />
-                <div className="min-w-0 flex-1">
-                  <div className="flex flex-wrap items-baseline gap-x-2 text-xs">
-                    <span className="font-medium text-fg">{name}</span>
-                    <time
-                      dateTime={c.created_at}
-                      title={new Date(c.created_at).toLocaleString("ru-RU")}
-                      className="text-fg-subtle"
-                    >
-                      {timeAgo(c.created_at)}
-                    </time>
-                    {viewer?.id === c.user_id &&
-                      (confirmId === c.id ? (
-                        <span className="ml-auto flex gap-2">
-                          <button type="button" onClick={() => remove(c.id)} className="text-rose-500 hover:underline">
-                            Удалить
-                          </button>
-                          <button
-                            type="button"
-                            onClick={() => setConfirmId(null)}
-                            className="text-fg-subtle hover:text-fg"
-                          >
-                            Отмена
-                          </button>
-                        </span>
-                      ) : (
-                        <button
-                          type="button"
-                          onClick={() => setConfirmId(c.id)}
-                          className="ml-auto text-fg-subtle transition-colors hover:text-fg"
-                        >
-                          Удалить
-                        </button>
-                      ))}
+              <li key={c.id}>
+                <CommentItem
+                  c={c}
+                  canDelete={canDelete(c)}
+                  onDelete={remove}
+                  onReply={viewer ? () => setReplyTo(replyTo === c.id ? null : c.id) : undefined}
+                />
+                {(replies.length > 0 || replyTo === c.id) && (
+                  <div className="ml-[13px] mt-3 flex flex-col gap-4 border-l border-border pl-5">
+                    {replies.map((r) => (
+                      <CommentItem key={r.id} c={r} canDelete={canDelete(r)} onDelete={remove} />
+                    ))}
+                    {viewer && replyTo === c.id && (
+                      <CommentForm
+                        viewer={viewer}
+                        problemId={problemId}
+                        parentId={c.id}
+                        onSent={(r) => {
+                          add(r);
+                          setReplyTo(null);
+                        }}
+                        onCancel={() => setReplyTo(null)}
+                      />
+                    )}
                   </div>
-                  <p className="mt-1 whitespace-pre-wrap break-words text-fg">{c.body}</p>
-                </div>
+                )}
               </li>
             );
           })}
@@ -151,35 +265,7 @@ export function Comments({ problemId }: { problemId: string }) {
             {canSignIn && <SignInButton />}
           </div>
         )}
-        {viewer && (
-          <form onSubmit={send} className="flex gap-3">
-            <Avatar name={viewer.username} url={viewer.avatarUrl} />
-            <div className="flex-1">
-              <textarea
-                value={text}
-                onChange={(e) => setText(e.target.value.slice(0, MAX))}
-                onKeyDown={(e) => (e.metaKey || e.ctrlKey) && e.key === "Enter" && send()}
-                rows={3}
-                placeholder="Идея, вопрос или подсказка (без полного решения)…"
-                aria-label="Текст комментария"
-                className="w-full resize-y rounded-md border border-border bg-transparent px-3 py-2 text-fg outline-none transition-colors placeholder:text-fg-subtle hover:border-border-strong focus:border-accent"
-              />
-              <div className="mt-2 flex items-center gap-3">
-                {sendError && <span className="text-xs text-rose-500">{sendError}</span>}
-                <span className="ml-auto font-mono text-[11px] text-fg-subtle">
-                  {text.length > MAX - 200 && `${text.length}/${MAX}`}
-                </span>
-                <button
-                  type="submit"
-                  disabled={!text.trim() || sending || !comments}
-                  className="h-8 rounded-md bg-accent px-3.5 font-medium text-accent-fg transition-[opacity,transform] hover:opacity-90 active:scale-95 disabled:opacity-50"
-                >
-                  {sending ? "Отправляем…" : "Отправить"}
-                </button>
-              </div>
-            </div>
-          </form>
-        )}
+        {viewer && <CommentForm viewer={viewer} problemId={problemId} disabled={!comments} onSent={add} />}
       </div>
     </section>
   );

@@ -5,6 +5,7 @@ import Link from "next/link";
 import { Loader2, MessagesSquare } from "lucide-react";
 import { supabaseBrowser } from "@/lib/supabase-browser";
 import { timeAgo } from "@/lib/data";
+import { commentPreview } from "@/lib/comment-format";
 import { Card } from "@/components/ui";
 import { Avatar } from "./avatar";
 
@@ -67,7 +68,7 @@ export function RecentComments() {
                       {timeAgo(r.created_at)}
                     </time>
                   </div>
-                  <p className="mt-1 line-clamp-2 break-words text-fg-muted">{r.body}</p>
+                  <p className="mt-1 line-clamp-2 break-words text-fg-muted">{commentPreview(r.body)}</p>
                 </div>
               </Link>
             </li>

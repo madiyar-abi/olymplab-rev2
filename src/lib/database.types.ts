@@ -39,11 +39,25 @@ export type Database = {
   }
   public: {
     Tables: {
+      admins: {
+        Row: {
+          username: string
+        }
+        ComputedFields: never
+        Insert: {
+          username: string
+        }
+        Update: {
+          username?: string
+        }
+        Relationships: []
+      }
       comments: {
         Row: {
           body: string
           created_at: string
           id: number
+          parent_id: number | null
           problem_id: string
           user_id: string
         }
@@ -52,6 +66,7 @@ export type Database = {
           body: string
           created_at?: string
           id?: never
+          parent_id?: number | null
           problem_id: string
           user_id?: string
         }
@@ -59,10 +74,18 @@ export type Database = {
           body?: string
           created_at?: string
           id?: never
+          parent_id?: number | null
           problem_id?: string
           user_id?: string
         }
         Relationships: [
+          {
+            foreignKeyName: "comments_parent_id_fkey"
+            columns: ["parent_id"]
+            isOneToOne: false
+            referencedRelation: "comments"
+            referencedColumns: ["id"]
+          },
           {
             foreignKeyName: "comments_problem_id_fkey"
             columns: ["problem_id"]
@@ -293,6 +316,7 @@ export type Database = {
           isSetofReturn: true
         }
       }
+      is_admin: { Args: Record<PropertyKey, never>; Returns: boolean }
     }
     Enums: {
       [_ in never]: never
