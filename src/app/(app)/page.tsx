@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { getDailyProblems, getPaths, getUpcomingContests } from "@/lib/db";
 import { ContinuePath } from "@/components/progress/continue-path";
+import { DiscussingNow } from "@/components/discuss/discussing-now";
 import { LocalTime } from "@/components/local-time";
 import { ExternalLink, PageHeader, ProblemCard } from "@/components/ui";
 
@@ -52,6 +53,7 @@ export default async function OverviewPage() {
               ))}
             </ul>
           )}
+          <DiscussingNow />
         </aside>
       </div>
     </>

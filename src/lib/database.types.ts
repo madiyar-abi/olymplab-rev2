@@ -317,7 +317,22 @@ export type Database = {
       }
     }
     Views: {
-      [_ in never]: never
+      comment_counts: {
+        Row: {
+          n: number | null
+          problem_id: string | null
+        }
+        ComputedFields: never
+        Relationships: [
+          {
+            foreignKeyName: "comments_problem_id_fkey"
+            columns: ["problem_id"]
+            isOneToOne: false
+            referencedRelation: "problems"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
     }
     Functions: {
       daily_problems: {

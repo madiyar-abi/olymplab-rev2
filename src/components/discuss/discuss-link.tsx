@@ -1,16 +1,26 @@
+"use client";
+
+import { useEffect, useSyncExternalStore } from "react";
 import Link from "next/link";
 import { MessageSquare } from "lucide-react";
+import { getCount, requestCount, subscribeCounts } from "./comment-counts";
 
-// Иконка-ссылка на страницу задачи с обсуждением.
+// Иконка-ссылка на страницу задачи с обсуждением; рядом — число комментариев, если они есть.
 export function DiscussLink({ id, title }: { id: string; title: string }) {
+  const n = useSyncExternalStore(subscribeCounts, () => getCount(id), () => 0);
+  useEffect(() => requestCount(id), [id]);
+
   return (
     <Link
       href={`/problems/${id}`}
-      aria-label={`Обсуждение: ${title}`}
+      aria-label={n ? `Обсуждение: ${title}, комментариев: ${n}` : `Обсуждение: ${title}`}
       title="Страница задачи и обсуждение"
-      className="grid size-7 shrink-0 place-items-center rounded-md text-fg-subtle transition-colors hover:bg-surface-hover hover:text-fg"
+      className={`inline-flex h-7 shrink-0 items-center gap-1 rounded-md px-1.5 transition-colors hover:bg-surface-hover hover:text-fg ${
+        n ? "text-fg-muted" : "text-fg-subtle"
+      }`}
     >
       <MessageSquare className="size-3.5" />
+      {n > 0 && <span className="font-mono text-[11px]">{n}</span>}
     </Link>
   );
 }
