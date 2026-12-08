@@ -26,7 +26,7 @@ export function ExternalLink({ href, children, className = "" }: { href: string;
       className={`group inline-flex items-center gap-1 ${className}`}
     >
       {children}
-      <ArrowUpRight className="size-3.5 text-fg-subtle transition-colors group-hover:text-fg" />
+      <ArrowUpRight className="size-3.5 text-fg-subtle transition-[color,transform] duration-200 group-hover:-translate-y-px group-hover:translate-x-px group-hover:text-fg" />
     </a>
   );
 }
@@ -56,7 +56,7 @@ export function Tag({ children }: { children: React.ReactNode }) {
 
 export function ProblemCard({ problem: p }: { problem: Problem }) {
   return (
-    <Card className="flex flex-col gap-3 p-4 transition-colors hover:border-border-strong">
+    <Card className="flex flex-col gap-3 p-4 transition-[border-color,transform] duration-200 hover:-translate-y-0.5 hover:border-border-strong">
       <div className="flex items-start justify-between gap-2">
         <ExternalLink href={p.url} className="font-medium">
           {p.title}

@@ -9,10 +9,10 @@ export default async function PathsPage() {
   return (
     <>
       <PageHeader title="Темы" description="Маршруты по темам: задачи идут в том порядке, в котором их стоит решать." />
-      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="stagger grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {paths.map((p, i) => (
           <Link key={p.slug} href={`/paths/${p.slug}`} className="group">
-            <Card className="flex h-full flex-col gap-2 p-5 transition-colors group-hover:border-border-strong">
+            <Card className="flex h-full flex-col gap-2 p-5 transition-[border-color,transform] duration-200 group-hover:-translate-y-0.5 group-hover:border-border-strong">
               <div className="flex items-center justify-between text-xs text-fg-subtle">
                 <span className="font-mono">{String(i + 1).padStart(2, "0")}</span>
                 <span>{p.level}</span>
@@ -21,7 +21,7 @@ export default async function PathsPage() {
               <p className="text-fg-muted">{p.description}</p>
               <div className="mt-auto flex items-center justify-between pt-3 text-xs text-fg-subtle">
                 <span>{plural(p.problemCount, ["задача", "задачи", "задач"])}</span>
-                <ArrowRight className="size-3.5 transition-colors group-hover:text-fg" />
+                <ArrowRight className="size-3.5 transition-[color,transform] duration-200 group-hover:translate-x-0.5 group-hover:text-fg" />
               </div>
             </Card>
           </Link>

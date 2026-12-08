@@ -83,7 +83,7 @@ export function ProblemBrowser({ problems, platforms }: { problems: Problem[]; p
           <button
             type="button"
             onClick={openRandom}
-            className="inline-flex h-8 items-center gap-2 rounded-md bg-accent px-3 font-medium text-accent-fg transition-opacity hover:opacity-90"
+            className="inline-flex h-8 items-center gap-2 rounded-md bg-accent px-3 font-medium text-accent-fg transition-[opacity,transform] hover:opacity-90 active:scale-95"
           >
             <Shuffle className="size-3.5" />
             Случайная
@@ -104,7 +104,7 @@ export function ProblemBrowser({ problems, platforms }: { problems: Problem[]; p
                 <th className="hidden px-4 py-2.5 font-normal md:table-cell">Теги</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-border">
+            <tbody className="stagger divide-y divide-border">
               {filtered.map((p) => (
                 <tr key={p.id} className="transition-colors hover:bg-surface-hover">
                   <td className="px-4 py-3">
@@ -127,7 +127,7 @@ export function ProblemBrowser({ problems, platforms }: { problems: Problem[]; p
           </table>
         </Card>
       ) : (
-        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="stagger grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {filtered.map((p) => (
             <ProblemCard key={p.id} problem={p} />
           ))}

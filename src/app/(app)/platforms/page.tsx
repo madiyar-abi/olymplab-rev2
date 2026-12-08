@@ -7,11 +7,11 @@ export default async function PlatformsPage() {
   return (
     <>
       <PageHeader title="Платформы" description="Где решать: архивы, раунды и онлайн-судьи." />
-      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="stagger grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {platforms.map((p) => {
           const count = p.problemCount;
           return (
-            <Card key={p.id} className="flex flex-col gap-2 p-5 transition-colors hover:border-border-strong">
+            <Card key={p.id} className="flex flex-col gap-2 p-5 transition-[border-color,transform] duration-200 hover:-translate-y-0.5 hover:border-border-strong">
               <ExternalLink href={p.url} className="font-medium">
                 {p.name}
               </ExternalLink>

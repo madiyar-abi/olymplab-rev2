@@ -21,7 +21,7 @@ export default async function OverviewPage() {
               Все задачи <ArrowRight className="size-3.5" />
             </Link>
           </div>
-          <div className="grid gap-3 sm:grid-cols-2">
+          <div className="stagger grid gap-3 sm:grid-cols-2">
             {featured.map((p) => (
               <ProblemCard key={p.id} problem={p} />
             ))}
@@ -35,7 +35,7 @@ export default async function OverviewPage() {
               Календарь
             </Link>
           </div>
-          <ul className="divide-y divide-border border-y border-border">
+          <ul className="stagger divide-y divide-border border-y border-border">
             {upcoming.map((o) => (
               <li key={o.id} className="flex items-center justify-between gap-3 py-3">
                 <ExternalLink href={o.url}>{o.name}</ExternalLink>

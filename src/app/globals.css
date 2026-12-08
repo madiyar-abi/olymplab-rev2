@@ -50,6 +50,7 @@
   --color-accent-soft: var(--accent-soft);
   --font-sans: var(--font-inter);
   --font-mono: var(--font-geist-mono);
+  --font-brand: var(--font-jetbrains);
 }
 
 html {
@@ -62,4 +63,53 @@ html[data-theme="dark"] {
 body {
   background: var(--bg);
   color: var(--fg);
+}
+
+/* ── Анимации ──────────────────────────────────────────────── */
+
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Появление страницы при переходе (см. app/(app)/template.tsx) */
+.page-enter {
+  animation: enter 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Дети появляются по очереди: карточки, строки таблиц */
+.stagger > * {
+  animation: enter 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.stagger > *:nth-child(1) { animation-delay: 0.03s; }
+.stagger > *:nth-child(2) { animation-delay: 0.06s; }
+.stagger > *:nth-child(3) { animation-delay: 0.09s; }
+.stagger > *:nth-child(4) { animation-delay: 0.12s; }
+.stagger > *:nth-child(5) { animation-delay: 0.15s; }
+.stagger > *:nth-child(6) { animation-delay: 0.18s; }
+.stagger > *:nth-child(7) { animation-delay: 0.21s; }
+.stagger > *:nth-child(8) { animation-delay: 0.24s; }
+.stagger > *:nth-child(n + 9) { animation-delay: 0.27s; }
+
+/* Смена темы — плавное перетекание через View Transitions */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.3s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-enter,
+  .stagger > * {
+    animation: none;
+  }
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none;
+  }
 }

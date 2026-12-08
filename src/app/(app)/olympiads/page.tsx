@@ -17,7 +17,7 @@ export default async function OlympiadsPage() {
               <th className="px-4 py-2.5 font-normal">Дата</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-border">
+          <tbody className="stagger divide-y divide-border">
             {sorted.map((o) => (
               <tr key={o.id} className="transition-colors hover:bg-surface-hover">
                 <td className="px-4 py-3">
