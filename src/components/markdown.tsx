@@ -111,6 +111,8 @@ export function Markdown({ blocks }: { blocks: Block[] }) {
             return (
               <pre
                 key={i}
+                tabIndex={0}
+                aria-label="Код"
                 className="my-4 overflow-x-auto rounded-lg border border-border bg-bg-alt p-4 font-mono text-[13px] leading-relaxed text-fg"
               >
                 <code>
