@@ -46,7 +46,12 @@ const atcoderHtml = `
 </tr>
 </tbody></table></div>
 <div id="contest-table-recent"><table><tbody>
-<tr><td><time class='fixtime fixtime-full'>2026-12-01 21:00:00+0900</time></td><td><a href="/contests/abc487">Old</a></td><td>01:40</td></tr>
+<tr>
+  <td class="text-center"><a href='x'><time class='fixtime fixtime-full'>2026-12-05 21:00:00+0900</time></a></td>
+  <td ><span title="Algorithm">Ⓐ</span> <a href="/contests/abc487">AtCoder Beginner Contest 487</a></td>
+  <td class="text-center">01:40</td>
+  <td class="text-center"> - 1999</td>
+</tr>
 </tbody></table></div>`;
 
 describe("parseAtcoderContests", () => {
@@ -76,3 +81,24 @@ describe("parseAtcoderContests", () => {
     expect(parseAtcoderContests("<html>maintenance</html>")).toEqual([]);
   });
 });
+
+describe("recent contests", () => {
+  it("Codeforces: finished rounds, newest first, link to problems", () => {
+    const res = parseCodeforcesContests(fixture, "recent");
+    expect(res.map((c) => c.name)).toEqual(["Done"]);
+    expect(res[0].url).toBe("https://codeforces.com/contest/2");
+  });
+  it("AtCoder: the recent table, link to tasks", () => {
+    expect(parseAtcoderContests(atcoderHtml, "recent")).toEqual([
+      {
+        id: "atcoder-abc487",
+        name: "AtCoder Beginner Contest 487",
+        platform: "AtCoder",
+        start: "2026-12-05T12:00:00.000Z",
+        durationMin: 100,
+        url: "https://atcoder.jp/contests/abc487/tasks",
+      },
+    ]);
+  });
+});
+

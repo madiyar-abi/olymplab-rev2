@@ -1,10 +1,19 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { plural } from "@/lib/data";
 import { getPlatforms } from "@/lib/db";
 import { Card, ExternalLink, PageHeader } from "@/components/ui";
 
 export const metadata: Metadata = { title: "Платформы", description: "Где решать задачи: архивы, раунды и онлайн-судьи." };
 
+// Как решённые задачи попадают в прогресс.
+const sync: Record<string, string> = {
+  cf: "Решённые подтягиваются по нику из «Моего прогресса».",
+  atcoder: "Решённые подтягиваются по нику из «Моего прогресса».",
+  cses: "Решённые отмечайте вручную кружком у задачи.",
+};
+
+// Площадки, где в каталоге меньше 30 задач, без счётчика: по ним каталог не собран.
 export default async function PlatformsPage() {
   const platforms = await getPlatforms();
   return (
@@ -19,9 +28,14 @@ export default async function PlatformsPage() {
                 {p.name}
               </ExternalLink>
               <p className="text-fg-muted">{p.description}</p>
+              {sync[p.id] && <p className="text-xs text-fg-subtle">{sync[p.id]}</p>}
               <div className="mt-auto flex items-center justify-between pt-3 text-xs text-fg-subtle">
                 <span className="font-mono">{p.lang}</span>
-                {count > 0 && <span>{plural(count, ["задача", "задачи", "задач"])} в подборке</span>}
+                {count >= 30 && (
+                  <Link href={`/problems?platform=${p.id}`} className="underline-offset-2 hover:text-fg hover:underline">
+                    {plural(count, ["задача", "задачи", "задач"])} в каталоге
+                  </Link>
+                )}
               </div>
             </Card>
           );

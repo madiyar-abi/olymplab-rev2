@@ -175,23 +175,36 @@ export async function getOlympiads(): Promise<Olympiad[]> {
   }));
 }
 
-// Ближайшие раунды Codeforces из их API. Если API недоступно — пустой список, страница не падает.
-export async function getUpcomingContests(): Promise<Contest[]> {
+// Раунды Codeforces (API) и AtCoder (страница контестов): ближайшие и прошедшие за две недели.
+// Если площадка недоступна, её раундов просто нет, страница не падает.
+async function getContests(): Promise<{ upcoming: Contest[]; recent: Contest[] }> {
   "use cache";
   cacheLife("minutes");
   cacheTag("contests");
-  // Каждая площадка отдельно: если одна недоступна, показываем раунды другой.
-  const [cf, at] = await Promise.all([
+  const [cfJson, atHtml] = await Promise.all([
     fetch("https://codeforces.com/api/contest.list?gym=false", { signal: AbortSignal.timeout(5000) })
       .then((r) => r.json())
-      .then(parseCodeforcesContests)
-      .catch(() => []),
+      .catch(() => null),
     fetch("https://atcoder.jp/contests/?lang=en", { signal: AbortSignal.timeout(5000) })
       .then((r) => (r.ok ? r.text() : ""))
-      .then(parseAtcoderContests)
-      .catch(() => []),
+      .catch(() => ""),
   ]);
-  return [...cf, ...at].sort((a, b) => a.start.localeCompare(b.start));
+  const since = new Date(Date.now() - 14 * 86_400_000).toISOString();
+  return {
+    upcoming: [...parseCodeforcesContests(cfJson), ...parseAtcoderContests(atHtml)].sort((a, b) => a.start.localeCompare(b.start)),
+    recent: [...parseCodeforcesContests(cfJson, "recent"), ...parseAtcoderContests(atHtml, "recent")]
+      .filter((c) => c.start >= since)
+      .sort((a, b) => b.start.localeCompare(a.start))
+      .slice(0, 8),
+  };
+}
+
+export async function getUpcomingContests(): Promise<Contest[]> {
+  return (await getContests()).upcoming;
+}
+
+export async function getRecentContests(): Promise<Contest[]> {
+  return (await getContests()).recent;
 }
 
 export type SearchResult = {

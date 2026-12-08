@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { formatDuration } from "@/lib/data";
-import { getOlympiads, getUpcomingContests } from "@/lib/db";
+import { getOlympiads, getRecentContests, getUpcomingContests } from "@/lib/db";
 import { CalendarPlus } from "lucide-react";
 import { Card, ExternalLink, PageHeader } from "@/components/ui";
 import { LocalTime } from "@/components/local-time";
@@ -8,7 +8,7 @@ import { LocalTime } from "@/components/local-time";
 export const metadata: Metadata = { title: "Олимпиады", description: "Ближайшие раунды Codeforces и главные олимпиады по информатике." };
 
 export default async function OlympiadsPage() {
-  const [olympiads, contests] = await Promise.all([getOlympiads(), getUpcomingContests()]);
+  const [olympiads, contests, recent] = await Promise.all([getOlympiads(), getUpcomingContests(), getRecentContests()]);
 
   return (
     <>
@@ -67,6 +67,30 @@ export default async function OlympiadsPage() {
           </Card>
         )}
       </section>
+
+      {recent.length > 0 && (
+        <section className="mb-10">
+          <h2 className="mb-3 font-medium">
+            Недавние раунды
+            <span className="ml-2 text-xs font-normal text-fg-subtle">за две недели, ссылки ведут на задачи, чтобы дорешать</span>
+          </h2>
+          <ul className="divide-y divide-border border-y border-border">
+            {recent.map((c) => (
+              <li key={c.id} className="flex items-center justify-between gap-3 py-2.5">
+                <span className="min-w-0">
+                  <ExternalLink href={c.url} className="min-w-0">
+                    <span className="truncate">{c.name}</span>
+                  </ExternalLink>
+                  <span className="block text-xs text-fg-subtle">{c.platform}</span>
+                </span>
+                <span className="shrink-0 font-mono text-xs text-fg-muted">
+                  <LocalTime iso={c.start} />
+                </span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
 
       <section>
         <h2 className="mb-3 font-medium">Олимпиады</h2>
