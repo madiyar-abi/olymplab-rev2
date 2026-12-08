@@ -21,7 +21,7 @@ type Comment = {
 
 // Комментарии читаются и пишутся прямо из браузера: права проверяет RLS в базе.
 export function Comments({ problemId }: { problemId: string }) {
-  const { viewer, ready } = useAuth();
+  const { viewer, ready, canSignIn } = useAuth();
   const [comments, setComments] = useState<Comment[] | null>(null);
   const [loadError, setLoadError] = useState(false);
   const [text, setText] = useState("");
@@ -138,8 +138,12 @@ export function Comments({ problemId }: { problemId: string }) {
       <div className="mt-8">
         {ready && !viewer && (
           <div className="flex flex-col items-start gap-3 rounded-lg border border-border bg-bg-alt p-4 sm:flex-row sm:items-center">
-            <p className="flex-1 text-fg-muted">Войдите через GitHub, чтобы написать комментарий.</p>
-            <SignInButton />
+            <p className="flex-1 text-fg-muted">
+              {canSignIn
+                ? "Войдите через GitHub, чтобы написать комментарий."
+                : "Писать комментарии можно будет совсем скоро — подключаем вход через GitHub."}
+            </p>
+            {canSignIn && <SignInButton />}
           </div>
         )}
         {viewer && (

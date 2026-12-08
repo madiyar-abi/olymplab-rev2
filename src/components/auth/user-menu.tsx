@@ -28,9 +28,9 @@ export function SignInButton({ className = "" }: { className?: string }) {
 
 // В шапке: «Войти» (на телефоне войти можно из обсуждения) или аватар с меню.
 export function UserMenu() {
-  const { viewer, ready, signOut } = useAuth();
+  const { viewer, ready, canSignIn, signOut } = useAuth();
   if (!ready) return null;
-  if (!viewer) return <SignInButton className="hidden sm:inline-flex" />;
+  if (!viewer) return canSignIn ? <SignInButton className="hidden sm:inline-flex" /> : null;
 
   return (
     <>

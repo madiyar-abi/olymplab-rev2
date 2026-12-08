@@ -9,6 +9,7 @@ export type Viewer = { id: string; username: string; avatarUrl: string | null };
 type Auth = {
   viewer: Viewer | null;
   ready: boolean; // сессия уже прочитана
+  canSignIn: boolean; // вход через GitHub включён в Supabase
   signIn: () => void;
   signOut: () => void;
 };
@@ -24,6 +25,7 @@ function toViewer(u: User | null | undefined): Viewer | null {
 export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [viewer, setViewer] = useState<Viewer | null>(null);
   const [ready, setReady] = useState(false);
+  const [canSignIn, setCanSignIn] = useState(false);
 
   useEffect(() => {
     const sb = supabaseBrowser();
@@ -31,12 +33,20 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       setViewer(toViewer(session?.user));
       setReady(true);
     });
+    // Кнопки входа показываем, только если провайдер GitHub реально включён.
+    fetch(`${process.env.NEXT_PUBLIC_SUPABASE_URL}/auth/v1/settings`, {
+      headers: { apikey: process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY! },
+    })
+      .then((r) => r.json())
+      .then((s) => setCanSignIn(Boolean(s?.external?.github)))
+      .catch(() => {});
     return () => data.subscription.unsubscribe();
   }, []);
 
   const value: Auth = {
     viewer,
     ready,
+    canSignIn,
     signIn: () =>
       supabaseBrowser().auth.signInWithOAuth({ provider: "github", options: { redirectTo: window.location.href } }),
     signOut: () => supabaseBrowser().auth.signOut(),
