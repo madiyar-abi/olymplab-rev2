@@ -5,7 +5,7 @@ import { Loader2, RefreshCw } from "lucide-react";
 import { supabaseBrowser } from "@/lib/supabase-browser";
 import { localStore, parseJson } from "@/lib/local-store";
 import { historyStore } from "./history-store";
-import { formatClock, pickPractice, practiceTargets, PRACTICE_SIZE, type HistoryItem } from "@/lib/practice";
+import { formatClock, mergeHistory, pickPractice, practiceTargets, PRACTICE_SIZE, type HistoryItem } from "@/lib/practice";
 import { plural } from "@/lib/data";
 import { rankColor } from "@/lib/ranks";
 import { Card, ExternalLink } from "@/components/ui";
@@ -164,7 +164,8 @@ function Running({ session }: { session: Session }) {
   function finish() {
     const history = parseJson<HistoryItem[]>(historyStore.get(), []);
     const item = { level: session.level, tag: session.tag, startedAt: session.startedAt, solved, total: session.problems.length };
-    historyStore.set(JSON.stringify([item, ...history].slice(0, 10)));
+    // Через mergeHistory: если тренировка открыта в двух вкладках, итог не задвоится.
+    historyStore.set(JSON.stringify(mergeHistory(history, [item])));
     sessionStore.set(JSON.stringify({ ...session, endedAt: Math.min(Date.now(), end) }));
   }
 
