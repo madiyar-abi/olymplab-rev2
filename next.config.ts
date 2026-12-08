@@ -7,6 +7,9 @@ const nextConfig: NextConfig = {
   outputFileTracingIncludes: {
     "/paths/*": ["./content/lectures/*.md"],
     "/paths/*/lecture": ["./content/lectures/*.md"],
+    "/overview": ["./content/lectures/*.md"],
+    "/api/search": ["./content/lectures/*.md"],
+    "/problems/*": ["./content/lectures/*.md"],
     "/opengraph-image*": ["./assets/fonts/*.ttf"],
     "/paths/*/lecture/opengraph-image*": ["./assets/fonts/*.ttf", "./content/lectures/*.md"],
   },

@@ -6,6 +6,7 @@ import { getLectureSlugs } from "@/lib/lectures";
 import { plural } from "@/lib/data";
 import { Card, PageHeader } from "@/components/ui";
 import { PathProgress } from "@/components/progress/path-progress";
+import { LectureReadMark } from "@/components/progress/lecture-read";
 
 export const metadata: Metadata = { title: "Темы", description: "Маршруты по темам олимпиадного программирования: задачи в порядке решения." };
 
@@ -35,6 +36,7 @@ export default async function PathsPage() {
                           {lectures.includes(p.slug) && (
                             <span className="inline-flex items-center gap-1">
                               <BookOpen className="size-3" aria-hidden /> лекция
+                              <LectureReadMark slug={p.slug} />
                             </span>
                           )}
                           <PathProgress urls={p.items.map((i) => i.url)} compact />

@@ -8,6 +8,7 @@ import { plural } from "@/lib/data";
 import { Card, DifficultyBadge, ExternalLink, PageHeader } from "@/components/ui";
 import { SolvedMark } from "@/components/progress/solved-mark";
 import { PathProgress } from "@/components/progress/path-progress";
+import { LectureReadMark } from "@/components/progress/lecture-read";
 import { DiscussLink } from "@/components/discuss/discuss-link";
 
 export async function generateMetadata({ params }: PageProps<"/paths/[slug]">): Promise<Metadata> {
@@ -42,7 +43,9 @@ export default async function PathPage({ params }: PageProps<"/paths/[slug]">) {
         >
           <BookOpen className="size-5 shrink-0 text-accent" strokeWidth={1.75} />
           <span className="flex-1">
-            <span className="block font-medium text-fg">Лекция по теме</span>
+            <span className="flex items-center gap-2 font-medium text-fg">
+              Лекция по теме <LectureReadMark slug={slug} label />
+            </span>
             <span className="text-fg-muted">Идеи, шаблон кода и типичные ошибки, {lecture.minutes} мин чтения</span>
           </span>
           <span className="text-fg-subtle transition-colors group-hover:text-fg">Читать</span>

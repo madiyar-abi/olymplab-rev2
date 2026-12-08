@@ -2,8 +2,10 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import type { Metadata } from "next";
 import { getDailyProblems, getPaths, getUpcomingContests } from "@/lib/db";
+import { getLectureSlugs } from "@/lib/lectures";
 import { ContinuePath } from "@/components/progress/continue-path";
 import { ForYourLevel } from "@/components/progress/for-your-level";
+import { StreakStrip } from "@/components/progress/streak-strip";
 import { DiscussingNow } from "@/components/discuss/discussing-now";
 import { LocalTime } from "@/components/local-time";
 import { ExternalLink, PageHeader, ProblemCard } from "@/components/ui";
@@ -11,13 +13,21 @@ import { ExternalLink, PageHeader, ProblemCard } from "@/components/ui";
 export const metadata: Metadata = { title: "Обзор" };
 
 export default async function OverviewPage() {
-  const [featured, contests, paths] = await Promise.all([getDailyProblems(), getUpcomingContests(), getPaths()]);
+  const [featured, contests, paths, lectures] = await Promise.all([
+    getDailyProblems(),
+    getUpcomingContests(),
+    getPaths(),
+    getLectureSlugs(),
+  ]);
   const upcoming = contests.slice(0, 5);
 
   return (
     <>
       <PageHeader title="Обзор" description="Подборка на сегодня, ближайшие раунды и свежие обсуждения." />
-      <ContinuePath paths={paths} />
+      <div className="mb-10 flex flex-col gap-3 empty:hidden">
+        <StreakStrip />
+        <ContinuePath paths={paths} lectures={lectures} />
+      </div>
       <ForYourLevel />
 
       <div className="grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,1fr)_320px]">

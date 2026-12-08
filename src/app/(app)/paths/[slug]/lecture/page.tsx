@@ -5,6 +5,7 @@ import { ArrowLeft, ArrowRight, ChevronDown } from "lucide-react";
 import { getPath, getPaths } from "@/lib/db";
 import { getLecture } from "@/lib/lectures";
 import { Markdown, Toc } from "@/components/markdown";
+import { MarkLectureRead } from "@/components/progress/lecture-read";
 
 export async function generateMetadata({
   params,
@@ -62,7 +63,10 @@ export default async function LecturePage({
           </div>
         </details>
         <Markdown blocks={lecture.blocks} />
-        <div className="mt-12 flex flex-col gap-3 rounded-lg border border-border bg-bg-alt p-4 sm:flex-row sm:items-center">
+        <div className="mt-12">
+          <MarkLectureRead slug={slug} />
+        </div>
+        <div className="mt-4 flex flex-col gap-3 rounded-lg border border-border bg-bg-alt p-4 sm:flex-row sm:items-center">
           <p className="flex-1 text-fg-muted">
             Теперь закрепите на задачах: в теме их {path.problemCount}, от
             простых к сложным.
