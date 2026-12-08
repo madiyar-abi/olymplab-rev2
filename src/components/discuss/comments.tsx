@@ -58,7 +58,12 @@ export function Comments({ problemId }: { problemId: string }) {
       .select(select)
       .single();
     setSending(false);
-    if (error) return setSendError("Не удалось отправить. Попробуйте ещё раз.");
+    if (error)
+      return setSendError(
+        error.message.includes("rate_limited")
+          ? "Слишком часто — подождите несколько минут."
+          : "Не удалось отправить. Попробуйте ещё раз.",
+      );
     setComments((c) => [...(c ?? []), data]);
     setText("");
   }
