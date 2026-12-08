@@ -5,6 +5,7 @@ import { supabaseBrowser } from "@/lib/supabase-browser";
 import { mergeProgress } from "@/lib/progress-merge";
 import { useAuth } from "@/components/auth/auth-provider";
 import * as store from "./store";
+import { lecturesStore, parseLectures } from "./lecture-read";
 
 // После входа сливает прогресс устройства с облаком и дальше сохраняет каждое изменение.
 // Без входа ничего не делает: прогресс остаётся в localStorage.
@@ -13,6 +14,7 @@ export function CloudSync() {
   const viewerId = viewer?.id ?? null;
   const handles = useSyncExternalStore(store.subscribe, store.getHandles, store.serverHandles);
   const manual = useSyncExternalStore(store.subscribe, store.getManual, store.serverManual);
+  const lecturesRaw = lecturesStore.useValue();
   const [mergedId, setMergedId] = useState<string | null>(null); // для кого слияние уже сделано
   const currentId = useRef(viewerId);
 
@@ -22,12 +24,16 @@ export function CloudSync() {
     if (!viewerId) return;
     const sb = supabaseBrowser();
     (async () => {
-      const { data, error } = await sb.from("user_progress").select("cf, at, manual").maybeSingle();
+      const { data, error } = await sb.from("user_progress").select("cf, at, manual, lectures_read").maybeSingle();
       if (error || currentId.current !== viewerId) return;
       const merged = mergeProgress({ ...store.getHandles(), manual: store.getManual() }, data);
       store.setHandles({ cf: merged.cf, at: merged.at });
       store.setManual(merged.manual);
-      await sb.from("user_progress").upsert({ user_id: viewerId, ...merged, updated_at: new Date().toISOString() });
+      const lectures = [...new Set([...parseLectures(lecturesStore.get()), ...(data?.lectures_read ?? [])])];
+      lecturesStore.set(JSON.stringify(lectures));
+      await sb
+        .from("user_progress")
+        .upsert({ user_id: viewerId, ...merged, lectures_read: lectures, updated_at: new Date().toISOString() });
       if (currentId.current === viewerId) setMergedId(viewerId);
     })();
   }, [viewerId]);
@@ -39,6 +45,7 @@ export function CloudSync() {
     store.setHandles({ cf: "", at: "" });
     store.setManual([]);
     store.setSolvedCache(null);
+    lecturesStore.set(null);
     // eslint-disable-next-line react-hooks/set-state-in-effect -- сброс после выхода, один раз
     setMergedId(null);
   }, [viewerId, mergedId]);
@@ -50,11 +57,18 @@ export function CloudSync() {
       // Запрос supabase-js ленивый: выполняется только по then/await.
       supabaseBrowser()
         .from("user_progress")
-        .upsert({ user_id: viewerId, cf: handles.cf, at: handles.at, manual, updated_at: new Date().toISOString() })
+        .upsert({
+          user_id: viewerId,
+          cf: handles.cf,
+          at: handles.at,
+          manual,
+          lectures_read: parseLectures(lecturesRaw),
+          updated_at: new Date().toISOString(),
+        })
         .then(() => {});
     }, 800);
     return () => clearTimeout(t);
-  }, [viewerId, mergedId, handles, manual]);
+  }, [viewerId, mergedId, handles, manual, lecturesRaw]);
 
   return null;
 }

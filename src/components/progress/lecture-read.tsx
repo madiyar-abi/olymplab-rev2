@@ -4,18 +4,19 @@
 import { Check } from "lucide-react";
 import { localStore, parseJson } from "@/lib/local-store";
 
-const store = localStore("olymplab:lectures-read");
-const parse = (raw: string | null | undefined) => {
+export const lecturesStore = localStore("olymplab:lectures-read");
+const store = lecturesStore;
+export const parseLectures = (raw: string | null | undefined) => {
   const v = parseJson<unknown>(raw, []);
   return Array.isArray(v) ? v.filter((s): s is string => typeof s === "string") : [];
 };
 
 export function useLecturesRead(): string[] {
-  return parse(store.useValue());
+  return parseLectures(store.useValue());
 }
 
 function toggle(slug: string) {
-  const list = parse(store.get());
+  const list = parseLectures(store.get());
   store.set(JSON.stringify(list.includes(slug) ? list.filter((s) => s !== slug) : [...list, slug]));
 }
 
