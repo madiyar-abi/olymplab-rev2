@@ -17,13 +17,13 @@
 - [x] На телефоне «Войти» не вылезает за шапку.
 
 ### 2. Надёжность
-- [ ] `error.tsx` в `(app)` и `global-error.tsx`: понятное сообщение и «Попробовать снова».
-- [ ] Заголовки безопасности в `next.config.ts`:
+- [x] `error.tsx` в `(app)` и `global-error.tsx`: понятное сообщение и «Попробовать снова».
+- [x] Заголовки безопасности в `next.config.ts`:
   - `X-Frame-Options: DENY`;
   - `Referrer-Policy: strict-origin-when-cross-origin`;
   - `X-Content-Type-Options: nosniff`;
   - `Permissions-Policy`.
-- [ ] `manifest.ts`: имя, цвета и иконка, чтобы сайт можно было поставить на телефон.
+- [x] `manifest.ts`: имя, цвета и иконка, чтобы сайт можно было поставить на телефон.
 
 ### 3. Каталог: диапазон рейтинга
 - [x] Параметры `rmin`/`rmax` (тесты parseFilters/filtersToQuery), фильтр в базе, поля «от / до» в фильтрах.
