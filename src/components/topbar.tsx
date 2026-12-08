@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Search } from "lucide-react";
+import { CommandMenu } from "./command-menu";
 import { Logo } from "./logo";
 import { ThemeToggle } from "./theme-toggle";
 import { ProgressButton } from "./progress/progress-button";
@@ -16,15 +16,7 @@ export function Topbar() {
       </span>
 
       <div className="ml-auto flex items-center gap-2">
-        {/* Поиск пока заглушка */}
-        <button
-          type="button"
-          className="hidden h-8 w-56 items-center gap-2 rounded-full border border-border px-3 text-fg-subtle transition-colors hover:border-border-strong sm:flex"
-        >
-          <Search className="size-3.5" />
-          <span>Поиск...</span>
-          <kbd className="ml-auto font-mono text-[11px]">⌘K</kbd>
-        </button>
+        <CommandMenu />
         <ProgressButton />
         <ThemeToggle />
       </div>

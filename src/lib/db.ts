@@ -181,3 +181,22 @@ export async function getUpcomingContests(): Promise<Contest[]> {
     return [];
   }
 }
+
+export type SearchResult = {
+  problems: { title: string; url: string; platform: string }[];
+  paths: { slug: string; title: string }[];
+};
+
+export async function searchCatalog(q: string): Promise<SearchResult> {
+  "use cache";
+  cacheLife("hours");
+  cacheTag("catalog");
+  const [problems, paths] = await Promise.all([
+    supabase.from("problems").select(problemSelect).ilike("title", `%${q}%`).order("level").order("mix").limit(8).then(must),
+    supabase.from("paths").select("slug, title").ilike("title", `%${q}%`).order("sort").limit(3).then(must),
+  ]);
+  return {
+    problems: (problems as ProblemRow[]).map((p) => ({ title: p.title, url: p.url, platform: p.platform.name })),
+    paths,
+  };
+}
