@@ -2,6 +2,7 @@ import Link from "next/link";
 import { filtersToQuery, type ProblemFilters } from "@/lib/catalog";
 import type { Problem } from "@/lib/data";
 import { Card, DifficultyBadge, ExternalLink, ProblemCard } from "@/components/ui";
+import { SolvedMark } from "@/components/progress/solved-mark";
 
 function TagLink({ tag, filters }: { tag: string; filters: ProblemFilters }) {
   return (
@@ -65,7 +66,10 @@ export function ProblemList({ items, filters, total }: { items: Problem[]; filte
           {items.map((p) => (
             <tr key={p.id} className="transition-colors hover:bg-surface-hover">
               <td className="px-4 py-3">
-                <ExternalLink href={p.url}>{p.title}</ExternalLink>
+                <span className="flex items-center gap-3">
+                  <SolvedMark url={p.url} />
+                  <ExternalLink href={p.url}>{p.title}</ExternalLink>
+                </span>
               </td>
               <td className="whitespace-nowrap px-4 py-3 text-fg-muted">{p.platform.name}</td>
               <td className="whitespace-nowrap px-4 py-3">

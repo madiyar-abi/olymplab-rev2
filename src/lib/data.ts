@@ -26,6 +26,7 @@ export type Path = {
   level: string;
   description: string;
   problemCount: number;
+  items: { title: string; url: string }[]; // задачи темы по порядку
 };
 
 export type Olympiad = {

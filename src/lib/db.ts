@@ -121,9 +121,16 @@ export async function getPaths(): Promise<Path[]> {
   cacheLife("hours");
   cacheTag("catalog");
   const rows = must(
-    await supabase.from("paths").select("slug, title, level, description, path_problems(count)").order("sort"),
+    await supabase
+      .from("paths")
+      .select("slug, title, level, description, path_problems(position, problem:problems!inner(title, url))")
+      .order("sort")
+      .order("position", { referencedTable: "path_problems" }),
   );
-  return rows.map(({ path_problems, ...p }) => ({ ...p, problemCount: path_problems[0]?.count ?? 0 }));
+  return rows.map(({ path_problems, ...p }) => {
+    const items = path_problems.map((pp) => ({ title: pp.problem.title, url: pp.problem.url }));
+    return { ...p, problemCount: items.length, items };
+  });
 }
 
 export async function getPath(slug: string): Promise<(Path & { problems: Problem[] }) | null> {
@@ -140,7 +147,7 @@ export async function getPath(slug: string): Promise<(Path & { problems: Problem
   if (!row) return null;
   const { path_problems, ...p } = row;
   const problems = path_problems.map((pp) => toProblem(pp.problem as ProblemRow));
-  return { ...p, problemCount: problems.length, problems };
+  return { ...p, problemCount: problems.length, items: problems.map(({ title, url }) => ({ title, url })), problems };
 }
 
 export async function getOlympiads(): Promise<Olympiad[]> {

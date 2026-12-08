@@ -3,6 +3,7 @@ import { ArrowRight } from "lucide-react";
 import { getPaths } from "@/lib/db";
 import { plural } from "@/lib/data";
 import { Card, PageHeader } from "@/components/ui";
+import { PathProgress } from "@/components/progress/path-progress";
 
 export default async function PathsPage() {
   const paths = await getPaths();
@@ -20,7 +21,10 @@ export default async function PathsPage() {
               <h2 className="font-medium">{p.title}</h2>
               <p className="text-fg-muted">{p.description}</p>
               <div className="mt-auto flex items-center justify-between pt-3 text-xs text-fg-subtle">
-                <span>{plural(p.problemCount, ["задача", "задачи", "задач"])}</span>
+                <span className="flex items-center gap-3">
+                  {plural(p.problemCount, ["задача", "задачи", "задач"])}
+                  <PathProgress urls={p.items.map((i) => i.url)} compact />
+                </span>
                 <ArrowRight className="size-3.5 transition-[color,transform] duration-200 group-hover:translate-x-0.5 group-hover:text-fg" />
               </div>
             </Card>

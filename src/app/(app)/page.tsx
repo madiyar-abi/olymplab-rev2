@@ -1,16 +1,18 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { getDailyProblems, getUpcomingContests } from "@/lib/db";
+import { getDailyProblems, getPaths, getUpcomingContests } from "@/lib/db";
+import { ContinuePath } from "@/components/progress/continue-path";
 import { LocalTime } from "@/components/local-time";
 import { ExternalLink, PageHeader, ProblemCard } from "@/components/ui";
 
 export default async function OverviewPage() {
-  const [featured, contests] = await Promise.all([getDailyProblems(), getUpcomingContests()]);
+  const [featured, contests, paths] = await Promise.all([getDailyProblems(), getUpcomingContests(), getPaths()]);
   const upcoming = contests.slice(0, 5);
 
   return (
     <>
       <PageHeader title="Обзор" description="Задачи и олимпиады со всех площадок в одном месте." />
+      <ContinuePath paths={paths} />
 
       <div className="grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,1fr)_320px]">
         <section>

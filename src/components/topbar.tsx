@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Search } from "lucide-react";
 import { Logo } from "./logo";
 import { ThemeToggle } from "./theme-toggle";
+import { ProgressButton } from "./progress/progress-button";
 
 export function Topbar() {
   return (
@@ -24,6 +25,7 @@ export function Topbar() {
           <span>Поиск...</span>
           <kbd className="ml-auto font-mono text-[11px]">⌘K</kbd>
         </button>
+        <ProgressButton />
         <ThemeToggle />
       </div>
     </header>

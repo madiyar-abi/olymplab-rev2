@@ -1,6 +1,7 @@
 import { ArrowUpRight } from "lucide-react";
 import type { Difficulty, Problem } from "@/lib/data";
 import { difficultyLabel } from "@/lib/data";
+import { SolvedMark } from "./progress/solved-mark";
 
 export function PageHeader({ title, description }: { title: string; description?: string }) {
   return (
@@ -58,9 +59,12 @@ export function ProblemCard({ problem: p }: { problem: Problem }) {
   return (
     <Card className="flex flex-col gap-3 p-4 transition-[border-color,transform] duration-200 hover:-translate-y-0.5 hover:border-border-strong">
       <div className="flex items-start justify-between gap-2">
-        <ExternalLink href={p.url} className="font-medium">
-          {p.title}
-        </ExternalLink>
+        <span className="flex min-w-0 items-center gap-2.5">
+          <SolvedMark url={p.url} />
+          <ExternalLink href={p.url} className="font-medium">
+            {p.title}
+          </ExternalLink>
+        </span>
         <span className="shrink-0 text-xs text-fg-subtle">{p.platform.name}</span>
       </div>
       <div className="mt-auto flex flex-wrap items-center gap-2">

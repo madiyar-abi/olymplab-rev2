@@ -1,0 +1,116 @@
+"use client";
+
+import { useRef, useState } from "react";
+import { CircleCheckBig, Loader2, RefreshCw, X } from "lucide-react";
+import { plural } from "@/lib/data";
+import { useProgress } from "./provider";
+
+const input =
+  "h-9 w-full rounded-md border border-border bg-transparent px-3 text-fg outline-none transition-colors placeholder:text-fg-subtle hover:border-border-strong focus:border-accent";
+
+export function ProgressButton() {
+  const { handles, saveHandles, syncedCount, manualCount, loading, errors, refresh } = useProgress();
+  const dialog = useRef<HTMLDialogElement>(null);
+  const [draft, setDraft] = useState(handles);
+  const total = syncedCount + manualCount;
+
+  function open() {
+    setDraft(handles);
+    dialog.current?.showModal();
+  }
+
+  function save(e: React.FormEvent) {
+    e.preventDefault();
+    saveHandles({ cf: draft.cf.trim(), at: draft.at.trim() });
+  }
+
+  return (
+    <>
+      <button
+        type="button"
+        onClick={open}
+        className="inline-flex h-8 items-center gap-2 rounded-md border border-border px-2.5 text-fg-muted transition-colors hover:bg-surface-hover hover:text-fg"
+      >
+        {loading ? <Loader2 className="size-4 animate-spin" /> : <CircleCheckBig className="size-4" />}
+        <span className="hidden sm:inline">Мой прогресс</span>
+        {total > 0 && <span className="font-mono text-xs text-fg">{total}</span>}
+      </button>
+
+      <dialog
+        ref={dialog}
+        onClick={(e) => e.target === dialog.current && dialog.current?.close()}
+        className="m-auto w-[min(420px,calc(100vw-2rem))] rounded-xl border border-border bg-surface p-0 text-fg shadow-2xl backdrop:bg-black/50 backdrop:backdrop-blur-sm open:animate-[enter_0.2s_ease-out]"
+      >
+        <form onSubmit={save} className="flex flex-col gap-4 p-5">
+          <div className="flex items-start justify-between gap-4">
+            <div>
+              <h2 className="font-medium">Мой прогресс</h2>
+              <p className="mt-1 text-fg-muted">
+                Укажите ники — решённые задачи отметятся в каталоге и темах. Ники хранятся только в этом браузере.
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={() => dialog.current?.close()}
+              aria-label="Закрыть"
+              className="grid size-7 shrink-0 place-items-center rounded-md text-fg-subtle hover:bg-surface-hover hover:text-fg"
+            >
+              <X className="size-4" />
+            </button>
+          </div>
+
+          <label className="flex flex-col gap-1.5">
+            <span className="text-xs text-fg-muted">Codeforces</span>
+            <input
+              className={input}
+              value={draft.cf}
+              onChange={(e) => setDraft({ ...draft, cf: e.target.value })}
+              placeholder="ник на codeforces.com"
+              autoComplete="off"
+              spellCheck={false}
+            />
+            {errors.cf && <span className="text-xs text-rose-500">{errors.cf}</span>}
+          </label>
+          <label className="flex flex-col gap-1.5">
+            <span className="text-xs text-fg-muted">AtCoder</span>
+            <input
+              className={input}
+              value={draft.at}
+              onChange={(e) => setDraft({ ...draft, at: e.target.value })}
+              placeholder="ник на atcoder.jp"
+              autoComplete="off"
+              spellCheck={false}
+            />
+            {errors.at && <span className="text-xs text-rose-500">{errors.at}</span>}
+          </label>
+
+          <div className="rounded-md bg-bg-alt px-3 py-2.5 text-xs text-fg-muted">
+            {loading
+              ? "Загружаем решённые задачи…"
+              : `По никам: ${plural(syncedCount, ["задача", "задачи", "задач"])}. Вручную: ${manualCount}. CSES и другие площадки отмечайте кружком у задачи.`}
+          </div>
+
+          <div className="flex items-center justify-end gap-2">
+            {(handles.cf || handles.at) && (
+              <button
+                type="button"
+                onClick={refresh}
+                disabled={loading}
+                className="mr-auto inline-flex h-9 items-center gap-1.5 rounded-md px-3 text-fg-muted transition-colors hover:bg-surface-hover hover:text-fg disabled:opacity-50"
+              >
+                <RefreshCw className={`size-3.5 ${loading ? "animate-spin" : ""}`} /> Обновить
+              </button>
+            )}
+            <button
+              type="submit"
+              disabled={loading}
+              className="h-9 rounded-md bg-accent px-4 font-medium text-accent-fg transition-[opacity,transform] hover:opacity-90 active:scale-95 disabled:opacity-50"
+            >
+              Сохранить
+            </button>
+          </div>
+        </form>
+      </dialog>
+    </>
+  );
+}
