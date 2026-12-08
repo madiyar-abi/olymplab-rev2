@@ -3,7 +3,7 @@ import { BarChart3, LayoutGrid, ListChecks, Route, Trophy, Globe, MessagesSquare
 export type NavItem = { href: string; label: string; icon: LucideIcon };
 
 export const navItems: NavItem[] = [
-  { href: "/", label: "Обзор", icon: LayoutGrid },
+  { href: "/overview", label: "Обзор", icon: LayoutGrid },
   { href: "/paths", label: "Темы", icon: Route },
   { href: "/problems", label: "Задачи", icon: ListChecks },
   { href: "/olympiads", label: "Олимпиады", icon: Trophy },
@@ -13,5 +13,5 @@ export const navItems: NavItem[] = [
 ];
 
 export function isActive(pathname: string, href: string) {
-  return href === "/" ? pathname === "/" : pathname.startsWith(href);
+  return pathname.startsWith(href);
 }

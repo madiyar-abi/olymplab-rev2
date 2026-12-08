@@ -8,7 +8,7 @@ import { UserMenu } from "./auth/user-menu";
 export function Topbar() {
   return (
     <header className="flex h-12 shrink-0 items-center gap-3 border-b border-border bg-bg px-4">
-      <Link href="/" className="group" aria-label="olymplab — на главную">
+      <Link href="/overview" className="group" aria-label="olymplab — обзор">
         <Logo />
       </Link>
       <span className="text-fg-subtle">/</span>

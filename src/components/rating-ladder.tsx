@@ -12,11 +12,17 @@ const range = (from: number) => ({
 
 // «Лестница рейтинга»: задачи каталога по сотням рейтинга в цветах рангов Codeforces.
 // Столбец ведёт в каталог с этим диапазоном. Без JS: подсказка и подсветка на CSS.
-export function RatingLadder({ buckets }: { buckets: { from: number; count: number }[] }) {
+export function RatingLadder({
+  buckets,
+  height = "h-32 sm:h-40",
+}: {
+  buckets: { from: number; count: number }[];
+  height?: string;
+}) {
   const max = Math.max(...buckets.map((b) => b.count), 1);
   return (
     <figure>
-      <div className="group/ladder flex h-32 items-end gap-[3px] sm:h-40">
+      <div className={`group/ladder flex items-end gap-[3px] ${height}`}>
         {buckets.map((b, i) => {
           const r = range(b.from);
           return (
