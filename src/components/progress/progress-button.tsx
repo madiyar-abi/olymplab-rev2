@@ -5,6 +5,7 @@ import Link from "next/link";
 import { CircleCheckBig, Loader2, RefreshCw, X } from "lucide-react";
 import { plural } from "@/lib/data";
 import { useProgress } from "./provider";
+import { ProgressFile } from "./progress-file";
 
 const input =
   "h-9 w-full rounded-md border border-border bg-transparent px-3 text-fg outline-none transition-colors placeholder:text-fg-subtle hover:border-border-strong focus:border-accent";
@@ -57,7 +58,7 @@ export function ProgressButton() {
             <div>
               <h2 className="font-medium">Мой прогресс</h2>
               <p className="mt-1 text-fg-muted">
-                Укажите ники — решённые задачи отметятся в каталоге и темах. Ники хранятся только в этом браузере.
+                Укажите ники — решённые задачи отметятся в каталоге и темах. Ники хранятся в этом браузере, а после входа и в аккаунте.
               </p>
             </div>
             <button
@@ -110,6 +111,8 @@ export function ProgressButton() {
               Подробная статистика →
             </Link>
           )}
+
+          <ProgressFile />
 
           <div className="flex items-center justify-end gap-2">
             {(handles.cf || handles.at) && (
