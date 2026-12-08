@@ -1,11 +1,13 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { problems, olympiads, formatDate } from "@/lib/data";
+import { formatDate } from "@/lib/data";
+import { getOlympiads, getProblems } from "@/lib/db";
 import { ExternalLink, PageHeader, ProblemCard } from "@/components/ui";
 
-export default function OverviewPage() {
+export default async function OverviewPage() {
+  const [problems, olympiads] = await Promise.all([getProblems(), getOlympiads()]);
   const featured = problems.slice(0, 6);
-  const upcoming = [...olympiads].sort((a, b) => a.start.localeCompare(b.start)).slice(0, 5);
+  const upcoming = olympiads.slice(0, 5);
 
   return (
     <>

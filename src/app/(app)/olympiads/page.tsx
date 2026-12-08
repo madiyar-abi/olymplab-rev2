@@ -1,8 +1,9 @@
-import { olympiads, formatDate } from "@/lib/data";
+import { formatDate } from "@/lib/data";
+import { getOlympiads } from "@/lib/db";
 import { Card, ExternalLink, PageHeader } from "@/components/ui";
 
-export default function OlympiadsPage() {
-  const sorted = [...olympiads].sort((a, b) => a.start.localeCompare(b.start));
+export default async function OlympiadsPage() {
+  const sorted = await getOlympiads();
 
   return (
     <>

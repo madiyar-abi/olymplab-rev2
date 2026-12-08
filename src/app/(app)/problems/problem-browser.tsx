@@ -2,13 +2,13 @@
 
 import { useState } from "react";
 import { LayoutGrid, List, Search, Shuffle } from "lucide-react";
-import { problems, platforms, platformName, difficultyLabel, type Difficulty } from "@/lib/data";
+import { difficultyLabel, type Difficulty, type Platform, type Problem } from "@/lib/data";
 import { Card, DifficultyBadge, ExternalLink, ProblemCard, Tag } from "@/components/ui";
 
 const control =
   "h-8 rounded-md border border-border bg-transparent px-3 text-fg outline-none transition-colors hover:border-border-strong focus:border-border-strong";
 
-export function ProblemBrowser() {
+export function ProblemBrowser({ problems, platforms }: { problems: Problem[]; platforms: Platform[] }) {
   const [query, setQuery] = useState("");
   const [platform, setPlatform] = useState("all");
   const [difficulty, setDifficulty] = useState<"all" | Difficulty>("all");
@@ -17,7 +17,7 @@ export function ProblemBrowser() {
   const q = query.trim().toLowerCase();
   const filtered = problems.filter(
     (p) =>
-      (platform === "all" || p.platform === platform) &&
+      (platform === "all" || p.platform.id === platform) &&
       (difficulty === "all" || p.difficulty === difficulty) &&
       (!q || p.title.toLowerCase().includes(q) || p.tags.some((t) => t.includes(q))),
   );
@@ -110,7 +110,7 @@ export function ProblemBrowser() {
                   <td className="px-4 py-3">
                     <ExternalLink href={p.url}>{p.title}</ExternalLink>
                   </td>
-                  <td className="px-4 py-3 text-fg-muted">{platformName(p.platform)}</td>
+                  <td className="px-4 py-3 text-fg-muted">{p.platform.name}</td>
                   <td className="px-4 py-3">
                     <DifficultyBadge value={p.difficulty} />
                   </td>

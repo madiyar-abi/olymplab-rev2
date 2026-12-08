@@ -1,10 +1,11 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { paths } from "@/lib/paths";
+import { getPaths } from "@/lib/db";
 import { plural } from "@/lib/data";
 import { Card, PageHeader } from "@/components/ui";
 
-export default function PathsPage() {
+export default async function PathsPage() {
+  const paths = await getPaths();
   return (
     <>
       <PageHeader title="Темы" description="Маршруты по темам: задачи идут в том порядке, в котором их стоит решать." />
@@ -19,7 +20,7 @@ export default function PathsPage() {
               <h2 className="font-medium">{p.title}</h2>
               <p className="text-fg-muted">{p.description}</p>
               <div className="mt-auto flex items-center justify-between pt-3 text-xs text-fg-subtle">
-                <span>{plural(p.problems.length, ["задача", "задачи", "задач"])}</span>
+                <span>{plural(p.problemCount, ["задача", "задачи", "задач"])}</span>
                 <ArrowRight className="size-3.5 transition-colors group-hover:text-fg" />
               </div>
             </Card>

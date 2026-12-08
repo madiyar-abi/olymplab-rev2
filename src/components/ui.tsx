@@ -1,6 +1,6 @@
 import { ArrowUpRight } from "lucide-react";
 import type { Difficulty, Problem } from "@/lib/data";
-import { difficultyLabel, platformName } from "@/lib/data";
+import { difficultyLabel } from "@/lib/data";
 
 export function PageHeader({ title, description }: { title: string; description?: string }) {
   return (
@@ -61,7 +61,7 @@ export function ProblemCard({ problem: p }: { problem: Problem }) {
         <ExternalLink href={p.url} className="font-medium">
           {p.title}
         </ExternalLink>
-        <span className="shrink-0 text-xs text-fg-subtle">{platformName(p.platform)}</span>
+        <span className="shrink-0 text-xs text-fg-subtle">{p.platform.name}</span>
       </div>
       <div className="mt-auto flex flex-wrap items-center gap-2">
         <DifficultyBadge value={p.difficulty} />

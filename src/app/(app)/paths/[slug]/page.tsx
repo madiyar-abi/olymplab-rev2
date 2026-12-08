@@ -1,16 +1,17 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
-import { getPath, paths } from "@/lib/paths";
+import { getPath, getPaths } from "@/lib/db";
 import { Card, ExternalLink, PageHeader } from "@/components/ui";
 
-export function generateStaticParams() {
+export async function generateStaticParams() {
+  const paths = await getPaths();
   return paths.map((p) => ({ slug: p.slug }));
 }
 
 export default async function PathPage({ params }: PageProps<"/paths/[slug]">) {
   const { slug } = await params;
-  const path = getPath(slug);
+  const path = await getPath(slug);
   if (!path) notFound();
 
   return (
@@ -25,7 +26,7 @@ export default async function PathPage({ params }: PageProps<"/paths/[slug]">) {
             <li key={p.url} className="flex items-center gap-4 px-4 py-3 transition-colors hover:bg-surface-hover">
               <span className="w-6 font-mono text-xs text-fg-subtle">{i + 1}</span>
               <ExternalLink href={p.url}>{p.title}</ExternalLink>
-              <span className="ml-auto text-xs text-fg-subtle">{p.source}</span>
+              <span className="ml-auto text-xs text-fg-subtle">{p.platform.name}</span>
             </li>
           ))}
         </ol>
