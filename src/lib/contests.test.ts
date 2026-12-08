@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { parseCodeforcesContests } from "./contests";
+import { parseAtcoderContests, parseCodeforcesContests } from "./contests";
 
 const fixture = {
   status: "OK",
@@ -27,5 +27,52 @@ describe("parseCodeforcesContests", () => {
   it("returns [] for a failed or malformed response", () => {
     expect(parseCodeforcesContests({ status: "FAILED", comment: "x" })).toEqual([]);
     expect(parseCodeforcesContests(null)).toEqual([]);
+  });
+});
+
+const atcoderHtml = `
+<div id="contest-table-upcoming"><table><tbody>
+<tr>
+  <td class="text-center"><a href='x'><time class='fixtime fixtime-full'>2026-12-12 21:00:00+0900</time></a></td>
+  <td ><span title="Algorithm">Ⓐ</span><span class="user-blue">◉</span> <a href="/contests/abc488">AtCoder Beginner Contest 488</a></td>
+  <td class="text-center">01:40</td>
+  <td class="text-center"> - 1999</td>
+</tr>
+<tr>
+  <td class="text-center"><a href='x'><time class='fixtime fixtime-full'>2026-12-30 12:00:00+0900</time></a></td>
+  <td ><a href="/contests/ahc060">AtCoder Heuristic Contest 060 &amp; Co</a></td>
+  <td class="text-center">240:00</td>
+  <td class="text-center">All</td>
+</tr>
+</tbody></table></div>
+<div id="contest-table-recent"><table><tbody>
+<tr><td><time class='fixtime fixtime-full'>2026-12-01 21:00:00+0900</time></td><td><a href="/contests/abc487">Old</a></td><td>01:40</td></tr>
+</tbody></table></div>`;
+
+describe("parseAtcoderContests", () => {
+  it("parses only the upcoming table", () => {
+    const res = parseAtcoderContests(atcoderHtml);
+    expect(res).toEqual([
+      {
+        id: "atcoder-abc488",
+        name: "AtCoder Beginner Contest 488",
+        platform: "AtCoder",
+        start: "2026-12-12T12:00:00.000Z",
+        durationMin: 100,
+        url: "https://atcoder.jp/contests/abc488",
+      },
+      {
+        id: "atcoder-ahc060",
+        name: "AtCoder Heuristic Contest 060 & Co",
+        platform: "AtCoder",
+        start: "2026-12-30T03:00:00.000Z",
+        durationMin: 14400,
+        url: "https://atcoder.jp/contests/ahc060",
+      },
+    ]);
+  });
+
+  it("returns [] when the table is missing", () => {
+    expect(parseAtcoderContests("<html>maintenance</html>")).toEqual([]);
   });
 });

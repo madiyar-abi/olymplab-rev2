@@ -3,7 +3,7 @@ import { createClient } from "@supabase/supabase-js";
 import { cacheLife, cacheTag } from "next/cache";
 import type { Database } from "./database.types";
 import type { Difficulty, Olympiad, Path, Platform, Problem } from "./data";
-import { parseCodeforcesContests, type Contest } from "./contests";
+import { parseAtcoderContests, parseCodeforcesContests, type Contest } from "./contests";
 import type { ProblemFilters } from "./catalog";
 
 // Каталог публичный и меняется редко: читаем без сессии и кэшируем на часы.
@@ -172,14 +172,18 @@ export async function getUpcomingContests(): Promise<Contest[]> {
   "use cache";
   cacheLife("minutes");
   cacheTag("contests");
-  try {
-    const res = await fetch("https://codeforces.com/api/contest.list?gym=false", {
-      signal: AbortSignal.timeout(5000),
-    });
-    return parseCodeforcesContests(await res.json());
-  } catch {
-    return [];
-  }
+  // Каждая площадка отдельно: если одна недоступна, показываем раунды другой.
+  const [cf, at] = await Promise.all([
+    fetch("https://codeforces.com/api/contest.list?gym=false", { signal: AbortSignal.timeout(5000) })
+      .then((r) => r.json())
+      .then(parseCodeforcesContests)
+      .catch(() => []),
+    fetch("https://atcoder.jp/contests/?lang=en", { signal: AbortSignal.timeout(5000) })
+      .then((r) => (r.ok ? r.text() : ""))
+      .then(parseAtcoderContests)
+      .catch(() => []),
+  ]);
+  return [...cf, ...at].sort((a, b) => a.start.localeCompare(b.start));
 }
 
 export type SearchResult = {

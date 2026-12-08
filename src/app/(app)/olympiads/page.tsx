@@ -16,12 +16,10 @@ export default async function OlympiadsPage() {
       <section className="mb-10">
         <div className="mb-3 flex items-baseline justify-between gap-3">
           <h2 className="font-medium">Ближайшие раунды</h2>
-          <ExternalLink href="https://atcoder.jp/contests/" className="text-fg-muted hover:text-fg">
-            Календарь AtCoder
-          </ExternalLink>
+          <span className="text-xs text-fg-subtle">Codeforces и AtCoder · время ваше местное</span>
         </div>
         {contests.length === 0 ? (
-          <Card className="p-6 text-fg-muted">Не удалось получить расписание Codeforces. Загляните позже.</Card>
+          <Card className="p-6 text-fg-muted">Не удалось получить расписание с площадок. Загляните позже.</Card>
         ) : (
           <Card className="overflow-x-auto">
             <table className="w-full text-left">
