@@ -16,6 +16,7 @@ export type Problem = {
   url: string;
   difficulty: Difficulty;
   tags: string[];
+  rating: number | null;
   platform: { id: string; name: string };
 };
 

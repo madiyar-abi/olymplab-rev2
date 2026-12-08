@@ -4,6 +4,7 @@ import { cacheLife, cacheTag } from "next/cache";
 import type { Database } from "./database.types";
 import type { Difficulty, Olympiad, Path, Platform, Problem } from "./data";
 import { parseCodeforcesContests, type Contest } from "./contests";
+import type { ProblemFilters } from "./catalog";
 
 // Каталог публичный и меняется редко: читаем без сессии и кэшируем на часы.
 const supabase = createClient<Database>(
@@ -17,7 +18,7 @@ function must<T>(res: { data: T | null; error: { message: string } | null }): T 
   return res.data as T;
 }
 
-const problemSelect = "id, title, url, difficulty, tags, platform:platforms!inner(id, name)";
+const problemSelect = "id, title, url, difficulty, tags, rating, platform:platforms!inner(id, name)";
 
 type ProblemRow = {
   id: string;
@@ -25,6 +26,7 @@ type ProblemRow = {
   url: string;
   difficulty: string;
   tags: string[];
+  rating: number | null;
   platform: { id: string; name: string };
 };
 
@@ -43,12 +45,75 @@ export async function getPlatforms(): Promise<(Platform & { problemCount: number
   return rows.map(({ problems, ...p }) => ({ ...p, problemCount: problems[0]?.count ?? 0 }));
 }
 
-export async function getProblems(): Promise<Problem[]> {
+export const PAGE_SIZE = 30;
+
+type FilterableQuery = {
+  eq(column: string, value: string): FilterableQuery;
+  ilike(column: string, pattern: string): FilterableQuery;
+  contains(column: string, value: string[]): FilterableQuery;
+};
+
+function applyFilters<Q>(query: Q, f: Omit<ProblemFilters, "page" | "view">): Q {
+  let q = query as unknown as FilterableQuery;
+  if (f.platform) q = q.eq("platform_id", f.platform);
+  if (f.difficulty) q = q.eq("difficulty", f.difficulty);
+  if (f.q) q = q.ilike("title", `%${f.q}%`);
+  if (f.tag) q = q.contains("tags", [f.tag]);
+  return q as unknown as Q;
+}
+
+// Страница каталога с фильтрами.
+export async function getProblemsPage(f: ProblemFilters): Promise<{ items: Problem[]; total: number }> {
   "use cache";
   cacheLife("hours");
   cacheTag("catalog");
-  const rows = must(await supabase.from("problems").select(problemSelect).order("created_at").order("id"));
-  return (rows as ProblemRow[]).map(toProblem);
+  const from = (f.page - 1) * PAGE_SIZE;
+  let query = applyFilters(supabase.from("problems").select(problemSelect, { count: "exact" }), f);
+  // Внутри одной площадки — по её рейтингу; в общем списке — по уровню, площадки вперемешку.
+  query = f.platform
+    ? query.order("rating", { ascending: true, nullsFirst: false }).order("level").order("id")
+    : query.order("level").order("mix");
+  query = query.range(from, from + PAGE_SIZE - 1);
+  const { data, count, error } = await query;
+  if (error?.code === "PGRST103") {
+    // Страница за пределами результатов: задач на ней нет, но общее число нужно для навигации.
+    const head = await applyFilters(supabase.from("problems").select("id", { count: "exact", head: true }), f);
+    return { items: [], total: head.count ?? 0 };
+  }
+  if (error) throw new Error(error.message);
+  return { items: ((data ?? []) as ProblemRow[]).map(toProblem), total: count ?? 0 };
+}
+
+// Случайная задача под фильтры (для кнопки «Случайная»). Не кэшируется.
+export async function getRandomProblemUrl(f: Omit<ProblemFilters, "page" | "view">): Promise<string | null> {
+  const { count } = await applyFilters(supabase.from("problems").select("id", { count: "exact", head: true }), f);
+  if (!count) return null;
+  const offset = Math.floor(Math.random() * count);
+  const { data } = await applyFilters(supabase.from("problems").select("url"), f).order("id").range(offset, offset);
+  return data?.[0]?.url ?? null;
+}
+
+// «Подборка на сегодня»: одинакова для всех в течение суток (см. функцию daily_problems в БД).
+export async function getDailyProblems(): Promise<Problem[]> {
+  "use cache";
+  cacheLife("hours");
+  cacheTag("catalog");
+  const [rows, platforms] = await Promise.all([
+    supabase.rpc("daily_problems", { n: 6 }).then(must),
+    getPlatforms(),
+  ]);
+  const names = new Map(platforms.map((p) => [p.id, p.name]));
+  return rows.map((r) =>
+    toProblem({
+      id: r.id,
+      title: r.title,
+      url: r.url,
+      difficulty: r.difficulty,
+      tags: r.tags,
+      rating: r.rating,
+      platform: { id: r.platform_id, name: names.get(r.platform_id) ?? r.platform_id },
+    }),
+  );
 }
 
 export async function getPaths(): Promise<Path[]> {

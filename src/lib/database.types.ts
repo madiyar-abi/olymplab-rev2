@@ -137,7 +137,10 @@ export type Database = {
           created_at: string
           difficulty: string
           id: string
+          level: number | null
+          mix: string | null
           platform_id: string
+          rating: number | null
           tags: string[]
           title: string
           url: string
@@ -147,7 +150,10 @@ export type Database = {
           created_at?: string
           difficulty: string
           id: string
+          level?: never
+          mix?: never
           platform_id: string
+          rating?: number | null
           tags?: string[]
           title: string
           url: string
@@ -156,7 +162,10 @@ export type Database = {
           created_at?: string
           difficulty?: string
           id?: string
+          level?: never
+          mix?: never
           platform_id?: string
+          rating?: number | null
           tags?: string[]
           title?: string
           url?: string
@@ -176,7 +185,27 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      daily_problems: {
+        Args: { n?: number }
+        Returns: {
+          created_at: string
+          difficulty: string
+          id: string
+          level: number | null
+          mix: string | null
+          platform_id: string
+          rating: number | null
+          tags: string[]
+          title: string
+          url: string
+        }[]
+        SetofOptions: {
+          from: "*"
+          to: "problems"
+          isOneToOne: false
+          isSetofReturn: true
+        }
+      }
     }
     Enums: {
       [_ in never]: never

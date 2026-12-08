@@ -1,0 +1,88 @@
+import Link from "next/link";
+import { filtersToQuery, type ProblemFilters } from "@/lib/catalog";
+import type { Problem } from "@/lib/data";
+import { Card, DifficultyBadge, ExternalLink, ProblemCard } from "@/components/ui";
+
+function TagLink({ tag, filters }: { tag: string; filters: ProblemFilters }) {
+  return (
+    <Link
+      href={`/problems${filtersToQuery(filters, { tag, page: 1 })}`}
+      scroll={false}
+      className="rounded border border-border px-1.5 py-px font-mono text-[11px] text-fg-muted transition-colors hover:border-border-strong hover:text-fg"
+    >
+      {tag}
+    </Link>
+  );
+}
+
+export function ProblemList({ items, filters, total }: { items: Problem[]; filters: ProblemFilters; total: number }) {
+  if (items.length === 0 && total > 0) {
+    return (
+      <Card className="p-10 text-center text-fg-muted">
+        Такой страницы нет.{" "}
+        <Link href={`/problems${filtersToQuery(filters, { page: 1 })}`} className="text-fg underline underline-offset-4">
+          К первой странице
+        </Link>
+      </Card>
+    );
+  }
+  if (items.length === 0) {
+    return (
+      <Card className="p-10 text-center text-fg-muted">
+        Под эти фильтры задач нет.{" "}
+        <Link href="/problems" className="text-fg underline underline-offset-4">
+          Сбросить фильтры
+        </Link>
+      </Card>
+    );
+  }
+
+  if (filters.view === "grid") {
+    return (
+      <div className="stagger grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        {items.map((p) => (
+          <ProblemCard key={p.id} problem={p} />
+        ))}
+      </div>
+    );
+  }
+
+  return (
+    <Card className="overflow-x-auto">
+      <table className="w-full text-left">
+        <thead className="border-b border-border bg-bg-alt text-xs text-fg-muted">
+          <tr>
+            <th className="px-4 py-2.5 font-normal">Задача</th>
+            <th className="px-4 py-2.5 font-normal">Платформа</th>
+            <th className="px-4 py-2.5 font-normal">Сложность</th>
+            <th className="hidden px-4 py-2.5 font-normal sm:table-cell" title="Рейтинг Codeforces или оценка AtCoder Problems">
+              Рейтинг
+            </th>
+            <th className="hidden px-4 py-2.5 font-normal md:table-cell">Теги</th>
+          </tr>
+        </thead>
+        <tbody className="stagger divide-y divide-border">
+          {items.map((p) => (
+            <tr key={p.id} className="transition-colors hover:bg-surface-hover">
+              <td className="px-4 py-3">
+                <ExternalLink href={p.url}>{p.title}</ExternalLink>
+              </td>
+              <td className="whitespace-nowrap px-4 py-3 text-fg-muted">{p.platform.name}</td>
+              <td className="whitespace-nowrap px-4 py-3">
+                <DifficultyBadge value={p.difficulty} />
+              </td>
+              <td className="hidden px-4 py-3 font-mono text-xs text-fg-muted sm:table-cell">{p.rating ?? "—"}</td>
+              <td className="hidden px-4 py-3 md:table-cell">
+                <div className="flex flex-wrap gap-1.5">
+                  {p.tags.map((t) => (
+                    <TagLink key={t} tag={t} filters={filters} />
+                  ))}
+                </div>
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </Card>
+  );
+}

@@ -1,12 +1,11 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { getProblems, getUpcomingContests } from "@/lib/db";
+import { getDailyProblems, getUpcomingContests } from "@/lib/db";
 import { LocalTime } from "@/components/local-time";
 import { ExternalLink, PageHeader, ProblemCard } from "@/components/ui";
 
 export default async function OverviewPage() {
-  const [problems, contests] = await Promise.all([getProblems(), getUpcomingContests()]);
-  const featured = problems.slice(0, 6);
+  const [featured, contests] = await Promise.all([getDailyProblems(), getUpcomingContests()]);
   const upcoming = contests.slice(0, 5);
 
   return (
