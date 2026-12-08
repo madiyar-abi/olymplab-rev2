@@ -41,13 +41,13 @@ export default async function PathPage({ params }: PageProps<"/paths/[slug]">) {
             <li key={p.url} className="flex items-center gap-4 px-4 py-3 transition-colors hover:bg-surface-hover">
               <span className="w-5 font-mono text-xs text-fg-subtle">{i + 1}</span>
               <SolvedMark url={p.url} />
-              <ExternalLink href={p.url} className="min-w-0">
+              <ExternalLink href={p.url} className="mr-auto min-w-0">
                 {p.title}
               </ExternalLink>
-              <span className="ml-auto hidden sm:inline">
+              <span className="hidden sm:inline">
                 <DifficultyBadge value={p.difficulty} />
               </span>
-              <span className="w-20 text-right text-xs text-fg-subtle">{p.platform.name}</span>
+              <span className="hidden w-20 text-right text-xs text-fg-subtle sm:inline">{p.platform.name}</span>
               <DiscussLink id={p.id} title={p.title} />
             </li>
           ))}

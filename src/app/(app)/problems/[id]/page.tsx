@@ -2,9 +2,10 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
-import { getDailyProblems, getProblem } from "@/lib/db";
+import { getDailyProblems, getProblem, getSimilarProblems } from "@/lib/db";
 import { difficultyLabel } from "@/lib/data";
-import { DifficultyBadge } from "@/components/ui";
+import { Card, DifficultyBadge, ExternalLink } from "@/components/ui";
+import { DiscussLink } from "@/components/discuss/discuss-link";
 import { SolvedMark } from "@/components/progress/solved-mark";
 import { Comments } from "@/components/discuss/comments";
 
@@ -27,6 +28,7 @@ export async function generateStaticParams() {
 export default async function ProblemPage({ params }: PageProps<"/problems/[id]">) {
   const p = await getProblem((await params).id);
   if (!p) notFound();
+  const similar = await getSimilarProblems(p);
 
   return (
     <div className="max-w-3xl">
@@ -88,6 +90,27 @@ export default async function ProblemPage({ params }: PageProps<"/problems/[id]"
       </div>
 
       <Comments problemId={p.id} />
+
+      {similar.length > 0 && (
+        <section className="mt-12">
+          <h2 className="font-medium">Похожие задачи</h2>
+          <p className="mb-3 text-xs text-fg-subtle">Тег «{p.tags[0]}», та же сложность</p>
+          <Card className="overflow-hidden">
+            <ul className="divide-y divide-border">
+              {similar.map((s) => (
+                <li key={s.id} className="flex items-center gap-3 px-4 py-2.5 transition-colors hover:bg-surface-hover">
+                  <SolvedMark url={s.url} />
+                  <ExternalLink href={s.url} className="mr-auto min-w-0">
+                    {s.title}
+                  </ExternalLink>
+                  <span className="hidden text-xs text-fg-subtle sm:inline">{s.platform.name}</span>
+                  <DiscussLink id={s.id} title={s.title} />
+                </li>
+              ))}
+            </ul>
+          </Card>
+        </section>
+      )}
     </div>
   );
 }

@@ -271,3 +271,22 @@ export async function getCatalogIndex(): Promise<CatalogIndex> {
     if (page.length < 1000) return { platforms, tags, rows };
   }
 }
+
+// Похожие: тот же главный тег и та же сложность, порядок стабильный (по mix).
+export async function getSimilarProblems(p: Problem): Promise<Problem[]> {
+  "use cache";
+  cacheLife("hours");
+  cacheTag("catalog");
+  if (p.tags.length === 0) return [];
+  const rows = must(
+    await supabase
+      .from("problems")
+      .select(problemSelect)
+      .contains("tags", [p.tags[0]])
+      .eq("difficulty", p.difficulty)
+      .neq("id", p.id)
+      .order("mix")
+      .limit(5),
+  );
+  return (rows as ProblemRow[]).map(toProblem);
+}
