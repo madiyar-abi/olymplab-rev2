@@ -1,51 +1,22 @@
 "use client";
 
 // Прочитанные лекции: список slug тем в localStorage этого браузера.
-import { useSyncExternalStore } from "react";
 import { Check } from "lucide-react";
+import { localStore, parseJson } from "@/lib/local-store";
 
-const KEY = "olymplab:lectures-read";
-const listeners = new Set<() => void>();
-
-function read(): string {
-  try {
-    return localStorage.getItem(KEY) ?? "[]";
-  } catch {
-    return "[]";
-  }
-}
-
-function subscribe(l: () => void) {
-  listeners.add(l);
-  const onStorage = (e: StorageEvent) => e.key === KEY && l();
-  window.addEventListener("storage", onStorage);
-  return () => {
-    listeners.delete(l);
-    window.removeEventListener("storage", onStorage);
-  };
-}
-
-function parse(raw: string): string[] {
-  try {
-    const v = JSON.parse(raw);
-    return Array.isArray(v) ? v.filter((s) => typeof s === "string") : [];
-  } catch {
-    return [];
-  }
-}
+const store = localStore("olymplab:lectures-read");
+const parse = (raw: string | null | undefined) => {
+  const v = parseJson<unknown>(raw, []);
+  return Array.isArray(v) ? v.filter((s): s is string => typeof s === "string") : [];
+};
 
 export function useLecturesRead(): string[] {
-  const raw = useSyncExternalStore(subscribe, read, () => "[]");
-  return parse(raw);
+  return parse(store.useValue());
 }
 
 function toggle(slug: string) {
-  const list = parse(read());
-  const next = list.includes(slug) ? list.filter((s) => s !== slug) : [...list, slug];
-  try {
-    localStorage.setItem(KEY, JSON.stringify(next));
-  } catch {}
-  listeners.forEach((l) => l());
+  const list = parse(store.get());
+  store.set(JSON.stringify(list.includes(slug) ? list.filter((s) => s !== slug) : [...list, slug]));
 }
 
 // Кнопка в конце лекции.

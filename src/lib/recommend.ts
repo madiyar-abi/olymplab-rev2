@@ -7,7 +7,7 @@ export function levelRange(rating?: number): [number, number] {
 }
 
 // Детерминированное перемешивание (mulberry32), чтобы подборка не прыгала в течение дня.
-function rng(seed: number) {
+export function rng(seed: number) {
   let a = seed >>> 0;
   return () => {
     a = (a + 0x6d2b79f5) >>> 0;

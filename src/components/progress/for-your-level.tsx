@@ -71,12 +71,17 @@ export function ForYourLevel() {
             {ready.rating ? `рейтинг ${ready.rating}` : "без рейтинга"}, задачи {from}–{to}
           </span>
         </h2>
-        <Link
-          href={`/problems?rmin=${from}&rmax=${to - 1}`}
-          className="inline-flex shrink-0 items-center gap-1 text-fg-muted hover:text-fg"
-        >
-          Ещё <ArrowRight className="size-3.5" />
-        </Link>
+        <span className="flex shrink-0 gap-4">
+          <Link href="/practice" className="text-fg-muted hover:text-fg">
+            Тренировка
+          </Link>
+          <Link
+            href={`/problems?rmin=${from}&rmax=${to - 1}`}
+            className="inline-flex items-center gap-1 text-fg-muted hover:text-fg"
+          >
+            Ещё <ArrowRight className="size-3.5" />
+          </Link>
+        </span>
       </div>
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {picks.map((p) => (
