@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
+import Link from "next/link";
 import { CircleCheckBig, Loader2, RefreshCw, X } from "lucide-react";
 import { plural } from "@/lib/data";
 import { useProgress } from "./provider";
@@ -89,6 +90,16 @@ export function ProgressButton() {
               ? "Загружаем решённые задачи…"
               : `По никам: ${plural(syncedCount, ["задача", "задачи", "задач"])}. Вручную: ${manualCount}. CSES и другие площадки отмечайте кружком у задачи.`}
           </div>
+
+          {total > 0 && (
+            <Link
+              href="/stats"
+              onClick={() => dialog.current?.close()}
+              className="-mt-1 text-xs text-fg-muted underline-offset-2 hover:text-fg hover:underline"
+            >
+              Подробная статистика →
+            </Link>
+          )}
 
           <div className="flex items-center justify-end gap-2">
             {(handles.cf || handles.at) && (

@@ -5,6 +5,7 @@ import type { Database } from "./database.types";
 import type { Difficulty, Olympiad, Path, Platform, Problem } from "./data";
 import { parseAtcoderContests, parseCodeforcesContests, type Contest } from "./contests";
 import type { ProblemFilters } from "./catalog";
+import { difficulties, type CatalogIndex } from "./stats";
 
 // Каталог публичный и меняется редко: читаем без сессии и кэшируем на часы.
 const supabase = createClient<Database>(
@@ -236,5 +237,37 @@ export async function getAllProblemIds(): Promise<string[]> {
     const rows = must(await supabase.from("problems").select("id").order("id").range(from, from + 999));
     ids.push(...rows.map((r) => r.id));
     if (rows.length < 1000) return ids;
+  }
+}
+
+// Весь каталог в компактном виде — для подсчёта личной статистики в браузере.
+export async function getCatalogIndex(): Promise<CatalogIndex> {
+  "use cache";
+  cacheLife("hours");
+  cacheTag("catalog");
+  const platforms: string[] = [];
+  const tags: string[] = [];
+  const idx = (list: string[], v: string) => {
+    const i = list.indexOf(v);
+    return i >= 0 ? i : list.push(v) - 1;
+  };
+  const rows: CatalogIndex["rows"] = [];
+  for (let from = 0; ; from += 1000) {
+    const page = must(
+      await supabase
+        .from("problems")
+        .select("url, difficulty, tags, platform:platforms!inner(name)")
+        .order("id")
+        .range(from, from + 999),
+    );
+    for (const p of page) {
+      rows.push([
+        p.url,
+        difficulties.indexOf(p.difficulty as Difficulty),
+        idx(platforms, p.platform.name),
+        p.tags.map((t) => idx(tags, t)),
+      ]);
+    }
+    if (page.length < 1000) return { platforms, tags, rows };
   }
 }

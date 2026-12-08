@@ -43,19 +43,21 @@ const topUps = [
   { slug: "sorting-greedy", manual: 8, tags: ["сортировка", "жадность"], lo: 900, hi: 1500 },
   { slug: "binary-search", manual: 2, tags: ["бинпоиск"], lo: 1000, hi: 1900 },
   { slug: "graphs", manual: 7, tags: ["обходы графа", "кратчайшие пути"], lo: 1200, hi: 2000 },
+  // «структуры данных» на Codeforces слишком широкий тег, а у CSES это ровно раздел Range Queries.
+  { slug: "range-queries", manual: 6, tags: ["структуры данных"], lo: 0, hi: 9999, platform: "cses" },
 ];
 
 const PER_TOPIC = 12;
 const cses = { easy: 1000, medium: 1500, hard: 2000 } as Record<string, number>;
 
-type Row = { id: string; tags: string[]; rating: number | null; difficulty: string };
+type Row = { id: string; tags: string[]; rating: number | null; difficulty: string; platform_id: string };
 
 async function allProblems(): Promise<Row[]> {
   const rows: Row[] = [];
   for (let from = 0; ; from += 1000) {
     const { data, error } = await supabase
       .from("problems")
-      .select("id, tags, rating, difficulty")
+      .select("id, tags, rating, difficulty, platform_id")
       .order("id")
       .range(from, from + 999);
     if (error) throw error;
@@ -77,10 +79,10 @@ const taken = new Set(used.map((u) => u.problem_id));
 const rating = (p: Row) => p.rating ?? cses[p.difficulty];
 
 // Равномерно по сложности: из отсортированного пула берём n задач с одинаковым шагом.
-function pick(tags: string[], lo: number, hi: number, n: number, label: string) {
+function pick(tags: string[], lo: number, hi: number, n: number, label: string, platform?: string) {
   const pool = problems
     .filter((p) => tags.some((t) => p.tags.includes(t)) && p.tags.length <= 4 && !taken.has(p.id))
-    .filter((p) => rating(p) >= lo && rating(p) <= hi)
+    .filter((p) => rating(p) >= lo && rating(p) <= hi && (!platform || p.platform_id === platform))
     .sort((a, b) => rating(a) - rating(b) || a.id.localeCompare(b.id));
   if (pool.length < n) throw new Error(`${label}: всего ${pool.length} задач`);
   const picked = Array.from({ length: n }, (_, i) => pool[Math.round((i * (pool.length - 1)) / Math.max(n - 1, 1))]);
@@ -90,7 +92,7 @@ function pick(tags: string[], lo: number, hi: number, n: number, label: string) 
 }
 
 for (const t of topUps) {
-  const picked = pick(t.tags, t.lo, t.hi, PER_TOPIC - t.manual, t.slug);
+  const picked = pick(t.tags, t.lo, t.hi, PER_TOPIC - t.manual, t.slug, "platform" in t ? t.platform : undefined);
   const { error } = await supabase
     .from("path_problems")
     .insert(picked.map((p, i) => ({ path_slug: t.slug, problem_id: p.id, position: t.manual + i + 1 })));
