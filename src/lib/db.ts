@@ -183,7 +183,7 @@ export async function getUpcomingContests(): Promise<Contest[]> {
 }
 
 export type SearchResult = {
-  problems: { title: string; url: string; platform: string }[];
+  problems: { id: string; title: string; url: string; platform: string }[];
   paths: { slug: string; title: string }[];
 };
 
@@ -196,7 +196,7 @@ export async function searchCatalog(q: string): Promise<SearchResult> {
     supabase.from("paths").select("slug, title").ilike("title", `%${q}%`).order("sort").limit(3).then(must),
   ]);
   return {
-    problems: (problems as ProblemRow[]).map((p) => ({ title: p.title, url: p.url, platform: p.platform.name })),
+    problems: (problems as ProblemRow[]).map((p) => ({ id: p.id, title: p.title, url: p.url, platform: p.platform.name })),
     paths,
   };
 }
@@ -220,4 +220,17 @@ export async function getProblem(id: string): Promise<ProblemDetails | null> {
     .sort((a, b) => a.sort - b.sort)
     .map(({ slug, title }) => ({ slug, title }));
   return { ...toProblem(row as ProblemRow), paths };
+}
+
+// Все id задач для sitemap; PostgREST отдаёт не больше 1000 строк за запрос.
+export async function getAllProblemIds(): Promise<string[]> {
+  "use cache";
+  cacheLife("hours");
+  cacheTag("catalog");
+  const ids: string[] = [];
+  for (let from = 0; ; from += 1000) {
+    const rows = must(await supabase.from("problems").select("id").order("id").range(from, from + 999));
+    ids.push(...rows.map((r) => r.id));
+    if (rows.length < 1000) return ids;
+  }
 }

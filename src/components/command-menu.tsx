@@ -2,15 +2,18 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
-import { ArrowUpRight, CornerDownLeft, Loader2, Route, Search } from "lucide-react";
+import { CornerDownLeft, ListChecks, Loader2, Route, Search } from "lucide-react";
 import { navItems } from "./nav";
 
 type Item =
   | { kind: "page"; label: string; href: string; icon: (typeof navItems)[number]["icon"] }
   | { kind: "path"; label: string; href: string }
-  | { kind: "problem"; label: string; href: string; hint: string };
+  | { kind: "problem"; label: string; href: string; external: string; hint: string };
 
-type Results = { problems: { title: string; url: string; platform: string }[]; paths: { slug: string; title: string }[] };
+type Results = {
+  problems: { id: string; title: string; url: string; platform: string }[];
+  paths: { slug: string; title: string }[];
+};
 
 
 // Палитра ⌘K: разделы сайта, темы и задачи каталога.
@@ -76,13 +79,16 @@ export function CommandMenu() {
     return [
       ...pageItems,
       ...results.paths.map((p): Item => ({ kind: "path", label: p.title, href: `/paths/${p.slug}` })),
-      ...results.problems.map((p): Item => ({ kind: "problem", label: p.title, href: p.url, hint: p.platform })),
+      ...results.problems.map(
+        (p): Item => ({ kind: "problem", label: p.title, href: `/problems/${p.id}`, external: p.url, hint: p.platform }),
+      ),
     ];
   }, [q, results]);
 
-  function choose(item: Item) {
+  // Enter — страница на сайте; ⌘/Ctrl+Enter у задачи — сразу на площадку.
+  function choose(item: Item, external = false) {
     dialog.current?.close();
-    if (item.kind === "problem") window.open(item.href, "_blank", "noreferrer");
+    if (item.kind === "problem" && external) window.open(item.external, "_blank", "noreferrer");
     else router.push(item.href);
   }
 
@@ -95,7 +101,7 @@ export function CommandMenu() {
       setActive((a) => Math.max(a - 1, 0));
     } else if (e.key === "Enter" && items[active]) {
       e.preventDefault();
-      choose(items[active]);
+      choose(items[active], e.metaKey || e.ctrlKey);
     }
   }
 
@@ -145,7 +151,7 @@ export function CommandMenu() {
         <ul id="command-list" role="listbox" className="max-h-[50vh] overflow-y-auto p-2">
           {items.map((item, i) => {
             const showHeading = item.kind !== items[i - 1]?.kind;
-            const Icon = item.kind === "page" ? item.icon : item.kind === "path" ? Route : ArrowUpRight;
+            const Icon = item.kind === "page" ? item.icon : item.kind === "path" ? Route : ListChecks;
             return (
               <li key={`${item.kind}-${item.href}`} role="presentation">
                 {showHeading && <p className="px-2 pb-1 pt-2 text-[11px] font-medium text-fg-subtle">{heading[item.kind]}</p>}
@@ -155,7 +161,7 @@ export function CommandMenu() {
                   role="option"
                   aria-selected={i === active}
                   onMouseMove={() => setActive(i)}
-                  onClick={() => choose(item)}
+                  onClick={(e) => choose(item, e.metaKey || e.ctrlKey)}
                   className={`flex w-full items-center gap-3 rounded-md px-2 py-2 text-left transition-colors ${
                     i === active ? "bg-surface-hover text-fg" : "text-fg-muted"
                   }`}
@@ -172,6 +178,11 @@ export function CommandMenu() {
             <li className="px-2 py-6 text-center text-fg-muted">Ничего не нашлось</li>
           )}
         </ul>
+        {items.some((i) => i.kind === "problem") && (
+          <p className="border-t border-border px-4 py-2 text-[11px] text-fg-subtle">
+            <kbd className="font-mono">↵</kbd> страница задачи · <kbd className="font-mono">⌘↵</kbd> сразу на площадку
+          </p>
+        )}
       </dialog>
     </>
   );
