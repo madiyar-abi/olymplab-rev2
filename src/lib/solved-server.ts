@@ -54,3 +54,20 @@ async function fetchAtcoder(handle: string): Promise<string[]> {
   }
   return [...keys];
 }
+
+// Текущий рейтинг Codeforces (у unrated его нет). Для подбора задач под уровень.
+export async function getCodeforcesRating(handle: string): Promise<{ rating?: number; error?: string }> {
+  "use cache";
+  cacheLife("hours");
+  cacheTag("solved");
+  try {
+    const res = await fetch(`https://codeforces.com/api/user.info?handles=${encodeURIComponent(handle)}`, {
+      signal: AbortSignal.timeout(10000),
+    });
+    const data = (await res.json()) as { status: string; result?: { rating?: number }[] };
+    if (data.status !== "OK") return { error: "Нет такого ника на Codeforces" };
+    return { rating: data.result?.[0]?.rating };
+  } catch (e) {
+    return { error: message(e) };
+  }
+}

@@ -1,0 +1,88 @@
+"use client";
+
+import { useEffect, useMemo, useState } from "react";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
+import { supabaseBrowser } from "@/lib/supabase-browser";
+import type { Problem } from "@/lib/data";
+import { levelRange, pickForLevel } from "@/lib/recommend";
+import { ProblemCard } from "@/components/ui";
+import { useProgress } from "./provider";
+
+type State = { handle: string; rating?: number; error?: string; candidates: Problem[] };
+
+const today = () => Math.floor(Date.now() / 86_400_000);
+
+// Задачи чуть выше текущего рейтинга Codeforces, которые человек ещё не решал.
+export function ForYourLevel() {
+  const { handles, isSolved } = useProgress();
+  const handle = handles.cf;
+  const [state, setState] = useState<State | null>(null);
+
+  useEffect(() => {
+    if (!handle) return;
+    let cancelled = false;
+    (async () => {
+      const r = (await fetch(`/api/cf-rating?handle=${encodeURIComponent(handle)}`).then((x) => x.json())) as {
+        rating?: number;
+        error?: string;
+      };
+      if (r.error) return !cancelled && setState({ handle, error: r.error, candidates: [] });
+      const [from, to] = levelRange(r.rating);
+      const { data } = await supabaseBrowser()
+        .from("problems")
+        .select("id, title, url, difficulty, tags, rating, platform:platforms!inner(id, name)")
+        .gte("rating", from)
+        .lt("rating", to)
+        .limit(1000);
+      if (!cancelled) setState({ handle, rating: r.rating, candidates: (data ?? []) as Problem[] });
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [handle]);
+
+  const ready = state?.handle === handle ? state : null;
+  const picks = useMemo(() => (ready ? pickForLevel(ready.candidates, isSolved, today()) : []), [ready, isSolved]);
+
+  if (!handle)
+    return (
+      <p className="mb-10 text-fg-muted">
+        Укажите ник Codeforces в{" "}
+        <button
+          type="button"
+          onClick={() => window.dispatchEvent(new Event("olymplab:open-progress"))}
+          className="text-fg underline underline-offset-2"
+        >
+          «Моём прогрессе»
+        </button>
+        , и здесь появятся задачи под ваш рейтинг.
+      </p>
+    );
+  if (!ready || ready.error || picks.length === 0) return null;
+
+  const [from, to] = levelRange(ready.rating);
+  return (
+    <section className="mb-10">
+      <div className="mb-3 flex items-baseline justify-between gap-3">
+        <h2 className="font-medium">
+          Под ваш уровень
+          <span className="ml-2 font-normal text-fg-subtle">
+            {ready.rating ? `рейтинг ${ready.rating}` : "без рейтинга"}, задачи {from}–{to}
+          </span>
+        </h2>
+        <Link
+          href={`/problems?rmin=${from}&rmax=${to - 1}`}
+          className="inline-flex shrink-0 items-center gap-1 text-fg-muted hover:text-fg"
+        >
+          Ещё <ArrowRight className="size-3.5" />
+        </Link>
+      </div>
+      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        {picks.map((p) => (
+          <ProblemCard key={p.id} problem={p} />
+        ))}
+      </div>
+    </section>
+  );
+}

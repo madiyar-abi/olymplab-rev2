@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { CircleCheckBig, Loader2, RefreshCw, X } from "lucide-react";
 import { plural } from "@/lib/data";
@@ -19,6 +19,16 @@ export function ProgressButton() {
     setDraft(handles);
     dialog.current?.showModal();
   }
+
+  // Открыть окно можно и из других мест страницы (например, из подсказки в обзоре).
+  useEffect(() => {
+    const onOpen = () => {
+      setDraft(handles);
+      dialog.current?.showModal();
+    };
+    window.addEventListener("olymplab:open-progress", onOpen);
+    return () => window.removeEventListener("olymplab:open-progress", onOpen);
+  }, [handles]);
 
   function save(e: React.FormEvent) {
     e.preventDefault();

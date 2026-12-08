@@ -3,6 +3,7 @@ import { ArrowRight } from "lucide-react";
 import type { Metadata } from "next";
 import { getDailyProblems, getPaths, getUpcomingContests } from "@/lib/db";
 import { ContinuePath } from "@/components/progress/continue-path";
+import { ForYourLevel } from "@/components/progress/for-your-level";
 import { DiscussingNow } from "@/components/discuss/discussing-now";
 import { LocalTime } from "@/components/local-time";
 import { ExternalLink, PageHeader, ProblemCard } from "@/components/ui";
@@ -17,6 +18,7 @@ export default async function OverviewPage() {
     <>
       <PageHeader title="Обзор" description="Подборка на сегодня, ближайшие раунды и свежие обсуждения." />
       <ContinuePath paths={paths} />
+      <ForYourLevel />
 
       <div className="grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,1fr)_320px]">
         <section>
