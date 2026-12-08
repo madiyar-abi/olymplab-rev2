@@ -7,6 +7,7 @@ import { difficultyLabel } from "@/lib/data";
 import { Card, DifficultyBadge, ExternalLink } from "@/components/ui";
 import { DiscussLink } from "@/components/discuss/discuss-link";
 import { SolvedMark } from "@/components/progress/solved-mark";
+import { BookmarkButton } from "@/components/progress/bookmarks";
 import { Comments } from "@/components/discuss/comments";
 import { getLectureSlugs } from "@/lib/lectures";
 
@@ -65,7 +66,7 @@ export default async function ProblemPage({ params }: PageProps<"/problems/[id]"
         </div>
       )}
 
-      <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
+      <div className="mt-6 flex flex-wrap items-center gap-3">
         <a
           href={p.url}
           target="_blank"
@@ -75,6 +76,7 @@ export default async function ProblemPage({ params }: PageProps<"/problems/[id]"
           Решать на {p.platform.name}
           <ArrowUpRight className="size-4 transition-transform group-hover:translate-x-0.5" />
         </a>
+        <BookmarkButton id={p.id} title={p.title} />
       </div>
 
       {p.paths.map((path) => (

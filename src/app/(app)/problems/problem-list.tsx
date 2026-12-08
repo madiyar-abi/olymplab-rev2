@@ -3,6 +3,7 @@ import { filtersToQuery, type ProblemFilters } from "@/lib/catalog";
 import type { Problem } from "@/lib/data";
 import { Card, DifficultyBadge, ExternalLink, ProblemCard } from "@/components/ui";
 import { SolvedMark } from "@/components/progress/solved-mark";
+import { BookmarkButton } from "@/components/progress/bookmarks";
 import { DiscussLink } from "@/components/discuss/discuss-link";
 
 function TagLink({ tag, filters }: { tag: string; filters: ProblemFilters }) {
@@ -76,7 +77,8 @@ export function ProblemList({ items, filters, total }: { items: Problem[]; filte
                       {p.platform.name} <DifficultyBadge value={p.difficulty} />
                     </span>
                   </span>
-                  <span className="ml-auto">
+                  <span className="ml-auto flex">
+                    <BookmarkButton id={p.id} title={p.title} compact />
                     <DiscussLink id={p.id} title={p.title} />
                   </span>
                 </span>

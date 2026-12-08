@@ -6,6 +6,7 @@ import { getLectureSlugs } from "@/lib/lectures";
 import { ContinuePath } from "@/components/progress/continue-path";
 import { ForYourLevel } from "@/components/progress/for-your-level";
 import { StreakStrip } from "@/components/progress/streak-strip";
+import { Bookmarked } from "@/components/progress/bookmarked";
 import { DiscussingNow } from "@/components/discuss/discussing-now";
 import { LocalTime } from "@/components/local-time";
 import { ExternalLink, PageHeader, ProblemCard } from "@/components/ui";
@@ -29,6 +30,7 @@ export default async function OverviewPage() {
         <ContinuePath paths={paths} lectures={lectures} />
       </div>
       <ForYourLevel />
+      <Bookmarked />
 
       <div className="grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,1fr)_320px]">
         <section>

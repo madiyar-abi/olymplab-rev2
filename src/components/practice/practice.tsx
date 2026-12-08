@@ -10,10 +10,11 @@ import { rankColor } from "@/lib/ranks";
 import { Card, ExternalLink } from "@/components/ui";
 import { SolvedMark } from "@/components/progress/solved-mark";
 import { useProgress } from "@/components/progress/provider";
+import { bookmarksStore, parseBookmarks, setBookmarks, useBookmarks } from "@/components/progress/bookmarks";
 
 type PracticeProblem = { id: string; title: string; url: string; rating: number; platform: string };
-type Session = { level: number; minutes: number; startedAt: number; endedAt?: number; problems: PracticeProblem[] };
-type HistoryItem = { level: number; startedAt: number; solved: number; total: number };
+type Session = { level: number; tag?: string; minutes: number; startedAt: number; endedAt?: number; problems: PracticeProblem[] };
+type HistoryItem = { level: number; tag?: string; startedAt: number; solved: number; total: number };
 
 const sessionStore = localStore("olymplab:practice");
 const historyStore = localStore("olymplab:practice-history");
@@ -21,23 +22,24 @@ const levels = Array.from({ length: 17 }, (_, i) => 800 + i * 100);
 const durations = [60, 90, 120];
 
 // Тренировка: четыре нерешённые задачи вокруг уровня, таймер и итог. Всё хранится в этом браузере.
-export function Practice() {
+export function Practice({ tags }: { tags: string[] }) {
   const raw = sessionStore.useValue();
   const history = parseJson<HistoryItem[]>(historyStore.useValue(), []);
   if (raw === undefined) return <div className="h-64 animate-pulse rounded-lg border border-border bg-surface" />;
   const session = parseJson<Session | null>(raw, null);
   return (
     <div className="flex flex-col gap-8">
-      {session ? <Running session={session} /> : <Setup />}
+      {session ? <Running session={session} /> : <Setup tags={tags} />}
       {history.length > 0 && <History items={history} />}
     </div>
   );
 }
 
-function Setup() {
+function Setup({ tags }: { tags: string[] }) {
   const { handles, isSolved } = useProgress();
   const [level, setLevel] = useState<number | null>(null);
   const [minutes, setMinutes] = useState(120);
+  const [tag, setTag] = useState("");
   const [state, setState] = useState<"idle" | "loading" | "empty">("idle");
 
   // Уровень по умолчанию — рейтинг Codeforces, если ник указан.
@@ -60,12 +62,13 @@ function Setup() {
 
   async function start() {
     setState("loading");
-    const { data } = await supabaseBrowser()
+    let query = supabaseBrowser()
       .from("problems")
       .select("id, title, url, rating, platform:platforms!inner(name)")
       .gte("rating", targets[0] - 200)
-      .lte("rating", targets[PRACTICE_SIZE - 1] + 299)
-      .limit(2000);
+      .lte("rating", targets[PRACTICE_SIZE - 1] + 299);
+    if (tag) query = query.contains("tags", [tag]);
+    const { data } = await query.limit(2000);
     const candidates = (data ?? []).map((p) => ({
       id: p.id,
       title: p.title,
@@ -75,7 +78,7 @@ function Setup() {
     }));
     const problems = pickPractice(candidates, targets, isSolved, Date.now() % 1_000_000);
     if (problems.length === 0) return setState("empty");
-    sessionStore.set(JSON.stringify({ level: lvl, minutes, startedAt: Date.now(), problems } satisfies Session));
+    sessionStore.set(JSON.stringify({ level: lvl, tag: tag || undefined, minutes, startedAt: Date.now(), problems } satisfies Session));
   }
 
   return (
@@ -96,6 +99,17 @@ function Setup() {
             {levels.map((l) => (
               <option key={l} value={l}>
                 {l}
+              </option>
+            ))}
+          </select>
+        </label>
+        <label className="flex flex-col gap-1.5">
+          <span className="text-xs text-fg-subtle">Тема</span>
+          <select value={tag} onChange={(e) => setTag(e.target.value)} className="h-9 rounded-md border border-border bg-bg px-2">
+            <option value="">любая</option>
+            {tags.map((t) => (
+              <option key={t} value={t}>
+                {t}
               </option>
             ))}
           </select>
@@ -126,7 +140,9 @@ function Setup() {
           Начать тренировку
         </button>
       </div>
-      {state === "empty" && <p className="mt-4 text-fg-muted">На этом уровне нерешённых задач не нашлось. Выберите другой.</p>}
+      {state === "empty" && (
+        <p className="mt-4 text-fg-muted">Нерешённых задач с такими уровнем и темой не нашлось. Выберите другие.</p>
+      )}
     </Card>
   );
 }
@@ -137,6 +153,8 @@ function Running({ session }: { session: Session }) {
   const end = session.startedAt + session.minutes * 60_000;
   const finished = session.endedAt !== undefined || now >= end;
   const solved = session.problems.filter((p) => isSolved(p.url)).length;
+  const unsolved = session.problems.filter((p) => !isSolved(p.url));
+  const bookmarks = useBookmarks();
 
   useEffect(() => {
     if (finished) return;
@@ -146,7 +164,7 @@ function Running({ session }: { session: Session }) {
 
   function finish() {
     const history = parseJson<HistoryItem[]>(historyStore.get(), []);
-    const item = { level: session.level, startedAt: session.startedAt, solved, total: session.problems.length };
+    const item = { level: session.level, tag: session.tag, startedAt: session.startedAt, solved, total: session.problems.length };
     historyStore.set(JSON.stringify([item, ...history].slice(0, 10)));
     sessionStore.set(JSON.stringify({ ...session, endedAt: Math.min(Date.now(), end) }));
   }
@@ -164,6 +182,7 @@ function Running({ session }: { session: Session }) {
         <div>
           <p className="text-xs text-fg-subtle">
             {finished ? "Тренировка завершена" : "Осталось"}, уровень {session.level}
+            {session.tag && `, тема «${session.tag}»`}
           </p>
           <p className="font-mono text-3xl font-medium tracking-tight tabular-nums" aria-live="off">
             {finished ? `${solved} из ${session.problems.length}` : formatClock(end - now)}
@@ -178,6 +197,16 @@ function Running({ session }: { session: Session }) {
               className="inline-flex h-9 items-center gap-1.5 rounded-md border border-border px-3 text-fg-muted transition-colors hover:border-border-strong hover:text-fg"
             >
               <RefreshCw className="size-3.5" /> Обновить решения
+            </button>
+          )}
+          {finished && unsolved.length > 0 && (
+            <button
+              type="button"
+              disabled={unsolved.every((p) => bookmarks.includes(p.id))}
+              onClick={() => setBookmarks([...unsolved.map((p) => p.id), ...parseBookmarks(bookmarksStore.get())])}
+              className="inline-flex h-9 items-center rounded-md border border-border px-3 text-fg-muted transition-colors hover:border-border-strong hover:text-fg disabled:opacity-60"
+            >
+              {unsolved.every((p) => bookmarks.includes(p.id)) ? "Нерешённые отложены" : "Отложить нерешённые"}
             </button>
           )}
           {finished ? (
@@ -234,6 +263,7 @@ function History({ items }: { items: HistoryItem[] }) {
           <li key={h.startedAt} className="flex items-center justify-between gap-3 py-2.5">
             <span className="text-fg-muted">
               {new Date(h.startedAt).toLocaleDateString("ru-RU", { day: "numeric", month: "long" })}, уровень {h.level}
+              {h.tag && `, «${h.tag}»`}
             </span>
             <span className="font-mono text-xs">
               {h.solved} / {h.total}

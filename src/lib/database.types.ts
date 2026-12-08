@@ -271,6 +271,7 @@ export type Database = {
       user_progress: {
         Row: {
           at: string
+          bookmarks: string[]
           cf: string
           lectures_read: string[]
           manual: string[]
@@ -280,6 +281,7 @@ export type Database = {
         ComputedFields: never
         Insert: {
           at?: string
+          bookmarks?: string[]
           cf?: string
           lectures_read?: string[]
           manual?: string[]
@@ -288,6 +290,7 @@ export type Database = {
         }
         Update: {
           at?: string
+          bookmarks?: string[]
           cf?: string
           lectures_read?: string[]
           manual?: string[]
