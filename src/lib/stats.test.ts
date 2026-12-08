@@ -5,9 +5,9 @@ const index: CatalogIndex = {
   platforms: ["Codeforces", "CSES"],
   tags: ["дп", "графы"],
   rows: [
-    ["u1", 0, 0, [0]],
-    ["u2", 1, 0, [0, 1]],
-    ["u3", 2, 1, [1]],
+    ["u1", 0, 0, [0], 650],
+    ["u2", 1, 0, [0, 1], 1250],
+    ["u3", 2, 1, [1], 1299],
     ["u4", 0, 1, []],
   ],
 };
@@ -28,6 +28,13 @@ describe("computeStats", () => {
       { name: "Codeforces", solved: 2, total: 2 },
       { name: "CSES", solved: 0, total: 2 },
     ]);
+  });
+
+  it("buckets rated problems by hundred (до 800 … 2500+), skipping unrated", () => {
+    expect(s.byRating).toHaveLength(19);
+    expect(s.byRating[0]).toEqual({ from: 700, solved: 1, total: 1 });
+    expect(s.byRating.find((b) => b.from === 1200)).toEqual({ from: 1200, solved: 1, total: 2 });
+    expect(s.byRating.reduce((n, b) => n + b.total, 0)).toBe(3);
   });
 
   it("top tags by solved count, weak tags by lowest share", () => {

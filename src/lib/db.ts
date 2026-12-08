@@ -5,7 +5,7 @@ import type { Database } from "./database.types";
 import type { Difficulty, Olympiad, Path, Platform, Problem } from "./data";
 import { parseAtcoderContests, parseCodeforcesContests, type Contest } from "./contests";
 import type { ProblemFilters } from "./catalog";
-import { difficulties, type CatalogIndex } from "./stats";
+import { ratingBucket, difficulties, type CatalogIndex } from "./stats";
 
 // Каталог публичный и меняется редко: читаем без сессии и кэшируем на часы.
 const supabase = createClient<Database>(
@@ -287,7 +287,7 @@ export async function getCatalogIndex(): Promise<CatalogIndex> {
     const page = must(
       await supabase
         .from("problems")
-        .select("url, difficulty, tags, platform:platforms!inner(name)")
+        .select("url, difficulty, tags, rating, platform:platforms!inner(name)")
         .order("id")
         .range(from, from + 999),
     );
@@ -297,7 +297,8 @@ export async function getCatalogIndex(): Promise<CatalogIndex> {
         difficulties.indexOf(p.difficulty as Difficulty),
         idx(platforms, p.platform.name),
         p.tags.map((t) => idx(tags, t)),
-      ]);
+        ...(p.rating !== null ? [p.rating] : []),
+      ] as CatalogIndex["rows"][number]);
     }
     if (page.length < 1000) return { platforms, tags, rows };
   }
@@ -334,7 +335,7 @@ export async function getRatingHistogram(): Promise<{ from: number; count: numbe
       await supabase.from("problems").select("rating").not("rating", "is", null).order("id").range(from, from + 999),
     );
     for (const { rating } of rows) {
-      const b = Math.min(Math.max(Math.floor(rating! / 100) * 100, 700), 2500);
+      const b = ratingBucket(rating!);
       counts.set(b, counts.get(b)! + 1);
     }
     if (rows.length < 1000) break;

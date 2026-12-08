@@ -5,6 +5,7 @@ import Link from "next/link";
 import { ArrowRight, BarChart3 } from "lucide-react";
 import { difficultyLabel, plural } from "@/lib/data";
 import { computeStats, type CatalogIndex } from "@/lib/stats";
+import { rankColor } from "@/lib/ranks";
 import { Card } from "@/components/ui";
 import { ProgressButton } from "./progress-button";
 import { PathProgress } from "./path-progress";
@@ -70,6 +71,14 @@ export function StatsView({ index, paths }: { index: CatalogIndex; paths: PathLi
           </Card>
         ))}
       </div>
+
+      <Card className="p-5">
+        <div className="mb-4 flex flex-wrap items-baseline justify-between gap-2">
+          <h2 className="font-medium">По рейтингу</h2>
+          <span className="text-xs text-fg-subtle">Цветом — решённые, бледным — все задачи каталога в этой сотне</span>
+        </div>
+        <RatingBars buckets={stats.byRating} />
+      </Card>
 
       <div className="grid gap-6 lg:grid-cols-2">
         <Card className="p-5">
@@ -147,5 +156,40 @@ export function StatsView({ index, paths }: { index: CatalogIndex; paths: PathLi
         )}
       </div>
     </div>
+  );
+}
+
+const ratingLabel = (from: number) => (from === 700 ? "до 800" : from === 2500 ? "2500+" : `${from}–${from + 99}`);
+
+// Решённые задачи по сотням рейтинга в цветах рангов Codeforces.
+function RatingBars({ buckets }: { buckets: { from: number; solved: number; total: number }[] }) {
+  const max = Math.max(...buckets.map((b) => b.total), 1);
+  return (
+    <figure>
+      <div className="flex h-36 items-end gap-[3px]">
+        {buckets.map((b) => {
+          const color = rankColor(b.from === 700 ? 0 : b.from);
+          return (
+            <Link
+              key={b.from}
+              href={`/problems?rmin=${b.from === 700 ? 0 : b.from}&rmax=${b.from === 2500 ? 5000 : b.from + 99}`}
+              title={`${ratingLabel(b.from)}: решено ${b.solved} из ${b.total}`}
+              aria-label={`Рейтинг ${ratingLabel(b.from)}: решено ${b.solved} из ${b.total}`}
+              className="relative flex h-full flex-1 items-end"
+            >
+              <span className="absolute inset-x-0 bottom-0 rounded-t-[2px] opacity-20" style={{ height: `${(b.total / max) * 100}%`, backgroundColor: color }} />
+              <span className="relative block w-full rounded-t-[2px]" style={{ height: `${(b.solved / max) * 100}%`, backgroundColor: color }} />
+            </Link>
+          );
+        })}
+      </div>
+      <div className="mt-2 flex gap-[3px] font-mono text-[11px] text-fg-subtle" aria-hidden>
+        {buckets.map((b) => (
+          <span key={b.from} className="flex-1">
+            {[800, 1200, 1600, 2000, 2400].includes(b.from) ? b.from : ""}
+          </span>
+        ))}
+      </div>
+    </figure>
   );
 }
