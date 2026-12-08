@@ -1,0 +1,47 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { ArrowLeft, ArrowRight } from "lucide-react";
+import { getPath, getPaths } from "@/lib/db";
+import { getLecture } from "@/lib/lectures";
+import { Markdown } from "@/components/markdown";
+
+export async function generateMetadata({ params }: PageProps<"/paths/[slug]/lecture">): Promise<Metadata> {
+  const path = await getPath((await params).slug);
+  if (!path) return {};
+  return { title: `${path.title}: лекция`, description: `Конспект темы «${path.title}»: идеи, шаблоны кода и типичные ошибки.` };
+}
+
+export async function generateStaticParams() {
+  return (await getPaths()).map((p) => ({ slug: p.slug }));
+}
+
+export default async function LecturePage({ params }: PageProps<"/paths/[slug]/lecture">) {
+  const { slug } = await params;
+  const [path, lecture] = await Promise.all([getPath(slug), getLecture(slug)]);
+  if (!path || !lecture) notFound();
+  const first = path.problems[0];
+
+  return (
+    <article className="max-w-[68ch]">
+      <Link href={`/paths/${slug}`} className="mb-6 inline-flex items-center gap-1 text-fg-muted hover:text-fg">
+        <ArrowLeft className="size-3.5" /> {path.title}
+      </Link>
+      <h1 className="text-2xl font-semibold tracking-tight">{path.title}</h1>
+      <p className="mb-8 mt-1 text-fg-subtle">Лекция, {lecture.minutes} мин чтения</p>
+      <Markdown blocks={lecture.blocks} />
+      <div className="mt-12 flex flex-col gap-3 rounded-lg border border-border bg-bg-alt p-4 sm:flex-row sm:items-center">
+        <p className="flex-1 text-fg-muted">
+          Теперь закрепите на задачах: в теме их {path.problemCount}, от простых к сложным.
+          {first && <> Первая: «{first.title}».</>}
+        </p>
+        <Link
+          href={`/paths/${slug}`}
+          className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-md bg-accent px-4 font-medium text-accent-fg transition-[opacity,transform] hover:opacity-90 active:scale-95"
+        >
+          К задачам <ArrowRight className="size-3.5" />
+        </Link>
+      </div>
+    </article>
+  );
+}

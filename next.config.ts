@@ -3,6 +3,11 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   /* config options here */
   cacheComponents: true,
+  // Лекции читаются с диска (src/lib/lectures.ts) — в серверную сборку их нужно положить явно.
+  outputFileTracingIncludes: {
+    "/paths/*": ["./content/lectures/*.md"],
+    "/paths/*/lecture": ["./content/lectures/*.md"],
+  },
   async headers() {
     return [
       {

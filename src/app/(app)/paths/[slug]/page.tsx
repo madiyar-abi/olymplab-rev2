@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, BookOpen } from "lucide-react";
 import { getPath, getPaths } from "@/lib/db";
+import { getLecture } from "@/lib/lectures";
 import { plural } from "@/lib/data";
 import { Card, DifficultyBadge, ExternalLink, PageHeader } from "@/components/ui";
 import { SolvedMark } from "@/components/progress/solved-mark";
@@ -25,7 +26,7 @@ export async function generateStaticParams() {
 
 export default async function PathPage({ params }: PageProps<"/paths/[slug]">) {
   const { slug } = await params;
-  const path = await getPath(slug);
+  const [path, lecture] = await Promise.all([getPath(slug), getLecture(slug)]);
   if (!path) notFound();
 
   return (
@@ -34,6 +35,19 @@ export default async function PathPage({ params }: PageProps<"/paths/[slug]">) {
         <ArrowLeft className="size-3.5" /> Все темы
       </Link>
       <PageHeader title={path.title} description={path.description} />
+      {lecture && (
+        <Link
+          href={`/paths/${slug}/lecture`}
+          className="group mb-6 flex items-center gap-3 rounded-lg border border-border p-4 transition-colors hover:border-border-strong hover:bg-surface-hover"
+        >
+          <BookOpen className="size-5 shrink-0 text-accent" strokeWidth={1.75} />
+          <span className="flex-1">
+            <span className="block font-medium text-fg">Лекция по теме</span>
+            <span className="text-fg-muted">Идеи, шаблон кода и типичные ошибки, {lecture.minutes} мин чтения</span>
+          </span>
+          <span className="text-fg-subtle transition-colors group-hover:text-fg">Читать</span>
+        </Link>
+      )}
       <PathProgress urls={path.items.map((i) => i.url)} />
       <Card className="overflow-hidden">
         <ol className="divide-y divide-border">

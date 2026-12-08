@@ -1,0 +1,65 @@
+import { describe, expect, it } from "vitest";
+import { parseInline, parseMarkdown, readingMinutes } from "./markdown";
+
+describe("parseMarkdown", () => {
+  it("parses headings, paragraphs, lists and code", () => {
+    const md = [
+      "# Заголовок",
+      "",
+      "Первая строка",
+      "продолжение.",
+      "",
+      "## Раздел",
+      "- раз",
+      "- два",
+      "",
+      "1. первый",
+      "2. второй",
+      "",
+      "```cpp",
+      "int main() {",
+      "",
+      "  return 0;",
+      "}",
+      "```",
+    ].join("\n");
+    expect(parseMarkdown(md)).toEqual([
+      { type: "h1", text: "Заголовок" },
+      { type: "p", text: "Первая строка продолжение." },
+      { type: "h2", text: "Раздел" },
+      { type: "ul", items: ["раз", "два"] },
+      { type: "ol", items: ["первый", "второй"] },
+      { type: "code", lang: "cpp", text: "int main() {\n\n  return 0;\n}" },
+    ]);
+  });
+
+  it("treats an unclosed fence as code until the end", () => {
+    expect(parseMarkdown("```\nx\ny")).toEqual([{ type: "code", lang: "", text: "x\ny" }]);
+  });
+});
+
+describe("parseInline", () => {
+  it("splits code, bold and links", () => {
+    expect(parseInline("Сложность `O(n)`, **важно**, см. [e-maxx](http://e-maxx.ru/algo/dsu).")).toEqual([
+      { t: "text", v: "Сложность " },
+      { t: "code", v: "O(n)" },
+      { t: "text", v: ", " },
+      { t: "bold", v: "важно" },
+      { t: "text", v: ", см. " },
+      { t: "link", v: "e-maxx", href: "http://e-maxx.ru/algo/dsu" },
+      { t: "text", v: "." },
+    ]);
+  });
+
+  it("does not parse markup inside code and rejects non-http links", () => {
+    expect(parseInline("`a**b**`")).toEqual([{ t: "code", v: "a**b**" }]);
+    expect(parseInline("[x](javascript:alert(1))")).toEqual([{ t: "text", v: "[x](javascript:alert(1))" }]);
+  });
+});
+
+describe("readingMinutes", () => {
+  it("counts about 180 words per minute, at least 1", () => {
+    expect(readingMinutes("слово ".repeat(360))).toBe(2);
+    expect(readingMinutes("коротко")).toBe(1);
+  });
+});
