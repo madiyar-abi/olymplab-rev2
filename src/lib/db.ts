@@ -200,3 +200,24 @@ export async function searchCatalog(q: string): Promise<SearchResult> {
     paths,
   };
 }
+
+export type ProblemDetails = Problem & { paths: { slug: string; title: string }[] };
+
+export async function getProblem(id: string): Promise<ProblemDetails | null> {
+  "use cache";
+  cacheLife("hours");
+  cacheTag("catalog");
+  const { data, error } = await supabase
+    .from("problems")
+    .select(`${problemSelect}, path_problems(path:paths!inner(slug, title, sort))`)
+    .eq("id", id)
+    .maybeSingle();
+  if (error) throw new Error(error.message);
+  if (!data) return null;
+  const { path_problems, ...row } = data;
+  const paths = path_problems
+    .map((pp) => pp.path)
+    .sort((a, b) => a.sort - b.sort)
+    .map(({ slug, title }) => ({ slug, title }));
+  return { ...toProblem(row as ProblemRow), paths };
+}

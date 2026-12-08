@@ -13,7 +13,7 @@ export function Sidebar() {
     <div className="relative hidden w-14 shrink-0 md:block">
       <aside className="group/side absolute inset-y-0 left-0 z-30 w-14 overflow-hidden border-r border-border bg-bg-alt transition-[width,box-shadow] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:w-56 hover:shadow-2xl hover:shadow-black/30 focus-within:w-56">
         <nav className="flex flex-col gap-0.5 p-2">
-          {navItems.map(({ href, label, icon: Icon, soon }) => {
+          {navItems.map(({ href, label, icon: Icon }) => {
             const active = isActive(pathname, href);
             return (
               <Link
@@ -34,11 +34,6 @@ export function Sidebar() {
                 <span className="whitespace-nowrap opacity-0 transition-opacity duration-150 group-hover/side:opacity-100 group-hover/side:delay-75 group-focus-within/side:opacity-100">
                   {label}
                 </span>
-                {soon && (
-                  <span className="ml-auto whitespace-nowrap rounded border border-border px-1.5 py-px font-mono text-[10px] uppercase tracking-wide text-fg-subtle opacity-0 transition-opacity duration-150 group-hover/side:opacity-100 group-hover/side:delay-75 group-focus-within/side:opacity-100">
-                    скоро
-                  </span>
-                )}
               </Link>
             );
           })}

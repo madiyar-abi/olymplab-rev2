@@ -1,18 +1,20 @@
 import type { Metadata } from "next";
-import { MessagesSquare } from "lucide-react";
-import { Card, PageHeader } from "@/components/ui";
+import { PageHeader } from "@/components/ui";
+import { RecentComments } from "@/components/discuss/recent-comments";
 
-export const metadata: Metadata = { title: "Обсуждения", description: "Разборы и вопросы по задачам — скоро." };
+export const metadata: Metadata = {
+  title: "Обсуждения",
+  description: "Последние вопросы, идеи и подсказки по задачам Codeforces, AtCoder и CSES.",
+};
 
 export default function DiscussPage() {
   return (
     <>
-      <PageHeader title="Обсуждения" description="Разборы, вопросы по задачам и подготовка к олимпиадам." />
-      <Card className="flex flex-col items-center gap-3 p-14 text-center">
-        <MessagesSquare className="size-6 text-fg-subtle" strokeWidth={1.5} />
-        <p className="font-medium">Раздел в разработке</p>
-        <p className="max-w-sm text-fg-muted">Здесь появятся обсуждения задач и разборы.</p>
-      </Card>
+      <PageHeader
+        title="Обсуждения"
+        description="Последние комментарии под задачами. Обсуждение каждой задачи — на её странице."
+      />
+      <RecentComments />
     </>
   );
 }

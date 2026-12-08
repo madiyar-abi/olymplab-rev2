@@ -2,6 +2,7 @@ import { ArrowUpRight } from "lucide-react";
 import type { Difficulty, Problem } from "@/lib/data";
 import { difficultyLabel } from "@/lib/data";
 import { SolvedMark } from "./progress/solved-mark";
+import { DiscussLink } from "./discuss/discuss-link";
 
 export function PageHeader({ title, description }: { title: string; description?: string }) {
   return (
@@ -67,11 +68,14 @@ export function ProblemCard({ problem: p }: { problem: Problem }) {
         </span>
         <span className="shrink-0 text-xs text-fg-subtle">{p.platform.name}</span>
       </div>
-      <div className="mt-auto flex flex-wrap items-center gap-2">
-        <DifficultyBadge value={p.difficulty} />
-        {p.tags.map((t) => (
-          <Tag key={t}>{t}</Tag>
-        ))}
+      <div className="mt-auto flex items-end gap-2">
+        <div className="flex flex-1 flex-wrap items-center gap-2">
+          <DifficultyBadge value={p.difficulty} />
+          {p.tags.map((t) => (
+            <Tag key={t}>{t}</Tag>
+          ))}
+        </div>
+        <DiscussLink id={p.id} title={p.title} />
       </div>
     </Card>
   );

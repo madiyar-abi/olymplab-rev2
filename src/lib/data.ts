@@ -75,3 +75,15 @@ export function formatDuration(min: number) {
   const m = min % 60;
   return [h && `${h} ч`, m && `${m} мин`].filter(Boolean).join(" ");
 }
+
+const rtf = new Intl.RelativeTimeFormat("ru", { numeric: "auto" });
+
+// «только что», «5 минут назад», «вчера», старше месяца — дата.
+export function timeAgo(iso: string, now = Date.now()) {
+  const sec = Math.round((now - new Date(iso).getTime()) / 1000);
+  if (sec < 60) return "только что";
+  if (sec < 3600) return rtf.format(-Math.floor(sec / 60), "minute");
+  if (sec < 86400) return rtf.format(-Math.floor(sec / 3600), "hour");
+  if (sec < 30 * 86400) return rtf.format(-Math.floor(sec / 86400), "day");
+  return formatDate(iso);
+}

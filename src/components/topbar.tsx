@@ -3,6 +3,7 @@ import { CommandMenu } from "./command-menu";
 import { Logo } from "./logo";
 import { ThemeToggle } from "./theme-toggle";
 import { ProgressButton } from "./progress/progress-button";
+import { UserMenu } from "./auth/user-menu";
 
 export function Topbar() {
   return (
@@ -19,6 +20,7 @@ export function Topbar() {
         <CommandMenu />
         <ProgressButton />
         <ThemeToggle />
+        <UserMenu />
       </div>
     </header>
   );

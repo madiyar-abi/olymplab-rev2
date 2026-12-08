@@ -1,6 +1,6 @@
 import { LayoutGrid, ListChecks, Route, Trophy, Globe, MessagesSquare, type LucideIcon } from "lucide-react";
 
-export type NavItem = { href: string; label: string; icon: LucideIcon; soon?: boolean };
+export type NavItem = { href: string; label: string; icon: LucideIcon };
 
 export const navItems: NavItem[] = [
   { href: "/", label: "Обзор", icon: LayoutGrid },
@@ -8,7 +8,7 @@ export const navItems: NavItem[] = [
   { href: "/problems", label: "Задачи", icon: ListChecks },
   { href: "/olympiads", label: "Олимпиады", icon: Trophy },
   { href: "/platforms", label: "Платформы", icon: Globe },
-  { href: "/discuss", label: "Обсуждения", icon: MessagesSquare, soon: true },
+  { href: "/discuss", label: "Обсуждения", icon: MessagesSquare },
 ];
 
 export function isActive(pathname: string, href: string) {

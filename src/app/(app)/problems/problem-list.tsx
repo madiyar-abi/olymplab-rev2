@@ -3,6 +3,7 @@ import { filtersToQuery, type ProblemFilters } from "@/lib/catalog";
 import type { Problem } from "@/lib/data";
 import { Card, DifficultyBadge, ExternalLink, ProblemCard } from "@/components/ui";
 import { SolvedMark } from "@/components/progress/solved-mark";
+import { DiscussLink } from "@/components/discuss/discuss-link";
 
 function TagLink({ tag, filters }: { tag: string; filters: ProblemFilters }) {
   return (
@@ -69,6 +70,7 @@ export function ProblemList({ items, filters, total }: { items: Problem[]; filte
                 <span className="flex items-center gap-3">
                   <SolvedMark url={p.url} />
                   <ExternalLink href={p.url}>{p.title}</ExternalLink>
+                  <DiscussLink id={p.id} title={p.title} />
                 </span>
               </td>
               <td className="whitespace-nowrap px-4 py-3 text-fg-muted">{p.platform.name}</td>

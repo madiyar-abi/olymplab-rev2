@@ -12,7 +12,6 @@ type Item =
 
 type Results = { problems: { title: string; url: string; platform: string }[]; paths: { slug: string; title: string }[] };
 
-const pages = navItems.filter((i) => !i.soon);
 
 // Палитра ⌘K: разделы сайта, темы и задачи каталога.
 export function CommandMenu() {
@@ -70,7 +69,7 @@ export function CommandMenu() {
   const items = useMemo<Item[]>(() => {
     const term = q.trim().toLowerCase();
     const short = term.length < 2;
-    const pageItems: Item[] = pages
+    const pageItems: Item[] = navItems
       .filter((p) => !term || p.label.toLowerCase().includes(term))
       .map((p) => ({ kind: "page", label: p.label, href: p.href, icon: p.icon }));
     if (short) return pageItems;

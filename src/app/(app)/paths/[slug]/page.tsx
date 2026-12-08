@@ -7,6 +7,7 @@ import { plural } from "@/lib/data";
 import { Card, DifficultyBadge, ExternalLink, PageHeader } from "@/components/ui";
 import { SolvedMark } from "@/components/progress/solved-mark";
 import { PathProgress } from "@/components/progress/path-progress";
+import { DiscussLink } from "@/components/discuss/discuss-link";
 
 export async function generateMetadata({ params }: PageProps<"/paths/[slug]">): Promise<Metadata> {
   const path = await getPath((await params).slug);
@@ -47,6 +48,7 @@ export default async function PathPage({ params }: PageProps<"/paths/[slug]">) {
                 <DifficultyBadge value={p.difficulty} />
               </span>
               <span className="w-20 text-right text-xs text-fg-subtle">{p.platform.name}</span>
+              <DiscussLink id={p.id} title={p.title} />
             </li>
           ))}
         </ol>
