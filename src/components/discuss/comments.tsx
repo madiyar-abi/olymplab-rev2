@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import { Loader2 } from "lucide-react";
 import { supabaseBrowser } from "@/lib/supabase-browser";
 import { plural, timeAgo } from "@/lib/data";
@@ -10,12 +11,13 @@ import { Avatar } from "./avatar";
 import { CommentBody } from "./comment-body";
 
 const MAX = 2000;
-const select = "id, body, created_at, user_id, parent_id, author:profiles(username, avatar_url)";
+const select = "id, body, created_at, edited_at, user_id, parent_id, author:profiles(username, avatar_url)";
 
 type Comment = {
   id: number;
   body: string;
   created_at: string;
+  edited_at: string | null;
   user_id: string;
   parent_id: number | null;
   author: { username: string; avatar_url: string | null } | null;
@@ -106,18 +108,71 @@ function CommentForm({
   );
 }
 
+function EditForm({ c, onSaved, onCancel }: { c: Comment; onSaved: (c: Comment) => void; onCancel: () => void }) {
+  const [text, setText] = useState(c.body);
+  const [saving, setSaving] = useState(false);
+  const [error, setError] = useState("");
+
+  async function save(e?: React.FormEvent) {
+    e?.preventDefault();
+    const body = text.trim();
+    if (!body || saving) return;
+    if (body === c.body) return onCancel();
+    setSaving(true);
+    const { data, error } = await supabaseBrowser().from("comments").update({ body }).eq("id", c.id).select(select).single();
+    setSaving(false);
+    if (error) return setError("Не удалось сохранить. Попробуйте ещё раз.");
+    onSaved(data);
+  }
+
+  return (
+    <form onSubmit={save} className="mt-1">
+      <textarea
+        value={text}
+        onChange={(e) => setText(e.target.value.slice(0, MAX))}
+        onKeyDown={(e) => {
+          if ((e.metaKey || e.ctrlKey) && e.key === "Enter") save();
+          if (e.key === "Escape") onCancel();
+        }}
+        rows={3}
+        autoFocus
+        aria-label="Текст комментария"
+        className="w-full resize-y rounded-md border border-border bg-transparent px-3 py-2 text-fg outline-none transition-colors hover:border-border-strong focus:border-accent"
+      />
+      <div className="mt-2 flex items-center justify-end gap-3">
+        {error && <span className="mr-auto text-xs text-rose-500">{error}</span>}
+        <button type="button" onClick={onCancel} className="h-8 px-2 text-fg-muted hover:text-fg">
+          Отмена
+        </button>
+        <button
+          type="submit"
+          disabled={!text.trim() || saving}
+          className="h-8 rounded-md bg-accent px-3.5 font-medium text-accent-fg transition-[opacity,transform] hover:opacity-90 active:scale-95 disabled:opacity-50"
+        >
+          {saving ? "Сохраняем…" : "Сохранить"}
+        </button>
+      </div>
+    </form>
+  );
+}
+
 function CommentItem({
   c,
   canDelete,
+  canEdit,
   onDelete,
+  onEdited,
   onReply,
 }: {
   c: Comment;
   canDelete: boolean;
+  canEdit: boolean;
   onDelete: (id: number) => void;
+  onEdited: (c: Comment) => void;
   onReply?: () => void;
 }) {
   const [confirm, setConfirm] = useState(false);
+  const [editing, setEditing] = useState(false);
   const name = c.author?.username ?? "удалённый пользователь";
   const small = c.parent_id !== null;
   return (
@@ -125,17 +180,34 @@ function CommentItem({
       <Avatar name={name} url={c.author?.avatar_url ?? null} size={small ? 24 : 28} />
       <div className="min-w-0 flex-1">
         <div className="flex flex-wrap items-baseline gap-x-2 text-xs">
-          <span className="font-medium text-fg">{name}</span>
+          {c.author ? (
+            <Link href={`/u/${c.author.username}`} className="font-medium text-fg hover:underline">
+              {name}
+            </Link>
+          ) : (
+            <span className="font-medium text-fg">{name}</span>
+          )}
           <time dateTime={c.created_at} title={new Date(c.created_at).toLocaleString("ru-RU")} className="text-fg-subtle">
             {timeAgo(c.created_at)}
           </time>
+          {c.edited_at && (
+            <span className="text-fg-subtle" title={new Date(c.edited_at).toLocaleString("ru-RU")}>
+              изменено
+            </span>
+          )}
           <span className="ml-auto flex gap-3">
-            {onReply && !confirm && (
+            {onReply && !confirm && !editing && (
               <button type="button" onClick={onReply} className="text-fg-subtle transition-colors hover:text-fg">
                 Ответить
               </button>
             )}
+            {canEdit && !confirm && !editing && (
+              <button type="button" onClick={() => setEditing(true)} className="text-fg-subtle transition-colors hover:text-fg">
+                Изменить
+              </button>
+            )}
             {canDelete &&
+              !editing &&
               (confirm ? (
                 <>
                   <button type="button" onClick={() => onDelete(c.id)} className="text-rose-500 hover:underline">
@@ -152,7 +224,18 @@ function CommentItem({
               ))}
           </span>
         </div>
-        <CommentBody body={c.body} className="mt-1 text-fg" />
+        {editing ? (
+          <EditForm
+            c={c}
+            onSaved={(next) => {
+              onEdited(next);
+              setEditing(false);
+            }}
+            onCancel={() => setEditing(false)}
+          />
+        ) : (
+          <CommentBody body={c.body} className="mt-1 text-fg" />
+        )}
       </div>
     </div>
   );
@@ -197,6 +280,7 @@ export function Comments({ problemId }: { problemId: string }) {
   }
 
   const add = (c: Comment) => setComments((cs) => [...(cs ?? []), c]);
+  const replace = (c: Comment) => setComments((cs) => cs?.map((x) => (x.id === c.id ? c : x)) ?? null);
   const top = comments?.filter((c) => c.parent_id === null) ?? [];
   const canDelete = (c: Comment) => Boolean(viewer && (viewer.id === c.user_id || isAdmin));
 
@@ -226,13 +310,22 @@ export function Comments({ problemId }: { problemId: string }) {
                 <CommentItem
                   c={c}
                   canDelete={canDelete(c)}
+                  canEdit={viewer?.id === c.user_id}
                   onDelete={remove}
+                  onEdited={replace}
                   onReply={viewer ? () => setReplyTo(replyTo === c.id ? null : c.id) : undefined}
                 />
                 {(replies.length > 0 || replyTo === c.id) && (
                   <div className="ml-[13px] mt-3 flex flex-col gap-4 border-l border-border pl-5">
                     {replies.map((r) => (
-                      <CommentItem key={r.id} c={r} canDelete={canDelete(r)} onDelete={remove} />
+                      <CommentItem
+                        key={r.id}
+                        c={r}
+                        canDelete={canDelete(r)}
+                        canEdit={viewer?.id === r.user_id}
+                        onDelete={remove}
+                        onEdited={replace}
+                      />
                     ))}
                     {viewer && replyTo === c.id && (
                       <CommentForm

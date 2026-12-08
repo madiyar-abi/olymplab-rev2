@@ -56,6 +56,7 @@ export type Database = {
         Row: {
           body: string
           created_at: string
+          edited_at: string | null
           id: number
           parent_id: number | null
           problem_id: string
@@ -65,6 +66,7 @@ export type Database = {
         Insert: {
           body: string
           created_at?: string
+          edited_at?: string | null
           id?: never
           parent_id?: number | null
           problem_id: string
@@ -73,6 +75,7 @@ export type Database = {
         Update: {
           body?: string
           created_at?: string
+          edited_at?: string | null
           id?: never
           parent_id?: number | null
           problem_id?: string

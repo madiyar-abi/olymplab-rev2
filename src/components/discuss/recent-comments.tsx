@@ -7,6 +7,7 @@ import { supabaseBrowser } from "@/lib/supabase-browser";
 import { timeAgo } from "@/lib/data";
 import { commentPreview } from "@/lib/comment-format";
 import { Card } from "@/components/ui";
+import { useAuth } from "@/components/auth/auth-provider";
 import { Avatar } from "./avatar";
 
 type Row = {
@@ -17,24 +18,83 @@ type Row = {
   problem: { id: string; title: string; platform: { name: string } };
 };
 
-// Лента последних комментариев по всем задачам.
+const fields =
+  "id, body, created_at, author:profiles(username, avatar_url), problem:problems!inner(id, title, platform:platforms!inner(name))";
+
+// Лента обсуждений: все последние комментарии или, для вошедших, ответы на мои.
 export function RecentComments() {
-  const [rows, setRows] = useState<Row[] | null>(null);
-  const [failed, setFailed] = useState(false);
+  const { viewer } = useAuth();
+  const [tab, setTab] = useState<"all" | "replies">("all");
+  const mode = viewer ? tab : "all";
+  const viewerId = viewer?.id;
+  const [state, setState] = useState<{ key: string; rows: Row[] | null; failed: boolean }>({
+    key: "",
+    rows: null,
+    failed: false,
+  });
+  const key = `${mode}:${viewerId ?? ""}`;
 
   useEffect(() => {
-    supabaseBrowser()
-      .from("comments")
-      .select(
-        "id, body, created_at, author:profiles(username, avatar_url), problem:problems!inner(id, title, platform:platforms!inner(name))",
-      )
-      .order("created_at", { ascending: false })
-      .limit(40)
-      .then(({ data, error }) => (error ? setFailed(true) : setRows(data)));
-  }, []);
+    const sb = supabaseBrowser();
+    (async () => {
+      let q = sb.from("comments").select(fields);
+      if (mode === "replies" && viewerId) {
+        // Ответы на мои комментарии: сначала мои (последние 200), потом чужие ответы на них.
+        const mine = await sb
+          .from("comments")
+          .select("id")
+          .eq("user_id", viewerId)
+          .is("parent_id", null)
+          .order("created_at", { ascending: false })
+          .limit(200);
+        if (mine.error) return setState({ key, rows: null, failed: true });
+        q = q.in("parent_id", mine.data.map((c) => c.id)).neq("user_id", viewerId);
+      }
+      const { data, error } = await q.order("created_at", { ascending: false }).limit(40);
+      setState({ key, rows: error ? null : data, failed: Boolean(error) });
+    })();
+  }, [key, mode, viewerId]);
 
-  if (failed) return <p className="text-fg-muted">Не удалось загрузить обсуждения.</p>;
-  if (!rows) return <Loader2 className="size-4 animate-spin text-fg-subtle" />;
+  const ready = state.key === key;
+  return (
+    <>
+      {viewer && (
+        <div role="tablist" aria-label="Какие комментарии показать" className="mb-4 inline-flex rounded-md border border-border p-0.5">
+          {(
+            [
+              ["all", "Все"],
+              ["replies", "Мне ответили"],
+            ] as const
+          ).map(([id, label]) => (
+            <button
+              key={id}
+              type="button"
+              role="tab"
+              aria-selected={tab === id}
+              onClick={() => setTab(id)}
+              className={`h-7 rounded px-3 text-sm transition-colors ${
+                tab === id ? "bg-surface-hover text-fg" : "text-fg-muted hover:text-fg"
+              }`}
+            >
+              {label}
+            </button>
+          ))}
+        </div>
+      )}
+      {!ready ? (
+        <Loader2 className="size-4 animate-spin text-fg-subtle" />
+      ) : state.failed ? (
+        <p className="text-fg-muted">Не удалось загрузить обсуждения.</p>
+      ) : mode === "replies" && state.rows!.length === 0 ? (
+        <p className="text-fg-muted">Пока никто не ответил на ваши комментарии.</p>
+      ) : (
+        <List rows={state.rows!} />
+      )}
+    </>
+  );
+}
+
+function List({ rows }: { rows: Row[] }) {
   if (rows.length === 0)
     return (
       <Card className="flex flex-col items-center gap-3 p-14 text-center">
