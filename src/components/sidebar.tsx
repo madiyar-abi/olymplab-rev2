@@ -2,10 +2,11 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { LayoutGrid, ListChecks, Trophy, Globe, MessagesSquare } from "lucide-react";
+import { LayoutGrid, ListChecks, Route, Trophy, Globe, MessagesSquare } from "lucide-react";
 
 const nav = [
   { href: "/", label: "Обзор", icon: LayoutGrid },
+  { href: "/paths", label: "Темы", icon: Route },
   { href: "/problems", label: "Задачи", icon: ListChecks },
   { href: "/olympiads", label: "Олимпиады", icon: Trophy },
   { href: "/platforms", label: "Платформы", icon: Globe },

@@ -78,3 +78,11 @@ export function formatDate(iso: string) {
     timeZone: "UTC",
   });
 }
+
+const ruPlural = new Intl.PluralRules("ru-RU");
+
+// plural(5, ["задача", "задачи", "задач"]) -> "5 задач"
+export function plural(n: number, [one, few, many]: [string, string, string]) {
+  const form = ruPlural.select(n);
+  return `${n} ${form === "one" ? one : form === "few" ? few : many}`;
+}

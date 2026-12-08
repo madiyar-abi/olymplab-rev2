@@ -1,4 +1,4 @@
-import { platforms, problems } from "@/lib/data";
+import { platforms, plural, problems } from "@/lib/data";
 import { Card, ExternalLink, PageHeader } from "@/components/ui";
 
 export default function PlatformsPage() {
@@ -16,7 +16,7 @@ export default function PlatformsPage() {
               <p className="text-fg-muted">{p.description}</p>
               <div className="mt-auto flex items-center justify-between pt-3 text-xs text-fg-subtle">
                 <span className="font-mono">{p.lang}</span>
-                <span>{count} в подборке</span>
+                <span>{plural(count, ["задача", "задачи", "задач"])} в подборке</span>
               </div>
             </Card>
           );
