@@ -1,0 +1,118 @@
+// Собирает новые темы из каталога: задачи с нужным тегом, равномерно по рейтингу от простых к сложным.
+// Ничего не придумывает: берёт только задачи, которые уже есть в базе (импорт с официальных API).
+// Запуск: node scripts/build-paths.mts
+import { createClient } from "@supabase/supabase-js";
+
+process.loadEnvFile(".env.local");
+const supabase = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.SUPABASE_SECRET_KEY!, {
+  auth: { persistSession: false },
+});
+
+type Level = "Новичок" | "Средний" | "Продвинутый";
+type Topic = { slug: string; title: string; level: Level; description: string; tag: string; lo: number; hi: number };
+
+// Порядок на странице «Темы»: сначала по уровню. Ручные темы (из seed.sql) тоже получают своё место.
+const order = [
+  "basics", "sorting-greedy", "two-pointers", "constructive",
+  "binary-search", "dp", "graphs", "number-theory", "bitmasks", "strings", "combinatorics", "trees",
+  "range-queries", "dsu",
+];
+
+const topics: Topic[] = [
+  { slug: "two-pointers", title: "Два указателя", level: "Новичок", tag: "два указателя", lo: 800, hi: 1700,
+    description: "Окно, которое двигается по массиву, и сумма или условие на отрезке за O(n)." },
+  { slug: "constructive", title: "Конструктив", level: "Новичок", tag: "конструктив", lo: 800, hi: 1600,
+    description: "Построить ответ, а не посчитать его: перестановки, строки, массивы с заданными свойствами." },
+  { slug: "number-theory", title: "Теория чисел", level: "Средний", tag: "теория чисел", lo: 800, hi: 1900,
+    description: "Делимость, НОД, простые числа, решето и остатки по модулю." },
+  { slug: "bitmasks", title: "Битовые операции", level: "Средний", tag: "битовые маски", lo: 800, hi: 2000,
+    description: "XOR, AND, OR, перебор подмножеств и ДП по маскам." },
+  { slug: "strings", title: "Строки", level: "Средний", tag: "строки", lo: 800, hi: 2000,
+    description: "От аккуратной обработки строк до хешей и суффиксных структур." },
+  { slug: "combinatorics", title: "Комбинаторика", level: "Средний", tag: "комбинаторика", lo: 1000, hi: 2100,
+    description: "Считаем количество вариантов — чаще всего по модулю 10⁹+7." },
+  { slug: "trees", title: "Деревья", level: "Средний", tag: "деревья", lo: 1000, hi: 2100,
+    description: "Обходы дерева, расстояния и пути, ДП на деревьях." },
+  { slug: "dsu", title: "Система непересекающихся множеств", level: "Продвинутый", tag: "снм", lo: 1100, hi: 2300,
+    description: "DSU: объединение компонент, связность онлайн, Краскал." },
+];
+
+// Ручные темы из seed.sql: первые `manual` задач подобраны руками, остальное добираем до 12.
+const topUps = [
+  { slug: "basics", manual: 5, tags: ["реализация"], lo: 800, hi: 1100 },
+  { slug: "sorting-greedy", manual: 8, tags: ["сортировка", "жадность"], lo: 900, hi: 1500 },
+  { slug: "binary-search", manual: 2, tags: ["бинпоиск"], lo: 1000, hi: 1900 },
+  { slug: "graphs", manual: 7, tags: ["обходы графа", "кратчайшие пути"], lo: 1200, hi: 2000 },
+];
+
+const PER_TOPIC = 12;
+const cses = { easy: 1000, medium: 1500, hard: 2000 } as Record<string, number>;
+
+type Row = { id: string; tags: string[]; rating: number | null; difficulty: string };
+
+async function allProblems(): Promise<Row[]> {
+  const rows: Row[] = [];
+  for (let from = 0; ; from += 1000) {
+    const { data, error } = await supabase
+      .from("problems")
+      .select("id, tags, rating, difficulty")
+      .order("id")
+      .range(from, from + 999);
+    if (error) throw error;
+    rows.push(...data);
+    if (data.length < 1000) return rows;
+  }
+}
+
+const problems = await allProblems();
+
+// Сначала убираем всё, что скрипт добавил в прошлый раз, — так запуск можно повторять.
+for (const t of topics) await supabase.from("path_problems").delete().eq("path_slug", t.slug);
+for (const t of topUps) await supabase.from("path_problems").delete().eq("path_slug", t.slug).gt("position", t.manual);
+
+const { data: used, error: usedErr } = await supabase.from("path_problems").select("problem_id");
+if (usedErr) throw usedErr;
+const taken = new Set(used.map((u) => u.problem_id));
+
+const rating = (p: Row) => p.rating ?? cses[p.difficulty];
+
+// Равномерно по сложности: из отсортированного пула берём n задач с одинаковым шагом.
+function pick(tags: string[], lo: number, hi: number, n: number, label: string) {
+  const pool = problems
+    .filter((p) => tags.some((t) => p.tags.includes(t)) && p.tags.length <= 4 && !taken.has(p.id))
+    .filter((p) => rating(p) >= lo && rating(p) <= hi)
+    .sort((a, b) => rating(a) - rating(b) || a.id.localeCompare(b.id));
+  if (pool.length < n) throw new Error(`${label}: всего ${pool.length} задач`);
+  const picked = Array.from({ length: n }, (_, i) => pool[Math.round((i * (pool.length - 1)) / Math.max(n - 1, 1))]);
+  picked.forEach((p) => taken.add(p.id));
+  console.log(`${label}: +${n} из ${pool.length}, рейтинг ${rating(picked[0])}–${rating(picked.at(-1)!)}`);
+  return picked;
+}
+
+for (const t of topUps) {
+  const picked = pick(t.tags, t.lo, t.hi, PER_TOPIC - t.manual, t.slug);
+  const { error } = await supabase
+    .from("path_problems")
+    .insert(picked.map((p, i) => ({ path_slug: t.slug, problem_id: p.id, position: t.manual + i + 1 })));
+  if (error) throw error;
+}
+
+for (const t of topics) {
+  // Задача «про тему», если тег есть и тегов немного; без повторов с другими темами.
+  const picked = pick([t.tag], t.lo, t.hi, PER_TOPIC, t.slug);
+
+  const { error: pe } = await supabase.from("paths").upsert({
+    slug: t.slug, title: t.title, level: t.level, description: t.description, sort: order.indexOf(t.slug),
+  });
+  if (pe) throw pe;
+  const { error: le } = await supabase
+    .from("path_problems")
+    .insert(picked.map((p, i) => ({ path_slug: t.slug, problem_id: p.id, position: i + 1 })));
+  if (le) throw le;
+}
+
+for (const slug of order) {
+  const { error } = await supabase.from("paths").update({ sort: order.indexOf(slug) }).eq("slug", slug);
+  if (error) throw error;
+}
+console.log("Готово");
