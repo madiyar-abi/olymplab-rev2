@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Inter, Geist_Mono, JetBrains_Mono } from "next/font/google";
+import { preconnect } from "react-dom";
 import "./globals.css";
 
 const inter = Inter({
@@ -31,6 +32,8 @@ export const metadata: Metadata = {
 const themeScript = `(function(){try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}})()`;
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
+  // Комментарии, счётчики и прогресс идут в Supabase прямо из браузера.
+  preconnect(process.env.NEXT_PUBLIC_SUPABASE_URL!);
   return (
     <html
       lang="ru"

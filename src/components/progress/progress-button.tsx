@@ -33,7 +33,7 @@ export function ProgressButton() {
         className="inline-flex h-8 items-center gap-2 rounded-md border border-border px-2.5 text-fg-muted transition-colors hover:bg-surface-hover hover:text-fg"
       >
         {loading ? <Loader2 className="size-4 animate-spin" /> : <CircleCheckBig className="size-4" />}
-        <span className="hidden sm:inline">Мой прогресс</span>
+        <span className="sr-only sm:not-sr-only">Мой прогресс</span>
         {total > 0 && <span className="font-mono text-xs text-fg">{total}</span>}
       </button>
 
