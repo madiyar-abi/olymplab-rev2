@@ -1,0 +1,74 @@
+import { ArrowUpRight } from "lucide-react";
+import type { Difficulty, Problem } from "@/lib/data";
+import { difficultyLabel, platformName } from "@/lib/data";
+
+export function PageHeader({ title, description }: { title: string; description?: string }) {
+  return (
+    <div className="mb-8">
+      <h1 className="text-2xl font-medium tracking-tight">{title}</h1>
+      {description && <p className="mt-1 text-fg-muted">{description}</p>}
+    </div>
+  );
+}
+
+export function Card({ children, className = "" }: { children: React.ReactNode; className?: string }) {
+  return (
+    <div className={`rounded-lg border border-border bg-surface ${className}`}>{children}</div>
+  );
+}
+
+export function ExternalLink({ href, children, className = "" }: { href: string; children: React.ReactNode; className?: string }) {
+  return (
+    <a
+      href={href}
+      target="_blank"
+      rel="noreferrer"
+      className={`group inline-flex items-center gap-1 ${className}`}
+    >
+      {children}
+      <ArrowUpRight className="size-3.5 text-fg-subtle transition-colors group-hover:text-fg" />
+    </a>
+  );
+}
+
+const diffDot: Record<Difficulty, string> = {
+  easy: "bg-emerald-500",
+  medium: "bg-amber-500",
+  hard: "bg-rose-500",
+};
+
+export function DifficultyBadge({ value }: { value: Difficulty }) {
+  return (
+    <span className="inline-flex items-center gap-1.5 text-fg-muted">
+      <span className={`size-1.5 rounded-full ${diffDot[value]}`} />
+      {difficultyLabel[value]}
+    </span>
+  );
+}
+
+export function Tag({ children }: { children: React.ReactNode }) {
+  return (
+    <span className="rounded border border-border px-1.5 py-px font-mono text-[11px] text-fg-muted">
+      {children}
+    </span>
+  );
+}
+
+export function ProblemCard({ problem: p }: { problem: Problem }) {
+  return (
+    <Card className="flex flex-col gap-3 p-4 transition-colors hover:border-border-strong">
+      <div className="flex items-start justify-between gap-2">
+        <ExternalLink href={p.url} className="font-medium">
+          {p.title}
+        </ExternalLink>
+        <span className="shrink-0 text-xs text-fg-subtle">{platformName(p.platform)}</span>
+      </div>
+      <div className="mt-auto flex flex-wrap items-center gap-2">
+        <DifficultyBadge value={p.difficulty} />
+        {p.tags.map((t) => (
+          <Tag key={t}>{t}</Tag>
+        ))}
+      </div>
+    </Card>
+  );
+}

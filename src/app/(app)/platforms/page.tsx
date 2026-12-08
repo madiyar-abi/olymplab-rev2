@@ -1,0 +1,27 @@
+import { platforms, problems } from "@/lib/data";
+import { Card, ExternalLink, PageHeader } from "@/components/ui";
+
+export default function PlatformsPage() {
+  return (
+    <>
+      <PageHeader title="Платформы" description="Где решать: архивы, раунды и онлайн-судьи." />
+      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        {platforms.map((p) => {
+          const count = problems.filter((x) => x.platform === p.id).length;
+          return (
+            <Card key={p.id} className="flex flex-col gap-2 p-5 transition-colors hover:border-border-strong">
+              <ExternalLink href={p.url} className="font-medium">
+                {p.name}
+              </ExternalLink>
+              <p className="text-fg-muted">{p.description}</p>
+              <div className="mt-auto flex items-center justify-between pt-3 text-xs text-fg-subtle">
+                <span className="font-mono">{p.lang}</span>
+                <span>{count} в подборке</span>
+              </div>
+            </Card>
+          );
+        })}
+      </div>
+    </>
+  );
+}
