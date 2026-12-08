@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { formatDuration } from "@/lib/data";
 import { getOlympiads, getUpcomingContests } from "@/lib/db";
+import { CalendarPlus } from "lucide-react";
 import { Card, ExternalLink, PageHeader } from "@/components/ui";
 import { LocalTime } from "@/components/local-time";
 
@@ -15,8 +16,26 @@ export default async function OlympiadsPage() {
 
       <section className="mb-10">
         <div className="mb-3 flex items-baseline justify-between gap-3">
-          <h2 className="font-medium">Ближайшие раунды</h2>
-          <span className="text-xs text-fg-subtle">Codeforces и AtCoder · время ваше местное</span>
+          <h2 className="font-medium">
+            Ближайшие раунды
+            <span className="ml-2 hidden text-xs font-normal text-fg-subtle sm:inline">Codeforces и AtCoder, время местное</span>
+          </h2>
+          <span className="flex shrink-0 gap-2">
+            <a
+              href="webcal://www.olymplab.dev/calendar.ics"
+              title="Календарь будет сам обновляться раз в несколько часов"
+              className="inline-flex h-8 items-center gap-1.5 rounded-md border border-border px-2.5 text-fg-muted transition-colors hover:bg-surface-hover hover:text-fg"
+            >
+              <CalendarPlus className="size-3.5" /> Подписаться
+            </a>
+            <a
+              href="/calendar.ics"
+              download="olymplab.ics"
+              className="inline-flex h-8 items-center rounded-md px-2 text-fg-muted transition-colors hover:text-fg"
+            >
+              .ics
+            </a>
+          </span>
         </div>
         {contests.length === 0 ? (
           <Card className="p-6 text-fg-muted">Не удалось получить расписание с площадок. Загляните позже.</Card>
