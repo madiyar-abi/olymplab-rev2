@@ -83,6 +83,7 @@ export type ProblemFilters = {
   platform?: string;
   difficulty?: Difficulty;
   tag?: string;
+  sort?: "hard"; // по умолчанию — сначала простые
   page: number;
   view: "list" | "grid";
 };
@@ -103,6 +104,7 @@ export function parseFilters(sp: Params): ProblemFilters {
   if (difficulty && difficulties.includes(difficulty)) f.difficulty = difficulty;
   const tag = first(sp.tag)?.slice(0, 40);
   if (tag) f.tag = tag;
+  if (first(sp.sort) === "hard") f.sort = "hard";
   const page = Number(first(sp.page));
   if (Number.isInteger(page) && page > 1) f.page = page;
   if (first(sp.view) === "grid") f.view = "grid";
@@ -116,6 +118,7 @@ export function filtersToQuery(f: ProblemFilters, overrides: Partial<ProblemFilt
   if (merged.platform) p.set("platform", merged.platform);
   if (merged.difficulty) p.set("difficulty", merged.difficulty);
   if (merged.tag) p.set("tag", merged.tag);
+  if (merged.sort) p.set("sort", merged.sort);
   if (merged.view === "grid") p.set("view", "grid");
   if (merged.page > 1) p.set("page", String(merged.page));
   const s = p.toString();

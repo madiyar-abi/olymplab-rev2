@@ -76,3 +76,11 @@ describe("filtersToQuery", () => {
     expect(filtersToQuery(parseFilters({}))).toBe("");
   });
 });
+
+describe("sort param", () => {
+  it("accepts only hard, round-trips through the query", () => {
+    expect(parseFilters({ sort: "hard" }).sort).toBe("hard");
+    expect(parseFilters({ sort: "bogus" }).sort).toBeUndefined();
+    expect(filtersToQuery(parseFilters({ sort: "hard", difficulty: "easy" }))).toBe("?difficulty=easy&sort=hard");
+  });
+});

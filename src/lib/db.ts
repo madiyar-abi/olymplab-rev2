@@ -71,9 +71,10 @@ export async function getProblemsPage(f: ProblemFilters): Promise<{ items: Probl
   const from = (f.page - 1) * PAGE_SIZE;
   let query = applyFilters(supabase.from("problems").select(problemSelect, { count: "exact" }), f);
   // Внутри одной площадки — по её рейтингу; в общем списке — по уровню, площадки вперемешку.
+  const asc = f.sort !== "hard";
   query = f.platform
-    ? query.order("rating", { ascending: true, nullsFirst: false }).order("level").order("id")
-    : query.order("level").order("mix");
+    ? query.order("rating", { ascending: asc, nullsFirst: false }).order("level", { ascending: asc }).order("id")
+    : query.order("level", { ascending: asc }).order("mix");
   query = query.range(from, from + PAGE_SIZE - 1);
   const { data, count, error } = await query;
   if (error?.code === "PGRST103") {

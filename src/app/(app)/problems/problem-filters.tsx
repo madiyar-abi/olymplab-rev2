@@ -80,6 +80,15 @@ export function ProblemFilters({ filters, platforms }: { filters: Filters; platf
           </option>
         ))}
       </select>
+      <select
+        value={filters.sort ?? ""}
+        onChange={(e) => go({ sort: e.target.value === "hard" ? "hard" : undefined })}
+        aria-label="Порядок"
+        className={control}
+      >
+        <option value="">Сначала простые</option>
+        <option value="hard">Сначала сложные</option>
+      </select>
       {filters.tag && (
         <button
           type="button"

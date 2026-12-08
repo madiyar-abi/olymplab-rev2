@@ -55,8 +55,8 @@ export function ProblemList({ items, filters, total }: { items: Problem[]; filte
         <thead className="border-b border-border bg-bg-alt text-xs text-fg-muted">
           <tr>
             <th className="px-4 py-2.5 font-normal">Задача</th>
-            <th className="px-4 py-2.5 font-normal">Платформа</th>
-            <th className="px-4 py-2.5 font-normal">Сложность</th>
+            <th className="hidden px-4 py-2.5 font-normal sm:table-cell">Платформа</th>
+            <th className="hidden px-4 py-2.5 font-normal sm:table-cell">Сложность</th>
             <th className="hidden px-4 py-2.5 font-normal sm:table-cell" title="Рейтинг Codeforces или оценка AtCoder Problems">
               Рейтинг
             </th>
@@ -69,12 +69,20 @@ export function ProblemList({ items, filters, total }: { items: Problem[]; filte
               <td className="px-4 py-3">
                 <span className="flex items-center gap-3">
                   <SolvedMark url={p.url} />
-                  <ExternalLink href={p.url}>{p.title}</ExternalLink>
-                  <DiscussLink id={p.id} title={p.title} />
+                  <span className="min-w-0">
+                    <ExternalLink href={p.url}>{p.title}</ExternalLink>
+                    {/* на телефоне колонки площадки и сложности скрыты — показываем их под названием */}
+                    <span className="mt-0.5 flex items-center gap-2 text-xs text-fg-subtle sm:hidden">
+                      {p.platform.name} <DifficultyBadge value={p.difficulty} />
+                    </span>
+                  </span>
+                  <span className="ml-auto">
+                    <DiscussLink id={p.id} title={p.title} />
+                  </span>
                 </span>
               </td>
-              <td className="whitespace-nowrap px-4 py-3 text-fg-muted">{p.platform.name}</td>
-              <td className="whitespace-nowrap px-4 py-3">
+              <td className="hidden whitespace-nowrap px-4 py-3 text-fg-muted sm:table-cell">{p.platform.name}</td>
+              <td className="hidden whitespace-nowrap px-4 py-3 sm:table-cell">
                 <DifficultyBadge value={p.difficulty} />
               </td>
               <td className="hidden px-4 py-3 font-mono text-xs text-fg-muted sm:table-cell">{p.rating ?? "—"}</td>
