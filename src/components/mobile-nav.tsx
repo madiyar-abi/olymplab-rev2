@@ -3,8 +3,9 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { isActive, navItems } from "./nav";
+import { UnreadBadge } from "./discuss/unread-badge";
 
-// Нижняя панель на телефоне вместо сайдбара. «Обсуждения» пока не показываем — раздел пустой.
+// Нижняя панель на телефоне вместо сайдбара.
 export function MobileNav() {
   const pathname = usePathname();
 
@@ -24,7 +25,10 @@ export function MobileNav() {
                     active ? "text-fg" : "text-fg-subtle"
                   }`}
                 >
-                  <Icon className={`size-5 transition-transform ${active ? "scale-110" : ""}`} strokeWidth={1.75} />
+                  <span className="relative">
+                    <Icon className={`size-5 transition-transform ${active ? "scale-110" : ""}`} strokeWidth={1.75} />
+                    {href === "/discuss" && <UnreadBadge />}
+                  </span>
                   {label}
                 </Link>
               </li>

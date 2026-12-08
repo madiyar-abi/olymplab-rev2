@@ -9,6 +9,7 @@ import { commentPreview } from "@/lib/comment-format";
 import { Card } from "@/components/ui";
 import { useAuth } from "@/components/auth/auth-provider";
 import { Avatar } from "./avatar";
+import { markRepliesSeen } from "./unread";
 
 type Row = {
   id: number;
@@ -52,6 +53,7 @@ export function RecentComments() {
       }
       const { data, error } = await q.order("created_at", { ascending: false }).limit(40);
       setState({ key, rows: error ? null : data, failed: Boolean(error) });
+      if (mode === "replies" && !error) markRepliesSeen();
     })();
   }, [key, mode, viewerId]);
 

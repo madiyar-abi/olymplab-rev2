@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { isActive, navItems } from "./nav";
+import { UnreadBadge } from "./discuss/unread-badge";
 
 // Свёрнутая полоска с иконками; при наведении (или фокусе с клавиатуры, но не после клика)
 // раскрывается поверх контента, ничего не сдвигая.
@@ -30,7 +31,10 @@ export function Sidebar() {
                 {active && (
                   <span className="absolute inset-y-2 left-0 w-0.5 rounded-full bg-accent" aria-hidden />
                 )}
-                <Icon className="size-4 shrink-0" strokeWidth={1.75} />
+                <span className="relative shrink-0">
+                  <Icon className="size-4" strokeWidth={1.75} />
+                  {href === "/discuss" && <UnreadBadge />}
+                </span>
                 <span className="whitespace-nowrap opacity-0 transition-opacity duration-150 group-hover/side:opacity-100 group-hover/side:delay-75 group-has-[:focus-visible]/side:opacity-100">
                   {label}
                 </span>
