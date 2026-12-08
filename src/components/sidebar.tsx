@@ -20,6 +20,7 @@ export function Sidebar() {
                 key={href}
                 href={href}
                 title={label}
+                aria-current={active ? "page" : undefined}
                 className={`relative flex h-9 items-center gap-3 rounded-md px-[11px] transition-colors ${
                   active
                     ? "bg-surface-hover text-fg"

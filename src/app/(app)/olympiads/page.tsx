@@ -29,7 +29,7 @@ export default async function OlympiadsPage() {
                 <tr>
                   <th className="px-4 py-2.5 font-normal">Раунд</th>
                   <th className="px-4 py-2.5 font-normal">Начало</th>
-                  <th className="px-4 py-2.5 font-normal">Длительность</th>
+                  <th className="hidden px-4 py-2.5 font-normal sm:table-cell">Длительность</th>
                 </tr>
               </thead>
               <tbody className="stagger divide-y divide-border">
@@ -42,7 +42,7 @@ export default async function OlympiadsPage() {
                     <td className="whitespace-nowrap px-4 py-3 font-mono text-xs text-fg-muted">
                       <LocalTime iso={c.start} />
                     </td>
-                    <td className="whitespace-nowrap px-4 py-3 text-fg-muted">{formatDuration(c.durationMin)}</td>
+                    <td className="hidden whitespace-nowrap px-4 py-3 text-fg-muted sm:table-cell">{formatDuration(c.durationMin)}</td>
                   </tr>
                 ))}
               </tbody>

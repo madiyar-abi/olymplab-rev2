@@ -21,7 +21,7 @@ export default async function PlatformsPage() {
               <p className="text-fg-muted">{p.description}</p>
               <div className="mt-auto flex items-center justify-between pt-3 text-xs text-fg-subtle">
                 <span className="font-mono">{p.lang}</span>
-                <span>{plural(count, ["задача", "задачи", "задач"])} в подборке</span>
+                {count > 0 && <span>{plural(count, ["задача", "задачи", "задач"])} в подборке</span>}
               </div>
             </Card>
           );

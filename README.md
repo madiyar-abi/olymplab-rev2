@@ -1,36 +1,51 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# olymplab
 
-## Getting Started
+Хаб для подготовки к олимпиадам по программированию: https://www.olymplab.dev
 
-First, run the development server:
+Код здесь не пишут. Задачи решают на самих площадках, а olymplab помогает выбрать, что решать дальше:
+
+- **Задачи**: около 2700 задач Codeforces, AtCoder (ABC) и CSES в одном каталоге. Есть поиск, фильтры по площадке, сложности и тегу, пагинация и кнопка «Случайная».
+- **Темы**: маршруты по разделам (ДП, графы, бинпоиск…) с задачами по порядку.
+- **Мой прогресс**: ники Codeforces и AtCoder, по которым подтягиваются решённые задачи. Остальное можно отметить вручную. Всё хранится в localStorage, аккаунт не нужен.
+- **Олимпиады**: ближайшие раунды Codeforces из API и главные олимпиады (типичный месяц и ссылка на официальный сайт).
+- **Поиск ⌘K** по разделам, темам и задачам.
+
+## Стек
+
+Next.js 16 (App Router, Cache Components), Tailwind CSS v4, Supabase (Postgres + RLS, только чтение с публичным ключом), Vercel (регион `fra1`, деплой на push в `main`).
+
+## Запуск
 
 ```bash
+npm install
+cp .env.example .env.local   # заполнить ключи Supabase
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Переменные окружения:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| Переменная | Где нужна |
+| --- | --- |
+| `NEXT_PUBLIC_SUPABASE_URL` | сайт |
+| `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | сайт (только чтение) |
+| `SUPABASE_SECRET_KEY` | только скрипт импорта, никогда не попадает на клиент |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## База данных
 
-## Learn More
+Схема лежит в `supabase/migrations/`. В `supabase/seed.sql` минимальный набор: площадки, темы, олимпиады и задачи для тем.
 
-To learn more about Next.js, take a look at the following resources:
+Полный каталог загружается скриптом из открытых API (Codeforces, AtCoder Problems, CSES):
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```bash
+node scripts/import-catalog.mts
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Скрипт идемпотентен: он делает upsert по `url`, поэтому его можно запускать повторно, чтобы обновить каталог.
 
-## Deploy on Vercel
+## Проверки
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```bash
+npm test        # vitest: разбор API, фильтры, форматирование
+npm run lint
+npm run build
+```
