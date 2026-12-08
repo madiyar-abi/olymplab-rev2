@@ -1,0 +1,60 @@
+"use client";
+
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { supabaseBrowser } from "@/lib/supabase-browser";
+import { mergeProgress } from "@/lib/progress-merge";
+import { useAuth } from "@/components/auth/auth-provider";
+import * as store from "./store";
+
+// После входа сливает прогресс устройства с облаком и дальше сохраняет каждое изменение.
+// Без входа ничего не делает: прогресс остаётся в localStorage.
+export function CloudSync() {
+  const { viewer } = useAuth();
+  const viewerId = viewer?.id ?? null;
+  const handles = useSyncExternalStore(store.subscribe, store.getHandles, store.serverHandles);
+  const manual = useSyncExternalStore(store.subscribe, store.getManual, store.serverManual);
+  const [mergedId, setMergedId] = useState<string | null>(null); // для кого слияние уже сделано
+  const currentId = useRef(viewerId);
+
+  // 1) Слияние один раз на вход. Объект viewer меняется при обновлении токена, поэтому смотрим на id.
+  useEffect(() => {
+    currentId.current = viewerId;
+    if (!viewerId) return;
+    const sb = supabaseBrowser();
+    (async () => {
+      const { data, error } = await sb.from("user_progress").select("cf, at, manual").maybeSingle();
+      if (error || currentId.current !== viewerId) return;
+      const merged = mergeProgress({ ...store.getHandles(), manual: store.getManual() }, data);
+      store.setHandles({ cf: merged.cf, at: merged.at });
+      store.setManual(merged.manual);
+      await sb.from("user_progress").upsert({ user_id: viewerId, ...merged, updated_at: new Date().toISOString() });
+      if (currentId.current === viewerId) setMergedId(viewerId);
+    })();
+  }, [viewerId]);
+
+  // При выходе очищаем прогресс устройства: он сохранён в облаке, а следующий вход
+  // (возможно, другим аккаунтом) не должен унаследовать чужие отметки.
+  useEffect(() => {
+    if (viewerId || !mergedId) return;
+    store.setHandles({ cf: "", at: "" });
+    store.setManual([]);
+    store.setSolvedCache(null);
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- сброс после выхода, один раз
+    setMergedId(null);
+  }, [viewerId, mergedId]);
+
+  // 2) Дальнейшие изменения — в облако с небольшой задержкой.
+  useEffect(() => {
+    if (!viewerId || mergedId !== viewerId) return;
+    const t = setTimeout(() => {
+      // Запрос supabase-js ленивый: выполняется только по then/await.
+      supabaseBrowser()
+        .from("user_progress")
+        .upsert({ user_id: viewerId, cf: handles.cf, at: handles.at, manual, updated_at: new Date().toISOString() })
+        .then(() => {});
+    }, 800);
+    return () => clearTimeout(t);
+  }, [viewerId, mergedId, handles, manual]);
+
+  return null;
+}

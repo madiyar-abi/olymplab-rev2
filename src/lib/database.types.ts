@@ -290,6 +290,31 @@ export type Database = {
         }
         Relationships: []
       }
+      user_progress: {
+        Row: {
+          at: string
+          cf: string
+          manual: string[]
+          updated_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          at?: string
+          cf?: string
+          manual?: string[]
+          updated_at?: string
+          user_id?: string
+        }
+        Update: {
+          at?: string
+          cf?: string
+          manual?: string[]
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never

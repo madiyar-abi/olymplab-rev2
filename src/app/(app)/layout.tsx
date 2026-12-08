@@ -1,6 +1,7 @@
 import { MobileNav } from "@/components/mobile-nav";
 import { AuthProvider } from "@/components/auth/auth-provider";
 import { ProgressProvider } from "@/components/progress/provider";
+import { CloudSync } from "@/components/progress/cloud-sync";
 import { Sidebar } from "@/components/sidebar";
 import { Topbar } from "@/components/topbar";
 
@@ -8,6 +9,7 @@ export default function AppLayout({ children }: LayoutProps<"/">) {
   return (
     <AuthProvider>
       <ProgressProvider>
+        <CloudSync />
         <div className="flex h-full flex-col">
           <Topbar />
           <div className="flex min-h-0 flex-1">
