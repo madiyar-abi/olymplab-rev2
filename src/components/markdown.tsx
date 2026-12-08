@@ -1,3 +1,4 @@
+import { ChevronRight } from "lucide-react";
 import { headingId, parseInline, type Block } from "@/lib/markdown";
 import { highlightCpp, type Token } from "@/lib/highlight";
 
@@ -119,6 +120,20 @@ export function Markdown({ blocks }: { blocks: Block[] }) {
                   <Code lang={b.lang} text={b.text} />
                 </code>
               </pre>
+            );
+          case "qa":
+            return (
+              <details key={i} className="group my-2 rounded-lg border border-border bg-bg-alt open:bg-transparent">
+                <summary className="flex cursor-pointer list-none items-start gap-3 px-4 py-3 text-fg [&::-webkit-details-marker]:hidden">
+                  <ChevronRight className="mt-1 size-3.5 shrink-0 text-fg-subtle transition-transform group-open:rotate-90" />
+                  <span>
+                    <Inline text={b.q} />
+                  </span>
+                </summary>
+                <p className="px-4 pb-3 pl-[42px]">
+                  <Inline text={b.a} />
+                </p>
+              </details>
             );
         }
       })}

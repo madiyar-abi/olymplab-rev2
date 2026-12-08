@@ -71,3 +71,14 @@ describe("headingId", () => {
     expect(headingId("**Жирный** `код`")).toBe("жирный-код");
   });
 });
+
+describe("self-check questions", () => {
+  it("parses '?? question' followed by answer lines until a blank line", () => {
+    const md = "?? Сколько вершин?\nРовно `n`.\nПотому что так.\n\n?? Второй?\nДа.";
+    expect(parseMarkdown(md)).toEqual([
+      { type: "qa", q: "Сколько вершин?", a: "Ровно `n`. Потому что так." },
+      { type: "qa", q: "Второй?", a: "Да." },
+    ]);
+  });
+});
+

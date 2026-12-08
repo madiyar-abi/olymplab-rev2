@@ -43,6 +43,7 @@ export async function getLectureIndex(titles: Record<string, string>): Promise<L
       if (b.type === "h2") sections.push({ heading: b.text, text: "" });
       else if (sections.length && (b.type === "p" || b.type === "h3")) sections.at(-1)!.text += " " + b.text;
       else if (sections.length && (b.type === "ul" || b.type === "ol")) sections.at(-1)!.text += " " + b.items.join(" ");
+      else if (sections.length && b.type === "qa") sections.at(-1)!.text += ` ${b.q} ${b.a}`;
     }
     out.push({ slug, title: titles[slug] ?? slug, sections });
   }

@@ -1,10 +1,12 @@
-// Маленький Markdown для лекций: заголовки, абзацы, списки, блоки кода, `код`, **жирный**, [ссылки](https://…).
+// Маленький Markdown для лекций: заголовки, абзацы, списки, блоки кода, `код`, **жирный**, [ссылки](https://…),
+// вопросы для самопроверки (`?? вопрос`, следующие строки до пустой — ответ).
 // Своё, а не библиотека: тексты пишем сами, а этого подмножества хватает.
 
 export type Block =
   | { type: "h1" | "h2" | "h3" | "p"; text: string }
   | { type: "ul" | "ol"; items: string[] }
-  | { type: "code"; lang: string; text: string };
+  | { type: "code"; lang: string; text: string }
+  | { type: "qa"; q: string; a: string }; // «Проверь себя»: вопрос и ответ под спойлером
 
 export type Inline =
   | { t: "text" | "code" | "bold"; v: string }
@@ -27,6 +29,14 @@ export function parseMarkdown(src: string): Block[] {
       const body: string[] = [];
       while (++i < lines.length && !/^```\s*$/.test(lines[i])) body.push(lines[i]);
       blocks.push({ type: "code", lang: fence[1], text: body.join("\n") });
+      continue;
+    }
+    const qa = line.match(/^\?\? (.+)$/);
+    if (qa) {
+      flush();
+      const answer: string[] = [];
+      while (i + 1 < lines.length && lines[i + 1].trim() !== "") answer.push(lines[++i].trim());
+      blocks.push({ type: "qa", q: qa[1].trim(), a: answer.join(" ") });
       continue;
     }
     const h = line.match(/^(#{1,3}) (.+)$/);
