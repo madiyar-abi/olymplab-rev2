@@ -3,6 +3,7 @@ import { createClient } from "@supabase/supabase-js";
 import { cacheLife, cacheTag } from "next/cache";
 import type { Database } from "./database.types";
 import type { Difficulty, Olympiad, Path, Platform, Problem } from "./data";
+import { parseCodeforcesContests, type Contest } from "./contests";
 
 // Каталог публичный и меняется редко: читаем без сессии и кэшируем на часы.
 const supabase = createClient<Database>(
@@ -82,7 +83,29 @@ export async function getOlympiads(): Promise<Olympiad[]> {
   cacheLife("hours");
   cacheTag("catalog");
   const rows = must(
-    await supabase.from("olympiads").select("id, name, level, start_date, url, note").order("start_date"),
+    await supabase
+      .from("olympiads")
+      .select("id, name, level, typical_month, period_note, url, note")
+      .order("typical_month"),
   );
-  return rows.map(({ start_date, ...o }) => ({ ...o, start: start_date }));
+  return rows.map(({ typical_month, period_note, ...o }) => ({
+    ...o,
+    typicalMonth: typical_month,
+    periodNote: period_note,
+  }));
+}
+
+// Ближайшие раунды Codeforces из их API. Если API недоступно — пустой список, страница не падает.
+export async function getUpcomingContests(): Promise<Contest[]> {
+  "use cache";
+  cacheLife("minutes");
+  cacheTag("contests");
+  try {
+    const res = await fetch("https://codeforces.com/api/contest.list?gym=false", {
+      signal: AbortSignal.timeout(5000),
+    });
+    return parseCodeforcesContests(await res.json());
+  } catch {
+    return [];
+  }
 }

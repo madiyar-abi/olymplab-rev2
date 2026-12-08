@@ -20,7 +20,8 @@ export type Database = {
           level: string
           name: string
           note: string
-          start_date: string
+          period_note: string
+          typical_month: number
           url: string
         }
         ComputedFields: never
@@ -29,7 +30,8 @@ export type Database = {
           level: string
           name: string
           note?: string
-          start_date: string
+          period_note?: string
+          typical_month: number
           url: string
         }
         Update: {
@@ -37,7 +39,8 @@ export type Database = {
           level?: string
           name?: string
           note?: string
-          start_date?: string
+          period_note?: string
+          typical_month?: number
           url?: string
         }
         Relationships: []

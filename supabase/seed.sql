@@ -106,10 +106,8 @@ insert into public.path_problems (path_slug, problem_id, position) values
   ('range-queries', 'cses-1650', 5),
   ('range-queries', 'cses-1651', 6);
 
-insert into public.olympiads (id, name, level, start_date, url, note) values
-  ('izho', 'IZhO', 'Международная', '2027-01-10', 'https://izho.kz', 'Жаутыковская олимпиада, Алматы'),
-  ('roi', 'ВСОШ, заключительный этап', 'Национальная', '2027-04-12', 'https://olympiads.ru', 'Всероссийская олимпиада школьников'),
-  ('apio', 'APIO', 'Международная', '2027-05-18', 'https://apio-olympiad.github.io', 'Азиатско-Тихоокеанская олимпиада'),
-  ('ejoi', 'EJOI', 'Международная', '2027-08-20', 'https://ejoi.org', 'Европейская юниорская олимпиада'),
-  ('ioi', 'IOI', 'Международная', '2027-08-01', 'https://ioinformatics.org', 'Международная олимпиада по информатике'),
-  ('cf-round', 'Codeforces Round', 'Онлайн', '2026-12-12', 'https://codeforces.com/contests', 'Ближайший рейтинговый раунд');
+insert into public.olympiads (id, name, level, typical_month, period_note, url, note) values
+  ('izho', 'IZhO', 'Международная', 1, 'обычно в январе', 'https://izho.kz', 'Международная Жаутыковская олимпиада, Казахстан'),
+  ('roi', 'ВСОШ, заключительный этап', 'Национальная', 4, 'обычно в апреле', 'https://olympiads.ru', 'Всероссийская олимпиада школьников по информатике'),
+  ('ejoi', 'EJOI', 'Международная', 7, 'обычно летом', 'https://ejoi.org', 'Европейская юниорская олимпиада, участники до 16 лет'),
+  ('ioi', 'IOI', 'Международная', 8, 'обычно с июля по сентябрь', 'https://ioinformatics.org', 'Международная олимпиада по информатике');

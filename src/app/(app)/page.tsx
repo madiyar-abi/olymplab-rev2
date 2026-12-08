@@ -1,13 +1,13 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { formatDate } from "@/lib/data";
-import { getOlympiads, getProblems } from "@/lib/db";
+import { getProblems, getUpcomingContests } from "@/lib/db";
+import { LocalTime } from "@/components/local-time";
 import { ExternalLink, PageHeader, ProblemCard } from "@/components/ui";
 
 export default async function OverviewPage() {
-  const [problems, olympiads] = await Promise.all([getProblems(), getOlympiads()]);
+  const [problems, contests] = await Promise.all([getProblems(), getUpcomingContests()]);
   const featured = problems.slice(0, 6);
-  const upcoming = olympiads.slice(0, 5);
+  const upcoming = contests.slice(0, 5);
 
   return (
     <>
@@ -30,19 +30,27 @@ export default async function OverviewPage() {
 
         <aside>
           <div className="mb-3 flex items-center justify-between">
-            <h2 className="font-medium">Ближайшие события</h2>
+            <h2 className="font-medium">Ближайшие раунды</h2>
             <Link href="/olympiads" className="text-fg-muted hover:text-fg">
               Календарь
             </Link>
           </div>
-          <ul className="stagger divide-y divide-border border-y border-border">
-            {upcoming.map((o) => (
-              <li key={o.id} className="flex items-center justify-between gap-3 py-3">
-                <ExternalLink href={o.url}>{o.name}</ExternalLink>
-                <span className="shrink-0 font-mono text-xs text-fg-muted">{formatDate(o.start)}</span>
-              </li>
-            ))}
-          </ul>
+          {upcoming.length === 0 ? (
+            <p className="border-y border-border py-3 text-fg-muted">Расписание сейчас недоступно.</p>
+          ) : (
+            <ul className="stagger divide-y divide-border border-y border-border">
+              {upcoming.map((c) => (
+                <li key={c.id} className="flex items-center justify-between gap-3 py-3">
+                  <ExternalLink href={c.url} className="min-w-0">
+                    <span className="truncate">{c.name}</span>
+                  </ExternalLink>
+                  <span className="shrink-0 font-mono text-xs text-fg-muted">
+                    <LocalTime iso={c.start} />
+                  </span>
+                </li>
+              ))}
+            </ul>
+          )}
         </aside>
       </div>
     </>

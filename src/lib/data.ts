@@ -31,7 +31,8 @@ export type Olympiad = {
   id: string;
   name: string;
   level: string;
-  start: string; // ISO-дата
+  typicalMonth: number; // 1..12, когда обычно проходит
+  periodNote: string; // «обычно в январе»
   url: string;
   note: string;
 };
@@ -52,10 +53,23 @@ export function formatDate(iso: string) {
   });
 }
 
+const months = ["январь", "февраль", "март", "апрель", "май", "июнь", "июль", "август", "сентябрь", "октябрь", "ноябрь", "декабрь"];
+
+export function monthName(m: number) {
+  return months[m - 1];
+}
+
 const ruPlural = new Intl.PluralRules("ru-RU");
 
 // plural(5, ["задача", "задачи", "задач"]) -> "5 задач"
 export function plural(n: number, [one, few, many]: [string, string, string]) {
   const form = ruPlural.select(n);
   return `${n} ${form === "one" ? one : form === "few" ? few : many}`;
+}
+
+// 135 -> "2 ч 15 мин"
+export function formatDuration(min: number) {
+  const h = Math.floor(min / 60);
+  const m = min % 60;
+  return [h && `${h} ч`, m && `${m} мин`].filter(Boolean).join(" ");
 }
