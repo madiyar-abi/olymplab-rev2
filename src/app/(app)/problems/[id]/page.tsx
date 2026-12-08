@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowUpRight } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import { getDailyProblems, getProblem, getSimilarProblems } from "@/lib/db";
 import { difficultyLabel } from "@/lib/data";
 import { Card, DifficultyBadge, ExternalLink } from "@/components/ui";
@@ -74,20 +74,35 @@ export default async function ProblemPage({ params }: PageProps<"/problems/[id]"
           Решать на {p.platform.name}
           <ArrowUpRight className="size-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
         </a>
-        {p.paths.length > 0 && (
-          <p className="text-fg-muted">
-            {p.paths.length > 1 ? "Входит в темы" : "Входит в тему"}:{" "}
-            {p.paths.map((path, i) => (
-              <span key={path.slug}>
-                {i > 0 && ", "}
-                <Link href={`/paths/${path.slug}`} className="text-fg hover:underline">
-                  {path.title}
-                </Link>
-              </span>
-            ))}
-          </p>
-        )}
       </div>
+
+      {p.paths.map((path) => (
+        <div
+          key={path.slug}
+          className="mt-6 flex flex-col gap-2 rounded-lg border border-border bg-bg-alt px-4 py-3 sm:flex-row sm:items-center"
+        >
+          <p className="flex-1 text-fg-muted">
+            Тема{" "}
+            <Link href={`/paths/${path.slug}`} className="text-fg hover:underline">
+              {path.title}
+            </Link>
+            <span className="ml-2 font-mono text-xs text-fg-subtle">
+              {path.position} / {path.total}
+            </span>
+          </p>
+          {path.next ? (
+            <Link
+              href={`/problems/${path.next.id}`}
+              className="group inline-flex items-center gap-1.5 text-fg-muted hover:text-fg"
+            >
+              Следующая: <span className="text-fg">{path.next.title}</span>
+              <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-0.5" />
+            </Link>
+          ) : (
+            <span className="text-xs text-fg-subtle">Последняя задача темы</span>
+          )}
+        </div>
+      ))}
 
       <Comments problemId={p.id} />
 

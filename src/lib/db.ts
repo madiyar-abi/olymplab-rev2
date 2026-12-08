@@ -207,7 +207,14 @@ export async function searchCatalog(q: string): Promise<SearchResult> {
   };
 }
 
-export type ProblemDetails = Problem & { paths: { slug: string; title: string }[] };
+export type ProblemPathRef = {
+  slug: string;
+  title: string;
+  position: number;
+  total: number;
+  next: { id: string; title: string } | null;
+};
+export type ProblemDetails = Problem & { paths: ProblemPathRef[] };
 
 export async function getProblem(id: string): Promise<ProblemDetails | null> {
   "use cache";
@@ -215,16 +222,33 @@ export async function getProblem(id: string): Promise<ProblemDetails | null> {
   cacheTag("catalog");
   const { data, error } = await supabase
     .from("problems")
-    .select(`${problemSelect}, path_problems(path:paths!inner(slug, title, sort))`)
+    .select(`${problemSelect}, path_problems(position, path:paths!inner(slug, title, sort, path_problems(count)))`)
     .eq("id", id)
     .maybeSingle();
   if (error) throw new Error(error.message);
   if (!data) return null;
   const { path_problems, ...row } = data;
-  const paths = path_problems
-    .map((pp) => pp.path)
-    .sort((a, b) => a.sort - b.sort)
-    .map(({ slug, title }) => ({ slug, title }));
+  // Для каждой темы — место задачи в ней и следующая задача.
+  const paths = await Promise.all(
+    [...path_problems]
+      .sort((a, b) => a.path.sort - b.path.sort)
+      .map(async ({ position, path }) => {
+        const { data: next, error: nextError } = await supabase
+          .from("path_problems")
+          .select("problem:problems!inner(id, title)")
+          .eq("path_slug", path.slug)
+          .eq("position", position + 1)
+          .maybeSingle();
+        if (nextError) throw new Error(nextError.message);
+        return {
+          slug: path.slug,
+          title: path.title,
+          position,
+          total: path.path_problems[0]?.count ?? 0,
+          next: next?.problem ?? null,
+        };
+      }),
+  );
   return { ...toProblem(row as ProblemRow), paths };
 }
 
