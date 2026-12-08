@@ -1,4 +1,28 @@
-import { parseInline, type Block } from "@/lib/markdown";
+import { headingId, parseInline, type Block } from "@/lib/markdown";
+import { highlightCpp, type Token } from "@/lib/highlight";
+
+const tokenClass: Record<Token["k"], string> = {
+  plain: "",
+  kw: "text-[var(--syn-kw)]",
+  type: "text-[var(--syn-type)]",
+  num: "text-[var(--syn-num)]",
+  str: "text-[var(--syn-str)]",
+  com: "text-fg-subtle italic",
+  pre: "text-[var(--syn-pre)]",
+};
+
+function Code({ lang, text }: { lang: string; text: string }) {
+  if (lang !== "cpp") return text;
+  return highlightCpp(text).map((t, i) =>
+    t.k === "plain" ? (
+      t.v
+    ) : (
+      <span key={i} className={tokenClass[t.k]}>
+        {t.v}
+      </span>
+    ),
+  );
+}
 
 function Inline({ text }: { text: string }) {
   return parseInline(text).map((n, i) =>
@@ -15,7 +39,13 @@ function Inline({ text }: { text: string }) {
         {n.v}
       </strong>
     ) : n.t === "link" ? (
-      <a key={i} href={n.href} target="_blank" rel="noreferrer" className="text-fg underline underline-offset-2 hover:text-accent">
+      <a
+        key={i}
+        href={n.href}
+        target="_blank"
+        rel="noreferrer"
+        className="text-fg underline underline-offset-2 hover:text-accent"
+      >
         {n.v}
       </a>
     ) : (
@@ -34,8 +64,19 @@ export function Markdown({ blocks }: { blocks: Block[] }) {
             return null;
           case "h2":
             return (
-              <h2 key={i} className="mb-3 mt-10 text-lg font-semibold tracking-tight text-fg first:mt-0">
+              <h2
+                key={i}
+                id={headingId(b.text)}
+                className="group mb-3 mt-10 scroll-mt-6 text-lg font-semibold tracking-tight text-fg first:mt-0"
+              >
                 <Inline text={b.text} />
+                <a
+                  href={`#${headingId(b.text)}`}
+                  aria-label="Ссылка на раздел"
+                  className="ml-2 text-fg-subtle opacity-0 transition-opacity group-hover:opacity-100 focus-visible:opacity-100"
+                >
+                  #
+                </a>
               </h2>
             );
           case "h3":
@@ -54,7 +95,10 @@ export function Markdown({ blocks }: { blocks: Block[] }) {
           case "ol": {
             const List = b.type;
             return (
-              <List key={i} className={`my-3 flex flex-col gap-1.5 pl-5 ${b.type === "ul" ? "list-disc" : "list-decimal"} marker:text-fg-subtle`}>
+              <List
+                key={i}
+                className={`my-3 flex flex-col gap-1.5 pl-5 ${b.type === "ul" ? "list-disc" : "list-decimal"} marker:text-fg-subtle`}
+              >
                 {b.items.map((it, j) => (
                   <li key={j} className="pl-1">
                     <Inline text={it} />
@@ -65,12 +109,39 @@ export function Markdown({ blocks }: { blocks: Block[] }) {
           }
           case "code":
             return (
-              <pre key={i} className="my-4 overflow-x-auto rounded-lg border border-border bg-bg-alt p-4 font-mono text-[13px] leading-relaxed text-fg">
-                <code>{b.text}</code>
+              <pre
+                key={i}
+                className="my-4 overflow-x-auto rounded-lg border border-border bg-bg-alt p-4 font-mono text-[13px] leading-relaxed text-fg"
+              >
+                <code>
+                  <Code lang={b.lang} text={b.text} />
+                </code>
               </pre>
             );
         }
       })}
     </div>
+  );
+}
+
+// Оглавление лекции по заголовкам h2.
+export function Toc({ blocks }: { blocks: Block[] }) {
+  const items = blocks.flatMap((b) => (b.type === "h2" ? [b] : []));
+  return (
+    <nav aria-label="Содержание" className="text-[13px]">
+      <p className="mb-2 font-medium text-fg">Содержание</p>
+      <ul className="flex flex-col gap-1.5 border-l border-border">
+        {items.map((b) => (
+          <li key={b.text}>
+            <a
+              href={`#${headingId(b.text)}`}
+              className="-ml-px block border-l border-transparent pl-3 text-fg-muted transition-colors hover:border-fg-subtle hover:text-fg"
+            >
+              {b.text.replace(/[`*]/g, "")}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
   );
 }

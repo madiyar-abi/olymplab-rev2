@@ -67,3 +67,12 @@ export function parseInline(text: string): Inline[] {
 }
 
 export const readingMinutes = (src: string) => Math.max(1, Math.round(src.split(/\s+/).filter(Boolean).length / 180));
+
+// Якорь заголовка: только буквы, цифры и дефисы; кириллица остаётся.
+export const headingId = (text: string) =>
+  text
+    .toLowerCase()
+    .replace(/[`*]/g, "")
+    .replace(/[^\p{L}\p{N}\s-]/gu, "")
+    .trim()
+    .replace(/\s+/g, "-");

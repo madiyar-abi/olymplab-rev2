@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { parseInline, parseMarkdown, readingMinutes } from "./markdown";
+import { headingId, parseInline, parseMarkdown, readingMinutes } from "./markdown";
 
 describe("parseMarkdown", () => {
   it("parses headings, paragraphs, lists and code", () => {
@@ -61,5 +61,13 @@ describe("readingMinutes", () => {
   it("counts about 180 words per minute, at least 1", () => {
     expect(readingMinutes("слово ".repeat(360))).toBe(2);
     expect(readingMinutes("коротко")).toBe(1);
+  });
+});
+
+describe("headingId", () => {
+  it("makes readable anchors and keeps cyrillic", () => {
+    expect(headingId("Дейкстра: рёбра с неотрицательными весами")).toBe("дейкстра-рёбра-с-неотрицательными-весами");
+    expect(headingId("C(n, k) по модулю")).toBe("cn-k-по-модулю");
+    expect(headingId("**Жирный** `код`")).toBe("жирный-код");
   });
 });

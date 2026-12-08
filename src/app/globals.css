@@ -17,6 +17,12 @@
   --accent: #4f5bd5;
   --accent-fg: #ffffff;
   --accent-soft: #eef0ff;
+  /* подсветка кода в лекциях */
+  --syn-kw: #7c3aed;
+  --syn-type: #0e7490;
+  --syn-num: #b45309;
+  --syn-str: #15803d;
+  --syn-pre: #be185d;
 }
 
 /* Тёмная тема */
@@ -33,6 +39,11 @@
   --accent: #7c86ff;
   --accent-fg: #0b0b0b;
   --accent-soft: #1f2140;
+  --syn-kw: #c4b5fd;
+  --syn-type: #67e8f9;
+  --syn-num: #fdba74;
+  --syn-str: #86efac;
+  --syn-pre: #f9a8d4;
 }
 
 @theme inline {

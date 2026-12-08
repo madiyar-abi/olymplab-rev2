@@ -8,6 +8,7 @@ import { Card, DifficultyBadge, ExternalLink } from "@/components/ui";
 import { DiscussLink } from "@/components/discuss/discuss-link";
 import { SolvedMark } from "@/components/progress/solved-mark";
 import { Comments } from "@/components/discuss/comments";
+import { getLectureSlugs } from "@/lib/lectures";
 
 export async function generateMetadata({ params }: PageProps<"/problems/[id]">): Promise<Metadata> {
   const p = await getProblem((await params).id);
@@ -28,7 +29,7 @@ export async function generateStaticParams() {
 export default async function ProblemPage({ params }: PageProps<"/problems/[id]">) {
   const p = await getProblem((await params).id);
   if (!p) notFound();
-  const similar = await getSimilarProblems(p);
+  const [similar, lectures] = await Promise.all([getSimilarProblems(p), getLectureSlugs()]);
 
   return (
     <div className="max-w-3xl">
@@ -89,6 +90,11 @@ export default async function ProblemPage({ params }: PageProps<"/problems/[id]"
             <span className="ml-2 font-mono text-xs text-fg-subtle">
               {path.position} / {path.total}
             </span>
+            {lectures.includes(path.slug) && (
+              <Link href={`/paths/${path.slug}/lecture`} className="ml-3 text-xs text-fg-muted underline-offset-2 hover:text-fg hover:underline">
+                Лекция по теме
+              </Link>
+            )}
           </p>
           {path.next ? (
             <Link

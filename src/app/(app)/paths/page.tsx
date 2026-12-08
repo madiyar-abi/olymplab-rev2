@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, BookOpen } from "lucide-react";
 import { getPaths } from "@/lib/db";
+import { getLectureSlugs } from "@/lib/lectures";
 import { plural } from "@/lib/data";
 import { Card, PageHeader } from "@/components/ui";
 import { PathProgress } from "@/components/progress/path-progress";
@@ -11,7 +12,7 @@ export const metadata: Metadata = { title: "Темы", description: "Маршр�
 const levels = ["Новичок", "Средний", "Продвинутый"];
 
 export default async function PathsPage() {
-  const paths = await getPaths();
+  const [paths, lectures] = await Promise.all([getPaths(), getLectureSlugs()]);
   return (
     <>
       <PageHeader title="Темы" description="Маршруты по темам: задачи идут в том порядке, в котором их стоит решать." />
@@ -31,6 +32,11 @@ export default async function PathsPage() {
                       <div className="mt-auto flex items-center justify-between pt-3 text-xs text-fg-subtle">
                         <span className="flex items-center gap-3">
                           {plural(p.problemCount, ["задача", "задачи", "задач"])}
+                          {lectures.includes(p.slug) && (
+                            <span className="inline-flex items-center gap-1">
+                              <BookOpen className="size-3" aria-hidden /> лекция
+                            </span>
+                          )}
                           <PathProgress urls={p.items.map((i) => i.url)} compact />
                         </span>
                         <ArrowRight className="size-3.5 transition-[color,transform] duration-200 group-hover:translate-x-0.5 group-hover:text-fg" />
