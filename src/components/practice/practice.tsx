@@ -4,7 +4,8 @@ import { useEffect, useState } from "react";
 import { Loader2, RefreshCw } from "lucide-react";
 import { supabaseBrowser } from "@/lib/supabase-browser";
 import { localStore, parseJson } from "@/lib/local-store";
-import { formatClock, pickPractice, practiceTargets, PRACTICE_SIZE } from "@/lib/practice";
+import { historyStore } from "./history-store";
+import { formatClock, pickPractice, practiceTargets, PRACTICE_SIZE, type HistoryItem } from "@/lib/practice";
 import { plural } from "@/lib/data";
 import { rankColor } from "@/lib/ranks";
 import { Card, ExternalLink } from "@/components/ui";
@@ -14,10 +15,8 @@ import { bookmarksStore, parseBookmarks, setBookmarks, useBookmarks } from "@/co
 
 type PracticeProblem = { id: string; title: string; url: string; rating: number; platform: string };
 type Session = { level: number; tag?: string; minutes: number; startedAt: number; endedAt?: number; problems: PracticeProblem[] };
-type HistoryItem = { level: number; tag?: string; startedAt: number; solved: number; total: number };
 
 const sessionStore = localStore("olymplab:practice");
-const historyStore = localStore("olymplab:practice-history");
 const levels = Array.from({ length: 17 }, (_, i) => 800 + i * 100);
 const durations = [60, 90, 120];
 

@@ -38,3 +38,11 @@ export function formatClock(ms: number): string {
   const ss = String(s % 60).padStart(2, "0");
   return h ? `${h}:${String(m).padStart(2, "0")}:${ss}` : `${m}:${ss}`;
 }
+
+export type HistoryItem = { level: number; tag?: string; startedAt: number; solved: number; total: number };
+
+// Объединение двух историй: без повторов по времени начала, новые сверху, не больше 10.
+export function mergeHistory(a: HistoryItem[], b: HistoryItem[]): HistoryItem[] {
+  const byStart = new Map([...a, ...b].map((h) => [h.startedAt, h]));
+  return [...byStart.values()].sort((x, y) => y.startedAt - x.startedAt).slice(0, 10);
+}

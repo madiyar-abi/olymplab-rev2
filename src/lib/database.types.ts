@@ -275,6 +275,7 @@ export type Database = {
           cf: string
           lectures_read: string[]
           manual: string[]
+          practice_history: NonNullable<Json>
           updated_at: string
           user_id: string
         }
@@ -285,6 +286,7 @@ export type Database = {
           cf?: string
           lectures_read?: string[]
           manual?: string[]
+          practice_history?: NonNullable<Json>
           updated_at?: string
           user_id?: string
         }
@@ -294,6 +296,7 @@ export type Database = {
           cf?: string
           lectures_read?: string[]
           manual?: string[]
+          practice_history?: NonNullable<Json>
           updated_at?: string
           user_id?: string
         }

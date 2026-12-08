@@ -7,6 +7,9 @@ import { useAuth } from "@/components/auth/auth-provider";
 import * as store from "./store";
 import { lecturesStore, parseLectures } from "./lecture-read";
 import { bookmarksStore, MAX_BOOKMARKS, parseBookmarks } from "./bookmarks";
+import { historyStore } from "@/components/practice/history-store";
+import { mergeHistory, type HistoryItem } from "@/lib/practice";
+import { parseJson } from "@/lib/local-store";
 
 // После входа сливает прогресс устройства с облаком и дальше сохраняет каждое изменение.
 // Без входа ничего не делает: прогресс остаётся в localStorage.
@@ -17,6 +20,7 @@ export function CloudSync() {
   const manual = useSyncExternalStore(store.subscribe, store.getManual, store.serverManual);
   const lecturesRaw = lecturesStore.useValue();
   const bookmarksRaw = bookmarksStore.useValue();
+  const historyRaw = historyStore.useValue();
   const [mergedId, setMergedId] = useState<string | null>(null); // для кого слияние уже сделано
   const currentId = useRef(viewerId);
 
@@ -26,7 +30,7 @@ export function CloudSync() {
     if (!viewerId) return;
     const sb = supabaseBrowser();
     (async () => {
-      const { data, error } = await sb.from("user_progress").select("cf, at, manual, lectures_read, bookmarks").maybeSingle();
+      const { data, error } = await sb.from("user_progress").select("cf, at, manual, lectures_read, bookmarks, practice_history").maybeSingle();
       if (error || currentId.current !== viewerId) return;
       const merged = mergeProgress({ ...store.getHandles(), manual: store.getManual() }, data);
       store.setHandles({ cf: merged.cf, at: merged.at });
@@ -35,9 +39,14 @@ export function CloudSync() {
       lecturesStore.set(JSON.stringify(lectures));
       const bookmarks = [...new Set([...parseBookmarks(bookmarksStore.get()), ...(data?.bookmarks ?? [])])].slice(0, MAX_BOOKMARKS);
       bookmarksStore.set(JSON.stringify(bookmarks));
+      const history = mergeHistory(
+        parseJson<HistoryItem[]>(historyStore.get(), []),
+        (data?.practice_history ?? []) as HistoryItem[],
+      );
+      historyStore.set(JSON.stringify(history));
       await sb
         .from("user_progress")
-        .upsert({ user_id: viewerId, ...merged, lectures_read: lectures, bookmarks, updated_at: new Date().toISOString() });
+        .upsert({ user_id: viewerId, ...merged, lectures_read: lectures, bookmarks, practice_history: history, updated_at: new Date().toISOString() });
       if (currentId.current === viewerId) setMergedId(viewerId);
     })();
   }, [viewerId]);
@@ -51,6 +60,7 @@ export function CloudSync() {
     store.setSolvedCache(null);
     lecturesStore.set(null);
     bookmarksStore.set(null);
+    historyStore.set(null);
     // eslint-disable-next-line react-hooks/set-state-in-effect -- сброс после выхода, один раз
     setMergedId(null);
   }, [viewerId, mergedId]);
@@ -69,12 +79,13 @@ export function CloudSync() {
           manual,
           lectures_read: parseLectures(lecturesRaw),
           bookmarks: parseBookmarks(bookmarksRaw),
+          practice_history: parseJson<HistoryItem[]>(historyRaw, []),
           updated_at: new Date().toISOString(),
         })
         .then(() => {});
     }, 800);
     return () => clearTimeout(t);
-  }, [viewerId, mergedId, handles, manual, lecturesRaw, bookmarksRaw]);
+  }, [viewerId, mergedId, handles, manual, lecturesRaw, bookmarksRaw, historyRaw]);
 
   return null;
 }

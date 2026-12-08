@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { formatClock, pickPractice, practiceTargets } from "./practice";
+import { formatClock, mergeHistory, pickPractice, practiceTargets } from "./practice";
 
 describe("practiceTargets", () => {
   it("spreads four problems around the level, clamped to the catalog", () => {
@@ -38,5 +38,15 @@ describe("formatClock", () => {
     expect(formatClock(3_909_000)).toBe("1:05:09");
     expect(formatClock(249_000)).toBe("4:09");
     expect(formatClock(-5)).toBe("0:00");
+  });
+});
+
+describe("mergeHistory", () => {
+  const h = (startedAt: number) => ({ level: 1200, startedAt, solved: 1, total: 4 });
+  it("unions by start time, newest first, keeps 10", () => {
+    expect(mergeHistory([h(1), h(3)], [h(3), h(2)]).map((x) => x.startedAt)).toEqual([3, 2, 1]);
+    const many = Array.from({ length: 12 }, (_, i) => h(i));
+    expect(mergeHistory(many, [])).toHaveLength(10);
+    expect(mergeHistory(many, [])[0].startedAt).toBe(11);
   });
 });
