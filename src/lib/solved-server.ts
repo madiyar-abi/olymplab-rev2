@@ -1,11 +1,12 @@
 import "server-only";
 import { cacheLife, cacheTag } from "next/cache";
 import { solvedKeysFromAtcoder, solvedKeysFromCodeforces } from "./solved";
+import { acceptedDaysFromAtcoder, acceptedDaysFromCodeforces, mergeDays, type Days } from "./activity";
 
 export const HANDLE_RE = /^[A-Za-z0-9_.-]{1,24}$/;
 
 // Результат, а не исключение: Next.js скрывает текст ошибок из кэшируемых функций в production.
-export type SolvedResult = { keys: string[]; error?: string };
+export type SolvedResult = { keys: string[]; days?: Days; error?: string };
 
 const message = (e: unknown) => (e instanceof Error && e.name !== "TimeoutError" ? e.message : "Площадка не ответила");
 
@@ -18,7 +19,8 @@ export async function getCodeforcesSolved(handle: string): Promise<SolvedResult>
     const res = await fetch(`https://codeforces.com/api/user.status?handle=${encodeURIComponent(handle)}`, {
       signal: AbortSignal.timeout(15000),
     });
-    return { keys: solvedKeysFromCodeforces(await res.json()) };
+    const json = await res.json();
+    return { keys: solvedKeysFromCodeforces(json), days: acceptedDaysFromCodeforces(json) };
   } catch (e) {
     return { keys: [], error: message(e) };
   }
@@ -31,14 +33,15 @@ export async function getAtcoderSolved(handle: string): Promise<SolvedResult> {
   cacheLife("minutes");
   cacheTag("solved");
   try {
-    return { keys: await fetchAtcoder(handle) };
+    return await fetchAtcoder(handle);
   } catch (e) {
     return { keys: [], error: message(e) };
   }
 }
 
-async function fetchAtcoder(handle: string): Promise<string[]> {
+async function fetchAtcoder(handle: string): Promise<SolvedResult> {
   const keys = new Set<string>();
+  let days: Days = {};
   let from = 0;
   for (let page = 0; page < 20; page++) {
     if (page > 0) await new Promise((r) => setTimeout(r, 1100));
@@ -49,10 +52,11 @@ async function fetchAtcoder(handle: string): Promise<string[]> {
     if (!res.ok) throw new Error("AtCoder Problems недоступен");
     const batch = (await res.json()) as { epoch_second: number }[];
     solvedKeysFromAtcoder(batch).forEach((k) => keys.add(k));
+    days = mergeDays(days, acceptedDaysFromAtcoder(batch));
     if (batch.length < 500) break;
     from = Math.max(...batch.map((s) => s.epoch_second)) + 1;
   }
-  return [...keys];
+  return { keys: [...keys], days };
 }
 
 // Текущий рейтинг Codeforces (у unrated его нет). Для подбора задач под уровень.

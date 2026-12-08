@@ -18,6 +18,7 @@ type Progress = {
   errors: { cf?: string; at?: string };
   refresh: () => void;
   hasAny: boolean;
+  days: Record<string, number>; // активность по никам; пусто, если ников нет
 };
 
 const Ctx = createContext<Progress | null>(null);
@@ -40,8 +41,8 @@ export function ProgressProvider({ children }: { children: React.ReactNode }) {
     try {
       const qs = new URLSearchParams({ cf: h.cf, at: h.at });
       const res = await fetch(`/api/solved?${qs}`);
-      const data = (await res.json()) as { keys: string[]; errors: store.SolvedCache["errors"] };
-      store.setSolvedCache({ handles: h, keys: data.keys, errors: data.errors, fetchedAt: Date.now() });
+      const data = (await res.json()) as { keys: string[]; days?: store.SolvedCache["days"]; errors: store.SolvedCache["errors"] };
+      store.setSolvedCache({ handles: h, keys: data.keys, days: data.days, errors: data.errors, fetchedAt: Date.now() });
     } catch {
       store.setSolvedCache({ handles: h, keys: [], errors: { cf: h.cf ? "Нет связи" : undefined, at: h.at ? "Нет связи" : undefined }, fetchedAt: Date.now() });
     } finally {
@@ -52,7 +53,7 @@ export function ProgressProvider({ children }: { children: React.ReactNode }) {
   // Подтягиваем решённые при первом открытии, если кэш устарел или ники сменились в другой вкладке.
   useEffect(() => {
     if (!handles.cf && !handles.at) return;
-    if (solved && sameHandles(solved.handles, handles) && Date.now() - solved.fetchedAt < STALE_MS) return;
+    if (solved && solved.days && sameHandles(solved.handles, handles) && Date.now() - solved.fetchedAt < STALE_MS) return;
     // eslint-disable-next-line react-hooks/set-state-in-effect
     void fetchSolved(handles);
   }, [handles, solved, fetchSolved]);
@@ -78,6 +79,7 @@ export function ProgressProvider({ children }: { children: React.ReactNode }) {
       errors: solved?.errors ?? {},
       refresh: () => void fetchSolved(handles),
       hasAny: synced.size > 0 || manualSet.size > 0,
+      days: (solved && sameHandles(solved.handles, handles) && solved.days) || {},
     };
   }, [handles, manual, solved, loading, fetchSolved]);
 

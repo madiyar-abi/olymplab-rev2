@@ -9,6 +9,7 @@ import { rankColor } from "@/lib/ranks";
 import { Card } from "@/components/ui";
 import { ProgressButton } from "./progress-button";
 import { PathProgress } from "./path-progress";
+import { ActivityHeatmap } from "./activity-heatmap";
 import { useProgress } from "./provider";
 
 type PathLite = { slug: string; title: string; urls: string[] };
@@ -37,7 +38,7 @@ function Row({ label, solved, total }: { label: React.ReactNode; solved: number;
 const diffColor = { easy: "from-emerald-500 to-emerald-400", medium: "from-amber-500 to-amber-400", hard: "from-rose-500 to-rose-400" };
 
 export function StatsView({ index, paths }: { index: CatalogIndex; paths: PathLite[] }) {
-  const { isSolved, hasAny, syncedCount, manualCount } = useProgress();
+  const { isSolved, hasAny, syncedCount, manualCount, handles, days } = useProgress();
   const stats = useMemo(() => computeStats(index, isSolved), [index, isSolved]);
 
   if (!hasAny) {
@@ -71,6 +72,13 @@ export function StatsView({ index, paths }: { index: CatalogIndex; paths: PathLi
           </Card>
         ))}
       </div>
+
+      {(handles.cf || handles.at) && (
+        <Card className="p-5">
+          <h2 className="mb-4 font-medium">Активность</h2>
+          <ActivityHeatmap days={days} />
+        </Card>
+      )}
 
       <Card className="p-5">
         <div className="mb-4 flex flex-wrap items-baseline justify-between gap-2">

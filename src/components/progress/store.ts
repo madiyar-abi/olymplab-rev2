@@ -2,7 +2,13 @@
 // Обёртка над localStorage как внешнее хранилище для useSyncExternalStore (вкладки синхронизируются).
 
 export type Handles = { cf: string; at: string };
-export type SolvedCache = { handles: Handles; keys: string[]; errors: { cf?: string; at?: string }; fetchedAt: number };
+export type SolvedCache = {
+  handles: Handles;
+  keys: string[];
+  days?: Record<string, number>; // принятые посылки по дням (UTC)
+  errors: { cf?: string; at?: string };
+  fetchedAt: number;
+};
 
 const KEYS = { handles: "olymplab:handles", manual: "olymplab:manual", solved: "olymplab:solved" } as const;
 
