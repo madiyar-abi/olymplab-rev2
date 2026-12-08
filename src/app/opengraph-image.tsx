@@ -1,23 +1,11 @@
 import { ImageResponse } from "next/og";
-import { readFile } from "node:fs/promises";
-import { join } from "node:path";
 import { getRatingHistogram } from "@/lib/db";
 import { rankColor } from "@/lib/ranks";
+import { ogFonts, OgBrand, ogSize } from "@/lib/og";
 
 export const alt = "olymplab — задачи и олимпиады по программированию";
-export const size = { width: 1200, height: 630 };
+export const size = ogSize;
 export const contentType = "image/png";
-
-const font = (file: string) => readFile(join(process.cwd(), "assets/fonts", file));
-
-// Шрифты читаются при сборке — картинка генерируется один раз и отдаётся статикой.
-const [boldLatin, boldCyr, regLatin, regCyr, mono] = await Promise.all([
-  font("Inter-Bold-latin.ttf"),
-  font("Inter-Bold-cyrillic.ttf"),
-  font("Inter-Regular-latin.ttf"),
-  font("Inter-Regular-cyrillic.ttf"),
-  font("JetBrainsMono-ExtraBold-latin.ttf"),
-]);
 
 export default async function Image() {
   const buckets = await getRatingHistogram();
@@ -38,20 +26,7 @@ export default async function Image() {
           fontFamily: "Inter, InterCyr",
         }}
       >
-        <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
-          <span
-            style={{
-              fontFamily: "JetBrains Mono",
-              fontSize: 48,
-              backgroundImage: "linear-gradient(135deg, #7c86ff, #c084fc)",
-              backgroundClip: "text",
-              color: "transparent",
-            }}
-          >
-            {"{}"}
-          </span>
-          <span style={{ fontSize: 40, fontWeight: 700, letterSpacing: -1.5 }}>olymplab</span>
-        </div>
+        <OgBrand />
         <div style={{ display: "flex", flexDirection: "column", gap: 18 }}>
           <span style={{ fontSize: 64, fontWeight: 700, letterSpacing: -2.5, lineHeight: 1.05, display: "flex", flexDirection: "column" }}>
             <span>Олимпиадное программирование:</span>
@@ -78,13 +53,7 @@ export default async function Image() {
     ),
     {
       ...size,
-      fonts: [
-        { name: "Inter", data: boldLatin, weight: 700, style: "normal" },
-        { name: "InterCyr", data: boldCyr, weight: 700, style: "normal" },
-        { name: "Inter", data: regLatin, weight: 400, style: "normal" },
-        { name: "InterCyr", data: regCyr, weight: 400, style: "normal" },
-        { name: "JetBrains Mono", data: mono, weight: 800, style: "normal" },
-      ],
+      fonts: await ogFonts(),
     },
   );
 }

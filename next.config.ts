@@ -7,6 +7,8 @@ const nextConfig: NextConfig = {
   outputFileTracingIncludes: {
     "/paths/*": ["./content/lectures/*.md"],
     "/paths/*/lecture": ["./content/lectures/*.md"],
+    "/opengraph-image*": ["./assets/fonts/*.ttf"],
+    "/paths/*/lecture/opengraph-image*": ["./assets/fonts/*.ttf", "./content/lectures/*.md"],
   },
   async headers() {
     return [

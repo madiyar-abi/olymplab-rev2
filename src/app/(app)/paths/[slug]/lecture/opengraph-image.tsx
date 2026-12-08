@@ -1,0 +1,77 @@
+import { ImageResponse } from "next/og";
+import { getPath, getPaths } from "@/lib/db";
+import { getLecture } from "@/lib/lectures";
+import { ogFonts, OgBrand, ogSize } from "@/lib/og";
+
+export const alt = "Лекция olymplab";
+export const size = ogSize;
+export const contentType = "image/png";
+
+export async function generateStaticParams() {
+  return (await getPaths()).map((p) => ({ slug: p.slug }));
+}
+
+// Первые строки первого блока кода — только ASCII, кириллицы в моноширинном шрифте нет.
+function snippet(blocks: NonNullable<Awaited<ReturnType<typeof getLecture>>>["blocks"]) {
+  const code = blocks.find((b) => b.type === "code");
+  if (!code || code.type !== "code") return [];
+  return code.text
+    .split("\n")
+    .filter((l) => l.trim() && /^[\x20-\x7e]*$/.test(l))
+    .slice(0, 5);
+}
+
+export default async function Image({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
+  const [path, lecture] = await Promise.all([getPath(slug), getLecture(slug)]);
+  const lines = lecture ? snippet(lecture.blocks) : [];
+
+  return new ImageResponse(
+    (
+      <div
+        style={{
+          width: "100%",
+          height: "100%",
+          display: "flex",
+          flexDirection: "column",
+          justifyContent: "space-between",
+          padding: "64px 80px",
+          background: "#121212",
+          color: "#ededed",
+          fontFamily: "Inter, InterCyr",
+        }}
+      >
+        <OgBrand />
+        <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
+          <span style={{ fontSize: 28, color: "#a8a8a8" }}>
+            {`Лекция${lecture ? `, ${lecture.minutes} мин чтения` : ""}${path ? `. ${path.level} уровень` : ""}`}
+          </span>
+          <span style={{ fontSize: 68, fontWeight: 700, letterSpacing: -2.5, lineHeight: 1.05, maxWidth: 1000 }}>
+            {path?.title ?? "olymplab"}
+          </span>
+        </div>
+        <div
+          style={{
+            display: "flex",
+            flexDirection: "column",
+            padding: "20px 24px",
+            borderRadius: 12,
+            border: "1px solid #2e2e2e",
+            background: "#1a1a1a",
+            fontFamily: "JetBrains Mono",
+            fontSize: 22,
+            color: "#c4b5fd",
+            minHeight: 60,
+          }}
+        >
+          {lines.map((l, i) => (
+            <span key={i} style={{ whiteSpace: "pre" }}>
+              {l.length > 72 ? l.slice(0, 69) + "..." : l}
+            </span>
+          ))}
+        </div>
+      </div>
+    ),
+    { ...size, fonts: await ogFonts() },
+  );
+}
