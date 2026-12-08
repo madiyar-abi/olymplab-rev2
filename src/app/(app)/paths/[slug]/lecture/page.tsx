@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowRight } from "lucide-react";
+import { ArrowLeft, ArrowRight, ChevronDown } from "lucide-react";
 import { getPath, getPaths } from "@/lib/db";
 import { getLecture } from "@/lib/lectures";
 import { Markdown, Toc } from "@/components/markdown";
@@ -52,6 +52,15 @@ export default async function LecturePage({
         <p className="mb-8 mt-1 text-fg-subtle">
           Лекция, {lecture.minutes} мин чтения
         </p>
+        <details className="group mb-8 rounded-lg border border-border bg-bg-alt xl:hidden">
+          <summary className="flex cursor-pointer list-none items-center justify-between px-4 py-3 font-medium [&::-webkit-details-marker]:hidden">
+            Содержание
+            <ChevronDown className="size-4 text-fg-subtle transition-transform group-open:rotate-180" />
+          </summary>
+          <div className="px-4 pb-4">
+            <Toc blocks={lecture.blocks} heading={false} />
+          </div>
+        </details>
         <Markdown blocks={lecture.blocks} />
         <div className="mt-12 flex flex-col gap-3 rounded-lg border border-border bg-bg-alt p-4 sm:flex-row sm:items-center">
           <p className="flex-1 text-fg-muted">
@@ -70,9 +79,9 @@ export default async function LecturePage({
       <aside className="hidden xl:block">
         <div className="sticky top-8">
           <Toc blocks={lecture.blocks} />
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
         </div>
       </aside>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
     </div>
   );
 }

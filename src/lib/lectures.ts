@@ -3,6 +3,7 @@ import { readdir, readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { cacheLife } from "next/cache";
 import { parseMarkdown, readingMinutes, type Block } from "./markdown";
+import type { LectureEntry } from "./lecture-search";
 
 const SLUG_RE = /^[a-z0-9-]+$/;
 
@@ -29,4 +30,21 @@ export async function getLecture(slug: string): Promise<{ blocks: Block[]; minut
   } catch {
     return null;
   }
+}
+
+// Индекс для поиска ⌘K: разделы лекции (по h2) с текстом абзацев и списков, без кода.
+export async function getLectureIndex(titles: Record<string, string>): Promise<LectureEntry[]> {
+  const out: LectureEntry[] = [];
+  for (const slug of await getLectureSlugs()) {
+    const lecture = await getLecture(slug);
+    if (!lecture) continue;
+    const sections: LectureEntry["sections"] = [];
+    for (const b of lecture.blocks) {
+      if (b.type === "h2") sections.push({ heading: b.text, text: "" });
+      else if (sections.length && (b.type === "p" || b.type === "h3")) sections.at(-1)!.text += " " + b.text;
+      else if (sections.length && (b.type === "ul" || b.type === "ol")) sections.at(-1)!.text += " " + b.items.join(" ");
+    }
+    out.push({ slug, title: titles[slug] ?? slug, sections });
+  }
+  return out;
 }

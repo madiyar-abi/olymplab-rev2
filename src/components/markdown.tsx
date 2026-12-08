@@ -127,11 +127,11 @@ export function Markdown({ blocks }: { blocks: Block[] }) {
 }
 
 // Оглавление лекции по заголовкам h2.
-export function Toc({ blocks }: { blocks: Block[] }) {
+export function Toc({ blocks, heading = true }: { blocks: Block[]; heading?: boolean }) {
   const items = blocks.flatMap((b) => (b.type === "h2" ? [b] : []));
   return (
     <nav aria-label="Содержание" className="text-[13px]">
-      <p className="mb-2 font-medium text-fg">Содержание</p>
+      {heading && <p className="mb-2 font-medium text-fg">Содержание</p>}
       <ul className="flex flex-col gap-1.5 border-l border-border">
         {items.map((b) => (
           <li key={b.text}>

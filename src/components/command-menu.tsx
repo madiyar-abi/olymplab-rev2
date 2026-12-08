@@ -2,33 +2,36 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
-import { CornerDownLeft, ListChecks, Loader2, Route, Search } from "lucide-react";
+import { BookOpen, CornerDownLeft, ListChecks, Loader2, Route, Search } from "lucide-react";
+import { headingId } from "@/lib/markdown";
 import { navItems } from "./nav";
 
 type Item =
   | { kind: "page"; label: string; href: string; icon: (typeof navItems)[number]["icon"] }
   | { kind: "path"; label: string; href: string }
+  | { kind: "lecture"; label: string; href: string; hint?: string }
   | { kind: "problem"; label: string; href: string; external: string; hint: string };
 
 type Results = {
   problems: { id: string; title: string; url: string; platform: string }[];
   paths: { slug: string; title: string }[];
+  lectures: { slug: string; title: string; section?: string }[];
 };
 
 
-// Палитра ⌘K: разделы сайта, темы и задачи каталога.
+// Палитра ⌘K: разделы сайта, темы, лекции и задачи каталога.
 export function CommandMenu() {
   const router = useRouter();
   const dialog = useRef<HTMLDialogElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const [q, setQ] = useState("");
-  const [results, setResults] = useState<Results>({ problems: [], paths: [] });
+  const [results, setResults] = useState<Results>({ problems: [], paths: [], lectures: [] });
   const [loading, setLoading] = useState(false);
   const [active, setActive] = useState(0);
 
   function open() {
     setQ("");
-    setResults({ problems: [], paths: [] });
+    setResults({ problems: [], paths: [], lectures: [] });
     setActive(0);
     dialog.current?.showModal();
     inputRef.current?.focus();
@@ -79,6 +82,14 @@ export function CommandMenu() {
     return [
       ...pageItems,
       ...results.paths.map((p): Item => ({ kind: "path", label: p.title, href: `/paths/${p.slug}` })),
+      ...results.lectures.map(
+        (l): Item => ({
+          kind: "lecture",
+          label: l.section ?? l.title,
+          href: `/paths/${l.slug}/lecture${l.section ? `#${headingId(l.section)}` : ""}`,
+          hint: l.section ? l.title : undefined,
+        }),
+      ),
       ...results.problems.map(
         (p): Item => ({ kind: "problem", label: p.title, href: `/problems/${p.id}`, external: p.url, hint: p.platform }),
       ),
@@ -106,7 +117,7 @@ export function CommandMenu() {
   }
 
   const term = q.trim();
-  const heading = { page: "Разделы", path: "Темы", problem: "Задачи" } as const;
+  const heading = { page: "Разделы", path: "Темы", lecture: "Лекции", problem: "Задачи" } as const;
 
   return (
     <>
@@ -136,7 +147,7 @@ export function CommandMenu() {
             value={q}
             onChange={(e) => setQ(e.target.value)}
             onKeyDown={onKeyDown}
-            placeholder="Задача, тема или раздел…"
+            placeholder="Задача, тема, лекция или раздел…"
             aria-label="Поиск по сайту"
             role="combobox"
             aria-expanded="true"
@@ -150,7 +161,7 @@ export function CommandMenu() {
         <ul id="command-list" role="listbox" className="max-h-[50vh] overflow-y-auto p-2">
           {items.map((item, i) => {
             const showHeading = item.kind !== items[i - 1]?.kind;
-            const Icon = item.kind === "page" ? item.icon : item.kind === "path" ? Route : ListChecks;
+            const Icon = item.kind === "page" ? item.icon : item.kind === "path" ? Route : item.kind === "lecture" ? BookOpen : ListChecks;
             return (
               <li key={`${item.kind}-${item.href}`} role="presentation">
                 {showHeading && <p className="px-2 pb-1 pt-2 text-[11px] font-medium text-fg-subtle">{heading[item.kind]}</p>}
@@ -167,7 +178,9 @@ export function CommandMenu() {
                 >
                   <Icon className="size-4 shrink-0" strokeWidth={1.75} />
                   <span className="min-w-0 flex-1 truncate">{item.label}</span>
-                  {item.kind === "problem" && <span className="text-xs text-fg-subtle">{item.hint}</span>}
+                  {(item.kind === "problem" || item.kind === "lecture") && item.hint && (
+                    <span className="max-w-[40%] truncate text-xs text-fg-subtle">{item.hint}</span>
+                  )}
                   {i === active && <CornerDownLeft className="size-3.5 text-fg-subtle" />}
                 </button>
               </li>
