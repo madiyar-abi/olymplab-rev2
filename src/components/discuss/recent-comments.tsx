@@ -41,7 +41,7 @@ export function RecentComments() {
         <MessagesSquare className="size-6 text-fg-subtle" strokeWidth={1.5} />
         <p className="font-medium">Пока тихо</p>
         <p className="max-w-sm text-fg-muted">
-          Откройте любую задачу в <Link href="/problems" className="text-fg underline-offset-2 hover:underline">каталоге</Link> и
+          Откройте любую задачу в <Link href="/problems" className="text-fg underline underline-offset-2">каталоге</Link> и
           начните обсуждение — вопрос, идея или подсказка.
         </p>
       </Card>

@@ -113,11 +113,10 @@ export function CommandMenu() {
       <button
         type="button"
         onClick={open}
-        aria-label="Поиск"
         className="flex h-8 items-center gap-2 rounded-full border border-border px-2 text-fg-subtle transition-colors hover:border-border-strong hover:text-fg sm:w-56 sm:px-3"
       >
         <Search className="size-3.5" />
-        <span className="hidden sm:inline">Поиск...</span>
+        <span className="sr-only sm:not-sr-only">Поиск...</span>
         <kbd className="ml-auto hidden font-mono text-[11px] sm:inline">⌘K</kbd>
       </button>
 
