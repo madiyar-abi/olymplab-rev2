@@ -1,23 +1,42 @@
 // Активность по дням: принятые посылки Codeforces и AtCoder, серия дней и сетка для тепловой карты.
 
-export type Days = Record<string, number>; // YYYY-MM-DD (UTC) → принятых посылок
+export type Days = Record<string, number>; // YYYY-MM-DD (местная дата) → принятых посылок
+export type Hours = Record<string, number>; // YYYY-MM-DDTHH (UTC) → принятых посылок
 
-const day = (sec: number) => new Date(sec * 1000).toISOString().slice(0, 10);
+// Сервер кэширует посылки по нику, а часовой пояс у каждого свой: поэтому сервер группирует
+// по часам UTC, а браузер раскладывает часы по своим дням (daysFromHours).
+const hour = (sec: number) => new Date(sec * 1000).toISOString().slice(0, 13);
 
-function count(items: { ok: boolean; sec?: number }[]): Days {
-  const out: Days = {};
-  for (const { ok, sec } of items) if (ok && sec) out[day(sec)] = (out[day(sec)] ?? 0) + 1;
+function count(items: { ok: boolean; sec?: number }[]): Hours {
+  const out: Hours = {};
+  for (const { ok, sec } of items) if (ok && sec) out[hour(sec)] = (out[hour(sec)] ?? 0) + 1;
   return out;
 }
 
-export function acceptedDaysFromCodeforces(json: unknown): Days {
+export function acceptedHoursFromCodeforces(json: unknown): Hours {
   const r = (json as { result?: { verdict?: string; creationTimeSeconds?: number }[] } | null)?.result;
   return Array.isArray(r) ? count(r.map((s) => ({ ok: s.verdict === "OK", sec: s.creationTimeSeconds }))) : {};
 }
 
-export function acceptedDaysFromAtcoder(json: unknown): Days {
+export function acceptedHoursFromAtcoder(json: unknown): Hours {
   if (!Array.isArray(json)) return {};
   return count((json as { result?: string; epoch_second?: number }[]).map((s) => ({ ok: s.result === "AC", sec: s.epoch_second })));
+}
+
+// offsetMin — смещение местного времени от UTC в минутах (UTC+5 → 300), то есть −getTimezoneOffset().
+export function daysFromHours(hours: Hours, offsetMin: number): Days {
+  const out: Days = {};
+  for (const [h, n] of Object.entries(hours)) {
+    const d = new Date(Date.parse(h + ":00:00Z") + offsetMin * 60_000).toISOString().slice(0, 10);
+    out[d] = (out[d] ?? 0) + n;
+  }
+  return out;
+}
+
+export const localOffset = () => -new Date().getTimezoneOffset();
+
+export function localToday(now = Date.now(), offsetMin = localOffset()): string {
+  return new Date(now + offsetMin * 60_000).toISOString().slice(0, 10);
 }
 
 export function mergeDays(...maps: Days[]): Days {

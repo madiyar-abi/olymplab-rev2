@@ -1,27 +1,41 @@
 import { describe, expect, it } from "vitest";
-import { acceptedDaysFromAtcoder, acceptedDaysFromCodeforces, heatmapWeeks, mergeDays, streak } from "./activity";
+import { acceptedHoursFromAtcoder, acceptedHoursFromCodeforces, daysFromHours, heatmapWeeks, localToday, mergeDays, streak } from "./activity";
 
 const t = (iso: string) => Date.parse(iso) / 1000;
 
-describe("accepted days", () => {
-  it("counts only accepted submissions per UTC day", () => {
+describe("accepted hours", () => {
+  it("counts only accepted submissions per UTC hour", () => {
     const cf = {
       status: "OK",
       result: [
         { verdict: "OK", creationTimeSeconds: t("2026-12-08T23:30:00Z") },
-        { verdict: "OK", creationTimeSeconds: t("2026-12-08T01:00:00Z") },
+        { verdict: "OK", creationTimeSeconds: t("2026-12-08T23:10:00Z") },
         { verdict: "WRONG_ANSWER", creationTimeSeconds: t("2026-12-07T10:00:00Z") },
         { verdict: "OK", creationTimeSeconds: t("2026-12-09T00:10:00Z") },
       ],
     };
-    expect(acceptedDaysFromCodeforces(cf)).toEqual({ "2026-12-08": 2, "2026-12-09": 1 });
-    expect(acceptedDaysFromAtcoder([{ result: "AC", epoch_second: t("2026-12-01T12:00:00Z") }, { result: "WA", epoch_second: 1 }])).toEqual({
-      "2026-12-01": 1,
+    expect(acceptedHoursFromCodeforces(cf)).toEqual({ "2026-12-08T23": 2, "2026-12-09T00": 1 });
+    expect(acceptedHoursFromAtcoder([{ result: "AC", epoch_second: t("2026-12-01T12:00:00Z") }, { result: "WA", epoch_second: 1 }])).toEqual({
+      "2026-12-01T12": 1,
     });
-    expect(acceptedDaysFromCodeforces({ status: "FAILED" })).toEqual({});
+    expect(acceptedHoursFromCodeforces({ status: "FAILED" })).toEqual({});
   });
 
-  it("merges day maps", () => {
+  it("groups hours into local days by timezone offset", () => {
+    const hours = { "2026-12-08T18": 1, "2026-12-08T19": 2, "2026-12-09T03": 1 };
+    expect(daysFromHours(hours, 0)).toEqual({ "2026-12-08": 3, "2026-12-09": 1 });
+    // UTC+5: 19:00 UTC — это уже 00:00 следующего дня
+    expect(daysFromHours(hours, 300)).toEqual({ "2026-12-08": 1, "2026-12-09": 3 });
+    expect(daysFromHours({ "2026-12-09T03": 1 }, -300)).toEqual({ "2026-12-08": 1 });
+  });
+
+  it("local today follows the offset", () => {
+    const now = Date.parse("2026-12-08T20:00:00Z");
+    expect(localToday(now, 0)).toBe("2026-12-08");
+    expect(localToday(now, 300)).toBe("2026-12-09");
+  });
+
+  it("merges maps", () => {
     expect(mergeDays({ a: 1, b: 2 }, { b: 3, c: 1 })).toEqual({ a: 1, b: 5, c: 1 });
   });
 });

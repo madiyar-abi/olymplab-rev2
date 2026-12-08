@@ -5,7 +5,7 @@ export type Handles = { cf: string; at: string };
 export type SolvedCache = {
   handles: Handles;
   keys: string[];
-  days?: Record<string, number>; // принятые посылки по дням (UTC)
+  hours?: Record<string, number>; // принятые посылки по часам UTC (YYYY-MM-DDTHH)
   errors: { cf?: string; at?: string };
   fetchedAt: number;
 };

@@ -1,12 +1,12 @@
 import "server-only";
 import { cacheLife, cacheTag } from "next/cache";
 import { solvedKeysFromAtcoder, solvedKeysFromCodeforces } from "./solved";
-import { acceptedDaysFromAtcoder, acceptedDaysFromCodeforces, mergeDays, type Days } from "./activity";
+import { acceptedHoursFromAtcoder, acceptedHoursFromCodeforces, mergeDays, type Hours } from "./activity";
 
 export const HANDLE_RE = /^[A-Za-z0-9_.-]{1,24}$/;
 
 // Результат, а не исключение: Next.js скрывает текст ошибок из кэшируемых функций в production.
-export type SolvedResult = { keys: string[]; days?: Days; error?: string };
+export type SolvedResult = { keys: string[]; hours?: Hours; error?: string };
 
 const message = (e: unknown) => (e instanceof Error && e.name !== "TimeoutError" ? e.message : "Площадка не ответила");
 
@@ -20,7 +20,7 @@ export async function getCodeforcesSolved(handle: string): Promise<SolvedResult>
       signal: AbortSignal.timeout(15000),
     });
     const json = await res.json();
-    return { keys: solvedKeysFromCodeforces(json), days: acceptedDaysFromCodeforces(json) };
+    return { keys: solvedKeysFromCodeforces(json), hours: acceptedHoursFromCodeforces(json) };
   } catch (e) {
     return { keys: [], error: message(e) };
   }
@@ -41,7 +41,7 @@ export async function getAtcoderSolved(handle: string): Promise<SolvedResult> {
 
 async function fetchAtcoder(handle: string): Promise<SolvedResult> {
   const keys = new Set<string>();
-  let days: Days = {};
+  let hours: Hours = {};
   let from = 0;
   for (let page = 0; page < 20; page++) {
     if (page > 0) await new Promise((r) => setTimeout(r, 1100));
@@ -52,11 +52,11 @@ async function fetchAtcoder(handle: string): Promise<SolvedResult> {
     if (!res.ok) throw new Error("AtCoder Problems недоступен");
     const batch = (await res.json()) as { epoch_second: number }[];
     solvedKeysFromAtcoder(batch).forEach((k) => keys.add(k));
-    days = mergeDays(days, acceptedDaysFromAtcoder(batch));
+    hours = mergeDays(hours, acceptedHoursFromAtcoder(batch));
     if (batch.length < 500) break;
     from = Math.max(...batch.map((s) => s.epoch_second)) + 1;
   }
-  return { keys: [...keys], days };
+  return { keys: [...keys], hours };
 }
 
 // Текущий рейтинг Codeforces (у unrated его нет). Для подбора задач под уровень.

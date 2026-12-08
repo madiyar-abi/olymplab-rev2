@@ -1,17 +1,17 @@
 "use client";
 
 import { Flame } from "lucide-react";
-import { streak } from "@/lib/activity";
+import { localToday, streak } from "@/lib/activity";
 import { plural } from "@/lib/data";
 import { useProgress } from "./provider";
 
 const shift = (iso: string, n: number) => new Date(Date.parse(iso + "T00:00:00Z") + n * 86_400_000).toISOString().slice(0, 10);
 
-// Серия дней с принятыми посылками и последние две недели. Дни считаются по UTC, как на /stats.
+// Серия дней с принятыми посылками и последние две недели, по местному времени.
 export function StreakStrip() {
   const { handles, days } = useProgress();
   if (!handles.cf && !handles.at) return null;
-  const today = new Date().toISOString().slice(0, 10);
+  const today = localToday();
   const last = Array.from({ length: 14 }, (_, i) => shift(today, i - 13));
   const { current } = streak(days, today);
   if (current === 0 && !Object.keys(days).some((d) => d > shift(today, -365))) return null;

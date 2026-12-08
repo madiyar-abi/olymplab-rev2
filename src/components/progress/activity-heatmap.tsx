@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo } from "react";
-import { heatmapWeeks, streak, type Days } from "@/lib/activity";
+import { heatmapWeeks, localToday, streak, type Days } from "@/lib/activity";
 import { plural } from "@/lib/data";
 
 const level = (n: number) =>
@@ -12,7 +12,7 @@ const fmt = (iso: string) => new Date(iso + "T00:00:00Z").toLocaleDateString("ru
 
 // Принятые посылки по дням за год и серия дней подряд (по никам из «Моего прогресса»).
 export function ActivityHeatmap({ days }: { days: Days }) {
-  const today = new Date().toISOString().slice(0, 10);
+  const today = localToday();
   const weeks = useMemo(() => heatmapWeeks(days, today, 52), [days, today]);
   const { current, best } = useMemo(() => streak(days, today), [days, today]);
   const total = weeks.flat().reduce((n, c) => n + c.count, 0);
