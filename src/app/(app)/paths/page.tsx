@@ -1,9 +1,12 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { getPaths } from "@/lib/db";
 import { plural } from "@/lib/data";
 import { Card, PageHeader } from "@/components/ui";
 import { PathProgress } from "@/components/progress/path-progress";
+
+export const metadata: Metadata = { title: "Темы", description: "Маршруты по темам олимпиадного программирования: задачи в порядке решения." };
 
 export default async function PathsPage() {
   const paths = await getPaths();

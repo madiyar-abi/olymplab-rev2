@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { Suspense } from "react";
 import { PageHeader } from "@/components/ui";
 import { parseFilters } from "@/lib/catalog";
@@ -6,6 +7,8 @@ import { plural } from "@/lib/data";
 import { ProblemFilters } from "./problem-filters";
 import { ProblemList } from "./problem-list";
 import { Pagination } from "./pagination";
+
+export const metadata: Metadata = { title: "Задачи", description: "Каталог задач Codeforces, AtCoder и CSES с фильтрами по сложности, площадке и тегам." };
 
 export default function ProblemsPage({ searchParams }: PageProps<"/problems">) {
   return (

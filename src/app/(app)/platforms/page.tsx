@@ -1,6 +1,9 @@
+import type { Metadata } from "next";
 import { plural } from "@/lib/data";
 import { getPlatforms } from "@/lib/db";
 import { Card, ExternalLink, PageHeader } from "@/components/ui";
+
+export const metadata: Metadata = { title: "Платформы", description: "Где решать задачи: архивы, раунды и онлайн-судьи." };
 
 export default async function PlatformsPage() {
   const platforms = await getPlatforms();

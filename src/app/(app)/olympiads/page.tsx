@@ -1,7 +1,10 @@
+import type { Metadata } from "next";
 import { formatDuration } from "@/lib/data";
 import { getOlympiads, getUpcomingContests } from "@/lib/db";
 import { Card, ExternalLink, PageHeader } from "@/components/ui";
 import { LocalTime } from "@/components/local-time";
+
+export const metadata: Metadata = { title: "Олимпиады", description: "Ближайшие раунды Codeforces и главные олимпиады по информатике." };
 
 export default async function OlympiadsPage() {
   const [olympiads, contests] = await Promise.all([getOlympiads(), getUpcomingContests()]);

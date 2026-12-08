@@ -20,8 +20,11 @@ const brandMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "OlympLab",
-  description: "Задачи и олимпиады по программированию в одном месте",
+  metadataBase: new URL("https://www.olymplab.dev"),
+  title: { default: "olymplab — задачи и олимпиады по программированию", template: "%s — olymplab" },
+  description:
+    "Задачи с Codeforces, AtCoder и CSES в одном каталоге, темы по порядку, прогресс по никам и календарь раундов.",
+  openGraph: { siteName: "olymplab", locale: "ru_RU", type: "website" },
 };
 
 // Тема ставится до первой отрисовки, чтобы не было вспышки.

@@ -1,10 +1,21 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
 import { getPath, getPaths } from "@/lib/db";
+import { plural } from "@/lib/data";
 import { Card, DifficultyBadge, ExternalLink, PageHeader } from "@/components/ui";
 import { SolvedMark } from "@/components/progress/solved-mark";
 import { PathProgress } from "@/components/progress/path-progress";
+
+export async function generateMetadata({ params }: PageProps<"/paths/[slug]">): Promise<Metadata> {
+  const path = await getPath((await params).slug);
+  if (!path) return {};
+  return {
+    title: path.title,
+    description: `${path.description} ${plural(path.problemCount, ["задача", "задачи", "задач"])} по порядку.`,
+  };
+}
 
 export async function generateStaticParams() {
   const paths = await getPaths();
