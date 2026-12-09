@@ -112,3 +112,4 @@ for (int r : groups) {
 - [Prefix Sums](https://usaco.guide/silver/prefix-sums) и [Point Update Range Sum](https://usaco.guide/gold/PURS) — USACO Guide (англ.).
 - [Разреженная таблица](https://algorithmica.org/ru/sparse-table), [дерево Фенвика](https://algorithmica.org/ru/fenwick) и [дерево отрезков](https://algorithmica.org/ru/segtree) — Algorithmica.
 - [Дерево отрезков](http://e-maxx.ru/algo/segment_tree) и [дерево Фенвика](http://e-maxx.ru/algo/fenwick_tree) — e-maxx.
+- Следующая ступень — лекция [«Запросы на отрезках: продвинутые приёмы»](/paths/range-queries-advanced/lecture).

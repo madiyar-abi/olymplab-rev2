@@ -15,7 +15,7 @@ type Topic = { slug: string; title: string; level: Level; description: string; t
 const order = [
   "basics", "sorting-greedy", "two-pointers", "constructive",
   "binary-search", "dp", "graphs", "number-theory", "bitmasks", "strings", "combinatorics", "games", "trees",
-  "dp-advanced", "graphs-advanced", "strings-advanced", "range-queries", "dsu", "geometry", "interactive",
+  "dp-advanced", "graphs-advanced", "strings-advanced", "range-queries", "range-queries-advanced", "dsu", "geometry", "interactive",
 ];
 
 const topics: Topic[] = [
@@ -64,6 +64,10 @@ const handpicked: (Omit<Topic, "tag" | "lo" | "hi"> & { ids: string[] })[] = [
     description: "Z-функция, бор, палиндромы Манакера, суффиксный массив и LCP — раздел String из CSES.",
     ids: ["cses-1753", "cses-1732", "cses-1733", "cses-2107", "cses-1731", "cses-1110",
       "cses-1111", "cses-2420", "cses-2102", "cses-2104", "cses-2105", "cses-2106"] },
+  { slug: "range-queries-advanced", title: "Запросы на отрезках: продвинутые приёмы", level: "Продвинутый",
+    description: "Ленивое проталкивание, составные вершины, спуск по дереву, офлайн-запросы, 2D и персистентность.",
+    ids: ["cses-1652", "cses-1749", "cses-1144", "cses-1735", "cses-1190", "cses-2206",
+      "cses-1734", "cses-1739", "cses-3163", "cses-3226", "cses-3304", "cses-1737"] },
 ];
 
 // Ручные темы из seed.sql: первые `manual` задач подобраны руками, остальное добираем до 12.
