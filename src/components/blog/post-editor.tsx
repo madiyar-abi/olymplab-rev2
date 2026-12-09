@@ -16,7 +16,11 @@ const field =
   "w-full rounded-md border border-border bg-bg px-3 py-2 text-fg placeholder:text-fg-subtle focus-visible:border-border-strong focus-visible:outline-none";
 
 const errorText = (message: string) =>
-  message.includes("rate_limited") ? "Не больше 5 постов в сутки — попробуйте завтра." : "Не удалось сохранить. Попробуйте ещё раз.";
+  message.includes("banned")
+    ? "Ваш аккаунт заблокирован модератором."
+    : message.includes("rate_limited")
+      ? "Не больше 5 постов в сутки — попробуйте завтра."
+      : "Не удалось сохранить. Попробуйте ещё раз.";
 
 // Новый пост (без id) или правка своего. Пишется прямо из браузера, права проверяет база.
 export function PostEditor({ id }: { id?: number }) {

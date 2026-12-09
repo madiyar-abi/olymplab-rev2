@@ -173,3 +173,10 @@ test("профиль с ником Codeforces показывает решени�
   await expect(solved.getByText("Codeforces", { exact: true })).toBeVisible();
   await expect(solved.getByRole("heading", { name: "Темы olymplab" })).toBeVisible();
 });
+
+test("модерация закрыта для гостей", async ({ page }) => {
+  await page.goto("/admin");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Модерация");
+  await expect(page.getByText("Эта страница только для модераторов.")).toBeVisible();
+});
+

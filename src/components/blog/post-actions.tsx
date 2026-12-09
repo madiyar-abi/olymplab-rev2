@@ -6,14 +6,17 @@ import { useRouter } from "next/navigation";
 import { supabaseBrowser } from "@/lib/supabase-browser";
 import { useAuth } from "@/components/auth/auth-provider";
 import { revalidateBlog } from "./revalidate";
+import { ReportForm } from "@/components/discuss/report-form";
 
-// «Изменить» — автору, «Удалить» — автору и админу. Удаление подтверждается второй кнопкой, без диалогов браузера.
+// «Изменить» — автору, «Удалить» — автору и админу, «Пожаловаться» — остальным вошедшим.
+// Удаление подтверждается второй кнопкой, без диалогов браузера.
 export function PostActions({ postId, authorId }: { postId: number; authorId: string }) {
   const { viewer } = useAuth();
   const router = useRouter();
   const [isAdmin, setIsAdmin] = useState(false);
   const [confirming, setConfirming] = useState(false);
   const [error, setError] = useState("");
+  const [reporting, setReporting] = useState(false);
 
   useEffect(() => {
     if (!viewer) return;
@@ -23,7 +26,15 @@ export function PostActions({ postId, authorId }: { postId: number; authorId: st
   }, [viewer]);
 
   const mine = viewer?.id === authorId;
-  if (!viewer || (!mine && !isAdmin)) return null;
+  if (!viewer) return null;
+  if (!mine && !isAdmin)
+    return reporting ? (
+      <ReportForm target={{ post_id: postId }} onClose={() => setReporting(false)} />
+    ) : (
+      <button type="button" onClick={() => setReporting(true)} className="text-fg-muted hover:text-fg">
+        Пожаловаться
+      </button>
+    );
 
   async function remove() {
     const { error } = await supabaseBrowser().from("posts").delete().eq("id", postId);

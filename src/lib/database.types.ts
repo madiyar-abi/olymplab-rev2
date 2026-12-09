@@ -333,6 +333,7 @@ export type Database = {
         Row: {
           atcoder_handle: string
           avatar_url: string | null
+          banned_at: string | null
           bio: string
           cf_handle: string
           created_at: string
@@ -344,6 +345,7 @@ export type Database = {
         Insert: {
           atcoder_handle?: string
           avatar_url?: string | null
+          banned_at?: string | null
           bio?: string
           cf_handle?: string
           created_at?: string
@@ -354,6 +356,7 @@ export type Database = {
         Update: {
           atcoder_handle?: string
           avatar_url?: string | null
+          banned_at?: string | null
           bio?: string
           cf_handle?: string
           created_at?: string
@@ -362,6 +365,59 @@ export type Database = {
           username?: string
         }
         Relationships: []
+      }
+      reports: {
+        Row: {
+          comment_id: number | null
+          created_at: string
+          id: number
+          note: string
+          post_id: number | null
+          reason: string
+          reporter_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          comment_id?: number | null
+          created_at?: string
+          id?: never
+          note?: string
+          post_id?: number | null
+          reason: string
+          reporter_id?: string
+        }
+        Update: {
+          comment_id?: number | null
+          created_at?: string
+          id?: never
+          note?: string
+          post_id?: number | null
+          reason?: string
+          reporter_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "reports_comment_id_fkey"
+            columns: ["comment_id"]
+            isOneToOne: false
+            referencedRelation: "comments"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "reports_post_id_fkey"
+            columns: ["post_id"]
+            isOneToOne: false
+            referencedRelation: "posts"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "reports_reporter_id_fkey"
+            columns: ["reporter_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       user_progress: {
         Row: {
@@ -441,6 +497,7 @@ export type Database = {
       }
       delete_my_account: { Args: Record<PropertyKey, never>; Returns: undefined }
       is_admin: { Args: Record<PropertyKey, never>; Returns: boolean }
+      set_ban: { Args: { banned: boolean; target: string }; Returns: undefined }
     }
     Enums: {
       [_ in never]: never

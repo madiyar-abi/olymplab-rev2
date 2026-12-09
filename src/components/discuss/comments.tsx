@@ -6,6 +6,7 @@ import { supabaseBrowser } from "@/lib/supabase-browser";
 import { plural, timeAgo } from "@/lib/data";
 import { useAuth, type Viewer } from "@/components/auth/auth-provider";
 import { SignInButton } from "@/components/auth/user-menu";
+import { ReportForm } from "./report-form";
 import { Avatar } from "./avatar";
 import { CommentBody } from "./comment-body";
 
@@ -26,9 +27,11 @@ type Comment = {
 export type CommentTarget = { problem_id: string } | { post_id: number };
 
 const errorText = (message: string) =>
-  message.includes("rate_limited")
-    ? "Слишком часто — подождите несколько минут."
-    : "Не удалось отправить. Попробуйте ещё раз.";
+  message.includes("banned")
+    ? "Ваш аккаунт заблокирован модератором."
+    : message.includes("rate_limited")
+      ? "Слишком часто — подождите несколько минут."
+      : "Не удалось отправить. Попробуйте ещё раз.";
 
 function CommentForm({
   viewer,
@@ -125,7 +128,7 @@ function EditForm({ c, onSaved, onCancel }: { c: Comment; onSaved: (c: Comment) 
     setSaving(true);
     const { data, error } = await supabaseBrowser().from("comments").update({ body }).eq("id", c.id).select(select).single();
     setSaving(false);
-    if (error) return setError("Не удалось сохранить. Попробуйте ещё раз.");
+    if (error) return setError(error.message.includes("banned") ? "Ваш аккаунт заблокирован модератором." : "Не удалось сохранить. Попробуйте ещё раз.");
     onSaved(data);
   }
 
@@ -164,6 +167,7 @@ function CommentItem({
   c,
   canDelete,
   canEdit,
+  canReport,
   onDelete,
   onEdited,
   onReply,
@@ -171,12 +175,14 @@ function CommentItem({
   c: Comment;
   canDelete: boolean;
   canEdit: boolean;
+  canReport: boolean;
   onDelete: (id: number) => void;
   onEdited: (c: Comment) => void;
   onReply?: () => void;
 }) {
   const [confirm, setConfirm] = useState(false);
   const [editing, setEditing] = useState(false);
+  const [reporting, setReporting] = useState(false);
   const name = c.author?.username ?? "удалённый пользователь";
   const small = c.parent_id !== null;
   return (
@@ -210,6 +216,11 @@ function CommentItem({
                 Изменить
               </button>
             )}
+            {canReport && !reporting && (
+              <button type="button" onClick={() => setReporting(true)} className="text-fg-subtle transition-colors hover:text-fg">
+                Пожаловаться
+              </button>
+            )}
             {canDelete &&
               !editing &&
               (confirm ? (
@@ -240,6 +251,7 @@ function CommentItem({
         ) : (
           <CommentBody body={c.body} className="mt-1 text-fg" />
         )}
+        {reporting && <ReportForm target={{ comment_id: c.id }} onClose={() => setReporting(false)} />}
       </div>
     </div>
   );
@@ -320,6 +332,7 @@ export function Comments({ target }: { target: CommentTarget }) {
                   c={c}
                   canDelete={canDelete(c)}
                   canEdit={viewer?.id === c.user_id}
+                  canReport={Boolean(viewer && viewer.id !== c.user_id)}
                   onDelete={remove}
                   onEdited={replace}
                   onReply={viewer ? () => setReplyTo(replyTo === c.id ? null : c.id) : undefined}
@@ -332,6 +345,7 @@ export function Comments({ target }: { target: CommentTarget }) {
                         c={r}
                         canDelete={canDelete(r)}
                         canEdit={viewer?.id === r.user_id}
+                        canReport={Boolean(viewer && viewer.id !== r.user_id)}
                         onDelete={remove}
                         onEdited={replace}
                       />

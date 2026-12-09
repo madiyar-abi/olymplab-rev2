@@ -16,7 +16,7 @@ import type { CatalogIndex } from "@/lib/stats";
 import { Avatar } from "./avatar";
 
 const select =
-  "id, username, avatar_url, created_at, bio, location, cf_handle, atcoder_handle, " +
+  "id, username, avatar_url, created_at, banned_at, bio, location, cf_handle, atcoder_handle, " +
   "posts!posts_user_id_fkey(id, title, body, created_at, post_likes(count), comments(count)), " +
   "comments(id, body, created_at, problem:problems(id, title), post:posts(id, title))";
 
@@ -25,6 +25,7 @@ type Data = {
   username: string;
   avatar_url: string | null;
   created_at: string;
+  banned_at: string | null;
   bio: string;
   location: string;
   cf_handle: string;
@@ -90,7 +91,10 @@ export function Profile({ params, index, paths }: { params: Promise<{ username: 
         <Avatar name={p.username} url={p.avatar_url} size={64} />
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <h1 className="text-xl font-semibold tracking-tight">{p.username}</h1>
+            <h1 className="text-xl font-semibold tracking-tight">
+              {p.username}
+              {p.banned_at && <span className="ml-2 align-middle text-xs font-normal text-rose-500">заблокирован модератором</span>}
+            </h1>
             {mine && !editing && (
               <button type="button" onClick={() => setEditing(true)} className="text-fg-muted hover:text-fg">
                 Изменить профиль
@@ -231,7 +235,7 @@ function ProfileForm({ data, onSaved, onCancel }: { data: Data; onSaved: (patch:
     setError("");
     const { error } = await supabaseBrowser().from("profiles").update(patch).eq("id", data.id);
     setSaving(false);
-    if (error) return setError("Не удалось сохранить. Попробуйте ещё раз.");
+    if (error) return setError(error.message.includes("banned") ? "Ваш аккаунт заблокирован модератором." : "Не удалось сохранить. Попробуйте ещё раз.");
     onSaved(patch);
   }
 

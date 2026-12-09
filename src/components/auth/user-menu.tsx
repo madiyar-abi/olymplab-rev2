@@ -1,7 +1,9 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import Link from "next/link";
-import { LogOut, NotebookPen, ShieldCheck, UserRound } from "lucide-react";
+import { Flag, LogOut, NotebookPen, ShieldCheck, UserRound } from "lucide-react";
+import { supabaseBrowser } from "@/lib/supabase-browser";
 import { Avatar } from "@/components/discuss/avatar";
 import { useAuth } from "./auth-provider";
 
@@ -70,6 +72,7 @@ export function UserMenu() {
             <Icon className="size-4" /> {label}
           </Link>
         ))}
+        <ModerationLink viewerId={viewer.id} />
         <button
           type="button"
           onClick={signOut}
@@ -81,3 +84,28 @@ export function UserMenu() {
     </>
   );
 }
+
+// Только админам: «Модерация» с числом жалоб.
+function ModerationLink({ viewerId }: { viewerId: string }) {
+  const [reports, setReports] = useState<number | null>(null);
+  useEffect(() => {
+    const sb = supabaseBrowser();
+    sb.rpc("is_admin").then(async ({ data }) => {
+      if (!data) return;
+      const { count } = await sb.from("reports").select("id", { count: "exact", head: true });
+      setReports(count ?? 0);
+    });
+  }, [viewerId]);
+  if (reports === null) return null;
+  return (
+    <Link
+      href="/admin"
+      onClick={() => document.getElementById("user-menu")?.hidePopover()}
+      className="flex w-full items-center gap-2 rounded-md px-2.5 py-2 text-fg-muted transition-colors hover:bg-surface-hover hover:text-fg"
+    >
+      <Flag className="size-4" /> Модерация
+      {reports > 0 && <span className="ml-auto rounded-full bg-accent px-1.5 font-mono text-[10px] text-accent-fg">{reports}</span>}
+    </Link>
+  );
+}
+
