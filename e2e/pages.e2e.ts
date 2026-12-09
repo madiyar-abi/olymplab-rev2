@@ -37,3 +37,14 @@ test("несуществующая страница отдаёт 404", async ({ 
   const res = await page.goto("/nope");
   expect(res?.status()).toBe(404);
 });
+
+test("у темы и лекции свои картинки для соцсетей", async ({ page, request }) => {
+  for (const path of ["/paths/dp", "/paths/dp/lecture"]) {
+    await page.goto(path);
+    const og = await page.locator('meta[property="og:image"]').getAttribute("content");
+    const url = new URL(og!);
+    expect(url.pathname).toMatch(new RegExp(`^${path}/opengraph-image`));
+    const res = await request.get(url.pathname + url.search);
+    expect(res.headers()["content-type"]).toBe("image/png");
+  }
+});
