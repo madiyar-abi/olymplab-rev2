@@ -41,3 +41,8 @@ test("отложенная задача появляется на «Обзоре
   await expect(page.getByRole("heading", { name: /Отложенные/ })).toBeVisible();
   await expect(page.getByText("Dice Combinations").first()).toBeVisible();
 });
+
+test("тренировка по теме из адреса", async ({ page }) => {
+  await page.goto("/practice?tag=графы");
+  await expect(page.getByLabel("Тема")).toHaveValue("графы");
+});

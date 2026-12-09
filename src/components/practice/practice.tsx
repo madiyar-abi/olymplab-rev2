@@ -40,6 +40,13 @@ function Setup({ tags }: { tags: string[] }) {
   const [level, setLevel] = useState<number | null>(null);
   const [minutes, setMinutes] = useState(120);
   const [tag, setTag] = useState("");
+
+  // Ссылка «тренировка» со статистики: /practice?tag=<тема>. Страница статическая, поэтому читаем адрес в браузере.
+  useEffect(() => {
+    const t = new URLSearchParams(window.location.search).get("tag");
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- однократно из адреса после загрузки
+    if (t && tags.includes(t)) setTag(t);
+  }, [tags]);
   const [state, setState] = useState<"idle" | "loading" | "empty">("idle");
 
   // Уровень по умолчанию — рейтинг Codeforces, если ник указан.

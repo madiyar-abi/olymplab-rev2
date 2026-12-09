@@ -146,16 +146,24 @@ export function StatsView({ index, paths }: { index: CatalogIndex; paths: PathLi
             <p className="mb-4 text-xs text-fg-subtle">Теги, где решена наименьшая доля задач каталога</p>
             <ul className="flex flex-col divide-y divide-border">
               {stats.weakTags.map((t) => (
-                <li key={t.tag}>
+                <li key={t.tag} className="flex items-center gap-3">
                   <Link
                     href={`/problems?tag=${encodeURIComponent(t.tag)}`}
-                    className="group flex items-center gap-3 py-2.5 transition-colors"
+                    className="group flex flex-1 items-center gap-3 py-2.5 transition-colors"
                   >
                     <span className="flex-1 text-fg">{t.tag}</span>
                     <span className="text-xs text-fg-subtle">
                       {t.solved} из {plural(t.total, ["задачи", "задач", "задач"])}
                     </span>
                     <ArrowRight className="size-3.5 text-fg-subtle transition-transform group-hover:translate-x-0.5 group-hover:text-fg" />
+                  </Link>
+                  <Link
+                    href={`/practice?tag=${encodeURIComponent(t.tag)}`}
+                    aria-label={`Тренировка по теме «${t.tag}»`}
+                    title="Тренировка по этой теме"
+                    className="rounded-md px-2 py-1 text-xs text-fg-muted transition-colors hover:bg-surface-hover hover:text-fg"
+                  >
+                    тренировка
                   </Link>
                 </li>
               ))}
