@@ -14,8 +14,8 @@ type Topic = { slug: string; title: string; level: Level; description: string; t
 // Порядок на странице «Темы»: сначала по уровню. Ручные темы (из seed.sql) тоже получают своё место.
 const order = [
   "basics", "sorting-greedy", "two-pointers", "constructive",
-  "binary-search", "dp", "graphs", "number-theory", "bitmasks", "strings", "combinatorics", "trees",
-  "range-queries", "dsu",
+  "binary-search", "dp", "graphs", "number-theory", "bitmasks", "strings", "combinatorics", "games", "trees",
+  "range-queries", "dsu", "geometry",
 ];
 
 const topics: Topic[] = [
@@ -35,6 +35,19 @@ const topics: Topic[] = [
     description: "Обходы дерева, расстояния и пути, ДП на деревьях." },
   { slug: "dsu", title: "Система непересекающихся множеств", level: "Продвинутый", tag: "снм", lo: 1100, hi: 2300,
     description: "DSU: объединение компонент, связность онлайн, Краскал." },
+];
+
+// Темы, подобранные руками целиком: классика CSES и Codeforces в порядке изучения.
+// Обрабатываются после остальных, чтобы не менять их выбор.
+const handpicked: (Omit<Topic, "tag" | "lo" | "hi"> & { ids: string[] })[] = [
+  { slug: "games", title: "Теория игр", level: "Средний",
+    description: "Выигрышные и проигрышные позиции, симметрия, ним и функция Шпрага — Гранди.",
+    ids: ["cf-1858A", "cf-1373B", "cses-1729", "cf-1382B", "cf-1472D", "cf-1747C",
+      "cses-1730", "cf-1370C", "cses-1098", "cses-1099", "cf-1537D", "cses-2207"] },
+  { slug: "geometry", title: "Геометрия", level: "Продвинутый",
+    description: "Векторное произведение, площади, пересечения и выпуклая оболочка — в целых числах, без погрешностей.",
+    ids: ["cf-1620B", "cf-224A", "cses-2189", "cses-2190", "cses-2191", "cses-2192",
+      "cses-2193", "cf-2009D", "cf-1216C", "cses-2195", "cses-1740", "cses-2194"] },
 ];
 
 // Ручные темы из seed.sql: первые `manual` задач подобраны руками, остальное добираем до 12.
@@ -69,7 +82,7 @@ async function allProblems(): Promise<Row[]> {
 const problems = await allProblems();
 
 // Сначала убираем всё, что скрипт добавил в прошлый раз, — так запуск можно повторять.
-for (const t of topics) await supabase.from("path_problems").delete().eq("path_slug", t.slug);
+for (const t of [...topics, ...handpicked]) await supabase.from("path_problems").delete().eq("path_slug", t.slug);
 for (const t of topUps) await supabase.from("path_problems").delete().eq("path_slug", t.slug).gt("position", t.manual);
 
 const { data: used, error: usedErr } = await supabase.from("path_problems").select("problem_id");
@@ -111,6 +124,21 @@ for (const t of topics) {
     .from("path_problems")
     .insert(picked.map((p, i) => ({ path_slug: t.slug, problem_id: p.id, position: i + 1 })));
   if (le) throw le;
+}
+
+for (const t of handpicked) {
+  const clash = t.ids.filter((id) => taken.has(id));
+  if (clash.length) throw new Error(`${t.slug}: уже в других темах: ${clash.join(", ")}`);
+  t.ids.forEach((id) => taken.add(id));
+  const { error: pe } = await supabase.from("paths").upsert({
+    slug: t.slug, title: t.title, level: t.level, description: t.description, sort: order.indexOf(t.slug),
+  });
+  if (pe) throw pe;
+  const { error: le } = await supabase
+    .from("path_problems")
+    .insert(t.ids.map((id, i) => ({ path_slug: t.slug, problem_id: id, position: i + 1 })));
+  if (le) throw le;
+  console.log(`${t.slug}: ${t.ids.length} задач вручную`);
 }
 
 for (const slug of order) {
