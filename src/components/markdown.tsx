@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { Link } from "@/components/i18n";
 import { ChevronRight } from "lucide-react";
 import { headingId, parseInline, type Block } from "@/lib/markdown";
 import { highlightCpp, type Token } from "@/lib/highlight";

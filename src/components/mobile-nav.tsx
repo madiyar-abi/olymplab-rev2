@@ -1,14 +1,13 @@
 "use client";
 
-import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { Link, useLocalPath } from "@/components/i18n";
 import { isActive, navItems } from "./nav";
 import { UnreadBadge } from "./discuss/unread-badge";
 
 // Нижняя панель на телефоне вместо сайдбара. Пять пунктов, чтобы подписи помещались на узких экранах;
 // «Обзор» открывает логотип.
 export function MobileNav() {
-  const pathname = usePathname();
+  const pathname = useLocalPath();
 
   return (
     <nav className="fixed inset-x-0 bottom-0 z-30 border-t border-border bg-bg/90 pb-[env(safe-area-inset-bottom)] backdrop-blur md:hidden">

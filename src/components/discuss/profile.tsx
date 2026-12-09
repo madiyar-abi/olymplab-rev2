@@ -1,8 +1,8 @@
 "use client";
 
 import { use, useEffect, useState } from "react";
-import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { Link } from "@/components/i18n";
+import { useRouter } from "@/components/i18n";
 import { Loader2, MapPin } from "lucide-react";
 import { supabaseBrowser } from "@/lib/supabase-browser";
 import { plural, timeAgo } from "@/lib/data";

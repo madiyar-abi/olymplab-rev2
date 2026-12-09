@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo } from "react";
-import Link from "next/link";
+import { Link } from "@/components/i18n";
 import { ArrowRight, BarChart3 } from "lucide-react";
 import { difficultyLabel, plural } from "@/lib/data";
 import { computeStats, type CatalogIndex } from "@/lib/stats";

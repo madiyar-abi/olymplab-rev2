@@ -1,8 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { Link } from "@/components/i18n";
+import { useRouter } from "@/components/i18n";
 import { Timer } from "lucide-react";
 import type { ArchiveYear } from "@/lib/archive";
 import { isRunning, type PracticeSession } from "@/lib/practice";

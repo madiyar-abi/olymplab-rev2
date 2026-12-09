@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Link from "next/link";
+import { Link } from "@/components/i18n";
 import { supabaseBrowser } from "@/lib/supabase-browser";
 import { plural, timeAgo } from "@/lib/data";
 import { useAuth, type Viewer } from "@/components/auth/auth-provider";

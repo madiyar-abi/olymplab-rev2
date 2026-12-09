@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import { Link } from "@/components/i18n";
 import { ArrowRight } from "lucide-react";
 import type { Path } from "@/lib/data";
 import { ExternalLink } from "@/components/ui";

@@ -1,8 +1,8 @@
 "use client";
 
 import { use, useCallback, useEffect, useMemo, useState } from "react";
-import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { Link } from "@/components/i18n";
+import { useRouter } from "@/components/i18n";
 import { Check, Copy, Loader2, X } from "lucide-react";
 import { supabaseBrowser } from "@/lib/supabase-browser";
 import { doneCount, solvedChecker, taskProgress, type GroupTask, type TaskInfo } from "@/lib/groups";

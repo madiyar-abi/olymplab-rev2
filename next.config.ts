@@ -5,13 +5,13 @@ const nextConfig: NextConfig = {
   cacheComponents: true,
   // Лекции читаются с диска (src/lib/lectures.ts) — в серверную сборку их нужно положить явно.
   outputFileTracingIncludes: {
-    "/paths/*": ["./content/lectures/*.md"],
-    "/paths/*/lecture": ["./content/lectures/*.md"],
-    "/overview": ["./content/lectures/*.md"],
+    "/[lang]/paths/*": ["./content/lectures/*.md"],
+    "/[lang]/paths/*/lecture": ["./content/lectures/*.md"],
+    "/[lang]/overview": ["./content/lectures/*.md"],
     "/api/search": ["./content/lectures/*.md"],
-    "/problems/*": ["./content/lectures/*.md"],
-    "/opengraph-image*": ["./assets/fonts/*.ttf"],
-    "/paths/*/lecture/opengraph-image*": ["./assets/fonts/*.ttf", "./content/lectures/*.md"],
+    "/[lang]/problems/*": ["./content/lectures/*.md"],
+    "/[lang]/opengraph-image*": ["./assets/fonts/*.ttf"],
+    "/[lang]/paths/*/lecture/opengraph-image*": ["./assets/fonts/*.ttf", "./content/lectures/*.md"],
   },
   async headers() {
     return [

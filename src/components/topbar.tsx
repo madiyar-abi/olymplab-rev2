@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { Link } from "@/components/i18n";
 import { CommandMenu } from "./command-menu";
 import { Logo } from "./logo";
 import { ThemeToggle } from "./theme-toggle";

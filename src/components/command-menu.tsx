@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { useRouter } from "next/navigation";
+import { useRouter } from "@/components/i18n";
 import { BookOpen, CornerDownLeft, ListChecks, Loader2, Route, Search } from "lucide-react";
 import { headingId } from "@/lib/markdown";
 import { navItems } from "./nav";

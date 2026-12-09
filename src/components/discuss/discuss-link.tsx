@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useSyncExternalStore } from "react";
-import Link from "next/link";
+import { Link } from "@/components/i18n";
 import { MessageSquare } from "lucide-react";
 import { getCount, requestCount, subscribeCounts } from "./comment-counts";
 

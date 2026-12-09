@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import Link from "next/link";
+import { Link } from "@/components/i18n";
 import { CircleCheckBig, Loader2, RefreshCw, X } from "lucide-react";
 import { plural } from "@/lib/data";
 import { useProgress } from "./provider";

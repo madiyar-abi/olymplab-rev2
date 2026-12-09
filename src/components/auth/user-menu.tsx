@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Link from "next/link";
+import { Link } from "@/components/i18n";
 import { Flag, LogOut, NotebookPen, ShieldCheck, UserRound, Users } from "lucide-react";
 import { supabaseBrowser } from "@/lib/supabase-browser";
 import { Avatar } from "@/components/discuss/avatar";

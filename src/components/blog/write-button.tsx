@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import { Link } from "@/components/i18n";
 import { PenLine } from "lucide-react";
 import { useAuth } from "@/components/auth/auth-provider";
 import { SignInButton } from "@/components/auth/user-menu";

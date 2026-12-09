@@ -1,14 +1,13 @@
 "use client";
 
-import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { Link, useLocalPath } from "@/components/i18n";
 import { isActive, navItems } from "./nav";
 import { UnreadBadge } from "./discuss/unread-badge";
 
 // Свёрнутая полоска с иконками; при наведении (или фокусе с клавиатуры, но не после клика)
 // раскрывается поверх контента, ничего не сдвигая.
 export function Sidebar() {
-  const pathname = usePathname();
+  const pathname = useLocalPath();
 
   return (
     <div className="relative hidden w-14 shrink-0 md:block">

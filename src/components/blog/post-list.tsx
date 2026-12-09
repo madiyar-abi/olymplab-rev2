@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { Link } from "@/components/i18n";
 import { Heart, MessageSquare } from "lucide-react";
 import { postExcerpt } from "@/lib/blog-format";
 import type { Post } from "@/lib/blog";

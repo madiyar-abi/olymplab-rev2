@@ -1,7 +1,7 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
-import Link from "next/link";
+import { Link } from "@/components/i18n";
 
 // Вернувшийся пользователь (вошёл или уже вёл прогресс) идёт сразу в обзор, новый — в каталог.
 function isReturning() {

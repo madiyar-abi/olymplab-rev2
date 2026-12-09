@@ -46,7 +46,8 @@ test("у темы, лекции и задачи свои картинки для
     await page.goto(path);
     const og = await page.locator('meta[property="og:image"]').getAttribute("content");
     const url = new URL(og!);
-    expect(url.pathname).toMatch(new RegExp(`^${path}/opengraph-image`));
+    // Картинки лежат под языковым сегментом: /ru/paths/dp/opengraph-image.
+    expect(url.pathname).toMatch(new RegExp(`^/ru${path}/opengraph-image`));
     const res = await request.get(url.pathname + url.search);
     expect(res.headers()["content-type"]).toBe("image/png");
   }
