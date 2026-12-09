@@ -4,6 +4,7 @@ import type { Problem } from "@/lib/data";
 import { Card, DifficultyBadge, ExternalLink, ProblemCard } from "@/components/ui";
 import { SolvedMark } from "@/components/progress/solved-mark";
 import { BookmarkButton } from "@/components/progress/bookmarks";
+import { UnlessHidden } from "@/components/progress/hide-solved";
 import { DiscussLink } from "@/components/discuss/discuss-link";
 
 function TagLink({ tag, filters }: { tag: string; filters: ProblemFilters }) {
@@ -44,7 +45,9 @@ export function ProblemList({ items, filters, total }: { items: Problem[]; filte
     return (
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {items.map((p) => (
-          <ProblemCard key={p.id} problem={p} />
+          <UnlessHidden key={p.id} url={p.url}>
+            <ProblemCard problem={p} />
+          </UnlessHidden>
         ))}
       </div>
     );
@@ -66,36 +69,38 @@ export function ProblemList({ items, filters, total }: { items: Problem[]; filte
         </thead>
         <tbody className="divide-y divide-border">
           {items.map((p) => (
-            <tr key={p.id} className="transition-colors hover:bg-surface-hover">
-              <td className="px-4 py-3">
-                <span className="flex items-center gap-3">
-                  <SolvedMark url={p.url} />
-                  <span className="min-w-0">
-                    <ExternalLink href={p.url}>{p.title}</ExternalLink>
-                    {/* на телефоне колонки площадки и сложности скрыты — показываем их под названием */}
-                    <span className="mt-0.5 flex items-center gap-2 text-xs text-fg-subtle sm:hidden">
-                      {p.platform.name} <DifficultyBadge value={p.difficulty} />
+            <UnlessHidden key={p.id} url={p.url}>
+              <tr className="transition-colors hover:bg-surface-hover">
+                <td className="px-4 py-3">
+                  <span className="flex items-center gap-3">
+                    <SolvedMark url={p.url} />
+                    <span className="min-w-0">
+                      <ExternalLink href={p.url}>{p.title}</ExternalLink>
+                      {/* на телефоне колонки площадки и сложности скрыты — показываем их под названием */}
+                      <span className="mt-0.5 flex items-center gap-2 text-xs text-fg-subtle sm:hidden">
+                        {p.platform.name} <DifficultyBadge value={p.difficulty} />
+                      </span>
+                    </span>
+                    <span className="ml-auto flex">
+                      <BookmarkButton id={p.id} title={p.title} compact />
+                      <DiscussLink id={p.id} title={p.title} />
                     </span>
                   </span>
-                  <span className="ml-auto flex">
-                    <BookmarkButton id={p.id} title={p.title} compact />
-                    <DiscussLink id={p.id} title={p.title} />
-                  </span>
-                </span>
-              </td>
-              <td className="hidden whitespace-nowrap px-4 py-3 text-fg-muted sm:table-cell">{p.platform.name}</td>
-              <td className="hidden whitespace-nowrap px-4 py-3 sm:table-cell">
-                <DifficultyBadge value={p.difficulty} />
-              </td>
-              <td className="hidden px-4 py-3 font-mono text-xs text-fg-muted sm:table-cell">{p.rating ?? "—"}</td>
-              <td className="hidden px-4 py-3 md:table-cell">
-                <div className="flex flex-wrap gap-1.5">
-                  {p.tags.map((t) => (
-                    <TagLink key={t} tag={t} filters={filters} />
-                  ))}
-                </div>
-              </td>
-            </tr>
+                </td>
+                <td className="hidden whitespace-nowrap px-4 py-3 text-fg-muted sm:table-cell">{p.platform.name}</td>
+                <td className="hidden whitespace-nowrap px-4 py-3 sm:table-cell">
+                  <DifficultyBadge value={p.difficulty} />
+                </td>
+                <td className="hidden px-4 py-3 font-mono text-xs text-fg-muted sm:table-cell">{p.rating ?? "—"}</td>
+                <td className="hidden px-4 py-3 md:table-cell">
+                  <div className="flex flex-wrap gap-1.5">
+                    {p.tags.map((t) => (
+                      <TagLink key={t} tag={t} filters={filters} />
+                    ))}
+                  </div>
+                </td>
+              </tr>
+            </UnlessHidden>
           ))}
         </tbody>
       </table>

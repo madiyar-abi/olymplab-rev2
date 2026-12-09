@@ -7,6 +7,7 @@ import { plural } from "@/lib/data";
 import { ProblemFilters } from "./problem-filters";
 import { ProblemList } from "./problem-list";
 import { Pagination } from "./pagination";
+import { HideSolvedToggle } from "@/components/progress/hide-solved";
 
 export const metadata: Metadata = { title: "Задачи", description: "Каталог задач Codeforces, AtCoder и CSES с фильтрами по сложности, площадке и тегам." };
 
@@ -29,9 +30,12 @@ async function Results({ searchParams }: { searchParams: PageProps<"/problems">[
   return (
     <>
       <ProblemFilters filters={filters} platforms={platforms} />
-      <p className="mb-3 text-xs text-fg-subtle" aria-live="polite">
-        {total === 0 ? "Ничего не нашлось" : `Найдено: ${plural(total, ["задача", "задачи", "задач"])}`}
-      </p>
+      <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+        <p className="text-xs text-fg-subtle" aria-live="polite">
+          {total === 0 ? "Ничего не нашлось" : `Найдено: ${plural(total, ["задача", "задачи", "задач"])}`}
+        </p>
+        <HideSolvedToggle urls={items.map((p) => p.url)} />
+      </div>
       <ProblemList items={items} filters={filters} total={total} />
       <Pagination filters={filters} pages={pages} />
     </>
