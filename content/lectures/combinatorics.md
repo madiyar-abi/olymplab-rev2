@@ -94,3 +94,4 @@ cout << ans << '\n';
 - [Биномиальные коэффициенты](http://e-maxx.ru/algo/binomial_coeff) и [обратный элемент](http://e-maxx.ru/algo/reverse_element) — e-maxx.
 - [Комбинаторика](https://algorithmica.org/ru/combinatorics) — Algorithmica.
 - [Combinatorics](https://usaco.guide/gold/combo) — USACO Guide (англ.).
+- Следующая ступень — лекция [«Математика: продвинутые приёмы»](/paths/math-advanced/lecture).

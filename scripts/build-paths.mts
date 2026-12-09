@@ -17,7 +17,7 @@ const order = [
   "binary-search", "dp", "graphs", "number-theory", "bitmasks", "strings", "combinatorics", "games", "trees",
   // Продвинутый: сначала базовые темы, потом вторые ступени — каждая после своей базовой.
   "range-queries", "dsu", "dp-advanced", "graphs-advanced", "trees-advanced", "strings-advanced",
-  "range-queries-advanced", "geometry", "interactive",
+  "range-queries-advanced", "math-advanced", "geometry", "interactive",
 ];
 
 const topics: Topic[] = [
@@ -74,6 +74,10 @@ const handpicked: (Omit<Topic, "tag" | "lo" | "hi"> & { ids: string[] })[] = [
     description: "Эйлеров обход, LCA и разности на путях, перенос корня, меньшее к большему, центроид, HLD.",
     ids: ["cses-1674", "cses-1130", "cses-1132", "cses-1687", "cses-1688", "cses-1135",
       "cses-1137", "cses-1133", "cses-1136", "cses-1139", "cses-2079", "cses-2134"] },
+  { slug: "math-advanced", title: "Математика: продвинутые приёмы", level: "Продвинутый",
+    description: "Степень в степени, матрицы, включения-исключения, суммы по блокам, Бернсайд и матожидание.",
+    ids: ["cses-1095", "cses-1712", "cses-1079", "cses-1717", "cses-2064", "cses-1722",
+      "cses-1096", "cses-1082", "cses-2185", "cses-2417", "cses-2209", "cses-1727"] },
 ];
 
 // Ручные темы из seed.sql: первые `manual` задач подобраны руками, остальное добираем до 12.

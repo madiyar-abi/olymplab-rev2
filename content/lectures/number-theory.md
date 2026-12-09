@@ -105,3 +105,4 @@ cout << (ok ? "YES" : "NO") << '\n';
 - [Алгоритм Евклида](http://e-maxx.ru/algo/euclid_algorithm), [решето Эратосфена](http://e-maxx.ru/algo/eratosthenes_sieve), [бинарное возведение в степень](http://e-maxx.ru/algo/binary_pow) и [обратный элемент](http://e-maxx.ru/algo/reverse_element) — e-maxx.
 - [Решето Эратосфена](https://algorithmica.org/ru/eratosthenes) и [алгоритм Евклида](https://algorithmica.org/ru/euclid) — Algorithmica.
 - [Divisibility](https://usaco.guide/gold/divisibility) и [Modular Arithmetic](https://usaco.guide/gold/modular) — USACO Guide (англ.).
+- Следующая ступень — лекция [«Математика: продвинутые приёмы»](/paths/math-advanced/lecture).
