@@ -46,7 +46,7 @@ export default async function ProblemPage({ params }: PageProps<"/problems/[id]"
 
       <div className="flex items-start gap-3">
         <span className="mt-1.5">
-          <SolvedMark url={p.url} />
+          <SolvedMark url={p.url} title={p.title} />
         </span>
         <div className="min-w-0">
           <h1 className="text-2xl font-medium tracking-tight">{p.title}</h1>
@@ -143,7 +143,7 @@ export default async function ProblemPage({ params }: PageProps<"/problems/[id]"
             <ul className="divide-y divide-border">
               {similar.map((s) => (
                 <li key={s.id} className="flex items-center gap-3 px-4 py-2.5 transition-colors hover:bg-surface-hover">
-                  <SolvedMark url={s.url} />
+                  <SolvedMark url={s.url} title={s.title} />
                   <ExternalLink href={s.url} className="mr-auto min-w-0">
                     {s.title}
                   </ExternalLink>

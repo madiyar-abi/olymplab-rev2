@@ -86,7 +86,7 @@ function TourRow({ tour }: { tour: ArchiveYear<Problem>["tours"][number] }) {
         {tour.problems.map((p, i) => (
           <li key={p.id} className="flex items-center gap-3">
             <span className="w-3 font-mono text-xs text-fg-subtle">{String.fromCharCode(65 + i)}</span>
-            <SolvedMark url={p.url} />
+            <SolvedMark url={p.url} title={p.title} />
             <Link href={`/problems/${p.id}`} className="min-w-0 truncate hover:underline">
               {p.title}
             </Link>

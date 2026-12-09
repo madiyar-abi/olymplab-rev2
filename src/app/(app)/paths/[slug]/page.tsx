@@ -61,7 +61,7 @@ export default async function PathPage({ params }: PageProps<"/paths/[slug]">) {
           {path.problems.map((p, i) => (
             <li key={p.url} className="flex items-center gap-4 px-4 py-3 transition-colors hover:bg-surface-hover">
               <span className="w-5 font-mono text-xs text-fg-subtle">{i + 1}</span>
-              <SolvedMark url={p.url} />
+              <SolvedMark url={p.url} title={p.title} />
               <ExternalLink href={p.url} className="mr-auto min-w-0">
                 {p.title}
               </ExternalLink>

@@ -61,7 +61,7 @@ export function ProblemCard({ problem: p }: { problem: Problem }) {
     <Card className="flex flex-col gap-3 p-4 transition-colors duration-200 hover:border-border-strong">
       <div className="flex items-start justify-between gap-2">
         <span className="flex min-w-0 items-center gap-2.5">
-          <SolvedMark url={p.url} />
+          <SolvedMark url={p.url} title={p.title} />
           <ExternalLink href={p.url} className="font-medium">
             {p.title}
           </ExternalLink>

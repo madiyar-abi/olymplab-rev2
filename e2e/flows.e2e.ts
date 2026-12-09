@@ -74,6 +74,17 @@ test("архив олимпиады: тур с задачами, виртуал�
   await expect(page.getByRole("link", { name: "USACO 2023, декабрь, Gold" })).toHaveAttribute("href", "/olympiads/usaco#y2023");
 });
 
+test("отметку решённой можно отменить с плашки", async ({ page }) => {
+  await page.goto("/problems/cses-1633");
+  const mark = page.getByRole("button", { name: "Отметить решённой" }).first();
+  await mark.click();
+  await expect(page.getByText("Отмечено решённой: Dice Combinations")).toBeVisible();
+  await expect(page.getByRole("button", { name: "Снять отметку" }).first()).toBeVisible();
+  await page.getByRole("button", { name: "Отменить" }).click();
+  await expect(page.getByRole("button", { name: "Отметить решённой" }).first()).toBeVisible();
+  await expect(page.getByText("Отмечено решённой: Dice Combinations")).toHaveCount(0);
+});
+
 test("отложенная задача появляется на «Обзоре»", async ({ page }) => {
   await page.goto("/problems/cses-1633");
   await page.getByRole("button", { name: "Отложить", exact: true }).click();

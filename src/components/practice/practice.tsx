@@ -250,7 +250,7 @@ function Running({ session }: { session: Session }) {
         {session.problems.map((p, i) => (
           <li key={p.url} className="flex items-center gap-4 px-5 py-3 sm:px-6">
             <span className="w-4 font-mono text-fg-subtle">{String.fromCharCode(65 + i)}</span>
-            <SolvedMark url={p.url} />
+            <SolvedMark url={p.url} title={p.title} />
             <span className="min-w-0 flex-1">
               <ExternalLink href={p.url} className="min-w-0 font-medium">
                 <span className="truncate">{p.title}</span>

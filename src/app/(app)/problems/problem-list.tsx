@@ -73,7 +73,7 @@ export function ProblemList({ items, filters, total }: { items: Problem[]; filte
               <tr className="transition-colors hover:bg-surface-hover">
                 <td className="px-4 py-3">
                   <span className="flex items-center gap-3">
-                    <SolvedMark url={p.url} />
+                    <SolvedMark url={p.url} title={p.title} />
                     <span className="min-w-0">
                       <ExternalLink href={p.url}>{p.title}</ExternalLink>
                       {p.source && <span className="mt-0.5 block text-xs text-fg-subtle">{p.source}</span>}

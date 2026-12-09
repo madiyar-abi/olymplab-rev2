@@ -2,9 +2,10 @@
 
 import { Check } from "lucide-react";
 import { useProgress } from "./provider";
+import { showUndo } from "./undo-toast";
 
-// Кружок у задачи: зелёная галочка, если решена (по нику или вручную). Клик — ручная отметка.
-export function SolvedMark({ url }: { url: string }) {
+// Кружок у задачи: зелёная галочка, если решена (по нику или вручную). Клик — ручная отметка с плашкой «Отменить».
+export function SolvedMark({ url, title = "" }: { url: string; title?: string }) {
   const { isSolved, isManual, toggleManual } = useProgress();
   const solved = isSolved(url);
   const synced = solved && !isManual(url);
@@ -12,7 +13,11 @@ export function SolvedMark({ url }: { url: string }) {
   return (
     <button
       type="button"
-      onClick={() => !synced && toggleManual(url)}
+      onClick={() => {
+        if (synced) return;
+        toggleManual(url);
+        showUndo(url, title, !solved);
+      }}
       aria-pressed={solved}
       aria-label={synced ? "Решено (по нику)" : solved ? "Снять отметку" : "Отметить решённой"}
       title={synced ? "Решено — подтянуто по нику" : solved ? "Отмечено вручную. Нажмите, чтобы снять" : "Отметить решённой"}

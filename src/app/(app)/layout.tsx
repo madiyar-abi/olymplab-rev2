@@ -2,6 +2,7 @@ import { MobileNav } from "@/components/mobile-nav";
 import { AuthProvider } from "@/components/auth/auth-provider";
 import { ProgressProvider } from "@/components/progress/provider";
 import { CloudSync } from "@/components/progress/cloud-sync";
+import { UndoToast } from "@/components/progress/undo-toast";
 import { Sidebar } from "@/components/sidebar";
 import { Topbar } from "@/components/topbar";
 
@@ -21,6 +22,7 @@ export default function AppLayout({ children }: LayoutProps<"/">) {
             </main>
           </div>
           <MobileNav />
+          <UndoToast />
         </div>
       </ProgressProvider>
     </AuthProvider>
