@@ -95,3 +95,4 @@ cout << moves << '\n';
 - [Стресс-тестирование](https://algorithmica.org/ru/stress-test) — Algorithmica, как искать ошибки на случайных тестах.
 - [Simulation](https://usaco.guide/bronze/simulation) и [Complete Search](https://usaco.guide/bronze/intro-complete) — USACO Guide (англ.), задачи на аккуратную реализацию и перебор.
 - [Competitive Programmer's Handbook](https://cses.fi/book/book.pdf) — книга к задачам CSES (англ.), главы 1–5.
+- Следующая ступень — лекция [«Формулы и перебор»](/paths/brute-force/lecture).
