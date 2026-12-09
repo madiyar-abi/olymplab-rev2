@@ -10,6 +10,8 @@ import { rankColor } from "@/lib/ranks";
 import { useAuth } from "@/components/auth/auth-provider";
 import { Card } from "@/components/ui";
 import { PostList } from "@/components/blog/post-list";
+import { ProfileSolved, type PathLite } from "@/components/progress/profile-solved";
+import type { CatalogIndex } from "@/lib/stats";
 import { Avatar } from "./avatar";
 
 const select =
@@ -40,7 +42,7 @@ const HANDLE_RE = /^[A-Za-z0-9_.-]{0,24}$/;
 const field =
   "w-full rounded-md border border-border bg-bg px-3 py-1.5 text-fg placeholder:text-fg-subtle focus-visible:border-border-strong focus-visible:outline-none";
 
-export function Profile({ params }: { params: Promise<{ username: string }> }) {
+export function Profile({ params, index, paths }: { params: Promise<{ username: string }>; index: CatalogIndex; paths: PathLite[] }) {
   const username = decodeURIComponent(use(params).username);
   const { viewer } = useAuth();
   const [state, setState] = useState<{ for: string; data: Data | null; failed: boolean } | null>(null);
@@ -122,6 +124,16 @@ export function Profile({ params }: { params: Promise<{ username: string }> }) {
           )}
         </div>
       </div>
+
+      {p.cf_handle || p.atcoder_handle ? (
+        <ProfileSolved cf={p.cf_handle} at={p.atcoder_handle} index={index} paths={paths} />
+      ) : (
+        mine && (
+          <p className="mb-10 text-fg-muted">
+            Укажите ники Codeforces или AtCoder в профиле, и здесь появятся решённые задачи, активность и прогресс по темам.
+          </p>
+        )
+      )}
 
       <section className="mb-10" aria-labelledby="posts">
         <div className="mb-3 flex items-center justify-between">

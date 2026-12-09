@@ -2,6 +2,7 @@ import { Suspense } from "react";
 import type { Metadata } from "next";
 import { Loader2 } from "lucide-react";
 import { Profile } from "@/components/discuss/profile";
+import { getCatalogIndex, getPaths } from "@/lib/db";
 
 // Профилей заранее не знаем; меню читает путь, поэтому страница рендерится по запросу целиком.
 export const instant = false;
@@ -12,10 +13,12 @@ export async function generateMetadata({ params }: PageProps<"/u/[username]">): 
 }
 
 // Профиль читается из браузера: комментарии меняются часто, кэш на сервере тут только мешал бы.
-export default function ProfilePage({ params }: PageProps<"/u/[username]">) {
+// Каталог и темы — общие и кэшируются: по ним считаем решения пользователя в браузере.
+export default async function ProfilePage({ params }: PageProps<"/u/[username]">) {
+  const [index, paths] = await Promise.all([getCatalogIndex(), getPaths()]);
   return (
     <Suspense fallback={<Loader2 className="size-4 animate-spin text-fg-subtle" />}>
-      <Profile params={params} />
+      <Profile params={params} index={index} paths={paths.map((p) => ({ slug: p.slug, title: p.title, urls: p.items.map((i) => i.url) }))} />
     </Suspense>
   );
 }

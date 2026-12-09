@@ -14,7 +14,7 @@ import { useProgress } from "./provider";
 
 type PathLite = { slug: string; title: string; urls: string[] };
 
-function Bar({ value, max, className = "from-[#7c86ff] to-[#c084fc]" }: { value: number; max: number; className?: string }) {
+export function Bar({ value, max, className = "from-[#7c86ff] to-[#c084fc]" }: { value: number; max: number; className?: string }) {
   const pct = max ? Math.max(Math.round((value / max) * 100), value ? 2 : 0) : 0;
   return (
     <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-surface-hover">
@@ -178,7 +178,7 @@ export function StatsView({ index, paths }: { index: CatalogIndex; paths: PathLi
 const ratingLabel = (from: number) => (from === 700 ? "до 800" : from === 2500 ? "2500+" : `${from}–${from + 99}`);
 
 // Решённые задачи по сотням рейтинга в цветах рангов Codeforces.
-function RatingBars({ buckets }: { buckets: { from: number; solved: number; total: number }[] }) {
+export function RatingBars({ buckets }: { buckets: { from: number; solved: number; total: number }[] }) {
   const max = Math.max(...buckets.map((b) => b.total), 1);
   return (
     <figure>

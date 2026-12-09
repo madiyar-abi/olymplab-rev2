@@ -134,3 +134,22 @@ test("блоги: без входа редактор просит войти, ч
   await expect(page.getByRole("heading", { name: /^Посты/ })).toBeVisible();
   await expect(page.getByRole("heading", { name: /^Комментарии/ })).toBeVisible();
 });
+
+test("профиль с ником Codeforces показывает решения и прогресс по темам", async ({ page }) => {
+  // Подменяем ник в ответе базы и решённые: тест не зависит от Codeforces.
+  await page.route("**/rest/v1/profiles*", async (route) => {
+    const res = await route.fetch();
+    const body = await res.json();
+    const withHandle = (p: object) => ({ ...p, cf_handle: "tourist" });
+    await route.fulfill({ response: res, json: Array.isArray(body) ? body.map(withHandle) : withHandle(body) });
+  });
+  await page.route("**/api/solved*", (route) =>
+    route.fulfill({ json: { keys: ["cses:1633", "cf:1/A"], hours: { "2026-12-01T10": 2 }, errors: {} } }),
+  );
+  await page.route("**/api/cf-rating*", (route) => route.fulfill({ json: { rating: 3500 } }));
+  await page.goto("/u/madiyar-abi");
+  const solved = page.locator("section", { has: page.getByRole("heading", { name: "Решения" }) });
+  await expect(solved.getByText("решено на площадках")).toBeVisible();
+  await expect(solved.getByText("Codeforces", { exact: true })).toBeVisible();
+  await expect(solved.getByRole("heading", { name: "Темы olymplab" })).toBeVisible();
+});
