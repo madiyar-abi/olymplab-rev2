@@ -23,6 +23,13 @@ describe("searchLectures", () => {
       { slug: "dsu", title: "Система непересекающихся множеств", section: "Где применяется" },
     ]);
   });
+  it("ranks heading matches above text matches across lectures", () => {
+    const more: LectureEntry[] = [
+      { slug: "graphs-advanced", title: "Графы: продвинутые", sections: [{ heading: "Беллман — Форд", text: "Дейкстра ошибается" }] },
+      ...entries,
+    ];
+    expect(searchLectures(more, "дейкстр").map((h) => h.slug)).toEqual(["graphs", "graphs-advanced"]);
+  });
   it("is case-insensitive, treats ё as е and ignores short queries", () => {
     expect(searchLectures(entries, "РЕБРА")[0]?.section).toBe("Дейкстра: рёбра с неотрицательными весами");
     expect(searchLectures(entries, "г")).toEqual([]);
