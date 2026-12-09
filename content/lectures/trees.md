@@ -101,3 +101,4 @@ O(n log n) на подготовку и память, O(log n) на каждый
 - [Introduction to Tree Algorithms](https://usaco.guide/silver/intro-tree) и [DP on Trees](https://usaco.guide/gold/dp-trees) — USACO Guide (англ.).
 - [LCA](http://e-maxx.ru/algo/lca_simpler) — e-maxx, и [LCA](https://algorithmica.org/ru/lca) — Algorithmica.
 - [Euler Tour Technique](https://usaco.guide/gold/tree-euler) — USACO Guide (англ.), как свести запросы на поддеревьях к отрезкам.
+- Следующая ступень — лекция [«Деревья: продвинутые приёмы»](/paths/trees-advanced/lecture).

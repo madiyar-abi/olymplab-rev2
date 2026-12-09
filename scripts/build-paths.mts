@@ -14,7 +14,7 @@ type Topic = { slug: string; title: string; level: Level; description: string; t
 // Порядок на странице «Темы»: сначала по уровню. Ручные темы (из seed.sql) тоже получают своё место.
 const order = [
   "basics", "sorting-greedy", "two-pointers", "constructive",
-  "binary-search", "dp", "graphs", "number-theory", "bitmasks", "strings", "combinatorics", "games", "trees",
+  "binary-search", "dp", "graphs", "number-theory", "bitmasks", "strings", "combinatorics", "games", "trees", "trees-advanced",
   "dp-advanced", "graphs-advanced", "strings-advanced", "range-queries", "range-queries-advanced", "dsu", "geometry", "interactive",
 ];
 
@@ -68,6 +68,10 @@ const handpicked: (Omit<Topic, "tag" | "lo" | "hi"> & { ids: string[] })[] = [
     description: "Ленивое проталкивание, составные вершины, спуск по дереву, офлайн-запросы, 2D и персистентность.",
     ids: ["cses-1652", "cses-1749", "cses-1144", "cses-1735", "cses-1190", "cses-2206",
       "cses-1734", "cses-1739", "cses-3163", "cses-3226", "cses-3304", "cses-1737"] },
+  { slug: "trees-advanced", title: "Деревья: продвинутые приёмы", level: "Продвинутый",
+    description: "Эйлеров обход, LCA и разности на путях, перенос корня, меньшее к большему, центроид, HLD.",
+    ids: ["cses-1674", "cses-1130", "cses-1132", "cses-1687", "cses-1688", "cses-1135",
+      "cses-1137", "cses-1133", "cses-1136", "cses-1139", "cses-2079", "cses-2134"] },
 ];
 
 // Ручные темы из seed.sql: первые `manual` задач подобраны руками, остальное добираем до 12.
