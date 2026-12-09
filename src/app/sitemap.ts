@@ -8,7 +8,7 @@ const BASE = "https://www.olymplab.dev";
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const [paths, problemIds, lectures, posts] = await Promise.all([getPaths(), getAllProblemIds(), getLectureSlugs(), getPosts()]);
   return [
-    ...["", "/overview", "/paths", "/problems", "/practice", "/olympiads", "/platforms", "/discuss", "/blog", "/privacy"].map((p) => ({ url: BASE + p })),
+    ...["", "/overview", "/paths", "/problems", "/practice", "/olympiads", "/platforms", "/discuss", "/blog", "/groups", "/privacy"].map((p) => ({ url: BASE + p })),
     ...ARCHIVE_PLATFORMS.map((id) => ({ url: `${BASE}/olympiads/${id}` })),
     ...paths.map((p) => ({ url: `${BASE}/paths/${p.slug}` })),
     ...lectures.map((slug) => ({ url: `${BASE}/paths/${slug}/lecture` })),

@@ -180,3 +180,10 @@ test("модерация закрыта для гостей", async ({ page }) =
   await expect(page.getByText("Эта страница только для модераторов.")).toBeVisible();
 });
 
+test("группы: гостю объясняют режим тренера, чужое приглашение просит войти", async ({ page }) => {
+  await page.goto("/groups");
+  await expect(page.getByText(/Тренер создаёт группу и отправляет ученикам ссылку/)).toBeVisible();
+  await page.goto("/groups/join/nope");
+  await expect(page.getByText("Вас пригласили в группу на olymplab. Войдите, чтобы вступить.")).toBeVisible();
+});
+

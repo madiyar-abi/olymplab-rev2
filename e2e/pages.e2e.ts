@@ -16,6 +16,7 @@ const pages = [
   ["/platforms", "Платформы"],
   ["/discuss", "Обсуждения"],
   ["/blog", "Блоги"],
+  ["/groups", "Группы"],
   ["/stats", "Статистика"],
 ] as const;
 

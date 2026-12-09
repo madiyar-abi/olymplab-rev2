@@ -93,6 +93,106 @@ export type Database = {
           },
         ]
       }
+      group_members: {
+        Row: {
+          group_id: number
+          joined_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          group_id: number
+          joined_at?: string
+          user_id: string
+        }
+        Update: {
+          group_id?: number
+          joined_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "group_members_group_id_fkey"
+            columns: ["group_id"]
+            isOneToOne: false
+            referencedRelation: "groups"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "group_members_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      group_tasks: {
+        Row: {
+          created_at: string
+          group_id: number
+          id: number
+          kind: string
+          ref: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          group_id: number
+          id?: never
+          kind: string
+          ref: string
+        }
+        Update: {
+          created_at?: string
+          group_id?: number
+          id?: never
+          kind?: string
+          ref?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "group_tasks_group_id_fkey"
+            columns: ["group_id"]
+            isOneToOne: false
+            referencedRelation: "groups"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      groups: {
+        Row: {
+          created_at: string
+          id: number
+          invite_code: string
+          name: string
+          owner_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          id?: never
+          invite_code?: string
+          name: string
+          owner_id?: string
+        }
+        Update: {
+          created_at?: string
+          id?: never
+          invite_code?: string
+          name?: string
+          owner_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "groups_owner_id_fkey"
+            columns: ["owner_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       olympiads: {
         Row: {
           id: string
@@ -502,7 +602,11 @@ export type Database = {
         }
       }
       delete_my_account: { Args: Record<PropertyKey, never>; Returns: undefined }
+      group_by_code: { Args: { code: string }; Returns: { id: number; joined: boolean; name: string; owner: string }[] }
+      in_group: { Args: { g: number }; Returns: boolean }
       is_admin: { Args: Record<PropertyKey, never>; Returns: boolean }
+      join_group: { Args: { code: string }; Returns: number }
+      owns_group: { Args: { g: number }; Returns: boolean }
       set_ban: { Args: { banned: boolean; target: string }; Returns: undefined }
     }
     Enums: {

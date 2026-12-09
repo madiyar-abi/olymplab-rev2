@@ -14,7 +14,7 @@ export function MobileNav() {
     <nav className="fixed inset-x-0 bottom-0 z-30 border-t border-border bg-bg/90 pb-[env(safe-area-inset-bottom)] backdrop-blur md:hidden">
       <ul className="grid grid-cols-5">
         {navItems
-          .filter((i) => !["/overview", "/platforms", "/stats", "/practice"].includes(i.href))
+          .filter((i) => !["/overview", "/platforms", "/stats", "/practice", "/groups"].includes(i.href))
           .map(({ href, label, icon: Icon }) => {
             const active = isActive(pathname, href);
             return (

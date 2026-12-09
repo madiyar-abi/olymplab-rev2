@@ -1,4 +1,4 @@
-import { BarChart3, LayoutGrid, ListChecks, Route, Timer, Trophy, Globe, MessagesSquare, NotebookPen, type LucideIcon } from "lucide-react";
+import { BarChart3, LayoutGrid, ListChecks, Route, Timer, Trophy, Globe, MessagesSquare, NotebookPen, Users, type LucideIcon } from "lucide-react";
 
 export type NavItem = { href: string; label: string; icon: LucideIcon };
 
@@ -7,6 +7,7 @@ export const navItems: NavItem[] = [
   { href: "/paths", label: "Темы", icon: Route },
   { href: "/problems", label: "Задачи", icon: ListChecks },
   { href: "/practice", label: "Тренировка", icon: Timer },
+  { href: "/groups", label: "Группы", icon: Users },
   { href: "/olympiads", label: "Олимпиады", icon: Trophy },
   { href: "/platforms", label: "Платформы", icon: Globe },
   { href: "/discuss", label: "Обсуждения", icon: MessagesSquare },
