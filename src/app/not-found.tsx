@@ -10,12 +10,21 @@ export default function NotFound() {
         </Link>
         <p className="font-mono text-6xl font-bold tracking-tight text-fg-subtle">404</p>
         <p className="text-fg-muted">Такой страницы нет. Возможно, ссылка устарела.</p>
-        <Link
-          href="/"
-          className="h-9 rounded-md border border-border px-4 leading-9 transition-colors hover:bg-surface-hover"
-        >
-          На главную
-        </Link>
+        <div className="flex flex-wrap justify-center gap-2">
+          {[
+            ["/", "На главную"],
+            ["/problems", "Каталог задач"],
+            ["/paths", "Темы"],
+          ].map(([href, label]) => (
+            <Link
+              key={href}
+              href={href}
+              className="h-9 rounded-md border border-border px-4 leading-9 transition-colors hover:bg-surface-hover"
+            >
+              {label}
+            </Link>
+          ))}
+        </div>
       </div>
     </main>
   );
