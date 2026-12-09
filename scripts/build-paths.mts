@@ -15,7 +15,7 @@ type Topic = { slug: string; title: string; level: Level; description: string; t
 const order = [
   "basics", "sorting-greedy", "two-pointers", "constructive",
   "binary-search", "dp", "graphs", "number-theory", "bitmasks", "strings", "combinatorics", "games", "trees",
-  "dp-advanced", "graphs-advanced", "range-queries", "dsu", "geometry", "interactive",
+  "dp-advanced", "graphs-advanced", "strings-advanced", "range-queries", "dsu", "geometry", "interactive",
 ];
 
 const topics: Topic[] = [
@@ -60,6 +60,10 @@ const handpicked: (Omit<Topic, "tag" | "lo" | "hi"> & { ids: string[] })[] = [
     description: "Циклы, топологическая сортировка и ДП на DAG, Беллман — Форд, графы состояний, двоичные подъёмы.",
     ids: ["cses-1669", "cses-1678", "cses-1679", "cses-1680", "cses-1681", "cses-1194",
       "cses-1195", "cses-1202", "cses-1673", "cses-1197", "cses-1682", "cses-1750"] },
+  { slug: "strings-advanced", title: "Строки: продвинутые приёмы", level: "Продвинутый",
+    description: "Z-функция, бор, палиндромы Манакера, суффиксный массив и LCP — раздел String из CSES.",
+    ids: ["cses-1753", "cses-1732", "cses-1733", "cses-2107", "cses-1731", "cses-1110",
+      "cses-1111", "cses-2420", "cses-2102", "cses-2104", "cses-2105", "cses-2106"] },
 ];
 
 // Ручные темы из seed.sql: первые `manual` задач подобраны руками, остальное добираем до 12.
