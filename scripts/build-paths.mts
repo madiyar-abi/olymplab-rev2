@@ -15,7 +15,7 @@ type Topic = { slug: string; title: string; level: Level; description: string; t
 const order = [
   "basics", "sorting-greedy", "two-pointers", "constructive",
   "binary-search", "dp", "graphs", "number-theory", "bitmasks", "strings", "combinatorics", "games", "trees",
-  "range-queries", "dsu", "geometry",
+  "range-queries", "dsu", "geometry", "interactive",
 ];
 
 const topics: Topic[] = [
@@ -48,6 +48,10 @@ const handpicked: (Omit<Topic, "tag" | "lo" | "hi"> & { ids: string[] })[] = [
     description: "Векторное произведение, площади, пересечения и выпуклая оболочка — в целых числах, без погрешностей.",
     ids: ["cf-1620B", "cf-224A", "cses-2189", "cses-2190", "cses-2191", "cses-2192",
       "cses-2193", "cf-2009D", "cf-1216C", "cses-2195", "cses-1740", "cses-2194"] },
+  { slug: "interactive", title: "Интерактивные задачи", level: "Продвинутый",
+    description: "Диалог с жюри: запросы, ответы и лимит на их число. Бинпоиск, сортировка и конструкции по ответам.",
+    ids: ["cses-3112", "cses-3139", "cf-1167B", "cf-1999G1", "cf-1520F1", "cf-1486C1",
+      "cf-1407C", "cf-1479A", "cf-1999G2", "cf-1486C2", "cf-1363D", "cf-1520F2"] },
 ];
 
 // Ручные темы из seed.sql: первые `manual` задач подобраны руками, остальное добираем до 12.
