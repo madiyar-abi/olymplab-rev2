@@ -15,7 +15,7 @@ type Topic = { slug: string; title: string; level: Level; description: string; t
 const order = [
   "basics", "sorting-greedy", "two-pointers", "constructive",
   "binary-search", "dp", "graphs", "number-theory", "bitmasks", "strings", "combinatorics", "games", "trees",
-  "range-queries", "dsu", "geometry", "interactive",
+  "dp-advanced", "range-queries", "dsu", "geometry", "interactive",
 ];
 
 const topics: Topic[] = [
@@ -52,6 +52,10 @@ const handpicked: (Omit<Topic, "tag" | "lo" | "hi"> & { ids: string[] })[] = [
     description: "Диалог с жюри: запросы, ответы и лимит на их число. Бинпоиск, сортировка и конструкции по ответам.",
     ids: ["cses-3112", "cses-3139", "cf-1167B", "cf-1999G1", "cf-1520F1", "cf-1486C1",
       "cf-1407C", "cf-1479A", "cf-1999G2", "cf-1486C2", "cf-1363D", "cf-1520F2"] },
+  { slug: "dp-advanced", title: "ДП: продвинутые приёмы", level: "Продвинутый",
+    description: "Две строки, отрезки, НВП за n log n, маски, профиль и цифровое ДП — раздел DP из CSES.",
+    ids: ["cses-1746", "cses-1745", "cses-1093", "cses-1639", "cses-1744", "cses-1097",
+      "cses-1145", "cses-1140", "cses-2413", "cses-1653", "cses-2181", "cses-2220"] },
 ];
 
 // Ручные темы из seed.sql: первые `manual` задач подобраны руками, остальное добираем до 12.
