@@ -68,3 +68,10 @@ test("разбор в лекции ведёт на страницу задачи
   await link.click();
   await expect(page).toHaveURL(/\/problems\/cses-1193$/);
 });
+
+test("задача, разобранная в лекции, ссылается на раздел разбора", async ({ page }) => {
+  await page.goto("/problems/cses-1193");
+  await page.getByRole("link", { name: "Разбор в лекции" }).click();
+  await expect(page).toHaveURL(/\/paths\/graphs\/lecture#/);
+  expect(decodeURIComponent(new URL(page.url()).hash)).toBe("#разбор-labyrinth");
+});

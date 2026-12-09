@@ -2,7 +2,7 @@ import "server-only";
 import { readdir, readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { cacheLife } from "next/cache";
-import { parseMarkdown, readingMinutes, type Block } from "./markdown";
+import { headingId, parseMarkdown, readingMinutes, walkthroughs, type Block } from "./markdown";
 import type { LectureEntry } from "./lecture-search";
 
 const SLUG_RE = /^[a-z0-9-]+$/;
@@ -30,6 +30,18 @@ export async function getLecture(slug: string): Promise<{ blocks: Block[]; minut
   } catch {
     return null;
   }
+}
+
+// Задачи, разобранные в лекциях: id задачи → тема и якорь раздела «Разбор: …».
+export async function getWalkthroughs(): Promise<Record<string, { slug: string; anchor: string }>> {
+  "use cache";
+  cacheLife("days");
+  const out: Record<string, { slug: string; anchor: string }> = {};
+  for (const slug of await getLectureSlugs()) {
+    const lecture = await getLecture(slug);
+    for (const w of lecture ? walkthroughs(lecture.blocks) : []) out[w.problemId] = { slug, anchor: headingId(w.heading) };
+  }
+  return out;
 }
 
 // Индекс для поиска ⌘K: разделы лекции (по h2) с текстом абзацев и списков, без кода.

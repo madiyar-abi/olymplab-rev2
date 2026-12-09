@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { headingId, parseInline, parseMarkdown, readingMinutes } from "./markdown";
+import { headingId, parseInline, parseMarkdown, readingMinutes, walkthroughs } from "./markdown";
 
 describe("parseMarkdown", () => {
   it("parses headings, paragraphs, lists and code", () => {
@@ -59,6 +59,15 @@ describe("parseInline", () => {
   it("accepts site-internal links but not protocol-relative ones", () => {
     expect(parseInline("[Labyrinth](/problems/cses-1193)")).toEqual([{ t: "link", v: "Labyrinth", href: "/problems/cses-1193" }]);
     expect(parseInline("[x](//evil.com)")).toEqual([{ t: "text", v: "[x](//evil.com)" }]);
+  });
+});
+
+describe("walkthroughs", () => {
+  it("finds problems linked from «Разбор:» sections", () => {
+    const blocks = parseMarkdown(
+      "# T\n\n## Идея\n\nсм. [x](/problems/cf-1A)\n\n## Разбор: Labyrinth\n\n[Labyrinth](/problems/cses-1193): найдите путь.\n\n```cpp\nint x;\n```\n\n## Ошибки\n\nтекст",
+    );
+    expect(walkthroughs(blocks)).toEqual([{ problemId: "cses-1193", heading: "Разбор: Labyrinth" }]);
   });
 });
 

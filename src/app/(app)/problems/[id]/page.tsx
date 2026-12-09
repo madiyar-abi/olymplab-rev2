@@ -9,7 +9,7 @@ import { DiscussLink } from "@/components/discuss/discuss-link";
 import { SolvedMark } from "@/components/progress/solved-mark";
 import { BookmarkButton } from "@/components/progress/bookmarks";
 import { Comments } from "@/components/discuss/comments";
-import { getLectureSlugs } from "@/lib/lectures";
+import { getLectureSlugs, getWalkthroughs } from "@/lib/lectures";
 import { getHint } from "@/lib/hints";
 import { Hint } from "@/components/problem/hint";
 
@@ -33,7 +33,8 @@ export async function generateStaticParams() {
 export default async function ProblemPage({ params }: PageProps<"/problems/[id]">) {
   const p = await getProblem((await params).id);
   if (!p) notFound();
-  const [similar, lectures] = await Promise.all([getSimilarProblems(p), getLectureSlugs()]);
+  const [similar, lectures, walkthroughs] = await Promise.all([getSimilarProblems(p), getLectureSlugs(), getWalkthroughs()]);
+  const walkthrough = walkthroughs[p.id];
   const hint = getHint(p.id);
 
   return (
@@ -100,10 +101,14 @@ export default async function ProblemPage({ params }: PageProps<"/problems/[id]"
             </span>
             {lectures.includes(path.slug) && (
               <Link
-                href={`/paths/${path.slug}/lecture`}
+                href={
+                  walkthrough?.slug === path.slug
+                    ? `/paths/${path.slug}/lecture#${walkthrough.anchor}`
+                    : `/paths/${path.slug}/lecture`
+                }
                 className="block py-1 text-xs text-fg-muted underline-offset-2 hover:text-fg hover:underline sm:ml-3 sm:inline sm:py-0"
               >
-                Лекция по теме
+                {walkthrough?.slug === path.slug ? "Разбор в лекции" : "Лекция по теме"}
               </Link>
             )}
           </p>

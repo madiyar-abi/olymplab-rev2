@@ -86,3 +86,18 @@ export const headingId = (text: string) =>
     .replace(/[^\p{L}\p{N}\s-]/gu, "")
     .trim()
     .replace(/\s+/g, "-");
+
+// Разделы «Разбор: …» и задача, на которую ссылается первый абзац раздела (/problems/<id>).
+export function walkthroughs(blocks: Block[]): { problemId: string; heading: string }[] {
+  const out: { problemId: string; heading: string }[] = [];
+  let heading: string | null = null;
+  for (const b of blocks) {
+    if (b.type === "h2") heading = b.text.startsWith("Разбор:") ? b.text : null;
+    else if (heading && b.type === "p") {
+      const m = b.text.match(/\]\(\/problems\/([\w-]+)\)/);
+      if (m) out.push({ problemId: m[1], heading });
+      heading = null;
+    }
+  }
+  return out;
+}
