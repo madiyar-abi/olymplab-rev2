@@ -137,9 +137,11 @@ async function atcoder(): Promise<Row[]> {
   return rows;
 }
 
-// Олимпиады: снимок QOJ из scripts/fetch-qoj.mts (сам QOJ закрыт Cloudflare).
+// Олимпиады: снимок QOJ из scripts/fetch-qoj.mts (сам QOJ закрыт Cloudflare),
+// темы и сложность — из снимка Luogu (scripts/fetch-luogu.mts).
 async function qoj(): Promise<Row[]> {
-  return qojRows(JSON.parse(readFileSync("content/qoj.json", "utf8")));
+  const read = (file: string) => JSON.parse(readFileSync(file, "utf8"));
+  return qojRows(read("content/qoj.json"), read("content/luogu.json"));
 }
 
 async function upsert(rows: Row[]) {

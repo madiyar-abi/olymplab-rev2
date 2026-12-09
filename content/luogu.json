@@ -1,0 +1,13276 @@
+[
+ {
+  "pid": "P1003",
+  "name": "[NOIP 2011 提高组] 铺地毯",
+  "difficulty": 2,
+  "tags": [
+   "模拟",
+   "枚举"
+  ]
+ },
+ {
+  "pid": "P1075",
+  "name": "[NOIP 2012 普及组] 质因数分解",
+  "difficulty": 2,
+  "tags": [
+   "数学",
+   "素数判断"
+  ]
+ },
+ {
+  "pid": "P1076",
+  "name": "[NOIP 2012 普及组] 寻宝",
+  "difficulty": 3,
+  "tags": [
+   "模拟"
+  ]
+ },
+ {
+  "pid": "P1077",
+  "name": "[NOIP 2012 普及组] 摆花",
+  "difficulty": 2,
+  "tags": [
+   "动态规划 DP",
+   "前缀和"
+  ]
+ },
+ {
+  "pid": "P1078",
+  "name": "[NOIP 2012 普及组] 文化之旅（疑似错题）",
+  "difficulty": 4,
+  "tags": [
+   "搜索",
+   "图论",
+   "剪枝",
+   "最短路",
+   "A*  算法"
+  ]
+ },
+ {
+  "pid": "P1079",
+  "name": "[NOIP 2012 提高组] Vigenère 密码",
+  "difficulty": 2,
+  "tags": [
+   "模拟",
+   "字符串"
+  ]
+ },
+ {
+  "pid": "P1080",
+  "name": "[NOIP 2012 提高组] 国王游戏",
+  "difficulty": 5,
+  "tags": [
+   "贪心",
+   "高精度",
+   "排序"
+  ]
+ },
+ {
+  "pid": "P1081",
+  "name": "[NOIP 2012 提高组] 开车旅行",
+  "difficulty": 6,
+  "tags": [
+   "倍增",
+   "平衡树",
+   "cdq 分治",
+   "链表",
+   "STL"
+  ]
+ },
+ {
+  "pid": "P1082",
+  "name": "[NOIP 2012 提高组] 同余方程",
+  "difficulty": 4,
+  "tags": [
+   "数学",
+   "数论",
+   "扩展欧几里德算法",
+   "逆元"
+  ]
+ },
+ {
+  "pid": "P1083",
+  "name": "[NOIP 2012 提高组] 借教室",
+  "difficulty": 3,
+  "tags": [
+   "线段树",
+   "二分",
+   "前缀和",
+   "差分"
+  ]
+ },
+ {
+  "pid": "P1084",
+  "name": "[NOIP 2012 提高组] 疫情控制",
+  "difficulty": 7,
+  "tags": [
+   "贪心",
+   "树形数据结构",
+   "线段树",
+   "倍增",
+   "二分",
+   "排序",
+   "树链剖分"
+  ]
+ },
+ {
+  "pid": "P1117",
+  "name": "[NOI2016] 优秀的拆分",
+  "difficulty": 7,
+  "tags": [
+   "字符串",
+   "哈希 hashing",
+   "ST 表",
+   "后缀数组 SA",
+   "差分",
+   "调和级数"
+  ]
+ },
+ {
+  "pid": "P1158",
+  "name": "[NOIP 2010 普及组] 导弹拦截",
+  "difficulty": 3,
+  "tags": [
+   "模拟",
+   "枚举",
+   "排序"
+  ]
+ },
+ {
+  "pid": "P1173",
+  "name": "[NOI2016] 网格",
+  "difficulty": 7,
+  "tags": [
+   "贪心",
+   "平面图",
+   "平面图欧拉公式",
+   "Tarjan",
+   "双连通分量",
+   "分类讨论"
+  ]
+ },
+ {
+  "pid": "P1179",
+  "name": "[NOIP 2010 普及组] 数字统计",
+  "difficulty": 1,
+  "tags": [
+   "模拟"
+  ]
+ },
+ {
+  "pid": "P1190",
+  "name": "[NOIP 2010 普及组] 接水问题",
+  "difficulty": 2,
+  "tags": [
+   "模拟",
+   "搜索",
+   "贪心",
+   "堆",
+   "STL"
+  ]
+ },
+ {
+  "pid": "P1196",
+  "name": "[NOI2002] 银河英雄传说",
+  "difficulty": 4,
+  "tags": [
+   "并查集"
+  ]
+ },
+ {
+  "pid": "P1199",
+  "name": "[NOIP 2010 普及组] 三国游戏",
+  "difficulty": 3,
+  "tags": [
+   "贪心",
+   "博弈论"
+  ]
+ },
+ {
+  "pid": "P1224",
+  "name": "[NOI2013] 向量内积",
+  "difficulty": 7,
+  "tags": [
+   "矩阵乘法",
+   "向量"
+  ]
+ },
+ {
+  "pid": "P1232",
+  "name": "[NOI2013] 树的计数",
+  "difficulty": 7,
+  "tags": [
+   "递推",
+   "广度优先搜索 BFS",
+   "深度优先搜索 DFS"
+  ]
+ },
+ {
+  "pid": "P1256",
+  "name": "[POI 1999 R2] 显示图像",
+  "difficulty": 3,
+  "tags": [
+   "搜索",
+   "广度优先搜索 BFS"
+  ]
+ },
+ {
+  "pid": "P1262",
+  "name": "[POI 1996 R3] 间谍网络",
+  "difficulty": 4,
+  "tags": [
+   "图论",
+   "强连通分量",
+   "Tarjan"
+  ]
+ },
+ {
+  "pid": "P1307",
+  "name": "[NOIP 2011 普及组] 数字反转",
+  "difficulty": 1,
+  "tags": [
+   "模拟",
+   "字符串"
+  ]
+ },
+ {
+  "pid": "P1308",
+  "name": "[NOIP 2011 普及组] 统计单词数",
+  "difficulty": 2,
+  "tags": [
+   "模拟",
+   "字符串"
+  ]
+ },
+ {
+  "pid": "P1309",
+  "name": "[NOIP 2011 普及组] 瑞士轮",
+  "difficulty": 3,
+  "tags": [
+   "模拟",
+   "递归",
+   "排序"
+  ]
+ },
+ {
+  "pid": "P1310",
+  "name": "[NOIP 2011 普及组] 表达式的值",
+  "difficulty": 4,
+  "tags": [
+   "字符串",
+   "动态规划 DP"
+  ]
+ },
+ {
+  "pid": "P1311",
+  "name": "[NOIP 2011 提高组] 选择客栈",
+  "difficulty": 3,
+  "tags": [
+   "递推"
+  ]
+ },
+ {
+  "pid": "P1312",
+  "name": "[NOIP 2011 提高组] Mayan 游戏",
+  "difficulty": 5,
+  "tags": [
+   "模拟",
+   "深度优先搜索 DFS",
+   "剪枝"
+  ]
+ },
+ {
+  "pid": "P1313",
+  "name": "[NOIP 2011 提高组] 计算系数",
+  "difficulty": 3,
+  "tags": [
+   "数学",
+   "组合数学",
+   "排列组合",
+   "二项式定理"
+  ]
+ },
+ {
+  "pid": "P1314",
+  "name": "[NOIP 2011 提高组] 聪明的质监员",
+  "difficulty": 3,
+  "tags": [
+   "数学",
+   "二分",
+   "前缀和"
+  ]
+ },
+ {
+  "pid": "P1315",
+  "name": "[NOIP 2011 提高组] 观光公交",
+  "difficulty": 5,
+  "tags": [
+   "贪心",
+   "递推",
+   "线段树",
+   "优先队列"
+  ]
+ },
+ {
+  "pid": "P1328",
+  "name": "[NOIP 2014 提高组] 生活大爆炸版石头剪刀布",
+  "difficulty": 2,
+  "tags": [
+   "模拟"
+  ]
+ },
+ {
+  "pid": "P1335",
+  "name": "[NOI2013] 小 Q 的修炼",
+  "difficulty": 8,
+  "tags": [
+   "模拟",
+   "搜索",
+   "枚举",
+   "背包 DP"
+  ]
+ },
+ {
+  "pid": "P1351",
+  "name": "[NOIP 2014 提高组] 联合权值",
+  "difficulty": 3,
+  "tags": [
+   "图论"
+  ]
+ },
+ {
+  "pid": "P1397",
+  "name": "[NOI2013] 矩阵游戏",
+  "difficulty": 5,
+  "tags": [
+   "递推",
+   "矩阵乘法",
+   "线性递推"
+  ]
+ },
+ {
+  "pid": "P1398",
+  "name": "[NOI2013] 书法家",
+  "difficulty": 7,
+  "tags": [
+   "动态规划 DP",
+   "枚举"
+  ]
+ },
+ {
+  "pid": "P1399",
+  "name": "[NOI2013] 快餐店",
+  "difficulty": 6,
+  "tags": [
+   "递推",
+   "线段树",
+   "深度优先搜索 DFS",
+   "基环树"
+  ]
+ },
+ {
+  "pid": "P1447",
+  "name": "[NOI2010] 能量采集",
+  "difficulty": 5,
+  "tags": [
+   "数学",
+   "最大公约数 gcd",
+   "莫比乌斯反演",
+   "容斥原理",
+   "整除分块"
+  ]
+ },
+ {
+  "pid": "P1463",
+  "name": "[POI 2001 R1 / ZJOI2006 / HAOI2007] 反素数",
+  "difficulty": 5,
+  "tags": [
+   "搜索",
+   "数学",
+   "深度优先搜索 DFS",
+   "剪枝",
+   "素数判断"
+  ]
+ },
+ {
+  "pid": "P1477",
+  "name": "[NOI2008] 假面舞会",
+  "difficulty": 5,
+  "tags": [
+   "图论",
+   "深度优先搜索 DFS",
+   "最大公约数 gcd"
+  ]
+ },
+ {
+  "pid": "P1486",
+  "name": "[NOI2004] 郁闷的出纳员",
+  "difficulty": 5,
+  "tags": [
+   "线段树",
+   "二分",
+   "平衡树",
+   "树状数组"
+  ]
+ },
+ {
+  "pid": "P1514",
+  "name": "[NOIP 2010 提高组] 引水入城",
+  "difficulty": 5,
+  "tags": [
+   "动态规划 DP",
+   "搜索",
+   "贪心",
+   "广度优先搜索 BFS",
+   "深度优先搜索 DFS"
+  ]
+ },
+ {
+  "pid": "P1525",
+  "name": "[NOIP 2010 提高组] 关押罪犯",
+  "difficulty": 4,
+  "tags": [
+   "图论",
+   "贪心",
+   "二分",
+   "并查集",
+   "排序",
+   "二分图"
+  ]
+ },
+ {
+  "pid": "P1526",
+  "name": "[NOI2003] 智破连环阵",
+  "difficulty": 8,
+  "tags": [
+   "搜索",
+   "剪枝",
+   "二分图",
+   "A*  算法",
+   "随机化"
+  ]
+ },
+ {
+  "pid": "P1540",
+  "name": "[NOIP 2010 提高组] 机器翻译",
+  "difficulty": 2,
+  "tags": [
+   "模拟",
+   "队列"
+  ]
+ },
+ {
+  "pid": "P1541",
+  "name": "[NOIP 2010 提高组] 乌龟棋",
+  "difficulty": 4,
+  "tags": [
+   "动态规划 DP",
+   "递归",
+   "枚举"
+  ]
+ },
+ {
+  "pid": "P1543",
+  "name": "[POI 2004] SZP",
+  "difficulty": 5,
+  "tags": [
+   "搜索",
+   "贪心",
+   "树形 DP",
+   "拓扑排序",
+   "基环树"
+  ]
+ },
+ {
+  "pid": "P1563",
+  "name": "[NOIP 2016 提高组] 玩具谜题",
+  "difficulty": 2,
+  "tags": [
+   "模拟"
+  ]
+ },
+ {
+  "pid": "P1587",
+  "name": "[NOI2016] 循环之美",
+  "difficulty": 8,
+  "tags": [
+   "数学",
+   "莫比乌斯反演",
+   "整除分块",
+   "杜教筛"
+  ]
+ },
+ {
+  "pid": "P1600",
+  "name": "[NOIP 2016 提高组] 天天爱跑步",
+  "difficulty": 7,
+  "tags": [
+   "线段树",
+   "树上启发式合并",
+   "最近公共祖先 LCA",
+   "树链剖分",
+   "动态树 LCT",
+   "ST 表",
+   "差分",
+   "线段树合并"
+  ]
+ },
+ {
+  "pid": "P1639",
+  "name": "[USACO18FEB] Teleportation B",
+  "difficulty": 1,
+  "tags": [
+   "贪心"
+  ]
+ },
+ {
+  "pid": "P1677",
+  "name": "[USACO18FEB] Hoofball B",
+  "difficulty": 2,
+  "tags": [
+   "模拟",
+   "排序",
+   "深度优先搜索 DFS"
+  ]
+ },
+ {
+  "pid": "P1693",
+  "name": "[USACO19FEB] Sleepy Cow Herding B",
+  "difficulty": 2,
+  "tags": [
+   "排序",
+   "分类讨论"
+  ]
+ },
+ {
+  "pid": "P1694",
+  "name": "[USACO19FEB] The Great Revegetation B",
+  "difficulty": 3,
+  "tags": [
+   "贪心",
+   "枚举"
+  ]
+ },
+ {
+  "pid": "P1695",
+  "name": "[USACO19FEB] Measuring Traffic B",
+  "difficulty": 2,
+  "tags": [
+   "模拟"
+  ]
+ },
+ {
+  "pid": "P1696",
+  "name": "[USACO18JAN] Blocked Billboard II B",
+  "difficulty": 2,
+  "tags": [
+   "模拟"
+  ]
+ },
+ {
+  "pid": "P1697",
+  "name": "[USACO18JAN] Lifeguards B",
+  "difficulty": 1,
+  "tags": [
+   "模拟"
+  ]
+ },
+ {
+  "pid": "P1698",
+  "name": "[USACO18JAN] Out of Place B",
+  "difficulty": 2,
+  "tags": [
+   "排序"
+  ]
+ },
+ {
+  "pid": "P1699",
+  "name": "[USACO19OPEN] Bucket Brigade B",
+  "difficulty": 2,
+  "tags": [
+   "广度优先搜索 BFS",
+   "分类讨论"
+  ]
+ },
+ {
+  "pid": "P1700",
+  "name": "[USACO19OPEN] Milk Factory B",
+  "difficulty": 2,
+  "tags": [
+   "模拟",
+   "图论",
+   "广度优先搜索 BFS",
+   "深度优先搜索 DFS",
+   "Floyd 算法"
+  ]
+ },
+ {
+  "pid": "P1701",
+  "name": "[USACO19OPEN] Cow Evolution B",
+  "difficulty": 3,
+  "tags": [
+   "树的遍历"
+  ]
+ },
+ {
+  "pid": "P1711",
+  "name": "[USACO18FEB] Taming the Herd B",
+  "difficulty": 2,
+  "tags": [
+   "数学",
+   "贪心"
+  ]
+ },
+ {
+  "pid": "P1712",
+  "name": "[NOI2016] 区间",
+  "difficulty": 5,
+  "tags": [
+   "线段树",
+   "离散化",
+   "排序",
+   "双指针 two-pointer"
+  ]
+ },
+ {
+  "pid": "P1715",
+  "name": "[USACO16DEC] Lots of Triangles P",
+  "difficulty": 5,
+  "tags": [
+   "计算几何",
+   "容斥原理",
+   "分类讨论"
+  ]
+ },
+ {
+  "pid": "P1721",
+  "name": "[NOI2016] 国王饮水记",
+  "difficulty": 8,
+  "tags": [
+   "动态规划 DP",
+   "斜率优化"
+  ]
+ },
+ {
+  "pid": "P1737",
+  "name": "[NOI2016] 旷野大计算",
+  "difficulty": 8,
+  "tags": [
+   "数学"
+  ]
+ },
+ {
+  "pid": "P1756",
+  "name": "[NOI2009] 描边",
+  "difficulty": 8,
+  "tags": [
+   "计算几何",
+   "高精度",
+   "二分图"
+  ]
+ },
+ {
+  "pid": "P1758",
+  "name": "[NOI2009] 管道取珠",
+  "difficulty": 6,
+  "tags": [
+   "动态规划 DP",
+   "递推"
+  ]
+ },
+ {
+  "pid": "P1850",
+  "name": "[NOIP 2016 提高组] 换教室",
+  "difficulty": 5,
+  "tags": [
+   "动态规划 DP",
+   "期望",
+   "Floyd 算法"
+  ]
+ },
+ {
+  "pid": "P1864",
+  "name": "[NOI2009] 二叉查找树",
+  "difficulty": 7,
+  "tags": [
+   "动态规划 DP",
+   "区间 DP"
+  ]
+ },
+ {
+  "pid": "P1909",
+  "name": "[NOIP 2016 普及组] 买铅笔",
+  "difficulty": 1,
+  "tags": [
+   "模拟"
+  ]
+ },
+ {
+  "pid": "P1912",
+  "name": "[NOI2009] 诗人小G",
+  "difficulty": 7,
+  "tags": [
+   "动态规划 DP",
+   "数学",
+   "四边形不等式",
+   "栈",
+   "决策单调性"
+  ]
+ },
+ {
+  "pid": "P1915",
+  "name": "[NOI2010] 成长快乐",
+  "difficulty": 8,
+  "tags": [
+   "贪心",
+   "随机化"
+  ]
+ },
+ {
+  "pid": "P1933",
+  "name": "[NOI2010] 旅行路线",
+  "difficulty": 8,
+  "tags": [
+   "动态规划 DP",
+   "剪枝",
+   "位运算",
+   "轮廓线 DP",
+   "状压 DP",
+   "bitset",
+   "哈希表"
+  ]
+ },
+ {
+  "pid": "P1941",
+  "name": "[NOIP 2014 提高组] 飞扬的小鸟",
+  "difficulty": 4,
+  "tags": [
+   "动态规划 DP",
+   "枚举",
+   "背包 DP"
+  ]
+ },
+ {
+  "pid": "P1949",
+  "name": "[NOI2001] 聪明的打字员",
+  "difficulty": 4,
+  "tags": [
+   "搜索",
+   "广度优先搜索 BFS",
+   "剪枝",
+   "哈希 hashing"
+  ]
+ },
+ {
+  "pid": "P1954",
+  "name": "[NOI2010] 航空管制",
+  "difficulty": 5,
+  "tags": [
+   "贪心",
+   "深度优先搜索 DFS",
+   "优先队列",
+   "拓扑排序"
+  ]
+ },
+ {
+  "pid": "P1955",
+  "name": "[NOI2015] 程序自动分析",
+  "difficulty": 3,
+  "tags": [
+   "并查集",
+   "离散化",
+   "哈希 hashing",
+   "启发式合并"
+  ]
+ },
+ {
+  "pid": "P1959",
+  "name": "[JOI 2007 Final] 遗址",
+  "difficulty": 3,
+  "tags": [
+   "数学"
+  ]
+ },
+ {
+  "pid": "P1960",
+  "name": "[JOI 2007 Final] 郁闷的记者",
+  "difficulty": 3,
+  "tags": [
+   "图论",
+   "拓扑排序",
+   "差分约束"
+  ]
+ },
+ {
+  "pid": "P1961",
+  "name": "[JOI 2007 Final] 最轻的天平",
+  "difficulty": 3,
+  "tags": [
+   "递归"
+  ]
+ },
+ {
+  "pid": "P1963",
+  "name": "[NOI2009] 变换序列",
+  "difficulty": 7,
+  "tags": [
+   "二分图"
+  ]
+ },
+ {
+  "pid": "P1965",
+  "name": "[NOIP 2013 提高组] 转圈游戏",
+  "difficulty": 2,
+  "tags": [
+   "模拟",
+   "数学"
+  ]
+ },
+ {
+  "pid": "P1966",
+  "name": "[NOIP 2013 提高组] 火柴排队",
+  "difficulty": 5,
+  "tags": [
+   "贪心",
+   "树状数组",
+   "离散化",
+   "排序"
+  ]
+ },
+ {
+  "pid": "P1967",
+  "name": "[NOIP 2013 提高组] 货车运输",
+  "difficulty": 5,
+  "tags": [
+   "图论",
+   "贪心",
+   "倍增",
+   "并查集",
+   "Kruskal 重构树",
+   "生成树",
+   "最近公共祖先 LCA",
+   "树链剖分"
+  ]
+ },
+ {
+  "pid": "P1969",
+  "name": "[NOIP 2013 提高组] 积木大赛",
+  "difficulty": 3,
+  "tags": [
+   "贪心",
+   "差分"
+  ]
+ },
+ {
+  "pid": "P1970",
+  "name": "[NOIP 2013 提高组] 花匠",
+  "difficulty": 3,
+  "tags": [
+   "动态规划 DP",
+   "贪心"
+  ]
+ },
+ {
+  "pid": "P1971",
+  "name": "[NOI2011] 兔兔与蛋蛋游戏",
+  "difficulty": 8,
+  "tags": [
+   "深度优先搜索 DFS",
+   "二分图"
+  ]
+ },
+ {
+  "pid": "P1973",
+  "name": "[NOI2011] NOI 嘉年华",
+  "difficulty": 7,
+  "tags": [
+   "动态规划 DP",
+   "双指针 two-pointer"
+  ]
+ },
+ {
+  "pid": "P1979",
+  "name": "[NOIP 2013 提高组] 华容道",
+  "difficulty": 6,
+  "tags": [
+   "搜索",
+   "图论",
+   "广度优先搜索 BFS",
+   "最短路"
+  ]
+ },
+ {
+  "pid": "P1980",
+  "name": "[NOIP 2013 普及组] 计数问题",
+  "difficulty": 1,
+  "tags": [
+   "模拟",
+   "字符串"
+  ]
+ },
+ {
+  "pid": "P1981",
+  "name": "[NOIP 2013 普及组] 表达式求值",
+  "difficulty": 2,
+  "tags": [
+   "模拟",
+   "字符串",
+   "栈"
+  ]
+ },
+ {
+  "pid": "P1982",
+  "name": "[NOIP 2013 普及组] 小朋友的数字",
+  "difficulty": 4,
+  "tags": [
+   "动态规划 DP",
+   "高精度",
+   "递推"
+  ]
+ },
+ {
+  "pid": "P1983",
+  "name": "[NOIP 2013 普及组] 车站分级",
+  "difficulty": 4,
+  "tags": [
+   "图论",
+   "贪心",
+   "排序",
+   "图论建模",
+   "拓扑排序"
+  ]
+ },
+ {
+  "pid": "P1995",
+  "name": "[NOI2011] 智能车比赛",
+  "difficulty": 7,
+  "tags": [
+   "动态规划 DP",
+   "计算几何",
+   "最短路"
+  ]
+ },
+ {
+  "pid": "P2010",
+  "name": "[NOIP 2016 普及组] 回文日期",
+  "difficulty": 2,
+  "tags": [
+   "枚举"
+  ]
+ },
+ {
+  "pid": "P2020",
+  "name": "[NOI2011] 兔农",
+  "difficulty": 8,
+  "tags": [
+   "数学",
+   "Fibonacci 数列",
+   "逆元"
+  ]
+ },
+ {
+  "pid": "P2024",
+  "name": "[NOI2001] 食物链",
+  "difficulty": 4,
+  "tags": [
+   "并查集"
+  ]
+ },
+ {
+  "pid": "P2038",
+  "name": "[NOIP 2014 提高组] 无线网络发射器选址",
+  "difficulty": 2,
+  "tags": [
+   "模拟",
+   "枚举"
+  ]
+ },
+ {
+  "pid": "P2042",
+  "name": "[NOI2005] 维护数列",
+  "difficulty": 7,
+  "tags": [
+   "平衡树"
+  ]
+ },
+ {
+  "pid": "P2044",
+  "name": "[NOI2012] 随机数生成器",
+  "difficulty": 4,
+  "tags": [
+   "数学",
+   "矩阵运算",
+   "矩阵加速",
+   "矩阵乘法"
+  ]
+ },
+ {
+  "pid": "P2046",
+  "name": "[NOI2010] 海拔",
+  "difficulty": 7,
+  "tags": [
+   "图论",
+   "最短路",
+   "最小割"
+  ]
+ },
+ {
+  "pid": "P2047",
+  "name": "[NOI2007] 社交网络",
+  "difficulty": 4,
+  "tags": [
+   "图论",
+   "最短路",
+   "Floyd 算法"
+  ]
+ },
+ {
+  "pid": "P2048",
+  "name": "[NOI2010] 超级钢琴",
+  "difficulty": 7,
+  "tags": [
+   "贪心",
+   "二分",
+   "堆",
+   "树状数组",
+   "可持久化线段树",
+   "前缀和",
+   "ST 表"
+  ]
+ },
+ {
+  "pid": "P2050",
+  "name": "[NOI2012] 美食节",
+  "difficulty": 7,
+  "tags": [
+   "网络流",
+   "费用流"
+  ]
+ },
+ {
+  "pid": "P2052",
+  "name": "[NOI2011] 道路修建",
+  "difficulty": 3,
+  "tags": [
+   "树形数据结构",
+   "广度优先搜索 BFS",
+   "深度优先搜索 DFS"
+  ]
+ },
+ {
+  "pid": "P2058",
+  "name": "[NOIP 2016 普及组] 海港",
+  "difficulty": 3,
+  "tags": [
+   "模拟",
+   "优先队列",
+   "队列",
+   "双指针 two-pointer"
+  ]
+ },
+ {
+  "pid": "P2081",
+  "name": "[NOI2012] 迷失游乐园",
+  "difficulty": 7,
+  "tags": [
+   "动态规划 DP",
+   "图论",
+   "递推",
+   "期望",
+   "基环树"
+  ]
+ },
+ {
+  "pid": "P2086",
+  "name": "[NOI2012] 魔幻棋盘",
+  "difficulty": 8,
+  "tags": [
+   "线段树",
+   "最大公约数 gcd"
+  ]
+ },
+ {
+  "pid": "P2098",
+  "name": "[USACO16DEC] Team Building P",
+  "difficulty": 4,
+  "tags": [
+   "动态规划 DP",
+   "动态规划优化",
+   "前缀和"
+  ]
+ },
+ {
+  "pid": "P2099",
+  "name": "[NOI2007] 调兵遣将",
+  "difficulty": 8,
+  "tags": [
+   "网络流",
+   "爬山算法 Local search"
+  ]
+ },
+ {
+  "pid": "P2109",
+  "name": "[NOI2007] 生成树计数",
+  "difficulty": 6,
+  "tags": [
+   "动态规划 DP",
+   "矩阵树定理",
+   "矩阵加速",
+   "线性代数",
+   "高斯消元",
+   "行列式",
+   "状压 DP"
+  ]
+ },
+ {
+  "pid": "P2114",
+  "name": "[NOI2014] 起床困难综合症",
+  "difficulty": 4,
+  "tags": [
+   "动态规划 DP",
+   "贪心",
+   "位运算"
+  ]
+ },
+ {
+  "pid": "P2118",
+  "name": "[NOIP 2014 普及组] 比例简化",
+  "difficulty": 2,
+  "tags": [
+   "数学",
+   "枚举",
+   "最大公约数 gcd"
+  ]
+ },
+ {
+  "pid": "P2119",
+  "name": "[NOIP 2016 普及组] 魔法阵",
+  "difficulty": 4,
+  "tags": [
+   "数学",
+   "枚举",
+   "前缀和"
+  ]
+ },
+ {
+  "pid": "P2141",
+  "name": "[NOIP 2014 普及组] 珠心算测验",
+  "difficulty": 2,
+  "tags": [
+   "模拟",
+   "枚举"
+  ]
+ },
+ {
+  "pid": "P2146",
+  "name": "[NOI2015] 软件包管理器",
+  "difficulty": 6,
+  "tags": [
+   "树形数据结构",
+   "线段树",
+   "颜色段均摊（珂朵莉树 ODT）",
+   "深度优先搜索 DFS",
+   "树链剖分"
+  ]
+ },
+ {
+  "pid": "P2150",
+  "name": "[NOI2015] 寿司晚宴",
+  "difficulty": 7,
+  "tags": [
+   "动态规划 DP",
+   "数学",
+   "素数判断",
+   "根号分治",
+   "状压 DP"
+  ]
+ },
+ {
+  "pid": "P2168",
+  "name": "[NOI2015] 荷马史诗",
+  "difficulty": 5,
+  "tags": [
+   "贪心",
+   "堆",
+   "优先队列",
+   "霍夫曼树"
+  ]
+ },
+ {
+  "pid": "P2178",
+  "name": "[NOI2015] 品酒大会",
+  "difficulty": 7,
+  "tags": [
+   "并查集",
+   "后缀数组 SA",
+   "单调栈"
+  ]
+ },
+ {
+  "pid": "P2179",
+  "name": "[NOI2012] 骑行川藏",
+  "difficulty": 8,
+  "tags": [
+   "数学",
+   "向量",
+   "构造",
+   "拉格朗日乘数法"
+  ]
+ },
+ {
+  "pid": "P2239",
+  "name": "[NOIP 2014 普及组] 螺旋矩阵",
+  "difficulty": 3,
+  "tags": [
+   "模拟",
+   "数学",
+   "递归"
+  ]
+ },
+ {
+  "pid": "P2244",
+  "name": "[POI 2004 R2] 选举预测",
+  "difficulty": 5,
+  "tags": [
+   "搜索"
+  ]
+ },
+ {
+  "pid": "P2254",
+  "name": "[NOI2005] 瑰丽华尔兹",
+  "difficulty": 5,
+  "tags": [
+   "动态规划 DP",
+   "单调队列",
+   "记忆化搜索",
+   "队列"
+  ]
+ },
+ {
+  "pid": "P2258",
+  "name": "[NOIP 2014 普及组] 子矩阵",
+  "difficulty": 5,
+  "tags": [
+   "动态规划 DP",
+   "搜索",
+   "枚举",
+   "剪枝"
+  ]
+ },
+ {
+  "pid": "P2296",
+  "name": "[NOIP 2014 提高组] 寻找道路",
+  "difficulty": 3,
+  "tags": [
+   "搜索",
+   "图论"
+  ]
+ },
+ {
+  "pid": "P2304",
+  "name": "[NOI2015] 小园丁与老司机",
+  "difficulty": 8,
+  "tags": [
+   "动态规划 DP",
+   "网络流",
+   "图论建模"
+  ]
+ },
+ {
+  "pid": "P2305",
+  "name": "[NOI2014] 购票",
+  "difficulty": 8,
+  "tags": [
+   "图论",
+   "线段树",
+   "分治",
+   "斜率优化"
+  ]
+ },
+ {
+  "pid": "P2312",
+  "name": "[NOIP 2014 提高组] 解方程",
+  "difficulty": 4,
+  "tags": [
+   "数学",
+   "高精度",
+   "枚举",
+   "哈希 hashing"
+  ]
+ },
+ {
+  "pid": "P2354",
+  "name": "[NOI2014] 随机数生成器",
+  "difficulty": 5,
+  "tags": [
+   "模拟",
+   "贪心"
+  ]
+ },
+ {
+  "pid": "P2375",
+  "name": "[NOI2014] 动物园",
+  "difficulty": 5,
+  "tags": [
+   "字符串",
+   "递推",
+   "倍增",
+   "二分",
+   "哈希 hashing",
+   "KMP 算法",
+   "差分",
+   "Z 函数"
+  ]
+ },
+ {
+  "pid": "P2387",
+  "name": "[NOI2014] 魔法森林",
+  "difficulty": 7,
+  "tags": [
+   "二分",
+   "生成树",
+   "动态树 LCT",
+   "线段树分治"
+  ]
+ },
+ {
+  "pid": "P2414",
+  "name": "[NOI2011] 阿狸的打字机",
+  "difficulty": 7,
+  "tags": [
+   "字符串",
+   "树形数据结构",
+   "线段树",
+   "树状数组",
+   "深度优先搜索 DFS",
+   "可持久化线段树",
+   "AC 自动机",
+   "离线处理"
+  ]
+ },
+ {
+  "pid": "P2421",
+  "name": "[NOI2002] 荒岛野人",
+  "difficulty": 5,
+  "tags": [
+   "扩展欧几里德算法"
+  ]
+ },
+ {
+  "pid": "P2444",
+  "name": "[POI 2000 R1] 病毒",
+  "difficulty": 6,
+  "tags": [
+   "字符串",
+   "AC 自动机"
+  ]
+ },
+ {
+  "pid": "P2540",
+  "name": "[NOIP 2015 提高组] 斗地主 加强版",
+  "difficulty": 7,
+  "tags": [
+   "动态规划 DP",
+   "搜索",
+   "广度优先搜索 BFS",
+   "深度优先搜索 DFS",
+   "剪枝",
+   "启发式迭代加深搜索 IDA*"
+  ]
+ },
+ {
+  "pid": "P2541",
+  "name": "[USACO16DEC] Robotic Cow Herd P",
+  "difficulty": 7,
+  "tags": [
+   "Ad-hoc"
+  ]
+ },
+ {
+  "pid": "P2546",
+  "name": "[POI 2008] SZK - Mirror trap",
+  "difficulty": 5,
+  "tags": []
+ },
+ {
+  "pid": "P2615",
+  "name": "[NOIP 2015 提高组] 神奇的幻方",
+  "difficulty": 2,
+  "tags": [
+   "模拟",
+   "枚举"
+  ]
+ },
+ {
+  "pid": "P2661",
+  "name": "[NOIP 2015 提高组] 信息传递",
+  "difficulty": 3,
+  "tags": [
+   "图论",
+   "并查集",
+   "深度优先搜索 DFS",
+   "拓扑排序",
+   "强连通分量",
+   "Tarjan",
+   "基环树"
+  ]
+ },
+ {
+  "pid": "P2668",
+  "name": "[NOIP 2015 提高组] 斗地主",
+  "difficulty": 5,
+  "tags": [
+   "模拟",
+   "搜索",
+   "贪心",
+   "深度优先搜索 DFS"
+  ]
+ },
+ {
+  "pid": "P2669",
+  "name": "[NOIP 2015 普及组] 金币",
+  "difficulty": 1,
+  "tags": [
+   "模拟",
+   "数学"
+  ]
+ },
+ {
+  "pid": "P2670",
+  "name": "[NOIP 2015 普及组] 扫雷游戏",
+  "difficulty": 1,
+  "tags": [
+   "字符串",
+   "搜索",
+   "枚举"
+  ]
+ },
+ {
+  "pid": "P2671",
+  "name": "[NOIP 2015 普及组] 求和",
+  "difficulty": 4,
+  "tags": [
+   "线性数据结构",
+   "排序",
+   "前缀和"
+  ]
+ },
+ {
+  "pid": "P2672",
+  "name": "[NOIP 2015 普及组] 推销员",
+  "difficulty": 5,
+  "tags": [
+   "贪心",
+   "线段树",
+   "树状数组",
+   "优先队列",
+   "前缀和"
+  ]
+ },
+ {
+  "pid": "P2678",
+  "name": "[NOIP 2015 提高组] 跳石头",
+  "difficulty": 3,
+  "tags": [
+   "贪心",
+   "二分"
+  ]
+ },
+ {
+  "pid": "P2679",
+  "name": "[NOIP 2015 提高组] 子串",
+  "difficulty": 4,
+  "tags": [
+   "字符串",
+   "动态规划 DP",
+   "枚举",
+   "前缀和"
+  ]
+ },
+ {
+  "pid": "P2680",
+  "name": "[NOIP 2015 提高组] 运输计划",
+  "difficulty": 5,
+  "tags": [
+   "图论",
+   "二分",
+   "最近公共祖先 LCA",
+   "树链剖分",
+   "差分",
+   "线段树合并"
+  ]
+ },
+ {
+  "pid": "P2702",
+  "name": "[NOI2003] 木棒游戏",
+  "difficulty": 5,
+  "tags": []
+ },
+ {
+  "pid": "P2703",
+  "name": "[NOI2006] 千年虫",
+  "difficulty": 8,
+  "tags": [
+   "动态规划 DP",
+   "贪心",
+   "枚举"
+  ]
+ },
+ {
+  "pid": "P2704",
+  "name": "[NOI2001] 炮兵阵地",
+  "difficulty": 5,
+  "tags": [
+   "搜索",
+   "记忆化搜索",
+   "进制",
+   "轮廓线 DP",
+   "状压 DP"
+  ]
+ },
+ {
+  "pid": "P2748",
+  "name": "[USACO16OPEN] Landscaping P",
+  "difficulty": 5,
+  "tags": [
+   "数学",
+   "贪心",
+   "优先队列",
+   "斜率维护技巧 slope trick",
+   "反悔贪心"
+  ]
+ },
+ {
+  "pid": "P2771",
+  "name": "[USACO16JAN] Build Gates S",
+  "difficulty": 3,
+  "tags": [
+   "模拟",
+   "字符串",
+   "搜索"
+  ]
+ },
+ {
+  "pid": "P2805",
+  "name": "[NOI2009] 植物大战僵尸",
+  "difficulty": 7,
+  "tags": [
+   "网络流",
+   "图论建模",
+   "拓扑排序",
+   "最小割"
+  ]
+ },
+ {
+  "pid": "P2822",
+  "name": "[NOIP 2016 提高组] 组合数问题",
+  "difficulty": 3,
+  "tags": [
+   "数学",
+   "组合数学",
+   "前缀和"
+  ]
+ },
+ {
+  "pid": "P2827",
+  "name": "[NOIP 2016 提高组] 蚯蚓",
+  "difficulty": 5,
+  "tags": [
+   "队列"
+  ]
+ },
+ {
+  "pid": "P2831",
+  "name": "[NOIP 2016 提高组] 愤怒的小鸟",
+  "difficulty": 5,
+  "tags": [
+   "搜索",
+   "数学",
+   "状压 DP"
+  ]
+ },
+ {
+  "pid": "P2845",
+  "name": "[USACO15DEC] Switching on the Lights S",
+  "difficulty": 4,
+  "tags": [
+   "模拟",
+   "搜索",
+   "广度优先搜索 BFS",
+   "深度优先搜索 DFS"
+  ]
+ },
+ {
+  "pid": "P2847",
+  "name": "[USACO16DEC] Moocast G",
+  "difficulty": 3,
+  "tags": [
+   "二分",
+   "生成树"
+  ]
+ },
+ {
+  "pid": "P2848",
+  "name": "[USACO16DEC] Cow Checklist G",
+  "difficulty": 4,
+  "tags": [
+   "动态规划 DP"
+  ]
+ },
+ {
+  "pid": "P2892",
+  "name": "[NOI2007] 追捕盗贼",
+  "difficulty": 8,
+  "tags": []
+ },
+ {
+  "pid": "P3036",
+  "name": "[USACO16DEC] Lasers and Mirrors G",
+  "difficulty": 5,
+  "tags": [
+   "搜索",
+   "图论建模",
+   "最短路"
+  ]
+ },
+ {
+  "pid": "P3114",
+  "name": "[USACO15JAN] Stampede S",
+  "difficulty": 5,
+  "tags": [
+   "线段树",
+   "离散化"
+  ]
+ },
+ {
+  "pid": "P3115",
+  "name": "[USACO15JAN] Cow Routing S",
+  "difficulty": 4,
+  "tags": [
+   "图论",
+   "最短路"
+  ]
+ },
+ {
+  "pid": "P3116",
+  "name": "[USACO15JAN] Meeting Time S",
+  "difficulty": 4,
+  "tags": [
+   "动态规划 DP",
+   "拓扑排序"
+  ]
+ },
+ {
+  "pid": "P3117",
+  "name": "[USACO15JAN] Cow Rectangles G",
+  "difficulty": 5,
+  "tags": [
+   "单调队列",
+   "离散化",
+   "前缀和",
+   "扫描线"
+  ]
+ },
+ {
+  "pid": "P3118",
+  "name": "[USACO15JAN] Moovie Mooving G",
+  "difficulty": 5,
+  "tags": [
+   "状压 DP"
+  ]
+ },
+ {
+  "pid": "P3119",
+  "name": "[USACO15JAN] Grass Cownoisseur G",
+  "difficulty": 5,
+  "tags": [
+   "动态规划 DP",
+   "图论",
+   "拓扑排序",
+   "最短路",
+   "强连通分量",
+   "Tarjan"
+  ]
+ },
+ {
+  "pid": "P3120",
+  "name": "[USACO15FEB] Cow Hopscotch G",
+  "difficulty": 5,
+  "tags": [
+   "动态规划 DP",
+   "线段树",
+   "cdq 分治",
+   "前缀和"
+  ]
+ },
+ {
+  "pid": "P3121",
+  "name": "[USACO15FEB] Censoring G",
+  "difficulty": 6,
+  "tags": [
+   "哈希 hashing",
+   "栈",
+   "AC 自动机"
+  ]
+ },
+ {
+  "pid": "P3122",
+  "name": "[USACO15FEB] Fencing the Herd G",
+  "difficulty": 7,
+  "tags": [
+   "计算几何",
+   "cdq 分治",
+   "凸包"
+  ]
+ },
+ {
+  "pid": "P3123",
+  "name": "[USACO15OPEN] Bessie Goes Moo S",
+  "difficulty": 3,
+  "tags": [
+   "搜索",
+   "枚举"
+  ]
+ },
+ {
+  "pid": "P3124",
+  "name": "[USACO15OPEN] Trapped in the Haybales S",
+  "difficulty": 5,
+  "tags": [
+   "贪心",
+   "线段树",
+   "二分",
+   "排序",
+   "ST 表"
+  ]
+ },
+ {
+  "pid": "P3125",
+  "name": "[USACO15OPEN] Bessie's Birthday Buffet S",
+  "difficulty": 5,
+  "tags": [
+   "动态规划 DP",
+   "广度优先搜索 BFS",
+   "最短路"
+  ]
+ },
+ {
+  "pid": "P3126",
+  "name": "[USACO15OPEN] Palindromic Paths G",
+  "difficulty": 5,
+  "tags": [
+   "字符串",
+   "动态规划 DP",
+   "枚举"
+  ]
+ },
+ {
+  "pid": "P3127",
+  "name": "[USACO15OPEN] Trapped in the Haybales G",
+  "difficulty": 5,
+  "tags": [
+   "线段树",
+   "二分",
+   "并查集",
+   "颜色段均摊（珂朵莉树 ODT）",
+   "离散化",
+   "枚举",
+   "ST 表"
+  ]
+ },
+ {
+  "pid": "P3128",
+  "name": "[USACO15DEC] Max Flow P",
+  "difficulty": 4,
+  "tags": [
+   "最近公共祖先 LCA",
+   "树链剖分",
+   "差分"
+  ]
+ },
+ {
+  "pid": "P3129",
+  "name": "[USACO15DEC] High Card Low Card P",
+  "difficulty": 5,
+  "tags": [
+   "贪心",
+   "线段树"
+  ]
+ },
+ {
+  "pid": "P3130",
+  "name": "[USACO15DEC] Counting Haybale P",
+  "difficulty": 4,
+  "tags": [
+   "线段树"
+  ]
+ },
+ {
+  "pid": "P3131",
+  "name": "[USACO16JAN] Subsequences Summing to Sevens S",
+  "difficulty": 2,
+  "tags": [
+   "动态规划 DP",
+   "前缀和"
+  ]
+ },
+ {
+  "pid": "P3132",
+  "name": "[USACO16JAN] Angry Cows G",
+  "difficulty": 5,
+  "tags": [
+   "动态规划 DP",
+   "贪心",
+   "二分",
+   "单调队列"
+  ]
+ },
+ {
+  "pid": "P3133",
+  "name": "[USACO16JAN] Radio Contact G",
+  "difficulty": 3,
+  "tags": [
+   "动态规划 DP"
+  ]
+ },
+ {
+  "pid": "P3134",
+  "name": "[USACO16JAN] Lights Out G",
+  "difficulty": 4,
+  "tags": [
+   "哈希 hashing"
+  ]
+ },
+ {
+  "pid": "P3135",
+  "name": "[USACO16JAN] Fort Moo P",
+  "difficulty": 3,
+  "tags": [
+   "动态规划 DP",
+   "枚举"
+  ]
+ },
+ {
+  "pid": "P3136",
+  "name": "[USACO16JAN] Mowing the Field P",
+  "difficulty": 6,
+  "tags": [
+   "cdq 分治"
+  ]
+ },
+ {
+  "pid": "P3137",
+  "name": "[USACO16FEB] Circular Barn S",
+  "difficulty": 4,
+  "tags": [
+   "贪心",
+   "枚举"
+  ]
+ },
+ {
+  "pid": "P3138",
+  "name": "[USACO16FEB] Load Balancing S",
+  "difficulty": 3,
+  "tags": [
+   "线段树",
+   "离散化",
+   "枚举",
+   "前缀和"
+  ]
+ },
+ {
+  "pid": "P3139",
+  "name": "[USACO16FEB] Milk Pails S",
+  "difficulty": 3,
+  "tags": [
+   "搜索",
+   "剪枝",
+   "记忆化搜索"
+  ]
+ },
+ {
+  "pid": "P3140",
+  "name": "[USACO16FEB] Circular Barn Revisited G",
+  "difficulty": 4,
+  "tags": [
+   "动态规划 DP"
+  ]
+ },
+ {
+  "pid": "P3141",
+  "name": "[USACO16FEB] Fenced In P",
+  "difficulty": 5,
+  "tags": [
+   "贪心",
+   "生成树"
+  ]
+ },
+ {
+  "pid": "P3142",
+  "name": "[USACO16OPEN] Field Reduction S",
+  "difficulty": 3,
+  "tags": [
+   "枚举",
+   "排序"
+  ]
+ },
+ {
+  "pid": "P3143",
+  "name": "[USACO16OPEN] Diamond Collector S",
+  "difficulty": 3,
+  "tags": [
+   "动态规划 DP",
+   "贪心",
+   "二分",
+   "枚举",
+   "双指针 two-pointer"
+  ]
+ },
+ {
+  "pid": "P3144",
+  "name": "[USACO16OPEN] Closing the Farm S",
+  "difficulty": 3,
+  "tags": [
+   "图论",
+   "并查集"
+  ]
+ },
+ {
+  "pid": "P3145",
+  "name": "[USACO16OPEN] Splitting the Field G",
+  "difficulty": 4,
+  "tags": [
+   "枚举",
+   "排序",
+   "ST 表"
+  ]
+ },
+ {
+  "pid": "P3146",
+  "name": "[USACO16OPEN] 248 G",
+  "difficulty": 4,
+  "tags": [
+   "动态规划 DP",
+   "贪心",
+   "区间 DP"
+  ]
+ },
+ {
+  "pid": "P3147",
+  "name": "[USACO16OPEN] 262144 P",
+  "difficulty": 5,
+  "tags": [
+   "动态规划 DP",
+   "贪心",
+   "倍增"
+  ]
+ },
+ {
+  "pid": "P3148",
+  "name": "[USACO16OPEN] Bull in a China Shop P",
+  "difficulty": 8,
+  "tags": [
+   "模拟",
+   "二分",
+   "哈希 hashing",
+   "前缀和"
+  ]
+ },
+ {
+  "pid": "P3184",
+  "name": "[USACO16DEC] Counting Haybales S",
+  "difficulty": 2,
+  "tags": [
+   "线段树",
+   "二分",
+   "树状数组",
+   "离散化",
+   "排序",
+   "前缀和",
+   "STL"
+  ]
+ },
+ {
+  "pid": "P3405",
+  "name": "[USACO16DEC] Cities and States S",
+  "difficulty": 2,
+  "tags": [
+   "字符串",
+   "哈希表"
+  ]
+ },
+ {
+  "pid": "P3416",
+  "name": "[USACO16DEC] Moocast S",
+  "difficulty": 3,
+  "tags": [
+   "Floyd 算法"
+  ]
+ },
+ {
+  "pid": "P3417",
+  "name": "[POI 2005] BANK-Cash Dispenser",
+  "difficulty": 5,
+  "tags": []
+ },
+ {
+  "pid": "P3418",
+  "name": "[POI 2005] PUN-Points",
+  "difficulty": 7,
+  "tags": [
+   "并查集",
+   "最短路"
+  ]
+ },
+ {
+  "pid": "P3419",
+  "name": "[POI 2005] SAM-Toy Cars",
+  "difficulty": 5,
+  "tags": [
+   "贪心",
+   "优先队列",
+   "队列"
+  ]
+ },
+ {
+  "pid": "P3420",
+  "name": "[POI 2005] SKA-Piggy Banks",
+  "difficulty": 3,
+  "tags": [
+   "并查集",
+   "连通块"
+  ]
+ },
+ {
+  "pid": "P3421",
+  "name": "[POI 2005] SKO-Knights",
+  "difficulty": 7,
+  "tags": [
+   "数学",
+   "最大公约数 gcd",
+   "线性代数"
+  ]
+ },
+ {
+  "pid": "P3422",
+  "name": "[POI 2005] LOT-A Journey to Mars",
+  "difficulty": 5,
+  "tags": [
+   "单调队列",
+   "前缀和"
+  ]
+ },
+ {
+  "pid": "P3423",
+  "name": "[POI 2005] BAN-Bank Notes",
+  "difficulty": 4,
+  "tags": [
+   "动态规划 DP",
+   "背包 DP"
+  ]
+ },
+ {
+  "pid": "P3424",
+  "name": "[POI 2005] SUM-Fibonacci Sums",
+  "difficulty": 5,
+  "tags": [
+   "贪心",
+   "Fibonacci 数列"
+  ]
+ },
+ {
+  "pid": "P3425",
+  "name": "[POI 2005] KOS-Dicing",
+  "difficulty": 7,
+  "tags": [
+   "二分",
+   "网络流"
+  ]
+ },
+ {
+  "pid": "P3426",
+  "name": "[POI 2005] SZA-Template",
+  "difficulty": 6,
+  "tags": [
+   "字符串",
+   "动态规划 DP",
+   "树形数据结构",
+   "KMP 算法",
+   "Z 函数"
+  ]
+ },
+ {
+  "pid": "P3427",
+  "name": "[POI 2005] DZI-Hollows",
+  "difficulty": 7,
+  "tags": []
+ },
+ {
+  "pid": "P3428",
+  "name": "[POI 2005] AKC-Special Forces Manoeuvres",
+  "difficulty": 7,
+  "tags": [
+   "计算几何"
+  ]
+ },
+ {
+  "pid": "P3429",
+  "name": "[POI 2005] DWA-Two Parties",
+  "difficulty": 7,
+  "tags": [
+   "高斯消元"
+  ]
+ },
+ {
+  "pid": "P3430",
+  "name": "[POI 2005] DWU-Double-row",
+  "difficulty": 5,
+  "tags": [
+   "图论建模",
+   "二分图"
+  ]
+ },
+ {
+  "pid": "P3431",
+  "name": "[POI 2005] AUT-The Bus",
+  "difficulty": 5,
+  "tags": [
+   "动态规划 DP",
+   "递推",
+   "线段树",
+   "树状数组",
+   "离散化",
+   "cdq 分治",
+   "扫描线"
+  ]
+ },
+ {
+  "pid": "P3432",
+  "name": "[POI 2005] LUS-Mirror Trap",
+  "difficulty": 7,
+  "tags": []
+ },
+ {
+  "pid": "P3433",
+  "name": "[POI 2005] PRA-Dextrogyrate Camel",
+  "difficulty": 8,
+  "tags": []
+ },
+ {
+  "pid": "P3434",
+  "name": "[POI 2006] KRA-The Disks",
+  "difficulty": 3,
+  "tags": []
+ },
+ {
+  "pid": "P3435",
+  "name": "[POI 2006] OKR-Periods of Words",
+  "difficulty": 5,
+  "tags": [
+   "字符串",
+   "KMP 算法"
+  ]
+ },
+ {
+  "pid": "P3436",
+  "name": "[POI 2006] PRO-Professor Szu",
+  "difficulty": 5,
+  "tags": [
+   "动态规划 DP",
+   "拓扑排序",
+   "Tarjan"
+  ]
+ },
+ {
+  "pid": "P3437",
+  "name": "[POI 2006] TET-Tetris 3D",
+  "difficulty": 6,
+  "tags": [
+   "线段树"
+  ]
+ },
+ {
+  "pid": "P3438",
+  "name": "[POI 2006] ZAB-Frogs",
+  "difficulty": 7,
+  "tags": [
+   "动态规划 DP",
+   "二分",
+   "单调队列",
+   "分治",
+   "广度优先搜索 BFS",
+   "动态规划优化",
+   "斜率优化",
+   "李超线段树",
+   "决策单调性"
+  ]
+ },
+ {
+  "pid": "P3439",
+  "name": "[POI 2006] MAG-Warehouse",
+  "difficulty": 5,
+  "tags": [
+   "数学"
+  ]
+ },
+ {
+  "pid": "P3440",
+  "name": "[POI 2006] SZK-Schools",
+  "difficulty": 7,
+  "tags": [
+   "二分图",
+   "费用流"
+  ]
+ },
+ {
+  "pid": "P3441",
+  "name": "[POI 2006] MET-Subway",
+  "difficulty": 7,
+  "tags": [
+   "贪心"
+  ]
+ },
+ {
+  "pid": "P3442",
+  "name": "[POI 2006] NAJ-The Invasion",
+  "difficulty": 7,
+  "tags": [
+   "凸包"
+  ]
+ },
+ {
+  "pid": "P3443",
+  "name": "[POI 2006] LIS-The Postman",
+  "difficulty": 7,
+  "tags": [
+   "欧拉回路"
+  ]
+ },
+ {
+  "pid": "P3444",
+  "name": "[POI 2006] ORK-Ploughing",
+  "difficulty": 7,
+  "tags": []
+ },
+ {
+  "pid": "P3445",
+  "name": "[POI 2006] TAN-Dancing in Circles",
+  "difficulty": 7,
+  "tags": []
+ },
+ {
+  "pid": "P3446",
+  "name": "[POI 2006] EST-Aesthetic Text",
+  "difficulty": 7,
+  "tags": []
+ },
+ {
+  "pid": "P3447",
+  "name": "[POI 2006] KRY-Crystals",
+  "difficulty": 6,
+  "tags": []
+ },
+ {
+  "pid": "P3448",
+  "name": "[POI 2006] MIS-Teddies",
+  "difficulty": 4,
+  "tags": []
+ },
+ {
+  "pid": "P3449",
+  "name": "[POI 2006] PAL-Palindromes",
+  "difficulty": 4,
+  "tags": [
+   "哈希 hashing",
+   "字典树 Trie",
+   "KMP 算法"
+  ]
+ },
+ {
+  "pid": "P3450",
+  "name": "[POI 2006] ZOS-Sophie",
+  "difficulty": 7,
+  "tags": [
+   "搜索",
+   "图论",
+   "深度优先搜索 DFS"
+  ]
+ },
+ {
+  "pid": "P3451",
+  "name": "[POI 2007] ATR-Tourist Attractions",
+  "difficulty": 7,
+  "tags": [
+   "最短路",
+   "状压 DP"
+  ]
+ },
+ {
+  "pid": "P3452",
+  "name": "[POI 2007] BIU-Offices",
+  "difficulty": 5,
+  "tags": [
+   "线性数据结构",
+   "深度优先搜索 DFS"
+  ]
+ },
+ {
+  "pid": "P3453",
+  "name": "[POI 2007] DRZ-Trees",
+  "difficulty": 7,
+  "tags": [
+   "线段树"
+  ]
+ },
+ {
+  "pid": "P3454",
+  "name": "[POI 2007] OSI-Axes of Symmetry",
+  "difficulty": 7,
+  "tags": [
+   "字符串",
+   "计算几何",
+   "哈希 hashing",
+   "KMP 算法",
+   "Manacher 算法"
+  ]
+ },
+ {
+  "pid": "P3455",
+  "name": "[POI 2007] ZAP-Queries",
+  "difficulty": 6,
+  "tags": [
+   "最大公约数 gcd",
+   "莫比乌斯反演",
+   "前缀和",
+   "容斥原理",
+   "整除分块",
+   "线性筛法"
+  ]
+ },
+ {
+  "pid": "P3456",
+  "name": "[POI 2007] GRZ-Ridges and Valleys",
+  "difficulty": 4,
+  "tags": [
+   "广度优先搜索 BFS",
+   "深度优先搜索 DFS"
+  ]
+ },
+ {
+  "pid": "P3457",
+  "name": "[POI 2007] POW-The Flood",
+  "difficulty": 5,
+  "tags": [
+   "贪心",
+   "并查集"
+  ]
+ },
+ {
+  "pid": "P3458",
+  "name": "[POI 2007] SKA-Rock Garden",
+  "difficulty": 7,
+  "tags": [
+   "枚举"
+  ]
+ },
+ {
+  "pid": "P3459",
+  "name": "[POI 2007] MEG-Megalopolis",
+  "difficulty": 5,
+  "tags": [
+   "线段树",
+   "树状数组",
+   "深度优先搜索 DFS",
+   "树链剖分",
+   "栈"
+  ]
+ },
+ {
+  "pid": "P3460",
+  "name": "[POI 2007] TET-Tetris Attack",
+  "difficulty": 5,
+  "tags": [
+   "贪心",
+   "树状数组",
+   "栈"
+  ]
+ },
+ {
+  "pid": "P3461",
+  "name": "[POI 2007] KOL-Railway",
+  "difficulty": 7,
+  "tags": [
+   "图论",
+   "最短路"
+  ]
+ },
+ {
+  "pid": "P3462",
+  "name": "[POI 2007] ODW-Weights",
+  "difficulty": 7,
+  "tags": [
+   "搜索",
+   "贪心",
+   "进制"
+  ]
+ },
+ {
+  "pid": "P3463",
+  "name": "[POI 2007] EGZ-Driving Exam",
+  "difficulty": 5,
+  "tags": [
+   "动态规划 DP"
+  ]
+ },
+ {
+  "pid": "P3464",
+  "name": "[POI 2007] WAG-Quaternary Balance",
+  "difficulty": 7,
+  "tags": [
+   "动态规划 DP",
+   "进制"
+  ]
+ },
+ {
+  "pid": "P3465",
+  "name": "[POI 2008] CLO-Toll",
+  "difficulty": 4,
+  "tags": [
+   "搜索",
+   "并查集",
+   "深度优先搜索 DFS"
+  ]
+ },
+ {
+  "pid": "P3466",
+  "name": "[POI 2008] KLO-Building blocks",
+  "difficulty": 5,
+  "tags": [
+   "贪心",
+   "线段树",
+   "平衡树",
+   "树状数组"
+  ]
+ },
+ {
+  "pid": "P3467",
+  "name": "[POI 2008] PLA-Postering",
+  "difficulty": 3,
+  "tags": [
+   "单调栈"
+  ]
+ },
+ {
+  "pid": "P3468",
+  "name": "[POI 2008] ROB-Robinson",
+  "difficulty": 7,
+  "tags": []
+ },
+ {
+  "pid": "P3469",
+  "name": "[POI 2008] BLO-Blockade",
+  "difficulty": 5,
+  "tags": [
+   "Tarjan",
+   "双连通分量",
+   "圆方树"
+  ]
+ },
+ {
+  "pid": "P3470",
+  "name": "[POI 2008] BBB-BBB",
+  "difficulty": 5,
+  "tags": [
+   "单调队列"
+  ]
+ },
+ {
+  "pid": "P3471",
+  "name": "[POI 2008] POC-Trains",
+  "difficulty": 5,
+  "tags": [
+   "平衡树",
+   "离散化",
+   "哈希 hashing",
+   "哈希表",
+   "STL"
+  ]
+ },
+ {
+  "pid": "P3472",
+  "name": "[POI 2008] MAF-Mafia",
+  "difficulty": 7,
+  "tags": [
+   "贪心",
+   "Tarjan",
+   "基环树"
+  ]
+ },
+ {
+  "pid": "P3473",
+  "name": "[POI 2008] UCI-The Great Escape",
+  "difficulty": 7,
+  "tags": [
+   "动态规划 DP"
+  ]
+ },
+ {
+  "pid": "P3474",
+  "name": "[POI 2008] KUP-Plot purchase",
+  "difficulty": 7,
+  "tags": [
+   "贪心",
+   "前缀和",
+   "单调栈"
+  ]
+ },
+ {
+  "pid": "P3475",
+  "name": "[POI 2008] POD-Subdivision of Kingdom",
+  "difficulty": 5,
+  "tags": [
+   "枚举",
+   "深度优先搜索 DFS",
+   "模拟退火",
+   "进制",
+   "状压 DP"
+  ]
+ },
+ {
+  "pid": "P3476",
+  "name": "[POI 2008] TRO-Triangles",
+  "difficulty": 7,
+  "tags": [
+   "计算几何",
+   "深度优先搜索 DFS",
+   "叉积"
+  ]
+ },
+ {
+  "pid": "P3477",
+  "name": "[POI 2008] PER-Permutation",
+  "difficulty": 7,
+  "tags": []
+ },
+ {
+  "pid": "P3478",
+  "name": "[POI 2008] STA-Station",
+  "difficulty": 4,
+  "tags": [
+   "动态规划 DP",
+   "树形数据结构",
+   "树形 DP"
+  ]
+ },
+ {
+  "pid": "P3479",
+  "name": "[POI 2009] GAS-Fire Extinguishers",
+  "difficulty": 7,
+  "tags": [
+   "贪心"
+  ]
+ },
+ {
+  "pid": "P3480",
+  "name": "[POI 2009] KAM-Pebbles",
+  "difficulty": 5,
+  "tags": [
+   "博弈论"
+  ]
+ },
+ {
+  "pid": "P3481",
+  "name": "[POI 2009] PRZ-Algorithm Speedup",
+  "difficulty": 7,
+  "tags": []
+ },
+ {
+  "pid": "P3482",
+  "name": "[POI 2009] SLO-Elephants",
+  "difficulty": 5,
+  "tags": [
+   "置换"
+  ]
+ },
+ {
+  "pid": "P3483",
+  "name": "[POI 2009] STR-Fire Brigade",
+  "difficulty": 7,
+  "tags": [
+   "树状数组"
+  ]
+ },
+ {
+  "pid": "P3484",
+  "name": "[POI 2009] WYS-Isles in a Triangular Grid",
+  "difficulty": 5,
+  "tags": []
+ },
+ {
+  "pid": "P3485",
+  "name": "[POI 2009] BAJ-The Walk of Bytie-boy",
+  "difficulty": 7,
+  "tags": [
+   "动态规划 DP",
+   "广度优先搜索 BFS"
+  ]
+ },
+ {
+  "pid": "P3486",
+  "name": "[POI 2009] KON-Ticket Inspector",
+  "difficulty": 5,
+  "tags": [
+   "动态规划 DP"
+  ]
+ },
+ {
+  "pid": "P3487",
+  "name": "[POI 2009] ARC-Architects",
+  "difficulty": 5,
+  "tags": [
+   "单调队列"
+  ]
+ },
+ {
+  "pid": "P3488",
+  "name": "[POI 2009] LYZ-Ice Skates",
+  "difficulty": 6,
+  "tags": [
+   "线段树",
+   "Hall 定理"
+  ]
+ },
+ {
+  "pid": "P3489",
+  "name": "[POI 2009] WIE-Hexer",
+  "difficulty": 5,
+  "tags": [
+   "动态规划 DP",
+   "最短路"
+  ]
+ },
+ {
+  "pid": "P3490",
+  "name": "[POI 2009] FIB-Words 2",
+  "difficulty": 8,
+  "tags": []
+ },
+ {
+  "pid": "P3491",
+  "name": "[POI 2009] SLW-Words",
+  "difficulty": 8,
+  "tags": [
+   "枚举",
+   "Ad-hoc"
+  ]
+ },
+ {
+  "pid": "P3492",
+  "name": "[POI 2009] TAB-Arrays",
+  "difficulty": 4,
+  "tags": [
+   "模拟"
+  ]
+ },
+ {
+  "pid": "P3493",
+  "name": "[POI 2009] WSP-Island",
+  "difficulty": 7,
+  "tags": [
+   "计算几何",
+   "半平面交"
+  ]
+ },
+ {
+  "pid": "P3494",
+  "name": "[POI 2009] KOD-The Code",
+  "difficulty": 7,
+  "tags": [
+   "深度优先搜索 DFS",
+   "字典树 Trie"
+  ]
+ },
+ {
+  "pid": "P3496",
+  "name": "[POI 2010] GIL-Guilds",
+  "difficulty": 4,
+  "tags": [
+   "搜索",
+   "贪心",
+   "广度优先搜索 BFS",
+   "深度优先搜索 DFS"
+  ]
+ },
+ {
+  "pid": "P3497",
+  "name": "[POI 2010] KOL-Railway",
+  "difficulty": 7,
+  "tags": [
+   "线段树"
+  ]
+ },
+ {
+  "pid": "P3498",
+  "name": "[POI 2010] KOR-Beads",
+  "difficulty": 5,
+  "tags": [
+   "枚举",
+   "哈希 hashing",
+   "调和级数"
+  ]
+ },
+ {
+  "pid": "P3499",
+  "name": "[POI 2010] NAJ-Divine Divisor",
+  "difficulty": 7,
+  "tags": [
+   "数学",
+   "高精度",
+   "素数判断"
+  ]
+ },
+ {
+  "pid": "P3500",
+  "name": "[POI 2010] TES-Intelligence Test",
+  "difficulty": 3,
+  "tags": [
+   "模拟",
+   "二分",
+   "有限状态自动机"
+  ]
+ },
+ {
+  "pid": "P3501",
+  "name": "[POI 2010] ANT-Antisymmetry",
+  "difficulty": 5,
+  "tags": [
+   "二分",
+   "哈希 hashing",
+   "Manacher 算法"
+  ]
+ },
+ {
+  "pid": "P3502",
+  "name": "[POI 2010] CHO-Hamsters",
+  "difficulty": 5,
+  "tags": [
+   "矩阵加速",
+   "KMP 算法"
+  ]
+ },
+ {
+  "pid": "P3503",
+  "name": "[POI 2010] KLO-Blocks",
+  "difficulty": 5,
+  "tags": [
+   "二分",
+   "前缀和",
+   "双指针 two-pointer",
+   "单调栈"
+  ]
+ },
+ {
+  "pid": "P3504",
+  "name": "[POI 2010] OWC-Sheep",
+  "difficulty": 7,
+  "tags": [
+   "动态规划 DP"
+  ]
+ },
+ {
+  "pid": "P3505",
+  "name": "[POI 2010] TEL-Teleportation",
+  "difficulty": 7,
+  "tags": [
+   "图论",
+   "贪心"
+  ]
+ },
+ {
+  "pid": "P3506",
+  "name": "[POI 2010] MOT-Monotonicity 2",
+  "difficulty": 7,
+  "tags": [
+   "动态规划 DP",
+   "线段树",
+   "树状数组"
+  ]
+ },
+ {
+  "pid": "P3507",
+  "name": "[POI 2010] GRA-The Minima Game",
+  "difficulty": 5,
+  "tags": [
+   "模拟",
+   "动态规划 DP",
+   "贪心"
+  ]
+ },
+ {
+  "pid": "P3508",
+  "name": "[POI 2010] LAT-Lamp",
+  "difficulty": 0,
+  "tags": [
+   "计算几何",
+   "线段树"
+  ]
+ },
+ {
+  "pid": "P3509",
+  "name": "[POI 2010] ZAB-Frog",
+  "difficulty": 5,
+  "tags": [
+   "动态规划 DP",
+   "倍增",
+   "单调队列",
+   "深度优先搜索 DFS"
+  ]
+ },
+ {
+  "pid": "P3510",
+  "name": "[POI 2010] JED-Ones",
+  "difficulty": 0,
+  "tags": [
+   "单调队列",
+   "哈希 hashing",
+   "级数"
+  ]
+ },
+ {
+  "pid": "P3511",
+  "name": "[POI 2010] MOS-Bridges",
+  "difficulty": 7,
+  "tags": [
+   "二分",
+   "网络流",
+   "欧拉回路"
+  ]
+ },
+ {
+  "pid": "P3512",
+  "name": "[POI 2010] PIL-Pilots",
+  "difficulty": 3,
+  "tags": [
+   "单调队列",
+   "队列",
+   "双指针 two-pointer"
+  ]
+ },
+ {
+  "pid": "P3513",
+  "name": "[POI 2011] KON-Conspiracy",
+  "difficulty": 6,
+  "tags": [
+   "2-SAT",
+   "构造"
+  ]
+ },
+ {
+  "pid": "P3514",
+  "name": "[POI 2011] LIZ-Lollipop",
+  "difficulty": 5,
+  "tags": [
+   "前缀和"
+  ]
+ },
+ {
+  "pid": "P3515",
+  "name": "[POI 2011] Lightning Conductor",
+  "difficulty": 7,
+  "tags": [
+   "动态规划 DP",
+   "凸完全单调性（wqs 二分）",
+   "四边形不等式",
+   "栈",
+   "决策单调性"
+  ]
+ },
+ {
+  "pid": "P3516",
+  "name": "[POI 2011] PRZ-Shift",
+  "difficulty": 5,
+  "tags": [
+   "排序",
+   "构造"
+  ]
+ },
+ {
+  "pid": "P3517",
+  "name": "[POI 2011] WYK-Plot",
+  "difficulty": 8,
+  "tags": [
+   "倍增",
+   "二分"
+  ]
+ },
+ {
+  "pid": "P3518",
+  "name": "[POI 2011] SEJ-Strongbox",
+  "difficulty": 5,
+  "tags": [
+   "数学",
+   "最大公约数 gcd",
+   "Bézout 定理"
+  ]
+ },
+ {
+  "pid": "P3519",
+  "name": "[POI 2011] ROZ-Difference",
+  "difficulty": 5,
+  "tags": [
+   "枚举"
+  ]
+ },
+ {
+  "pid": "P3520",
+  "name": "[POI 2011] SMI-Garbage",
+  "difficulty": 4,
+  "tags": [
+   "图论",
+   "欧拉回路"
+  ]
+ },
+ {
+  "pid": "P3521",
+  "name": "[POI 2011] ROT-Tree Rotations",
+  "difficulty": 6,
+  "tags": [
+   "线段树",
+   "树上启发式合并",
+   "线段树合并"
+  ]
+ },
+ {
+  "pid": "P3522",
+  "name": "[POI 2011] TEM-Temperature",
+  "difficulty": 4,
+  "tags": [
+   "动态规划 DP",
+   "单调队列",
+   "队列",
+   "双指针 two-pointer"
+  ]
+ },
+ {
+  "pid": "P3523",
+  "name": "[POI 2011] DYN-Dynamite",
+  "difficulty": 5,
+  "tags": [
+   "动态规划 DP",
+   "贪心",
+   "二分",
+   "树形 DP"
+  ]
+ },
+ {
+  "pid": "P3524",
+  "name": "[POI 2011] IMP-Party",
+  "difficulty": 4,
+  "tags": [
+   "构造"
+  ]
+ },
+ {
+  "pid": "P3525",
+  "name": "[POI 2011] INS-Inspection",
+  "difficulty": 5,
+  "tags": [
+   "动态规划 DP",
+   "树形数据结构"
+  ]
+ },
+ {
+  "pid": "P3526",
+  "name": "[POI 2011] OKR-Periodicity",
+  "difficulty": 8,
+  "tags": [
+   "构造"
+  ]
+ },
+ {
+  "pid": "P3527",
+  "name": "[POI 2011] MET-Meteors",
+  "difficulty": 7,
+  "tags": [
+   "二分",
+   "树状数组",
+   "整体二分",
+   "离线处理"
+  ]
+ },
+ {
+  "pid": "P3528",
+  "name": "[POI 2011] PAT-Sticks",
+  "difficulty": 5,
+  "tags": [
+   "贪心",
+   "枚举"
+  ]
+ },
+ {
+  "pid": "P3529",
+  "name": "[POI 2011] PRO-Programming Contest",
+  "difficulty": 7,
+  "tags": [
+   "费用流"
+  ]
+ },
+ {
+  "pid": "P3530",
+  "name": "[POI 2012] FES-Festival",
+  "difficulty": 6,
+  "tags": [
+   "负权环",
+   "Tarjan",
+   "差分约束",
+   "Floyd 算法"
+  ]
+ },
+ {
+  "pid": "P3531",
+  "name": "[POI 2012] LIT-Letters",
+  "difficulty": 4,
+  "tags": [
+   "树状数组",
+   "递归",
+   "分治",
+   "排序"
+  ]
+ },
+ {
+  "pid": "P3532",
+  "name": "[POI 2012] ODL-Distance",
+  "difficulty": 7,
+  "tags": [
+   "数学",
+   "枚举"
+  ]
+ },
+ {
+  "pid": "P3533",
+  "name": "[POI 2012] RAN-Rendezvous",
+  "difficulty": 6,
+  "tags": [
+   "倍增",
+   "并查集",
+   "最近公共祖先 LCA",
+   "基环树"
+  ]
+ },
+ {
+  "pid": "P3534",
+  "name": "[POI 2012] STU-Well",
+  "difficulty": 7,
+  "tags": [
+   "二分"
+  ]
+ },
+ {
+  "pid": "P3535",
+  "name": "[POI 2012] TOU-Tour de Byteotia",
+  "difficulty": 4,
+  "tags": [
+   "贪心",
+   "并查集"
+  ]
+ },
+ {
+  "pid": "P3536",
+  "name": "[POI 2012] BON-Vouchers",
+  "difficulty": 3,
+  "tags": [
+   "模拟"
+  ]
+ },
+ {
+  "pid": "P3537",
+  "name": "[POI 2012] SZA-Cloakroom",
+  "difficulty": 5,
+  "tags": [
+   "动态规划 DP",
+   "背包 DP",
+   "离线处理"
+  ]
+ },
+ {
+  "pid": "P3538",
+  "name": "[POI 2012] OKR-A Horrible Poem",
+  "difficulty": 6,
+  "tags": [
+   "字符串",
+   "哈希 hashing"
+  ]
+ },
+ {
+  "pid": "P3539",
+  "name": "[POI 2012] ROZ-Fibonacci Representation",
+  "difficulty": 6,
+  "tags": [
+   "贪心",
+   "广度优先搜索 BFS",
+   "深度优先搜索 DFS",
+   "记忆化搜索"
+  ]
+ },
+ {
+  "pid": "P3540",
+  "name": "[POI 2012] SQU-Squarks",
+  "difficulty": 7,
+  "tags": [
+   "贪心"
+  ]
+ },
+ {
+  "pid": "P3541",
+  "name": "[POI 2010] Monotonicity",
+  "difficulty": 5,
+  "tags": [
+   "线段树",
+   "动态规划优化"
+  ]
+ },
+ {
+  "pid": "P3542",
+  "name": "[POI 2012] PEN-Salaries",
+  "difficulty": 7,
+  "tags": [
+   "贪心",
+   "深度优先搜索 DFS"
+  ]
+ },
+ {
+  "pid": "P3543",
+  "name": "[POI 2012] WYR-Leveling Ground",
+  "difficulty": 8,
+  "tags": [
+   "贪心",
+   "堆",
+   "扩展欧几里德算法",
+   "差分",
+   "斜率维护技巧 slope trick",
+   "反悔贪心"
+  ]
+ },
+ {
+  "pid": "P3544",
+  "name": "[POI 2012] BEZ-Minimalist Security",
+  "difficulty": 7,
+  "tags": [
+   "广度优先搜索 BFS"
+  ]
+ },
+ {
+  "pid": "P3545",
+  "name": "[POI 2012] HUR-Warehouse Store",
+  "difficulty": 5,
+  "tags": [
+   "贪心",
+   "反悔贪心"
+  ]
+ },
+ {
+  "pid": "P3546",
+  "name": "[POI 2012] PRE-Prefixuffix",
+  "difficulty": 7,
+  "tags": [
+   "字符串",
+   "哈希 hashing",
+   "线性递推",
+   "KMP 算法",
+   "回文自动机 PAM",
+   "Manacher 算法",
+   "哈希表"
+  ]
+ },
+ {
+  "pid": "P3547",
+  "name": "[POI 2013] CEN-Price List",
+  "difficulty": 8,
+  "tags": [
+   "广度优先搜索 BFS"
+  ]
+ },
+ {
+  "pid": "P3548",
+  "name": "[POI 2013] GOB-Tapestries",
+  "difficulty": 0,
+  "tags": [
+   "计算几何"
+  ]
+ },
+ {
+  "pid": "P3549",
+  "name": "[POI 2013] MUL-Multidrink",
+  "difficulty": 8,
+  "tags": [
+   "图论",
+   "构造"
+  ]
+ },
+ {
+  "pid": "P3550",
+  "name": "[POI 2013] TAK-Taxis",
+  "difficulty": 4,
+  "tags": [
+   "贪心"
+  ]
+ },
+ {
+  "pid": "P3551",
+  "name": "[POI 2013] USU-Take-out",
+  "difficulty": 4,
+  "tags": [
+   "栈"
+  ]
+ },
+ {
+  "pid": "P3552",
+  "name": "[POI 2013] SPA-Walk",
+  "difficulty": 7,
+  "tags": [
+   "数学",
+   "哈希 hashing"
+  ]
+ },
+ {
+  "pid": "P3553",
+  "name": "[POI 2013] INS-Inspector",
+  "difficulty": 7,
+  "tags": [
+   "贪心",
+   "二分",
+   "构造"
+  ]
+ },
+ {
+  "pid": "P3554",
+  "name": "[POI 2013] LUK-Triumphal arch",
+  "difficulty": 5,
+  "tags": [
+   "动态规划 DP",
+   "二分",
+   "树形 DP"
+  ]
+ },
+ {
+  "pid": "P3556",
+  "name": "[POI 2013] MOR-Tales of seafaring",
+  "difficulty": 4,
+  "tags": [
+   "图论",
+   "广度优先搜索 BFS",
+   "最短路"
+  ]
+ },
+ {
+  "pid": "P3557",
+  "name": "[POI 2013] GRA-Tower Defense Game",
+  "difficulty": 4,
+  "tags": [
+   "构造"
+  ]
+ },
+ {
+  "pid": "P3558",
+  "name": "[POI 2013] BAJ-Bytecomputer",
+  "difficulty": 5,
+  "tags": [
+   "动态规划 DP",
+   "贪心"
+  ]
+ },
+ {
+  "pid": "P3559",
+  "name": "[POI 2013] LAB-Maze",
+  "difficulty": 8,
+  "tags": [
+   "计算几何"
+  ]
+ },
+ {
+  "pid": "P3560",
+  "name": "[POI 2013] LAN-Colorful Chain",
+  "difficulty": 4,
+  "tags": [
+   "哈希 hashing"
+  ]
+ },
+ {
+  "pid": "P3561",
+  "name": "[POI 2017] Turysta",
+  "difficulty": 7,
+  "tags": []
+ },
+ {
+  "pid": "P3562",
+  "name": "[POI 2013] LAS-Laser",
+  "difficulty": 7,
+  "tags": []
+ },
+ {
+  "pid": "P3563",
+  "name": "[POI 2013] POL-Polarization",
+  "difficulty": 8,
+  "tags": [
+   "模拟",
+   "动态规划 DP",
+   "贪心"
+  ]
+ },
+ {
+  "pid": "P3564",
+  "name": "[POI 2014] BAR-Salad Bar",
+  "difficulty": 7,
+  "tags": [
+   "二分",
+   "前缀和",
+   "ST 表",
+   "单调栈"
+  ]
+ },
+ {
+  "pid": "P3565",
+  "name": "[POI 2014] HOT-Hotels",
+  "difficulty": 6,
+  "tags": [
+   "动态规划 DP",
+   "树形 DP",
+   "树的遍历",
+   "组合数学",
+   "容斥原理"
+  ]
+ },
+ {
+  "pid": "P3566",
+  "name": "[POI 2014] KLO-Bricks",
+  "difficulty": 5,
+  "tags": [
+   "贪心",
+   "构造"
+  ]
+ },
+ {
+  "pid": "P3567",
+  "name": "[POI 2014] KUR-Couriers",
+  "difficulty": 6,
+  "tags": [
+   "莫队",
+   "线段树",
+   "二分",
+   "可持久化线段树",
+   "可持久化",
+   "进制",
+   "前缀和",
+   "分块",
+   "随机化"
+  ]
+ },
+ {
+  "pid": "P3568",
+  "name": "[POI 2014] WAZ-Snake",
+  "difficulty": 8,
+  "tags": []
+ },
+ {
+  "pid": "P3569",
+  "name": "[POI 2014] KAR-Cards",
+  "difficulty": 5,
+  "tags": [
+   "线段树"
+  ]
+ },
+ {
+  "pid": "P3570",
+  "name": "[POI 2014] PRZ-Criminals",
+  "difficulty": 7,
+  "tags": [
+   "线性数据结构",
+   "枚举"
+  ]
+ },
+ {
+  "pid": "P3571",
+  "name": "[POI 2014] SUP-Supercomputer",
+  "difficulty": 8,
+  "tags": [
+   "斜率优化",
+   "凸包"
+  ]
+ },
+ {
+  "pid": "P3572",
+  "name": "[POI 2014] PTA-Little Bird",
+  "difficulty": 4,
+  "tags": [
+   "动态规划 DP",
+   "单调队列"
+  ]
+ },
+ {
+  "pid": "P3573",
+  "name": "[POI 2014] RAJ-Rally",
+  "difficulty": 7,
+  "tags": [
+   "动态规划 DP",
+   "图论",
+   "线段树",
+   "分治",
+   "拓扑排序",
+   "最短路"
+  ]
+ },
+ {
+  "pid": "P3574",
+  "name": "[POI 2014] FAR-FarmCraft",
+  "difficulty": 5,
+  "tags": [
+   "动态规划 DP",
+   "贪心",
+   "树形 DP"
+  ]
+ },
+ {
+  "pid": "P3575",
+  "name": "[POI 2014] DOO-Around the world",
+  "difficulty": 7,
+  "tags": [
+   "搜索",
+   "倍增",
+   "栈"
+  ]
+ },
+ {
+  "pid": "P3576",
+  "name": "[POI 2014] MRO-Ant colony",
+  "difficulty": 7,
+  "tags": [
+   "动态规划 DP",
+   "二分",
+   "树形 DP",
+   "扫描线",
+   "差分",
+   "双指针 two-pointer"
+  ]
+ },
+ {
+  "pid": "P3577",
+  "name": "[POI 2014] TUR-Tourism",
+  "difficulty": 7,
+  "tags": [
+   "动态规划 DP",
+   "状压 DP"
+  ]
+ },
+ {
+  "pid": "P3578",
+  "name": "[POI 2014] LAM-Solar lamps",
+  "difficulty": 7,
+  "tags": [
+   "树套树",
+   "线性代数"
+  ]
+ },
+ {
+  "pid": "P3579",
+  "name": "[POI 2014] PAN-Solar Panels",
+  "difficulty": 5,
+  "tags": [
+   "数学",
+   "最大公约数 gcd",
+   "整除分块"
+  ]
+ },
+ {
+  "pid": "P3580",
+  "name": "[POI 2014] ZAL-Freight",
+  "difficulty": 7,
+  "tags": [
+   "动态规划 DP",
+   "二分",
+   "树状数组",
+   "单调队列",
+   "双指针 two-pointer",
+   "决策单调性"
+  ]
+ },
+ {
+  "pid": "P3581",
+  "name": "[POI 2015 R1] 圆桌巫师 Sorcerers of the Round Table",
+  "difficulty": 8,
+  "tags": [
+   "动态规划 DP"
+  ]
+ },
+ {
+  "pid": "P3582",
+  "name": "[POI 2015 R1] 影迷 Movie-goer",
+  "difficulty": 5,
+  "tags": [
+   "线段树",
+   "扫描线"
+  ]
+ },
+ {
+  "pid": "P3583",
+  "name": "[POI 2015 R1] 平方和 Squares",
+  "difficulty": 8,
+  "tags": [
+   "数学"
+  ]
+ },
+ {
+  "pid": "P3584",
+  "name": "[POI 2015 R1] 贪吃鬼 Gluttons",
+  "difficulty": 5,
+  "tags": [
+   "动态规划 DP",
+   "搜索",
+   "贪心"
+  ]
+ },
+ {
+  "pid": "P3585",
+  "name": "[POI 2015 R1] 印章 Seal",
+  "difficulty": 3,
+  "tags": [
+   "模拟"
+  ]
+ },
+ {
+  "pid": "P3586",
+  "name": "[POI 2015 R2] 物流 Logistics",
+  "difficulty": 6,
+  "tags": [
+   "线段树",
+   "平衡树",
+   "树状数组"
+  ]
+ },
+ {
+  "pid": "P3587",
+  "name": "[POI 2015 R2] 项链分割 Necklace partition",
+  "difficulty": 7,
+  "tags": [
+   "线段树",
+   "二分",
+   "单调队列",
+   "哈希 hashing"
+  ]
+ },
+ {
+  "pid": "P3588",
+  "name": "[POI 2015 R2] 沙漠 Desert",
+  "difficulty": 7,
+  "tags": [
+   "线段树",
+   "记忆化搜索",
+   "拓扑排序",
+   "差分约束"
+  ]
+ },
+ {
+  "pid": "P3589",
+  "name": "[POI 2015 R2] 快速阅读课程 Speed reading course",
+  "difficulty": 5,
+  "tags": [
+   "数学"
+  ]
+ },
+ {
+  "pid": "P3590",
+  "name": "[POI 2015 R2] 三座塔 Three towers",
+  "difficulty": 7,
+  "tags": [
+   "Ad-hoc"
+  ]
+ },
+ {
+  "pid": "P3591",
+  "name": "[POI 2015 R3] 访问 Visits",
+  "difficulty": 6,
+  "tags": [
+   "分块",
+   "根号分治"
+  ]
+ },
+ {
+  "pid": "P3592",
+  "name": "[POI 2015 R3] 洗车 Car washes",
+  "difficulty": 7,
+  "tags": [
+   "动态规划 DP",
+   "区间 DP"
+  ]
+ },
+ {
+  "pid": "P3594",
+  "name": "[POI 2015 R3] 狼坑 Trous de loup",
+  "difficulty": 5,
+  "tags": [
+   "二分",
+   "单调队列",
+   "前缀和",
+   "双指针 two-pointer"
+  ]
+ },
+ {
+  "pid": "P3596",
+  "name": "[POI 2015 R3] 高速公路现代化 Highway modernization",
+  "difficulty": 7,
+  "tags": [
+   "动态规划 DP",
+   "树形 DP",
+   "树的直径"
+  ]
+ },
+ {
+  "pid": "P3597",
+  "name": "[POI 2015 R3] 旅行 Trips",
+  "difficulty": 7,
+  "tags": [
+   "倍增",
+   "矩阵乘法"
+  ]
+ },
+ {
+  "pid": "P3605",
+  "name": "[USACO17JAN] Promotion Counting P",
+  "difficulty": 5,
+  "tags": [
+   "线段树",
+   "树状数组",
+   "树上启发式合并",
+   "离散化",
+   "深度优先搜索 DFS",
+   "可持久化线段树",
+   "线段树合并"
+  ]
+ },
+ {
+  "pid": "P3606",
+  "name": "[USACO17JAN] Building a Tall Barn P",
+  "difficulty": 5,
+  "tags": [
+   "数学",
+   "贪心",
+   "二分"
+  ]
+ },
+ {
+  "pid": "P3607",
+  "name": "[USACO17JAN] Subsequence Reversal P",
+  "difficulty": 6,
+  "tags": [
+   "动态规划 DP",
+   "枚举",
+   "模拟退火",
+   "随机调整",
+   "区间 DP",
+   "随机化"
+  ]
+ },
+ {
+  "pid": "P3608",
+  "name": "[USACO17JAN] Balanced Photo G",
+  "difficulty": 4,
+  "tags": [
+   "线段树",
+   "树状数组",
+   "离散化",
+   "枚举",
+   "排序",
+   "前缀和",
+   "分块"
+  ]
+ },
+ {
+  "pid": "P3609",
+  "name": "[USACO17JAN] Hoof, Paper, Scissor G",
+  "difficulty": 4,
+  "tags": [
+   "模拟",
+   "动态规划 DP",
+   "搜索",
+   "枚举",
+   "记忆化搜索"
+  ]
+ },
+ {
+  "pid": "P3610",
+  "name": "[USACO17JAN] Cow Navigation G",
+  "difficulty": 3,
+  "tags": [
+   "广度优先搜索 BFS",
+   "栈",
+   "队列"
+  ]
+ },
+ {
+  "pid": "P3611",
+  "name": "[USACO17JAN] Cow Dance Show S",
+  "difficulty": 4,
+  "tags": [
+   "模拟",
+   "线段树",
+   "二分",
+   "优先队列",
+   "队列"
+  ]
+ },
+ {
+  "pid": "P3612",
+  "name": "[USACO17JAN] Secret Cow Code S",
+  "difficulty": 2,
+  "tags": [
+   "字符串",
+   "递归",
+   "分治",
+   "栈"
+  ]
+ },
+ {
+  "pid": "P3615",
+  "name": "[JOISC 2016] 如厕计划 / Toilets",
+  "difficulty": 6,
+  "tags": [
+   "贪心"
+  ]
+ },
+ {
+  "pid": "P3656",
+  "name": "[USACO17FEB] Why Did the Cow Cross the Road I P",
+  "difficulty": 5,
+  "tags": [
+   "数学",
+   "树状数组"
+  ]
+ },
+ {
+  "pid": "P3657",
+  "name": "[USACO17FEB] Why Did the Cow Cross the Road II P",
+  "difficulty": 4,
+  "tags": [
+   "树状数组",
+   "离散化",
+   "枚举"
+  ]
+ },
+ {
+  "pid": "P3658",
+  "name": "[USACO17FEB] Why Did the Cow Cross the Road III P",
+  "difficulty": 6,
+  "tags": [
+   "树状数组",
+   "cdq 分治"
+  ]
+ },
+ {
+  "pid": "P3659",
+  "name": "[USACO17FEB] Why Did the Cow Cross the Road I G",
+  "difficulty": 5,
+  "tags": [
+   "广度优先搜索 BFS",
+   "深度优先搜索 DFS",
+   "最短路"
+  ]
+ },
+ {
+  "pid": "P3660",
+  "name": "[USACO17FEB] Why Did the Cow Cross the Road III G",
+  "difficulty": 5,
+  "tags": [
+   "莫队",
+   "树状数组",
+   "枚举",
+   "排序",
+   "前缀和"
+  ]
+ },
+ {
+  "pid": "P3661",
+  "name": "[USACO17FEB] Why Did the Cow Cross the Road S",
+  "difficulty": 3,
+  "tags": [
+   "贪心",
+   "排序",
+   "优先队列"
+  ]
+ },
+ {
+  "pid": "P3662",
+  "name": "[USACO17FEB] Why Did the Cow Cross the Road II S",
+  "difficulty": 3,
+  "tags": [
+   "枚举",
+   "前缀和",
+   "队列"
+  ]
+ },
+ {
+  "pid": "P3663",
+  "name": "[USACO17FEB] Why Did the Cow Cross the Road III S",
+  "difficulty": 4,
+  "tags": [
+   "广度优先搜索 BFS",
+   "深度优先搜索 DFS",
+   "连通块"
+  ]
+ },
+ {
+  "pid": "P3664",
+  "name": "[USACO17OPEN] Modern Art P",
+  "difficulty": 5,
+  "tags": [
+   "前缀和",
+   "差分"
+  ]
+ },
+ {
+  "pid": "P3665",
+  "name": "[USACO17OPEN] Switch Grass P",
+  "difficulty": 7,
+  "tags": [
+   "线段树",
+   "Kruskal 重构树",
+   "生成树"
+  ]
+ },
+ {
+  "pid": "P3666",
+  "name": "[USACO17OPEN] COWBASIC P",
+  "difficulty": 7,
+  "tags": [
+   "模拟",
+   "矩阵乘法",
+   "栈",
+   "构造"
+  ]
+ },
+ {
+  "pid": "P3667",
+  "name": "[USACO17OPEN] Bovine Genomics G",
+  "difficulty": 5,
+  "tags": [
+   "二分",
+   "哈希 hashing"
+  ]
+ },
+ {
+  "pid": "P3668",
+  "name": "[USACO17OPEN] Modern Art 2 G",
+  "difficulty": 4,
+  "tags": [
+   "贪心",
+   "栈"
+  ]
+ },
+ {
+  "pid": "P3669",
+  "name": "[USACO17OPEN] Paired Up S",
+  "difficulty": 2,
+  "tags": [
+   "贪心",
+   "排序",
+   "双指针 two-pointer"
+  ]
+ },
+ {
+  "pid": "P3670",
+  "name": "[USACO17OPEN] Bovine Genomics S",
+  "difficulty": 3,
+  "tags": [
+   "离散化",
+   "枚举"
+  ]
+ },
+ {
+  "pid": "P3671",
+  "name": "[USACO17OPEN] Where's Bessie? S",
+  "difficulty": 4,
+  "tags": [
+   "搜索",
+   "枚举",
+   "连通块"
+  ]
+ },
+ {
+  "pid": "P3822",
+  "name": "[NOI2017] 整数",
+  "difficulty": 7,
+  "tags": [
+   "高精度",
+   "线段树",
+   "进制"
+  ]
+ },
+ {
+  "pid": "P3823",
+  "name": "[NOI2017] 蚯蚓排队",
+  "difficulty": 7,
+  "tags": [
+   "字符串",
+   "哈希 hashing"
+  ]
+ },
+ {
+  "pid": "P3824",
+  "name": "[NOI2017] 泳池",
+  "difficulty": 8,
+  "tags": [
+   "动态规划 DP",
+   "递推",
+   "多项式",
+   "动态规划优化",
+   "前缀和",
+   "概率论",
+   "线性递推",
+   "向量"
+  ]
+ },
+ {
+  "pid": "P3825",
+  "name": "[NOI2017] 游戏",
+  "difficulty": 6,
+  "tags": [
+   "拓扑排序",
+   "2-SAT",
+   "强连通分量"
+  ]
+ },
+ {
+  "pid": "P3826",
+  "name": "[NOI2017] 蔬菜",
+  "difficulty": 8,
+  "tags": [
+   "贪心",
+   "递推",
+   "并查集",
+   "栈",
+   "模拟费用流",
+   "反悔贪心"
+  ]
+ },
+ {
+  "pid": "P3827",
+  "name": "[NOI2017] 分身术",
+  "difficulty": 8,
+  "tags": []
+ },
+ {
+  "pid": "P3951",
+  "name": "[NOIP 2017 提高组] 小凯的疑惑",
+  "difficulty": 3,
+  "tags": [
+   "数学",
+   "数论",
+   "不定方程",
+   "中国剩余定理 CRT",
+   "构造"
+  ]
+ },
+ {
+  "pid": "P3952",
+  "name": "[NOIP 2017 提高组] 时间复杂度",
+  "difficulty": 4,
+  "tags": [
+   "模拟",
+   "字符串",
+   "栈"
+  ]
+ },
+ {
+  "pid": "P3953",
+  "name": "[NOIP 2017 提高组] 逛公园",
+  "difficulty": 6,
+  "tags": [
+   "搜索",
+   "记忆化搜索",
+   "拓扑排序",
+   "最短路",
+   "Tarjan"
+  ]
+ },
+ {
+  "pid": "P3954",
+  "name": "[NOIP 2017 普及组] 成绩",
+  "difficulty": 1,
+  "tags": []
+ },
+ {
+  "pid": "P3955",
+  "name": "[NOIP 2017 普及组] 图书管理员",
+  "difficulty": 2,
+  "tags": [
+   "字符串",
+   "排序"
+  ]
+ },
+ {
+  "pid": "P3956",
+  "name": "[NOIP 2017 普及组] 棋盘",
+  "difficulty": 4,
+  "tags": [
+   "搜索",
+   "广度优先搜索 BFS",
+   "深度优先搜索 DFS",
+   "剪枝",
+   "记忆化搜索",
+   "最短路"
+  ]
+ },
+ {
+  "pid": "P3957",
+  "name": "[NOIP 2017 普及组] 跳房子",
+  "difficulty": 5,
+  "tags": [
+   "动态规划 DP",
+   "二分",
+   "单调队列",
+   "队列"
+  ]
+ },
+ {
+  "pid": "P3958",
+  "name": "[NOIP 2017 提高组] 奶酪",
+  "difficulty": 3,
+  "tags": [
+   "搜索",
+   "数学",
+   "并查集",
+   "广度优先搜索 BFS",
+   "深度优先搜索 DFS"
+  ]
+ },
+ {
+  "pid": "P3959",
+  "name": "[NOIP 2017 提高组] 宝藏",
+  "difficulty": 7,
+  "tags": [
+   "搜索",
+   "贪心",
+   "枚举",
+   "深度优先搜索 DFS",
+   "剪枝",
+   "启发式搜索",
+   "模拟退火",
+   "随机化",
+   "状压 DP"
+  ]
+ },
+ {
+  "pid": "P3960",
+  "name": "[NOIP 2017 提高组] 列队",
+  "difficulty": 7,
+  "tags": [
+   "线段树",
+   "二分",
+   "平衡树",
+   "树状数组",
+   "离线处理"
+  ]
+ },
+ {
+  "pid": "P3980",
+  "name": "[NOI2008] 志愿者招募",
+  "difficulty": 7,
+  "tags": [
+   "网络流",
+   "图论建模",
+   "上下界网络流",
+   "费用流",
+   "线性规划"
+  ]
+ },
+ {
+  "pid": "P4008",
+  "name": "[NOI2003] 文本编辑器",
+  "difficulty": 6,
+  "tags": [
+   "字符串",
+   "平衡树",
+   "递归",
+   "分块"
+  ]
+ },
+ {
+  "pid": "P4027",
+  "name": "[NOI2007] 货币兑换",
+  "difficulty": 7,
+  "tags": [
+   "动态规划 DP",
+   "平衡树",
+   "离散化",
+   "cdq 分治",
+   "分治",
+   "动态规划优化",
+   "斜率优化",
+   "凸包",
+   "李超线段树"
+  ]
+ },
+ {
+  "pid": "P4081",
+  "name": "[USACO17DEC] Standing Out from the Herd P",
+  "difficulty": 7,
+  "tags": [
+   "字符串",
+   "后缀自动机 SAM",
+   "后缀数组 SA"
+  ]
+ },
+ {
+  "pid": "P4082",
+  "name": "[USACO17DEC] Push a Box P",
+  "difficulty": 7,
+  "tags": [
+   "动态规划 DP",
+   "广度优先搜索 BFS",
+   "深度优先搜索 DFS",
+   "Tarjan",
+   "双连通分量",
+   "圆方树"
+  ]
+ },
+ {
+  "pid": "P4083",
+  "name": "[USACO17DEC] A Pie for a Pie G",
+  "difficulty": 7,
+  "tags": [
+   "二分",
+   "并查集",
+   "图论建模",
+   "最短路"
+  ]
+ },
+ {
+  "pid": "P4084",
+  "name": "[USACO17DEC] Barn Painting G",
+  "difficulty": 4,
+  "tags": [
+   "动态规划 DP",
+   "树形 DP"
+  ]
+ },
+ {
+  "pid": "P4085",
+  "name": "[USACO17DEC] Haybale Feast G",
+  "difficulty": 3,
+  "tags": [
+   "线段树",
+   "二分",
+   "树状数组",
+   "单调队列",
+   "前缀和",
+   "ST 表",
+   "双指针 two-pointer",
+   "单调栈"
+  ]
+ },
+ {
+  "pid": "P4086",
+  "name": "[USACO17DEC] My Cow Ate My Homework S",
+  "difficulty": 3,
+  "tags": [
+   "递推",
+   "线段树",
+   "枚举",
+   "前缀和",
+   "ST 表"
+  ]
+ },
+ {
+  "pid": "P4087",
+  "name": "[USACO17DEC] Milk Measurement S",
+  "difficulty": 5,
+  "tags": [
+   "线段树",
+   "离散化"
+  ]
+ },
+ {
+  "pid": "P4088",
+  "name": "[USACO18FEB] Slingshot P",
+  "difficulty": 7,
+  "tags": [
+   "线段树",
+   "枚举",
+   "树套树",
+   "扫描线"
+  ]
+ },
+ {
+  "pid": "P4089",
+  "name": "[USACO17DEC] The Bovine Shuffle S",
+  "difficulty": 3,
+  "tags": [
+   "拓扑排序"
+  ]
+ },
+ {
+  "pid": "P4090",
+  "name": "[USACO17DEC] Greedy Gift Takers P",
+  "difficulty": 5,
+  "tags": [
+   "贪心",
+   "二分"
+  ]
+ },
+ {
+  "pid": "P4122",
+  "name": "[USACO17DEC] Blocked Billboard B",
+  "difficulty": 2,
+  "tags": [
+   "数学",
+   "离散化"
+  ]
+ },
+ {
+  "pid": "P4130",
+  "name": "[NOI2007] 项链工厂",
+  "difficulty": 7,
+  "tags": [
+   "线段树",
+   "平衡树"
+  ]
+ },
+ {
+  "pid": "P4138",
+  "name": "[JOISC 2014] 挂饰 / Straps",
+  "difficulty": 4,
+  "tags": [
+   "动态规划 DP",
+   "贪心",
+   "记忆化搜索",
+   "背包 DP"
+  ]
+ },
+ {
+  "pid": "P4174",
+  "name": "[NOI2006] 最大获利",
+  "difficulty": 7,
+  "tags": [
+   "网络流",
+   "广度优先搜索 BFS",
+   "深度优先搜索 DFS",
+   "最小割"
+  ]
+ },
+ {
+  "pid": "P4181",
+  "name": "[USACO18JAN] Rental Service S",
+  "difficulty": 4,
+  "tags": [
+   "贪心",
+   "排序",
+   "前缀和"
+  ]
+ },
+ {
+  "pid": "P4182",
+  "name": "[USACO18JAN] Lifeguards P",
+  "difficulty": 6,
+  "tags": [
+   "动态规划 DP",
+   "单调队列",
+   "枚举",
+   "队列"
+  ]
+ },
+ {
+  "pid": "P4183",
+  "name": "[USACO18JAN] Cow at Large P",
+  "difficulty": 7,
+  "tags": [
+   "点分治",
+   "分治"
+  ]
+ },
+ {
+  "pid": "P4184",
+  "name": "[USACO18JAN] Sprinklers P",
+  "difficulty": 7,
+  "tags": [
+   "线段树",
+   "前缀和"
+  ]
+ },
+ {
+  "pid": "P4185",
+  "name": "[USACO18JAN] MooTube G",
+  "difficulty": 4,
+  "tags": [
+   "并查集",
+   "Kruskal 重构树",
+   "连通块",
+   "离线处理"
+  ]
+ },
+ {
+  "pid": "P4186",
+  "name": "[USACO18JAN] Cow at Large G",
+  "difficulty": 5,
+  "tags": [
+   "动态规划 DP",
+   "树形 DP"
+  ]
+ },
+ {
+  "pid": "P4187",
+  "name": "[USACO18JAN] Stamp Painting G",
+  "difficulty": 5,
+  "tags": [
+   "动态规划 DP",
+   "数学",
+   "排列组合",
+   "前缀和"
+  ]
+ },
+ {
+  "pid": "P4188",
+  "name": "[USACO18JAN] Lifeguards S",
+  "difficulty": 5,
+  "tags": [
+   "线段树",
+   "离散化",
+   "枚举",
+   "前缀和",
+   "差分"
+  ]
+ },
+ {
+  "pid": "P4201",
+  "name": "[NOI2008] 设计路线",
+  "difficulty": 6,
+  "tags": []
+ },
+ {
+  "pid": "P4202",
+  "name": "[NOI2008] 奥运物流",
+  "difficulty": 8,
+  "tags": []
+ },
+ {
+  "pid": "P4203",
+  "name": "[NOI2008] 糖果雨",
+  "difficulty": 7,
+  "tags": []
+ },
+ {
+  "pid": "P4204",
+  "name": "[NOI2006] 神奇口袋",
+  "difficulty": 7,
+  "tags": [
+   "高精度",
+   "排序"
+  ]
+ },
+ {
+  "pid": "P4205",
+  "name": "[NOI2005] 智慧珠游戏",
+  "difficulty": 7,
+  "tags": [
+   "搜索",
+   "枚举",
+   "剪枝",
+   "Dancing Links"
+  ]
+ },
+ {
+  "pid": "P4206",
+  "name": "[NOI2005] 聪聪与可可",
+  "difficulty": 6,
+  "tags": [
+   "动态规划 DP",
+   "搜索",
+   "图论",
+   "广度优先搜索 BFS",
+   "深度优先搜索 DFS",
+   "记忆化搜索",
+   "期望"
+  ]
+ },
+ {
+  "pid": "P4207",
+  "name": "[NOI2005] 月下柠檬树",
+  "difficulty": 8,
+  "tags": [
+   "计算几何",
+   "递归",
+   "积分"
+  ]
+ },
+ {
+  "pid": "P4252",
+  "name": "[NOI2006] 聪明的导游",
+  "difficulty": 8,
+  "tags": []
+ },
+ {
+  "pid": "P4264",
+  "name": "[USACO18FEB] Teleportation S",
+  "difficulty": 5,
+  "tags": [
+   "数学",
+   "枚举",
+   "差分",
+   "分类讨论"
+  ]
+ },
+ {
+  "pid": "P4265",
+  "name": "[USACO18FEB] Snow Boots S",
+  "difficulty": 4,
+  "tags": [
+   "动态规划 DP",
+   "枚举"
+  ]
+ },
+ {
+  "pid": "P4266",
+  "name": "[USACO18FEB] Rest Stops S",
+  "difficulty": 3,
+  "tags": [
+   "贪心",
+   "排序"
+  ]
+ },
+ {
+  "pid": "P4267",
+  "name": "[USACO18FEB] Taming the Herd G",
+  "difficulty": 4,
+  "tags": [
+   "动态规划 DP",
+   "枚举"
+  ]
+ },
+ {
+  "pid": "P4268",
+  "name": "[USACO18FEB] Directory Traversal G",
+  "difficulty": 5,
+  "tags": [
+   "树形 DP"
+  ]
+ },
+ {
+  "pid": "P4269",
+  "name": "[USACO18FEB] Snow Boots G",
+  "difficulty": 5,
+  "tags": [
+   "贪心",
+   "线段树",
+   "并查集",
+   "单调队列",
+   "排序",
+   "链表"
+  ]
+ },
+ {
+  "pid": "P4270",
+  "name": "[USACO18FEB] Cow Gymnasts P",
+  "difficulty": 7,
+  "tags": [
+   "数论",
+   "欧拉函数"
+  ]
+ },
+ {
+  "pid": "P4271",
+  "name": "[USACO18FEB] New Barns P",
+  "difficulty": 4,
+  "tags": [
+   "并查集",
+   "连通块",
+   "最近公共祖先 LCA",
+   "树的直径",
+   "动态树 LCT"
+  ]
+ },
+ {
+  "pid": "P4273",
+  "name": "[NOI2004] 降雨量",
+  "difficulty": 5,
+  "tags": [
+   "计算几何"
+  ]
+ },
+ {
+  "pid": "P4274",
+  "name": "[NOI2004] 小H的小屋",
+  "difficulty": 7,
+  "tags": [
+   "动态规划 DP",
+   "贪心",
+   "模拟退火"
+  ]
+ },
+ {
+  "pid": "P4297",
+  "name": "[NOI2006] 网络收费",
+  "difficulty": 8,
+  "tags": [
+   "最近公共祖先 LCA",
+   "状压 DP"
+  ]
+ },
+ {
+  "pid": "P4362",
+  "name": "[NOI2002] 贪吃的九头龙",
+  "difficulty": 6,
+  "tags": [
+   "动态规划 DP",
+   "树形 DP"
+  ]
+ },
+ {
+  "pid": "P4372",
+  "name": "[USACO18OPEN] Out of Sorts P",
+  "difficulty": 7,
+  "tags": [
+   "排序",
+   "Ad-hoc"
+  ]
+ },
+ {
+  "pid": "P4373",
+  "name": "[USACO18OPEN] Train Tracking P",
+  "difficulty": 8,
+  "tags": [
+   "单调队列",
+   "分块"
+  ]
+ },
+ {
+  "pid": "P4374",
+  "name": "[USACO18OPEN] Disruption P",
+  "difficulty": 5,
+  "tags": [
+   "线段树",
+   "并查集",
+   "最近公共祖先 LCA",
+   "树链剖分"
+  ]
+ },
+ {
+  "pid": "P4375",
+  "name": "[USACO18OPEN] Out of Sorts G",
+  "difficulty": 5,
+  "tags": [
+   "树状数组",
+   "离散化",
+   "排序",
+   "前缀和"
+  ]
+ },
+ {
+  "pid": "P4376",
+  "name": "[USACO18OPEN] Milking Order G",
+  "difficulty": 5,
+  "tags": [
+   "二分",
+   "图论建模",
+   "拓扑排序"
+  ]
+ },
+ {
+  "pid": "P4377",
+  "name": "[USACO18OPEN] Talent Show G",
+  "difficulty": 5,
+  "tags": [
+   "贪心",
+   "二分",
+   "背包 DP",
+   "分数规划"
+  ]
+ },
+ {
+  "pid": "P4378",
+  "name": "[USACO18OPEN] Out of Sorts S",
+  "difficulty": 3,
+  "tags": [
+   "树状数组",
+   "离散化",
+   "排序"
+  ]
+ },
+ {
+  "pid": "P4379",
+  "name": "[USACO18OPEN] Lemonade Line S",
+  "difficulty": 2,
+  "tags": [
+   "贪心",
+   "排序"
+  ]
+ },
+ {
+  "pid": "P4380",
+  "name": "[USACO18OPEN] Multiplayer Moo S",
+  "difficulty": 5,
+  "tags": [
+   "并查集",
+   "枚举",
+   "随机化"
+  ]
+ },
+ {
+  "pid": "P4408",
+  "name": "[NOI2003] 逃学的小孩 / 数据生成器",
+  "difficulty": 5,
+  "tags": [
+   "贪心",
+   "枚举",
+   "树的直径"
+  ]
+ },
+ {
+  "pid": "P4633",
+  "name": "[POI 2004] WYS",
+  "difficulty": 7,
+  "tags": [
+   "扫描线"
+  ]
+ },
+ {
+  "pid": "P4768",
+  "name": "[NOI2018] 归程",
+  "difficulty": 6,
+  "tags": [
+   "倍增",
+   "并查集",
+   "Kruskal 重构树",
+   "最短路",
+   "可持久化",
+   "启发式合并"
+  ]
+ },
+ {
+  "pid": "P4769",
+  "name": "[NOI2018] 冒泡排序",
+  "difficulty": 8,
+  "tags": [
+   "树状数组",
+   "Catalan 数",
+   "栈"
+  ]
+ },
+ {
+  "pid": "P4770",
+  "name": "[NOI2018] 你的名字",
+  "difficulty": 8,
+  "tags": [
+   "线段树",
+   "后缀自动机 SAM",
+   "可持久化线段树",
+   "后缀数组 SA",
+   "线段树合并"
+  ]
+ },
+ {
+  "pid": "P4774",
+  "name": "[NOI2018] 屠龙勇士",
+  "difficulty": 6,
+  "tags": [
+   "不定方程",
+   "中国剩余定理 CRT",
+   "逆元"
+  ]
+ },
+ {
+  "pid": "P4775",
+  "name": "[NOI2018] 情报中心",
+  "difficulty": 8,
+  "tags": [
+   "线段树",
+   "最近公共祖先 LCA"
+  ]
+ },
+ {
+  "pid": "P4776",
+  "name": "[NOI2018] 多边形",
+  "difficulty": 8,
+  "tags": [
+   "状压 DP"
+  ]
+ },
+ {
+  "pid": "P4816",
+  "name": "[USACO15DEC] High Card Low Card G",
+  "difficulty": 2,
+  "tags": [
+   "贪心",
+   "枚举",
+   "排序"
+  ]
+ },
+ {
+  "pid": "P4817",
+  "name": "[USACO15DEC] Fruit Feast G",
+  "difficulty": 3,
+  "tags": [
+   "枚举"
+  ]
+ },
+ {
+  "pid": "P4818",
+  "name": "[USACO15DEC] Bessie's Dream G",
+  "difficulty": 5,
+  "tags": [
+   "模拟",
+   "搜索"
+  ]
+ },
+ {
+  "pid": "P4824",
+  "name": "[USACO15FEB] Censoring S",
+  "difficulty": 5,
+  "tags": [
+   "字符串",
+   "线段树",
+   "哈希 hashing",
+   "栈",
+   "AC 自动机",
+   "KMP 算法"
+  ]
+ },
+ {
+  "pid": "P4825",
+  "name": "[USACO15FEB] Cow Hopscotch S",
+  "difficulty": 3,
+  "tags": [
+   "枚举",
+   "前缀和"
+  ]
+ },
+ {
+  "pid": "P4826",
+  "name": "[USACO15FEB] Superbull S",
+  "difficulty": 3,
+  "tags": [
+   "图论建模",
+   "生成树"
+  ]
+ },
+ {
+  "pid": "P5015",
+  "name": "[NOIP 2018 普及组] 标题统计",
+  "difficulty": 1,
+  "tags": [
+   "模拟",
+   "字符串"
+  ]
+ },
+ {
+  "pid": "P5016",
+  "name": "[NOIP 2018 普及组] 龙虎斗",
+  "difficulty": 2,
+  "tags": [
+   "模拟",
+   "枚举"
+  ]
+ },
+ {
+  "pid": "P5017",
+  "name": "[NOIP 2018 普及组] 摆渡车",
+  "difficulty": 5,
+  "tags": [
+   "动态规划 DP",
+   "斜率优化",
+   "前缀和"
+  ]
+ },
+ {
+  "pid": "P5018",
+  "name": "[NOIP 2018 普及组] 对称二叉树",
+  "difficulty": 4,
+  "tags": [
+   "树形数据结构",
+   "哈希 hashing"
+  ]
+ },
+ {
+  "pid": "P5019",
+  "name": "[NOIP 2018 提高组] 铺设道路",
+  "difficulty": 3,
+  "tags": [
+   "贪心",
+   "递推",
+   "差分"
+  ]
+ },
+ {
+  "pid": "P5020",
+  "name": "[NOIP 2018 提高组] 货币系统",
+  "difficulty": 4,
+  "tags": [
+   "动态规划 DP",
+   "数学",
+   "贪心",
+   "背包 DP",
+   "生成函数"
+  ]
+ },
+ {
+  "pid": "P5021",
+  "name": "[NOIP 2018 提高组] 赛道修建",
+  "difficulty": 5,
+  "tags": [
+   "贪心",
+   "二分",
+   "双指针 two-pointer",
+   "STL"
+  ]
+ },
+ {
+  "pid": "P5022",
+  "name": "[NOIP 2018 提高组] 旅行",
+  "difficulty": 5,
+  "tags": [
+   "搜索",
+   "贪心",
+   "深度优先搜索 DFS",
+   "基环树"
+  ]
+ },
+ {
+  "pid": "P5023",
+  "name": "[NOIP 2018 提高组] 填数游戏",
+  "difficulty": 8,
+  "tags": [
+   "动态规划 DP",
+   "数学",
+   "排列组合",
+   "分类讨论"
+  ]
+ },
+ {
+  "pid": "P5024",
+  "name": "[NOIP 2018 提高组] 保卫王国",
+  "difficulty": 7,
+  "tags": [
+   "动态规划 DP",
+   "倍增",
+   "树链剖分",
+   "动态 DP",
+   "全局平衡二叉树"
+  ]
+ },
+ {
+  "pid": "P5049",
+  "name": "[NOIP 2018 提高组] 旅行 加强版",
+  "difficulty": 7,
+  "tags": [
+   "贪心",
+   "深度优先搜索 DFS",
+   "基环树"
+  ]
+ },
+ {
+  "pid": "P5100",
+  "name": "[JOI 2017 Final] 足球 / Soccer",
+  "difficulty": 6,
+  "tags": [
+   "图论",
+   "最短路"
+  ]
+ },
+ {
+  "pid": "P5101",
+  "name": "[JOI 2017 Final] 绳 / Rope",
+  "difficulty": 8,
+  "tags": [
+   "贪心",
+   "Ad-hoc"
+  ]
+ },
+ {
+  "pid": "P5102",
+  "name": "[JOI 2016 Final] 领地 / Territory",
+  "difficulty": 8,
+  "tags": []
+ },
+ {
+  "pid": "P5103",
+  "name": "[JOI 2016 Final] 断层 / Geologic Fault",
+  "difficulty": 6,
+  "tags": [
+   "线段树",
+   "树状数组"
+  ]
+ },
+ {
+  "pid": "P5116",
+  "name": "[USACO18DEC] Mixing Milk B",
+  "difficulty": 2,
+  "tags": [
+   "模拟"
+  ]
+ },
+ {
+  "pid": "P5117",
+  "name": "[USACO18DEC] The Bucket List B",
+  "difficulty": 2,
+  "tags": [
+   "模拟",
+   "差分"
+  ]
+ },
+ {
+  "pid": "P5118",
+  "name": "[USACO18DEC] Back and Forth B",
+  "difficulty": 3,
+  "tags": [
+   "模拟",
+   "搜索",
+   "枚举"
+  ]
+ },
+ {
+  "pid": "P5119",
+  "name": "[USACO18DEC] Convention S",
+  "difficulty": 3,
+  "tags": [
+   "二分"
+  ]
+ },
+ {
+  "pid": "P5120",
+  "name": "[USACO18DEC] Convention II S",
+  "difficulty": 3,
+  "tags": [
+   "模拟",
+   "堆"
+  ]
+ },
+ {
+  "pid": "P5121",
+  "name": "[USACO18DEC] Mooyo Mooyo S",
+  "difficulty": 4,
+  "tags": [
+   "模拟",
+   "搜索"
+  ]
+ },
+ {
+  "pid": "P5122",
+  "name": "[USACO18DEC] Fine Dining G",
+  "difficulty": 5,
+  "tags": [
+   "最短路"
+  ]
+ },
+ {
+  "pid": "P5123",
+  "name": "[USACO18DEC] Cowpatibility G",
+  "difficulty": 4,
+  "tags": [
+   "哈希 hashing",
+   "容斥原理",
+   "bitset",
+   "STL"
+  ]
+ },
+ {
+  "pid": "P5124",
+  "name": "[USACO18DEC] Teamwork G",
+  "difficulty": 4,
+  "tags": [
+   "动态规划 DP",
+   "线性 DP"
+  ]
+ },
+ {
+  "pid": "P5155",
+  "name": "[USACO18DEC] Balance Beam P",
+  "difficulty": 6,
+  "tags": [
+   "数学",
+   "期望",
+   "凸包"
+  ]
+ },
+ {
+  "pid": "P5156",
+  "name": "[USACO18DEC] Sort It Out P",
+  "difficulty": 7,
+  "tags": [
+   "树状数组"
+  ]
+ },
+ {
+  "pid": "P5157",
+  "name": "[USACO18DEC] The Cow Gathering P",
+  "difficulty": 7,
+  "tags": [
+   "图论",
+   "图论建模",
+   "拓扑排序"
+  ]
+ },
+ {
+  "pid": "P5196",
+  "name": "[USACO19JAN] Cow Poetry G",
+  "difficulty": 4,
+  "tags": [
+   "动态规划 DP",
+   "数学"
+  ]
+ },
+ {
+  "pid": "P5197",
+  "name": "[USACO19JAN] Grass Planting S",
+  "difficulty": 3,
+  "tags": [
+   "图论"
+  ]
+ },
+ {
+  "pid": "P5198",
+  "name": "[USACO19JAN] Icy Perimeter S",
+  "difficulty": 3,
+  "tags": [
+   "搜索",
+   "广度优先搜索 BFS",
+   "深度优先搜索 DFS"
+  ]
+ },
+ {
+  "pid": "P5199",
+  "name": "[USACO19JAN] Mountain View S",
+  "difficulty": 3,
+  "tags": [
+   "贪心",
+   "排序"
+  ]
+ },
+ {
+  "pid": "P5200",
+  "name": "[USACO19JAN] Sleepy Cow Sorting G",
+  "difficulty": 4,
+  "tags": [
+   "树状数组"
+  ]
+ },
+ {
+  "pid": "P5201",
+  "name": "[USACO19JAN] Shortcut G",
+  "difficulty": 4,
+  "tags": [
+   "最短路"
+  ]
+ },
+ {
+  "pid": "P5202",
+  "name": "[USACO19JAN] Redistricting P",
+  "difficulty": 4,
+  "tags": [
+   "动态规划 DP",
+   "单调队列",
+   "优先队列"
+  ]
+ },
+ {
+  "pid": "P5203",
+  "name": "[USACO19JAN] Exercise Route P",
+  "difficulty": 7,
+  "tags": [
+   "最近公共祖先 LCA",
+   "容斥原理"
+  ]
+ },
+ {
+  "pid": "P5204",
+  "name": "[USACO19JAN] Train Tracking 2 P",
+  "difficulty": 7,
+  "tags": [
+   "动态规划 DP"
+  ]
+ },
+ {
+  "pid": "P5242",
+  "name": "[USACO19FEB] Cow Dating P",
+  "difficulty": 6,
+  "tags": [
+   "三分",
+   "斜率优化"
+  ]
+ },
+ {
+  "pid": "P5243",
+  "name": "[USACO19FEB] Moorio Kart P",
+  "difficulty": 7,
+  "tags": [
+   "动态规划 DP"
+  ]
+ },
+ {
+  "pid": "P5244",
+  "name": "[USACO19FEB] Mowing Mischief P",
+  "difficulty": 8,
+  "tags": [
+   "动态规划 DP",
+   "线段树",
+   "动态规划优化",
+   "决策单调性"
+  ]
+ },
+ {
+  "pid": "P5267",
+  "name": "[NOI2014] 消除游戏",
+  "difficulty": 8,
+  "tags": []
+ },
+ {
+  "pid": "P5422",
+  "name": "[USACO19OPEN] Compound Escape P",
+  "difficulty": 8,
+  "tags": [
+   "矩阵树定理",
+   "轮廓线 DP"
+  ]
+ },
+ {
+  "pid": "P5423",
+  "name": "[USACO19OPEN] Valleys P",
+  "difficulty": 8,
+  "tags": [
+   "并查集",
+   "平面图欧拉公式"
+  ]
+ },
+ {
+  "pid": "P5424",
+  "name": "[USACO19OPEN] Snakes G",
+  "difficulty": 4,
+  "tags": [
+   "动态规划 DP"
+  ]
+ },
+ {
+  "pid": "P5425",
+  "name": "[USACO19OPEN] I Would Walk 500 Miles G",
+  "difficulty": 3,
+  "tags": [
+   "数学",
+   "生成树"
+  ]
+ },
+ {
+  "pid": "P5426",
+  "name": "[USACO19OPEN] Balancing Inversions G",
+  "difficulty": 6,
+  "tags": [
+   "数学",
+   "枚举"
+  ]
+ },
+ {
+  "pid": "P5427",
+  "name": "[USACO19OPEN] Left Out S",
+  "difficulty": 4,
+  "tags": [
+   "数学",
+   "Ad-hoc"
+  ]
+ },
+ {
+  "pid": "P5428",
+  "name": "[USACO19OPEN] Cow Steeplechase II S",
+  "difficulty": 5,
+  "tags": [
+   "计算几何",
+   "二分",
+   "叉积",
+   "线段相交",
+   "分类讨论"
+  ]
+ },
+ {
+  "pid": "P5429",
+  "name": "[USACO19OPEN] Fence Planning S",
+  "difficulty": 3,
+  "tags": [
+   "模拟",
+   "并查集",
+   "深度优先搜索 DFS"
+  ]
+ },
+ {
+  "pid": "P5468",
+  "name": "[NOI2019] 回家路线",
+  "difficulty": 7,
+  "tags": [
+   "动态规划 DP",
+   "深度优先搜索 DFS",
+   "斜率优化",
+   "生成树"
+  ]
+ },
+ {
+  "pid": "P5469",
+  "name": "[NOI2019] 机器人",
+  "difficulty": 8,
+  "tags": []
+ },
+ {
+  "pid": "P5470",
+  "name": "[NOI2019] 序列",
+  "difficulty": 8,
+  "tags": [
+   "贪心",
+   "优先队列",
+   "模拟费用流",
+   "反悔贪心"
+  ]
+ },
+ {
+  "pid": "P5471",
+  "name": "[NOI2019] 弹跳",
+  "difficulty": 7,
+  "tags": [
+   "图论建模",
+   "最短路",
+   "K-D Tree"
+  ]
+ },
+ {
+  "pid": "P5472",
+  "name": "[NOI2019] 斗主地",
+  "difficulty": 8,
+  "tags": []
+ },
+ {
+  "pid": "P5473",
+  "name": "[NOI2019] I 君的探险",
+  "difficulty": 8,
+  "tags": [
+   "随机化",
+   "整体二分"
+  ]
+ },
+ {
+  "pid": "P5541",
+  "name": "[USACO19FEB] Sleepy Cow Herding S",
+  "difficulty": 3,
+  "tags": [
+   "模拟",
+   "贪心",
+   "排序"
+  ]
+ },
+ {
+  "pid": "P5542",
+  "name": "[USACO19FEB] Painting The Barn S",
+  "difficulty": 3,
+  "tags": [
+   "前缀和",
+   "差分"
+  ]
+ },
+ {
+  "pid": "P5543",
+  "name": "[USACO19FEB] The Great Revegetation S",
+  "difficulty": 4,
+  "tags": [
+   "图论",
+   "并查集",
+   "图遍历",
+   "2-SAT",
+   "二分图"
+  ]
+ },
+ {
+  "pid": "P5546",
+  "name": "[POI 2000 R3] 公共串",
+  "difficulty": 4,
+  "tags": [
+   "二分",
+   "哈希 hashing",
+   "字典树 Trie",
+   "KMP 算法",
+   "后缀数组 SA"
+  ]
+ },
+ {
+  "pid": "P5570",
+  "name": "[NOI2012] 三重镇",
+  "difficulty": 8,
+  "tags": []
+ },
+ {
+  "pid": "P5691",
+  "name": "[NOI2001] 方程的解数",
+  "difficulty": 4,
+  "tags": [
+   "数学",
+   "双指针 two-pointer",
+   "折半搜索 meet in the middle"
+  ]
+ },
+ {
+  "pid": "P5694",
+  "name": "[NOI2001] 陨石的秘密",
+  "difficulty": 5,
+  "tags": [
+   "动态规划 DP",
+   "前缀和"
+  ]
+ },
+ {
+  "pid": "P5695",
+  "name": "[NOI2001] 反正切函数的应用",
+  "difficulty": 3,
+  "tags": [
+   "数学"
+  ]
+ },
+ {
+  "pid": "P5699",
+  "name": "[NOI2008] 赛程安排",
+  "difficulty": 8,
+  "tags": []
+ },
+ {
+  "pid": "P5746",
+  "name": "[NOI2002] 机器人M号",
+  "difficulty": 4,
+  "tags": [
+   "动态规划 DP",
+   "数学",
+   "欧拉函数"
+  ]
+ },
+ {
+  "pid": "P5747",
+  "name": "[NOI2004] 曼哈顿",
+  "difficulty": 7,
+  "tags": []
+ },
+ {
+  "pid": "P5782",
+  "name": "[POI 2001 R2] 和平委员会",
+  "difficulty": 5,
+  "tags": [
+   "2-SAT"
+  ]
+ },
+ {
+  "pid": "P5831",
+  "name": "[USACO19DEC] Cow Gymnastics B",
+  "difficulty": 1,
+  "tags": [
+   "枚举"
+  ]
+ },
+ {
+  "pid": "P5832",
+  "name": "[USACO19DEC] Where Am I? B",
+  "difficulty": 2,
+  "tags": [
+   "字符串"
+  ]
+ },
+ {
+  "pid": "P5833",
+  "name": "[USACO19DEC] Livestock Lineup B",
+  "difficulty": 2,
+  "tags": [
+   "字符串",
+   "枚举"
+  ]
+ },
+ {
+  "pid": "P5834",
+  "name": "[USACO19DEC] MooBuzz S",
+  "difficulty": 2,
+  "tags": [
+   "数学"
+  ]
+ },
+ {
+  "pid": "P5835",
+  "name": "[USACO19DEC] Meetings S",
+  "difficulty": 5,
+  "tags": [
+   "二分",
+   "排序",
+   "队列",
+   "双指针 two-pointer"
+  ]
+ },
+ {
+  "pid": "P5836",
+  "name": "[USACO19DEC] Milk Visits S",
+  "difficulty": 3,
+  "tags": [
+   "搜索",
+   "树形数据结构",
+   "并查集",
+   "最近公共祖先 LCA"
+  ]
+ },
+ {
+  "pid": "P5837",
+  "name": "[USACO19DEC] Milk Pumping G",
+  "difficulty": 4,
+  "tags": [
+   "图论",
+   "最短路"
+  ]
+ },
+ {
+  "pid": "P5838",
+  "name": "[USACO19DEC] Milk Visits G",
+  "difficulty": 6,
+  "tags": [
+   "莫队",
+   "树上启发式合并",
+   "树链剖分",
+   "可持久化线段树"
+  ]
+ },
+ {
+  "pid": "P5839",
+  "name": "[USACO19DEC] Moortal Cowmbat G",
+  "difficulty": 5,
+  "tags": [
+   "动态规划 DP",
+   "前缀和",
+   "Floyd 算法"
+  ]
+ },
+ {
+  "pid": "P5851",
+  "name": "[USACO19DEC] Greedy Pie Eaters P",
+  "difficulty": 5,
+  "tags": [
+   "动态规划 DP",
+   "区间 DP"
+  ]
+ },
+ {
+  "pid": "P5852",
+  "name": "[USACO19DEC] Bessie's Snow Cow P",
+  "difficulty": 5,
+  "tags": [
+   "树形数据结构",
+   "线段树",
+   "树状数组",
+   "颜色段均摊（珂朵莉树 ODT）"
+  ]
+ },
+ {
+  "pid": "P5853",
+  "name": "[USACO19DEC] Tree Depth P",
+  "difficulty": 8,
+  "tags": [
+   "数学",
+   "组合数学",
+   "生成函数"
+  ]
+ },
+ {
+  "pid": "P5904",
+  "name": "[POI 2014] HOT-Hotels 加强版",
+  "difficulty": 7,
+  "tags": [
+   "动态规划 DP",
+   "树形 DP",
+   "树链剖分",
+   "前缀和"
+  ]
+ },
+ {
+  "pid": "P5911",
+  "name": "[POI 2004] PRZ",
+  "difficulty": 4,
+  "tags": [
+   "动态规划 DP",
+   "深度优先搜索 DFS",
+   "剪枝",
+   "状压 DP"
+  ]
+ },
+ {
+  "pid": "P5912",
+  "name": "[POI 2004] JAS",
+  "difficulty": 8,
+  "tags": [
+   "贪心",
+   "树的重心"
+  ]
+ },
+ {
+  "pid": "P5913",
+  "name": "[POI 2004] KAG",
+  "difficulty": 7,
+  "tags": []
+ },
+ {
+  "pid": "P5914",
+  "name": "[POI 2004] MOS",
+  "difficulty": 4,
+  "tags": []
+ },
+ {
+  "pid": "P5919",
+  "name": "[POI 2004] MAK",
+  "difficulty": 7,
+  "tags": [
+   "数论",
+   "背包 DP"
+  ]
+ },
+ {
+  "pid": "P5921",
+  "name": "[POI 1999 R3] 原始生物",
+  "difficulty": 5,
+  "tags": [
+   "连通块",
+   "欧拉回路"
+  ]
+ },
+ {
+  "pid": "P5925",
+  "name": "[POI 2007] 天然气管道Gaz",
+  "difficulty": 2,
+  "tags": []
+ },
+ {
+  "pid": "P5929",
+  "name": "[POI 1999 R3] 地图",
+  "difficulty": 4,
+  "tags": []
+ },
+ {
+  "pid": "P5930",
+  "name": "[POI 1999 R3] 降水",
+  "difficulty": 4,
+  "tags": []
+ },
+ {
+  "pid": "P5932",
+  "name": "[POI 1999 R1] 多边形之战",
+  "difficulty": 4,
+  "tags": []
+ },
+ {
+  "pid": "P5936",
+  "name": "[POI 1999 R2] 飞弹",
+  "difficulty": 7,
+  "tags": [
+   "计算几何",
+   "凸包",
+   "构造"
+  ]
+ },
+ {
+  "pid": "P5938",
+  "name": "[POI 1999 R3] 祭坛问题",
+  "difficulty": 5,
+  "tags": [
+   "计算几何",
+   "扫描线",
+   "分类讨论",
+   "极角排序"
+  ]
+ },
+ {
+  "pid": "P5939",
+  "name": "[POI 1998 R3] 折线",
+  "difficulty": 4,
+  "tags": [
+   "动态规划 DP",
+   "数学",
+   "二分",
+   "Dilworth 定理"
+  ]
+ },
+ {
+  "pid": "P5940",
+  "name": "[POI 1997 R1] 跳",
+  "difficulty": 7,
+  "tags": [
+   "高精度",
+   "Fibonacci 数列"
+  ]
+ },
+ {
+  "pid": "P5941",
+  "name": "[POI 1997 R2] ADDON",
+  "difficulty": 2,
+  "tags": []
+ },
+ {
+  "pid": "P5942",
+  "name": "[POI 2002 R1] 敌对球迷",
+  "difficulty": 2,
+  "tags": []
+ },
+ {
+  "pid": "P5943",
+  "name": "[POI 2002 R2] 最大的园地",
+  "difficulty": 4,
+  "tags": []
+ },
+ {
+  "pid": "P5944",
+  "name": "[POI 2002 R2] 出圈游戏",
+  "difficulty": 5,
+  "tags": []
+ },
+ {
+  "pid": "P5945",
+  "name": "[POI 2002 R2] 协议",
+  "difficulty": 5,
+  "tags": []
+ },
+ {
+  "pid": "P5946",
+  "name": "[POI 2002 R3] B-Smooth 数",
+  "difficulty": 5,
+  "tags": []
+ },
+ {
+  "pid": "P5947",
+  "name": "[POI 2003] Trinomial",
+  "difficulty": 5,
+  "tags": [
+   "二项式定理",
+   "Lucas 定理"
+  ]
+ },
+ {
+  "pid": "P5948",
+  "name": "[POI 2003 R1] Chocolate",
+  "difficulty": 4,
+  "tags": [
+   "贪心",
+   "排序"
+  ]
+ },
+ {
+  "pid": "P5952",
+  "name": "[POI 2018] 水箱",
+  "difficulty": 6,
+  "tags": [
+   "并查集",
+   "图论建模",
+   "生成树"
+  ]
+ },
+ {
+  "pid": "P5953",
+  "name": "[POI 2018] Różnorodność",
+  "difficulty": 7,
+  "tags": [
+   "颜色段均摊（珂朵莉树 ODT）",
+   "扫描线"
+  ]
+ },
+ {
+  "pid": "P5955",
+  "name": "[POI 2018] Pionek",
+  "difficulty": 7,
+  "tags": []
+ },
+ {
+  "pid": "P5956",
+  "name": "[POI 2017] Podzielno",
+  "difficulty": 3,
+  "tags": [
+   "二分",
+   "数论"
+  ]
+ },
+ {
+  "pid": "P5957",
+  "name": "[POI 2017] Flappy Bird",
+  "difficulty": 4,
+  "tags": [
+   "动态规划 DP",
+   "贪心"
+  ]
+ },
+ {
+  "pid": "P5958",
+  "name": "[POI 2017] Sabotaż",
+  "difficulty": 5,
+  "tags": [
+   "动态规划 DP",
+   "树形 DP"
+  ]
+ },
+ {
+  "pid": "P5959",
+  "name": "[POI 2018] Plan metra",
+  "difficulty": 4,
+  "tags": []
+ },
+ {
+  "pid": "P5964",
+  "name": "[POI 2016] Park wodny",
+  "difficulty": 5,
+  "tags": []
+ },
+ {
+  "pid": "P5966",
+  "name": "[POI 2016] Hydrorozgrywka",
+  "difficulty": 7,
+  "tags": []
+ },
+ {
+  "pid": "P5967",
+  "name": "[POI 2016] Korale",
+  "difficulty": 6,
+  "tags": [
+   "搜索",
+   "线段树",
+   "堆"
+  ]
+ },
+ {
+  "pid": "P5968",
+  "name": "[POI 2017] Reprezentacje ró?nicowe",
+  "difficulty": 4,
+  "tags": []
+ },
+ {
+  "pid": "P5969",
+  "name": "[POI 2016] Nadajniki",
+  "difficulty": 5,
+  "tags": []
+ },
+ {
+  "pid": "P5970",
+  "name": "[POI 2016] Nim z utrudnieniem",
+  "difficulty": 5,
+  "tags": []
+ },
+ {
+  "pid": "P6002",
+  "name": "[USACO20JAN] Berry Picking S",
+  "difficulty": 3,
+  "tags": [
+   "贪心",
+   "二分",
+   "枚举"
+  ]
+ },
+ {
+  "pid": "P6003",
+  "name": "[USACO20JAN] Loan Repayment S",
+  "difficulty": 5,
+  "tags": [
+   "二分",
+   "整除分块"
+  ]
+ },
+ {
+  "pid": "P6004",
+  "name": "[USACO20JAN] Wormhole Sort S",
+  "difficulty": 4,
+  "tags": [
+   "二分",
+   "并查集"
+  ]
+ },
+ {
+  "pid": "P6005",
+  "name": "[USACO20JAN] Time is Mooney G",
+  "difficulty": 4,
+  "tags": [
+   "动态规划 DP",
+   "广度优先搜索 BFS",
+   "最短路"
+  ]
+ },
+ {
+  "pid": "P6006",
+  "name": "[USACO20JAN] Farmer John Solves 3SUM G",
+  "difficulty": 5,
+  "tags": [
+   "区间 DP",
+   "前缀和"
+  ]
+ },
+ {
+  "pid": "P6007",
+  "name": "[USACO20JAN] Springboards G",
+  "difficulty": 5,
+  "tags": [
+   "动态规划 DP",
+   "树状数组",
+   "动态规划优化"
+  ]
+ },
+ {
+  "pid": "P6008",
+  "name": "[USACO20JAN] Cave Paintings P",
+  "difficulty": 6,
+  "tags": [
+   "动态规划 DP",
+   "并查集"
+  ]
+ },
+ {
+  "pid": "P6009",
+  "name": "[USACO20JAN] Non-Decreasing Subsequences P",
+  "difficulty": 7,
+  "tags": [
+   "动态规划 DP",
+   "矩阵运算",
+   "分治",
+   "二区间合并（猫树分治）"
+  ]
+ },
+ {
+  "pid": "P6010",
+  "name": "[USACO20JAN] Falling Portals P",
+  "difficulty": 7,
+  "tags": [
+   "贪心",
+   "倍增",
+   "二分",
+   "凸包"
+  ]
+ },
+ {
+  "pid": "P6044",
+  "name": "[POI 2018] Prawnicy",
+  "difficulty": 3,
+  "tags": [
+   "贪心",
+   "堆"
+  ]
+ },
+ {
+  "pid": "P6098",
+  "name": "[USACO19FEB] Cow Land G",
+  "difficulty": 6,
+  "tags": [
+   "线段树",
+   "树状数组",
+   "树链剖分"
+  ]
+ },
+ {
+  "pid": "P6099",
+  "name": "[USACO19FEB] Dishwashing G",
+  "difficulty": 4,
+  "tags": [
+   "二分",
+   "栈"
+  ]
+ },
+ {
+  "pid": "P6100",
+  "name": "[USACO19FEB] Painting the Barn G",
+  "difficulty": 5,
+  "tags": [
+   "动态规划 DP",
+   "差分"
+  ]
+ },
+ {
+  "pid": "P6111",
+  "name": "[USACO18JAN] MooTube S",
+  "difficulty": 3,
+  "tags": [
+   "搜索",
+   "并查集",
+   "深度优先搜索 DFS"
+  ]
+ },
+ {
+  "pid": "P6117",
+  "name": "[JOI 2019 Final] 硬币收藏 / Coin Collecting",
+  "difficulty": 5,
+  "tags": [
+   "贪心"
+  ]
+ },
+ {
+  "pid": "P6118",
+  "name": "[JOI 2019 Final] 独特的城市 / Unique Cities",
+  "difficulty": 7,
+  "tags": [
+   "树的直径",
+   "栈"
+  ]
+ },
+ {
+  "pid": "P6119",
+  "name": "[USACO17FEB] Why Did the Cow Cross the Road II G",
+  "difficulty": 4,
+  "tags": [
+   "动态规划 DP",
+   "树状数组"
+  ]
+ },
+ {
+  "pid": "P6120",
+  "name": "[USACO17JAN] Hoof, Paper, Scissor S",
+  "difficulty": 3,
+  "tags": [
+   "前缀和"
+  ]
+ },
+ {
+  "pid": "P6121",
+  "name": "[USACO16OPEN] Closing the Farm G",
+  "difficulty": 4,
+  "tags": [
+   "图论",
+   "并查集"
+  ]
+ },
+ {
+  "pid": "P6142",
+  "name": "[USACO20FEB] Delegation P",
+  "difficulty": 5,
+  "tags": [
+   "贪心",
+   "二分"
+  ]
+ },
+ {
+  "pid": "P6143",
+  "name": "[USACO20FEB] Equilateral Triangles P",
+  "difficulty": 5,
+  "tags": [
+   "数学",
+   "枚举",
+   "平面几何"
+  ]
+ },
+ {
+  "pid": "P6144",
+  "name": "[USACO20FEB] Help Yourself P",
+  "difficulty": 7,
+  "tags": [
+   "动态规划 DP",
+   "线段树",
+   "Stirling 数"
+  ]
+ },
+ {
+  "pid": "P6145",
+  "name": "[USACO20FEB] Timeline G",
+  "difficulty": 3,
+  "tags": [
+   "图论",
+   "拓扑排序",
+   "差分约束"
+  ]
+ },
+ {
+  "pid": "P6146",
+  "name": "[USACO20FEB] Help Yourself G",
+  "difficulty": 4,
+  "tags": [
+   "递推",
+   "线段树",
+   "二分",
+   "树状数组",
+   "排序",
+   "组合数学",
+   "前缀和"
+  ]
+ },
+ {
+  "pid": "P6147",
+  "name": "[USACO20FEB] Delegation G",
+  "difficulty": 5,
+  "tags": [
+   "数论",
+   "树的遍历"
+  ]
+ },
+ {
+  "pid": "P6148",
+  "name": "[USACO20FEB] Swapity Swapity Swap S",
+  "difficulty": 4,
+  "tags": [
+   "数学",
+   "图论",
+   "倍增"
+  ]
+ },
+ {
+  "pid": "P6149",
+  "name": "[USACO20FEB] Triangles S",
+  "difficulty": 4,
+  "tags": [
+   "数学",
+   "枚举",
+   "排序"
+  ]
+ },
+ {
+  "pid": "P6150",
+  "name": "[USACO20FEB] Clock Tree S",
+  "difficulty": 4,
+  "tags": [
+   "搜索",
+   "深度优先搜索 DFS",
+   "树形 DP",
+   "图遍历"
+  ]
+ },
+ {
+  "pid": "P6170",
+  "name": "[USACO16FEB] Circular Barn G",
+  "difficulty": 5,
+  "tags": [
+   "数学",
+   "贪心"
+  ]
+ },
+ {
+  "pid": "P6171",
+  "name": "[USACO16FEB] Fenced In G",
+  "difficulty": 4,
+  "tags": [
+   "贪心",
+   "生成树"
+  ]
+ },
+ {
+  "pid": "P6172",
+  "name": "[USACO16FEB] Load Balancing P",
+  "difficulty": 5,
+  "tags": [
+   "倍增",
+   "二分",
+   "树状数组"
+  ]
+ },
+ {
+  "pid": "P6173",
+  "name": "[USACO16FEB] Circular Barn P",
+  "difficulty": 7,
+  "tags": [
+   "动态规划 DP",
+   "分治",
+   "动态规划优化",
+   "斜率优化",
+   "四边形不等式"
+  ]
+ },
+ {
+  "pid": "P6174",
+  "name": "[USACO16JAN] Angry Cows S",
+  "difficulty": 3,
+  "tags": [
+   "二分"
+  ]
+ },
+ {
+  "pid": "P6176",
+  "name": "[USACO16JAN] Lights Out P",
+  "difficulty": 7,
+  "tags": [
+   "动态规划 DP"
+  ]
+ },
+ {
+  "pid": "P6179",
+  "name": "[USACO15DEC] High Card Wins S",
+  "difficulty": 3,
+  "tags": [
+   "贪心",
+   "排序"
+  ]
+ },
+ {
+  "pid": "P6180",
+  "name": "[USACO15DEC] Breed Counting S",
+  "difficulty": 2,
+  "tags": [
+   "前缀和"
+  ]
+ },
+ {
+  "pid": "P6275",
+  "name": "[USACO20OPEN] Sprinklers 2: Return of the Alfalfa P",
+  "difficulty": 5,
+  "tags": [
+   "动态规划 DP",
+   "组合数学"
+  ]
+ },
+ {
+  "pid": "P6276",
+  "name": "[USACO20OPEN] Exercise P",
+  "difficulty": 8,
+  "tags": [
+   "组合数学",
+   "容斥原理",
+   "生成函数"
+  ]
+ },
+ {
+  "pid": "P6277",
+  "name": "[USACO20OPEN] Circus P",
+  "difficulty": 8,
+  "tags": [
+   "连通块",
+   "组合数学",
+   "容斥原理",
+   "Ad-hoc"
+  ]
+ },
+ {
+  "pid": "P6278",
+  "name": "[USACO20OPEN] Haircut G",
+  "difficulty": 4,
+  "tags": [
+   "线段树",
+   "树状数组",
+   "扫描线"
+  ]
+ },
+ {
+  "pid": "P6279",
+  "name": "[USACO20OPEN] Favorite Colors G",
+  "difficulty": 5,
+  "tags": [
+   "并查集",
+   "启发式合并"
+  ]
+ },
+ {
+  "pid": "P6280",
+  "name": "[USACO20OPEN] Exercise G",
+  "difficulty": 5,
+  "tags": [
+   "动态规划 DP",
+   "素数判断"
+  ]
+ },
+ {
+  "pid": "P6281",
+  "name": "[USACO20OPEN] Social Distancing S",
+  "difficulty": 3,
+  "tags": [
+   "贪心",
+   "二分"
+  ]
+ },
+ {
+  "pid": "P6282",
+  "name": "[USACO20OPEN] Cereal S",
+  "difficulty": 3,
+  "tags": [
+   "模拟"
+  ]
+ },
+ {
+  "pid": "P6283",
+  "name": "[USACO20OPEN] The Moo Particle S",
+  "difficulty": 5,
+  "tags": [
+   "并查集",
+   "排序",
+   "单调栈"
+  ]
+ },
+ {
+  "pid": "P6302",
+  "name": "[NOI2019] 回家路线 加强版",
+  "difficulty": 7,
+  "tags": [
+   "动态规划 DP",
+   "斜率优化"
+  ]
+ },
+ {
+  "pid": "P6542",
+  "name": "[NOI2004] 沙丘",
+  "difficulty": 7,
+  "tags": []
+ },
+ {
+  "pid": "P6564",
+  "name": "[POI 2007] 堆积木KLO",
+  "difficulty": 5,
+  "tags": [
+   "动态规划 DP",
+   "线段树",
+   "树状数组",
+   "动态规划优化"
+  ]
+ },
+ {
+  "pid": "P6612",
+  "name": "[POI 2012] LIC-Bidding",
+  "difficulty": 5,
+  "tags": []
+ },
+ {
+  "pid": "P6659",
+  "name": "[POI 2019/2020 R1] Najmniejsza wspólna wielokrotność / 最小公倍数",
+  "difficulty": 4,
+  "tags": [
+   "二分",
+   "最大公约数 gcd"
+  ]
+ },
+ {
+  "pid": "P6660",
+  "name": "[POI 2019/2020 R1] Pisarze / 作家",
+  "difficulty": 8,
+  "tags": []
+ },
+ {
+  "pid": "P6661",
+  "name": "[POI 2019/2020 R1] Pomniejszenie / 削减",
+  "difficulty": 4,
+  "tags": [
+   "贪心"
+  ]
+ },
+ {
+  "pid": "P6662",
+  "name": "[POI 2019/2020 R1] Przedszkole / 幼儿园",
+  "difficulty": 7,
+  "tags": [
+   "容斥原理"
+  ]
+ },
+ {
+  "pid": "P6663",
+  "name": "[POI 2019/2020 R1] Układ scalony / 集成电路",
+  "difficulty": 7,
+  "tags": [
+   "图论",
+   "构造"
+  ]
+ },
+ {
+  "pid": "P6701",
+  "name": "[POI 1997 R2] Genotype",
+  "difficulty": 5,
+  "tags": [
+   "区间 DP"
+  ]
+ },
+ {
+  "pid": "P6772",
+  "name": "[NOI2020] 美食家",
+  "difficulty": 6,
+  "tags": [
+   "动态规划 DP",
+   "倍增",
+   "动态规划优化",
+   "矩阵加速"
+  ]
+ },
+ {
+  "pid": "P6773",
+  "name": "[NOI2020] 命运",
+  "difficulty": 7,
+  "tags": [
+   "动态规划 DP",
+   "动态规划优化",
+   "线段树合并"
+  ]
+ },
+ {
+  "pid": "P6774",
+  "name": "[NOI2020] 时代的眼泪",
+  "difficulty": 8,
+  "tags": [
+   "离散化",
+   "前缀和",
+   "分块",
+   "扫描线",
+   "分类讨论",
+   "离线处理"
+  ]
+ },
+ {
+  "pid": "P6775",
+  "name": "[NOI2020] 制作菜品",
+  "difficulty": 8,
+  "tags": []
+ },
+ {
+  "pid": "P6776",
+  "name": "[NOI2020] 超现实树",
+  "difficulty": 8,
+  "tags": []
+ },
+ {
+  "pid": "P6777",
+  "name": "[NOI2020] 翻修道路",
+  "difficulty": 8,
+  "tags": [
+   "弦图"
+  ]
+ },
+ {
+  "pid": "P6877",
+  "name": "[JOI 2020 Final] 只不过是长的领带 / Just Long Neckties",
+  "difficulty": 4,
+  "tags": [
+   "贪心"
+  ]
+ },
+ {
+  "pid": "P6878",
+  "name": "[JOI 2020 Final] JJOOII 2",
+  "difficulty": 4,
+  "tags": [
+   "动态规划 DP",
+   "贪心",
+   "二分",
+   "前缀和"
+  ]
+ },
+ {
+  "pid": "P6879",
+  "name": "[JOI 2020 Final] 集邮比赛 3 / Collecting Stamps 3",
+  "difficulty": 5,
+  "tags": [
+   "动态规划 DP",
+   "区间 DP"
+  ]
+ },
+ {
+  "pid": "P6880",
+  "name": "[JOI 2020 Final] 奥运公交 / Olympic Bus",
+  "difficulty": 7,
+  "tags": [
+   "最短路"
+  ]
+ },
+ {
+  "pid": "P6881",
+  "name": "[JOI 2020 Final] 火灾 / Fire",
+  "difficulty": 7,
+  "tags": [
+   "线段树",
+   "树状数组",
+   "扫描线",
+   "单调栈"
+  ]
+ },
+ {
+  "pid": "P6891",
+  "name": "[JOISC 2020] ビルの飾り付け 4",
+  "difficulty": 6,
+  "tags": [
+   "动态规划 DP",
+   "动态规划优化"
+  ]
+ },
+ {
+  "pid": "P7113",
+  "name": "[NOIP2020] 排水系统",
+  "difficulty": 3,
+  "tags": [
+   "动态规划 DP",
+   "图论",
+   "高精度",
+   "拓扑排序"
+  ]
+ },
+ {
+  "pid": "P7114",
+  "name": "[NOIP2020] 字符串匹配",
+  "difficulty": 6,
+  "tags": [
+   "字符串",
+   "倍增",
+   "树状数组",
+   "哈希 hashing",
+   "KMP 算法",
+   "调和级数",
+   "Z 函数"
+  ]
+ },
+ {
+  "pid": "P7115",
+  "name": "[NOIP2020] 移球游戏",
+  "difficulty": 7,
+  "tags": [
+   "分治",
+   "构造",
+   "Ad-hoc"
+  ]
+ },
+ {
+  "pid": "P7116",
+  "name": "[NOIP2020] 微信步数",
+  "difficulty": 7,
+  "tags": [
+   "数学",
+   "拉格朗日插值法"
+  ]
+ },
+ {
+  "pid": "P7148",
+  "name": "[USACO20DEC] Cowntagion S",
+  "difficulty": 3,
+  "tags": [
+   "数学",
+   "贪心"
+  ]
+ },
+ {
+  "pid": "P7149",
+  "name": "[USACO20DEC] Rectangular Pasture S",
+  "difficulty": 4,
+  "tags": [
+   "树状数组",
+   "离散化",
+   "排序",
+   "前缀和"
+  ]
+ },
+ {
+  "pid": "P7150",
+  "name": "[USACO20DEC] Stuck in a Rut S",
+  "difficulty": 4,
+  "tags": [
+   "模拟",
+   "贪心",
+   "并查集",
+   "排序"
+  ]
+ },
+ {
+  "pid": "P7151",
+  "name": "[USACO20DEC] Replication G",
+  "difficulty": 5,
+  "tags": [
+   "搜索",
+   "堆",
+   "广度优先搜索 BFS"
+  ]
+ },
+ {
+  "pid": "P7152",
+  "name": "[USACO20DEC] Bovine Genetics G",
+  "difficulty": 6,
+  "tags": [
+   "动态规划 DP"
+  ]
+ },
+ {
+  "pid": "P7153",
+  "name": "[USACO20DEC] Square Pasture G",
+  "difficulty": 7,
+  "tags": [
+   "数学",
+   "排序",
+   "双指针 two-pointer"
+  ]
+ },
+ {
+  "pid": "P7154",
+  "name": "[USACO20DEC] Sleeping Cows P",
+  "difficulty": 6,
+  "tags": [
+   "动态规划 DP",
+   "组合数学"
+  ]
+ },
+ {
+  "pid": "P7155",
+  "name": "[USACO20DEC] Spaceship P",
+  "difficulty": 8,
+  "tags": [
+   "动态规划 DP",
+   "组合数学"
+  ]
+ },
+ {
+  "pid": "P7156",
+  "name": "[USACO20DEC] Cowmistry P",
+  "difficulty": 8,
+  "tags": [
+   "动态规划 DP",
+   "数位 DP",
+   "组合数学",
+   "字典树 Trie"
+  ]
+ },
+ {
+  "pid": "P7211",
+  "name": "[JOISC 2020] カメレオンの恋",
+  "difficulty": 8,
+  "tags": []
+ },
+ {
+  "pid": "P7212",
+  "name": "[JOISC 2020] ジョイッターで友だちをつくろう",
+  "difficulty": 7,
+  "tags": []
+ },
+ {
+  "pid": "P7213",
+  "name": "[JOISC 2020] 最古の遺跡 3",
+  "difficulty": 8,
+  "tags": [
+   "动态规划 DP",
+   "数学",
+   "组合数学",
+   "排列组合"
+  ]
+ },
+ {
+  "pid": "P7214",
+  "name": "[JOISC 2020] 治療計画",
+  "difficulty": 8,
+  "tags": [
+   "动态规划 DP",
+   "线段树",
+   "图论建模",
+   "最短路"
+  ]
+ },
+ {
+  "pid": "P7215",
+  "name": "[JOISC 2020] 首都",
+  "difficulty": 7,
+  "tags": [
+   "线段树",
+   "倍增",
+   "点分治",
+   "图论建模"
+  ]
+ },
+ {
+  "pid": "P7216",
+  "name": "[JOISC 2020] 美味しい美味しいハンバーグ",
+  "difficulty": 8,
+  "tags": [
+   "贪心",
+   "图论建模",
+   "2-SAT",
+   "强连通分量",
+   "Tarjan",
+   "分类讨论"
+  ]
+ },
+ {
+  "pid": "P7217",
+  "name": "[JOISC 2020] 収穫",
+  "difficulty": 8,
+  "tags": [
+   "树形数据结构",
+   "树状数组"
+  ]
+ },
+ {
+  "pid": "P7218",
+  "name": "[JOISC 2020] 伝説の団子職人",
+  "difficulty": 7,
+  "tags": [
+   "模拟退火",
+   "随机化"
+  ]
+ },
+ {
+  "pid": "P7219",
+  "name": "[JOISC 2020] 星座 3",
+  "difficulty": 7,
+  "tags": [
+   "动态规划 DP",
+   "线段树",
+   "并查集",
+   "笛卡尔树",
+   "线段树合并",
+   "反悔贪心"
+  ]
+ },
+ {
+  "pid": "P7220",
+  "name": "[JOISC 2020] 掃除",
+  "difficulty": 8,
+  "tags": [
+   "线段树",
+   "平衡树",
+   "线段树分治"
+  ]
+ },
+ {
+  "pid": "P7293",
+  "name": "[USACO21JAN] Sum of Distances P",
+  "difficulty": 6,
+  "tags": [
+   "动态规划 DP",
+   "线段树",
+   "组合数学",
+   "容斥原理",
+   "扫描线"
+  ]
+ },
+ {
+  "pid": "P7294",
+  "name": "[USACO21JAN] Minimum Cost Paths P",
+  "difficulty": 8,
+  "tags": [
+   "二分",
+   "凸包",
+   "单调栈",
+   "组合优化",
+   "保序回归"
+  ]
+ },
+ {
+  "pid": "P7295",
+  "name": "[USACO21JAN] Paint by Letters P",
+  "difficulty": 7,
+  "tags": [
+   "图论",
+   "并查集",
+   "cdq 分治",
+   "广度优先搜索 BFS",
+   "平面图欧拉公式",
+   "前缀和",
+   "栈",
+   "分块"
+  ]
+ },
+ {
+  "pid": "P7296",
+  "name": "[USACO21JAN] Uddered but not Herd G",
+  "difficulty": 5,
+  "tags": [
+   "离散化",
+   "记忆化搜索",
+   "状压 DP"
+  ]
+ },
+ {
+  "pid": "P7297",
+  "name": "[USACO21JAN] Telephone G",
+  "difficulty": 5,
+  "tags": [
+   "图论建模",
+   "最短路"
+  ]
+ },
+ {
+  "pid": "P7298",
+  "name": "[USACO21JAN] Dance Mooves G",
+  "difficulty": 6,
+  "tags": [
+   "双指针 two-pointer"
+  ]
+ },
+ {
+  "pid": "P7299",
+  "name": "[USACO21JAN] Dance Mooves S",
+  "difficulty": 4,
+  "tags": [
+   "并查集",
+   "图论建模",
+   "置换",
+   "STL"
+  ]
+ },
+ {
+  "pid": "P7300",
+  "name": "[USACO21JAN] No Time to Paint S",
+  "difficulty": 3,
+  "tags": [
+   "前缀和"
+  ]
+ },
+ {
+  "pid": "P7301",
+  "name": "[USACO21JAN] Spaced Out S",
+  "difficulty": 4,
+  "tags": [
+   "数学",
+   "贪心"
+  ]
+ },
+ {
+  "pid": "P7405",
+  "name": "[JOI 2021 Final] 雪球 / Snowball",
+  "difficulty": 5,
+  "tags": [
+   "二分",
+   "枚举",
+   "前缀和"
+  ]
+ },
+ {
+  "pid": "P7406",
+  "name": "[JOI 2021 Final] 集体照 / Group Photo",
+  "difficulty": 6,
+  "tags": [
+   "动态规划 DP",
+   "树状数组",
+   "前缀和"
+  ]
+ },
+ {
+  "pid": "P7407",
+  "name": "[JOI 2021 Final] 机器人 / Robot",
+  "difficulty": 7,
+  "tags": [
+   "图论",
+   "图论建模",
+   "最短路"
+  ]
+ },
+ {
+  "pid": "P7408",
+  "name": "[JOI 2021 Final] 地牢 3 / Dungeon 3",
+  "difficulty": 8,
+  "tags": []
+ },
+ {
+  "pid": "P7410",
+  "name": "[USACO21FEB] Just Green Enough S",
+  "difficulty": 4,
+  "tags": [
+   "动态规划 DP",
+   "枚举",
+   "单调栈"
+  ]
+ },
+ {
+  "pid": "P7411",
+  "name": "[USACO21FEB] Comfortable Cows S",
+  "difficulty": 4,
+  "tags": [
+   "模拟",
+   "搜索"
+  ]
+ },
+ {
+  "pid": "P7412",
+  "name": "[USACO21FEB] Year of the Cow S",
+  "difficulty": 3,
+  "tags": [
+   "数学",
+   "贪心"
+  ]
+ },
+ {
+  "pid": "P7413",
+  "name": "[USACO21FEB] Stone Game G",
+  "difficulty": 5,
+  "tags": [
+   "博弈论",
+   "Ad-hoc"
+  ]
+ },
+ {
+  "pid": "P7414",
+  "name": "[USACO21FEB] Modern Art 3 G",
+  "difficulty": 6,
+  "tags": [
+   "区间 DP"
+  ]
+ },
+ {
+  "pid": "P7415",
+  "name": "[USACO21FEB] Count the Cows G",
+  "difficulty": 5,
+  "tags": [
+   "递归",
+   "分治",
+   "数位 DP"
+  ]
+ },
+ {
+  "pid": "P7416",
+  "name": "[USACO21FEB] No Time to Dry P",
+  "difficulty": 5,
+  "tags": [
+   "莫队",
+   "线段树",
+   "树状数组",
+   "ST 表",
+   "扫描线"
+  ]
+ },
+ {
+  "pid": "P7417",
+  "name": "[USACO21FEB] Minimizing Edges P",
+  "difficulty": 8,
+  "tags": [
+   "图论",
+   "贪心",
+   "最短路",
+   "二分图",
+   "分类讨论"
+  ]
+ },
+ {
+  "pid": "P7418",
+  "name": "[USACO21FEB] Counting Graphs P",
+  "difficulty": 8,
+  "tags": [
+   "动态规划 DP",
+   "容斥原理"
+  ]
+ },
+ {
+  "pid": "P7527",
+  "name": "[USACO21OPEN] United Cows of Farmer John G",
+  "difficulty": 5,
+  "tags": [
+   "树状数组"
+  ]
+ },
+ {
+  "pid": "P7528",
+  "name": "[USACO21OPEN] Portals G",
+  "difficulty": 5,
+  "tags": [
+   "图论建模",
+   "生成树"
+  ]
+ },
+ {
+  "pid": "P7529",
+  "name": "[USACO21OPEN] Permutation G",
+  "difficulty": 7,
+  "tags": [
+   "动态规划 DP"
+  ]
+ },
+ {
+  "pid": "P7530",
+  "name": "[USACO21OPEN] United Cows of Farmer John P",
+  "difficulty": 5,
+  "tags": [
+   "线段树",
+   "扫描线"
+  ]
+ },
+ {
+  "pid": "P7531",
+  "name": "[USACO21OPEN] Routing Schemes P",
+  "difficulty": 8,
+  "tags": [
+   "矩阵树定理",
+   "欧拉回路"
+  ]
+ },
+ {
+  "pid": "P7532",
+  "name": "[USACO21OPEN] Balanced Subsets  P",
+  "difficulty": 7,
+  "tags": [
+   "动态规划 DP",
+   "前缀和"
+  ]
+ },
+ {
+  "pid": "P7555",
+  "name": "[USACO21OPEN] Maze Tac Toe S",
+  "difficulty": 4,
+  "tags": [
+   "记忆化搜索",
+   "进制"
+  ]
+ },
+ {
+  "pid": "P7556",
+  "name": "[USACO21OPEN] Do You Know Your ABCs? S",
+  "difficulty": 3,
+  "tags": [
+   "枚举",
+   "深度优先搜索 DFS",
+   "高斯消元",
+   "分类讨论"
+  ]
+ },
+ {
+  "pid": "P7557",
+  "name": "[USACO21OPEN] Acowdemia S",
+  "difficulty": 3,
+  "tags": [
+   "二分"
+  ]
+ },
+ {
+  "pid": "P7558",
+  "name": "[JOISC 2021] 曲芸飛行 (Day1)",
+  "difficulty": 8,
+  "tags": [
+   "计算几何",
+   "剪枝",
+   "启发式搜索",
+   "爬山算法 Local search",
+   "模拟退火",
+   "随机调整"
+  ]
+ },
+ {
+  "pid": "P7559",
+  "name": "[JOISC 2021] IOI 熱の感染拡大 (Day1)",
+  "difficulty": 8,
+  "tags": []
+ },
+ {
+  "pid": "P7560",
+  "name": "[JOISC 2021] フードコート (Day1)",
+  "difficulty": 7,
+  "tags": []
+ },
+ {
+  "pid": "P7561",
+  "name": "[JOISC 2021] 道路の建設案 (Road Construction) (Day2)",
+  "difficulty": 7,
+  "tags": [
+   "二分",
+   "堆",
+   "优先队列",
+   "K-D Tree",
+   "双指针 two-pointer"
+  ]
+ },
+ {
+  "pid": "P7562",
+  "name": "[JOISC 2021] イベント巡り 2 (Event Hopping 2) (Day4)",
+  "difficulty": 7,
+  "tags": [
+   "贪心",
+   "倍增",
+   "离散化"
+  ]
+ },
+ {
+  "pid": "P7563",
+  "name": "[JOISC 2021] 最悪の記者 4 (Worst Reporter 4) (Day4)",
+  "difficulty": 7,
+  "tags": [
+   "动态规划 DP",
+   "线段树",
+   "离散化",
+   "树形 DP",
+   "基环树",
+   "线段树合并"
+  ]
+ },
+ {
+  "pid": "P7564",
+  "name": "[JOISC 2021] ボディーガード (Day3)",
+  "difficulty": 8,
+  "tags": [
+   "动态规划 DP",
+   "线段树",
+   "离散化",
+   "李超线段树"
+  ]
+ },
+ {
+  "pid": "P7565",
+  "name": "[JOISC 2021] ビーバーの会合 2 (Day3)",
+  "difficulty": 7,
+  "tags": []
+ },
+ {
+  "pid": "P7666",
+  "name": "[JOI 2018 Final] 寒冬暖炉 / Stove",
+  "difficulty": 2,
+  "tags": [
+   "贪心",
+   "排序"
+  ]
+ },
+ {
+  "pid": "P7667",
+  "name": "[JOI 2018 Final] 美术展览 / Art Exhibition",
+  "difficulty": 3,
+  "tags": [
+   "数学",
+   "贪心",
+   "枚举",
+   "前缀和"
+  ]
+ },
+ {
+  "pid": "P7668",
+  "name": "[JOI 2018 Final] 团子制作 / Dango Maker",
+  "difficulty": 5,
+  "tags": [
+   "动态规划 DP",
+   "贪心",
+   "图论建模",
+   "二分图"
+  ]
+ },
+ {
+  "pid": "P7669",
+  "name": "[JOI 2018 Final] 月票购买 / Commuter Pass",
+  "difficulty": 5,
+  "tags": [
+   "拓扑排序",
+   "最短路"
+  ]
+ },
+ {
+  "pid": "P7670",
+  "name": "[JOI 2018 Final] 毒蛇越狱 / Snake Escaping",
+  "difficulty": 6,
+  "tags": [
+   "数学",
+   "鸽笼原理",
+   "容斥原理"
+  ]
+ },
+ {
+  "pid": "P7735",
+  "name": "[NOI2021] 轻重边",
+  "difficulty": 7,
+  "tags": [
+   "线段树",
+   "树链剖分",
+   "动态树 LCT"
+  ]
+ },
+ {
+  "pid": "P7736",
+  "name": "[NOI2021] 路径交点",
+  "difficulty": 7,
+  "tags": [
+   "LGV 引理"
+  ]
+ },
+ {
+  "pid": "P7737",
+  "name": "[NOI2021] 庆典",
+  "difficulty": 7,
+  "tags": [
+   "线段树",
+   "广度优先搜索 BFS",
+   "拓扑排序",
+   "Tarjan",
+   "最近公共祖先 LCA",
+   "树链剖分",
+   "虚树"
+  ]
+ },
+ {
+  "pid": "P7738",
+  "name": "[NOI2021] 量子通信",
+  "difficulty": 7,
+  "tags": [
+   "鸽笼原理",
+   "位运算",
+   "bitset"
+  ]
+ },
+ {
+  "pid": "P7739",
+  "name": "[NOI2021] 密码箱",
+  "difficulty": 8,
+  "tags": [
+   "平衡树",
+   "矩阵乘法"
+  ]
+ },
+ {
+  "pid": "P7740",
+  "name": "[NOI2021] 机器人游戏",
+  "difficulty": 8,
+  "tags": [
+   "容斥原理",
+   "状压 DP",
+   "bitset"
+  ]
+ },
+ {
+  "pid": "P7960",
+  "name": "[NOIP2021] 报数",
+  "difficulty": 3,
+  "tags": [
+   "数学",
+   "线性筛法"
+  ]
+ },
+ {
+  "pid": "P7961",
+  "name": "[NOIP2021] 数列",
+  "difficulty": 6,
+  "tags": [
+   "动态规划 DP",
+   "排列组合"
+  ]
+ },
+ {
+  "pid": "P7962",
+  "name": "[NOIP2021] 方差",
+  "difficulty": 7,
+  "tags": [
+   "动态规划 DP",
+   "数学",
+   "模拟退火",
+   "动态规划优化"
+  ]
+ },
+ {
+  "pid": "P7963",
+  "name": "[NOIP2021] 棋局",
+  "difficulty": 8,
+  "tags": [
+   "并查集",
+   "线段树合并"
+  ]
+ },
+ {
+  "pid": "P7984",
+  "name": "[USACO21DEC]  Tickets P",
+  "difficulty": 7,
+  "tags": [
+   "动态规划 DP",
+   "线段树",
+   "图论建模",
+   "最短路"
+  ]
+ },
+ {
+  "pid": "P7985",
+  "name": "[USACO21DEC] Paired Up P",
+  "difficulty": 7,
+  "tags": [
+   "动态规划 DP",
+   "动态规划优化"
+  ]
+ },
+ {
+  "pid": "P7986",
+  "name": "[USACO21DEC] HILO P",
+  "difficulty": 6,
+  "tags": [
+   "动态规划 DP",
+   "数学",
+   "组合数学",
+   "期望"
+  ]
+ },
+ {
+  "pid": "P7987",
+  "name": "[USACO21DEC] Paired Up G",
+  "difficulty": 6,
+  "tags": [
+   "动态规划 DP"
+  ]
+ },
+ {
+  "pid": "P7988",
+  "name": "[USACO21DEC] HILO G",
+  "difficulty": 5,
+  "tags": [
+   "笛卡尔树"
+  ]
+ },
+ {
+  "pid": "P7989",
+  "name": "[USACO21DEC] Bracelet Crossings G",
+  "difficulty": 4,
+  "tags": [
+   "分类讨论"
+  ]
+ },
+ {
+  "pid": "P7990",
+  "name": "[USACO21DEC] Closest Cow Wins S",
+  "difficulty": 5,
+  "tags": [
+   "动态规划 DP",
+   "贪心",
+   "线段树",
+   "排序",
+   "凸完全单调性（wqs 二分）",
+   "扫描线"
+  ]
+ },
+ {
+  "pid": "P7991",
+  "name": "[USACO21DEC] Connecting Two Barns S",
+  "difficulty": 4,
+  "tags": [
+   "二分",
+   "并查集"
+  ]
+ },
+ {
+  "pid": "P7992",
+  "name": "[USACO21DEC]  Convoluted Intervals S",
+  "difficulty": 3,
+  "tags": [
+   "数学",
+   "前缀和",
+   "差分"
+  ]
+ },
+ {
+  "pid": "P7993",
+  "name": "[USACO21DEC] Lonely Photo B",
+  "difficulty": 2,
+  "tags": [
+   "数学"
+  ]
+ },
+ {
+  "pid": "P7994",
+  "name": "[USACO21DEC] Air Cownditioning B",
+  "difficulty": 3,
+  "tags": [
+   "贪心"
+  ]
+ },
+ {
+  "pid": "P7995",
+  "name": "[USACO21DEC] Walking Home B",
+  "difficulty": 3,
+  "tags": [
+   "搜索",
+   "深度优先搜索 DFS"
+  ]
+ },
+ {
+  "pid": "P8059",
+  "name": "[POI 2003] Monkeys",
+  "difficulty": 4,
+  "tags": [
+   "图论",
+   "并查集"
+  ]
+ },
+ {
+  "pid": "P8060",
+  "name": "[POI 2003] Sums",
+  "difficulty": 5,
+  "tags": [
+   "图论",
+   "图论建模",
+   "最短路",
+   "中国剩余定理 CRT"
+  ]
+ },
+ {
+  "pid": "P8090",
+  "name": "[USACO22JAN] Herdle B",
+  "difficulty": 1,
+  "tags": [
+   "模拟"
+  ]
+ },
+ {
+  "pid": "P8091",
+  "name": "[USACO22JAN] Non-Transitive Dice B",
+  "difficulty": 2,
+  "tags": [
+   "枚举"
+  ]
+ },
+ {
+  "pid": "P8092",
+  "name": "[USACO22JAN] Drought B",
+  "difficulty": 3,
+  "tags": [
+   "数学",
+   "贪心"
+  ]
+ },
+ {
+  "pid": "P8093",
+  "name": "[USACO22JAN] Searching for Soulmates S",
+  "difficulty": 4,
+  "tags": [
+   "数学",
+   "贪心",
+   "进制"
+  ]
+ },
+ {
+  "pid": "P8094",
+  "name": "[USACO22JAN] Cow Frisbee S",
+  "difficulty": 3,
+  "tags": [
+   "单调栈"
+  ]
+ },
+ {
+  "pid": "P8095",
+  "name": "[USACO22JAN] Cereal 2 S",
+  "difficulty": 5,
+  "tags": [
+   "网络流",
+   "图论建模",
+   "构造"
+  ]
+ },
+ {
+  "pid": "P8096",
+  "name": "[USACO22JAN] Drought G",
+  "difficulty": 5,
+  "tags": [
+   "动态规划 DP",
+   "动态规划优化",
+   "前缀和"
+  ]
+ },
+ {
+  "pid": "P8097",
+  "name": "[USACO22JAN] Farm Updates G",
+  "difficulty": 4,
+  "tags": [
+   "搜索",
+   "并查集"
+  ]
+ },
+ {
+  "pid": "P8098",
+  "name": "[USACO22JAN] Tests for Haybales G",
+  "difficulty": 7,
+  "tags": [
+   "数学",
+   "构造"
+  ]
+ },
+ {
+  "pid": "P8099",
+  "name": "[USACO22JAN] Minimizing Haybales P",
+  "difficulty": 7,
+  "tags": [
+   "线段树",
+   "二分",
+   "拓扑排序"
+  ]
+ },
+ {
+  "pid": "P8100",
+  "name": "[USACO22JAN] Counting Haybales P",
+  "difficulty": 7,
+  "tags": [
+   "动态规划 DP"
+  ]
+ },
+ {
+  "pid": "P8101",
+  "name": "[USACO22JAN] Multiple Choice Test P",
+  "difficulty": 7,
+  "tags": [
+   "凸包",
+   "极角排序",
+   "闵可夫斯基和 Minkowski sum"
+  ]
+ },
+ {
+  "pid": "P8160",
+  "name": "[JOI 2022 Final] 星际蛋糕 / Intercastellar",
+  "difficulty": 2,
+  "tags": [
+   "二分",
+   "前缀和",
+   "位运算"
+  ]
+ },
+ {
+  "pid": "P8161",
+  "name": "[JOI 2022 Final] 自学 / Self Study",
+  "difficulty": 3,
+  "tags": [
+   "贪心",
+   "二分"
+  ]
+ },
+ {
+  "pid": "P8162",
+  "name": "[JOI 2022 Final] 让我们赢得选举 / Let's Win the Election",
+  "difficulty": 6,
+  "tags": [
+   "动态规划 DP",
+   "贪心"
+  ]
+ },
+ {
+  "pid": "P8163",
+  "name": "[JOI 2022 Final] 铁路旅行 2 / Railway Trip 2",
+  "difficulty": 7,
+  "tags": [
+   "线段树",
+   "倍增",
+   "ST 表"
+  ]
+ },
+ {
+  "pid": "P8164",
+  "name": "[JOI 2022 Final] 沙堡 2 / Sandcastle 2",
+  "difficulty": 8,
+  "tags": []
+ },
+ {
+  "pid": "P8183",
+  "name": "[USACO22FEB] Sleeping in Class B",
+  "difficulty": 3,
+  "tags": [
+   "数学",
+   "数论"
+  ]
+ },
+ {
+  "pid": "P8184",
+  "name": "[USACO22FEB]  Photoshoot 2 B",
+  "difficulty": 2,
+  "tags": [
+   "排序"
+  ]
+ },
+ {
+  "pid": "P8185",
+  "name": "[USACO22FEB] Blocks B",
+  "difficulty": 2,
+  "tags": [
+   "搜索",
+   "枚举"
+  ]
+ },
+ {
+  "pid": "P8186",
+  "name": "[USACO22FEB] Redistributing Gifts S",
+  "difficulty": 4,
+  "tags": [
+   "图论",
+   "图论建模",
+   "强连通分量",
+   "Tarjan",
+   "二分图",
+   "bitset",
+   "Floyd 算法"
+  ]
+ },
+ {
+  "pid": "P8187",
+  "name": "[USACO22FEB]  Robot Instructions S",
+  "difficulty": 5,
+  "tags": [
+   "折半搜索 meet in the middle"
+  ]
+ },
+ {
+  "pid": "P8188",
+  "name": "[USACO22FEB] Email Filing S",
+  "difficulty": 4,
+  "tags": [
+   "模拟",
+   "贪心",
+   "线性数据结构"
+  ]
+ },
+ {
+  "pid": "P8189",
+  "name": "[USACO22FEB] Redistributing Gifts G",
+  "difficulty": 6,
+  "tags": [
+   "动态规划 DP",
+   "图论建模",
+   "组合数学",
+   "状压 DP"
+  ]
+ },
+ {
+  "pid": "P8190",
+  "name": "[USACO22FEB] Cow Camp G",
+  "difficulty": 6,
+  "tags": [
+   "动态规划 DP",
+   "期望",
+   "矩阵乘法"
+  ]
+ },
+ {
+  "pid": "P8191",
+  "name": "[USACO22FEB] Moo Network G",
+  "difficulty": 4,
+  "tags": [
+   "贪心",
+   "生成树"
+  ]
+ },
+ {
+  "pid": "P8192",
+  "name": "[USACO22FEB]  Paint by Rectangles P",
+  "difficulty": 8,
+  "tags": [
+   "线段树",
+   "平面图欧拉公式",
+   "扫描线"
+  ]
+ },
+ {
+  "pid": "P8193",
+  "name": "[USACO22FEB] Sleeping in Class P",
+  "difficulty": 7,
+  "tags": [
+   "贪心",
+   "数论",
+   "素数判断",
+   "前缀和"
+  ]
+ },
+ {
+  "pid": "P8194",
+  "name": "[USACO22FEB] Phone Numbers P",
+  "difficulty": 8,
+  "tags": [
+   "动态规划 DP",
+   "动态规划优化",
+   "状态合并"
+  ]
+ },
+ {
+  "pid": "P8266",
+  "name": "[USACO22OPEN] Photoshoot B",
+  "difficulty": 4,
+  "tags": [
+   "贪心"
+  ]
+ },
+ {
+  "pid": "P8267",
+  "name": "[USACO22OPEN] Counting Liars B",
+  "difficulty": 2,
+  "tags": [
+   "数学",
+   "排序"
+  ]
+ },
+ {
+  "pid": "P8268",
+  "name": "[USACO22OPEN] Alchemy B",
+  "difficulty": 3,
+  "tags": [
+   "二分",
+   "递归"
+  ]
+ },
+ {
+  "pid": "P8269",
+  "name": "[USACO22OPEN] Visits S",
+  "difficulty": 4,
+  "tags": [
+   "拓扑排序",
+   "生成树",
+   "连通块",
+   "强连通分量",
+   "基环树"
+  ]
+ },
+ {
+  "pid": "P8270",
+  "name": "[USACO22OPEN] Subset Equality S",
+  "difficulty": 5,
+  "tags": [
+   "枚举",
+   "Ad-hoc"
+  ]
+ },
+ {
+  "pid": "P8271",
+  "name": "[USACO22OPEN] COW Operations S",
+  "difficulty": 4,
+  "tags": [
+   "前缀和"
+  ]
+ },
+ {
+  "pid": "P8272",
+  "name": "[USACO22OPEN] Apple Catching G",
+  "difficulty": 5,
+  "tags": [
+   "贪心",
+   "排序"
+  ]
+ },
+ {
+  "pid": "P8273",
+  "name": "[USACO22OPEN] Pair Programming G",
+  "difficulty": 5,
+  "tags": [
+   "动态规划 DP"
+  ]
+ },
+ {
+  "pid": "P8274",
+  "name": "[USACO22OPEN] Balancing a Tree G",
+  "difficulty": 5,
+  "tags": [
+   "数学",
+   "贪心",
+   "二分",
+   "构造"
+  ]
+ },
+ {
+  "pid": "P8275",
+  "name": "[USACO22OPEN] 262144 Revisited P",
+  "difficulty": 8,
+  "tags": [
+   "动态规划 DP",
+   "区间 DP",
+   "动态规划优化"
+  ]
+ },
+ {
+  "pid": "P8276",
+  "name": "[USACO22OPEN] Hoof and Brain P",
+  "difficulty": 8,
+  "tags": [
+   "拓扑排序",
+   "启发式合并"
+  ]
+ },
+ {
+  "pid": "P8277",
+  "name": "[USACO22OPEN] Up Down Subsequence P",
+  "difficulty": 7,
+  "tags": [
+   "动态规划 DP",
+   "树状数组",
+   "动态规划优化"
+  ]
+ },
+ {
+  "pid": "P8369",
+  "name": "[POI 2000 R1] 条纹",
+  "difficulty": 5,
+  "tags": [
+   "博弈论",
+   "SG 函数"
+  ]
+ },
+ {
+  "pid": "P8370",
+  "name": "[POI 2001 R3] Goldmine",
+  "difficulty": 4,
+  "tags": []
+ },
+ {
+  "pid": "P8371",
+  "name": "[POI 2001 R1] 绿色游戏",
+  "difficulty": 5,
+  "tags": []
+ },
+ {
+  "pid": "P8382",
+  "name": "[POI 2004] Gra",
+  "difficulty": 7,
+  "tags": []
+ },
+ {
+  "pid": "P8383",
+  "name": "[POI 2004] Bra",
+  "difficulty": 5,
+  "tags": []
+ },
+ {
+  "pid": "P8384",
+  "name": "[POI 2004] SZN",
+  "difficulty": 5,
+  "tags": []
+ },
+ {
+  "pid": "P8385",
+  "name": "[POI 2003] Smugglers",
+  "difficulty": 3,
+  "tags": []
+ },
+ {
+  "pid": "P8496",
+  "name": "[NOI2022] 众数",
+  "difficulty": 7,
+  "tags": [
+   "平衡树",
+   "线段树合并"
+  ]
+ },
+ {
+  "pid": "P8497",
+  "name": "[NOI2022] 移除石子",
+  "difficulty": 8,
+  "tags": [
+   "DP 套 DP"
+  ]
+ },
+ {
+  "pid": "P8498",
+  "name": "[NOI2022] 树上邻域数点",
+  "difficulty": 8,
+  "tags": []
+ },
+ {
+  "pid": "P8499",
+  "name": "[NOI2022] 挑战 NPC Ⅱ",
+  "difficulty": 7,
+  "tags": [
+   "搜索",
+   "枚举",
+   "记忆化搜索",
+   "哈希 hashing"
+  ]
+ },
+ {
+  "pid": "P8500",
+  "name": "[NOI2022] 冒泡排序",
+  "difficulty": 8,
+  "tags": [
+   "贪心",
+   "线段树",
+   "并查集",
+   "树状数组",
+   "离散化",
+   "扫描线"
+  ]
+ },
+ {
+  "pid": "P8501",
+  "name": "[NOI2022] 二次整数规划问题",
+  "difficulty": 8,
+  "tags": [
+   "网络流",
+   "分治",
+   "凸包",
+   "整数规划"
+  ]
+ },
+ {
+  "pid": "P8854",
+  "name": "[POI 2002 R1] 超级马",
+  "difficulty": 6,
+  "tags": [
+   "计算几何",
+   "广度优先搜索 BFS",
+   "线性代数",
+   "向量",
+   "平面几何"
+  ]
+ },
+ {
+  "pid": "P8855",
+  "name": "[POI 2002 R1] 商务旅行",
+  "difficulty": 4,
+  "tags": [
+   "最近公共祖先 LCA"
+  ]
+ },
+ {
+  "pid": "P8856",
+  "name": "[POI 2002 R1] 火车线路",
+  "difficulty": 4,
+  "tags": [
+   "线段树"
+  ]
+ },
+ {
+  "pid": "P8857",
+  "name": "[POI 2000 R1 / POI 2002 R3] 滑雪者",
+  "difficulty": 7,
+  "tags": [
+   "动态规划 DP",
+   "图论",
+   "Dilworth 定理"
+  ]
+ },
+ {
+  "pid": "P8865",
+  "name": "[NOIP2022] 种花",
+  "difficulty": 4,
+  "tags": [
+   "数学",
+   "枚举",
+   "组合数学",
+   "前缀和"
+  ]
+ },
+ {
+  "pid": "P8866",
+  "name": "[NOIP2022] 喵了个喵",
+  "difficulty": 7,
+  "tags": [
+   "贪心",
+   "构造",
+   "Ad-hoc"
+  ]
+ },
+ {
+  "pid": "P8867",
+  "name": "[NOIP2022] 建造军营",
+  "difficulty": 6,
+  "tags": [
+   "树形 DP",
+   "Tarjan",
+   "双连通分量",
+   "容斥原理"
+  ]
+ },
+ {
+  "pid": "P8868",
+  "name": "[NOIP2022] 比赛",
+  "difficulty": 7,
+  "tags": [
+   "线段树",
+   "分治"
+  ]
+ },
+ {
+  "pid": "P8897",
+  "name": "[USACO22DEC] Cow College B",
+  "difficulty": 2,
+  "tags": [
+   "贪心",
+   "排序"
+  ]
+ },
+ {
+  "pid": "P8898",
+  "name": "[USACO22DEC] Feeding the Cows B",
+  "difficulty": 3,
+  "tags": [
+   "贪心"
+  ]
+ },
+ {
+  "pid": "P8899",
+  "name": "[USACO22DEC] Reverse Engineering B",
+  "difficulty": 3,
+  "tags": [
+   "模拟",
+   "贪心"
+  ]
+ },
+ {
+  "pid": "P8900",
+  "name": "[USACO22DEC] Barn Tree S",
+  "difficulty": 4,
+  "tags": [
+   "贪心",
+   "构造"
+  ]
+ },
+ {
+  "pid": "P8901",
+  "name": "[USACO22DEC] Circular Barn S",
+  "difficulty": 5,
+  "tags": [
+   "博弈论",
+   "素数判断"
+  ]
+ },
+ {
+  "pid": "P8902",
+  "name": "[USACO22DEC] Range Reconstruction S",
+  "difficulty": 4,
+  "tags": [
+   "构造"
+  ]
+ },
+ {
+  "pid": "P8903",
+  "name": "[USACO22DEC] Bribing Friends G",
+  "difficulty": 6,
+  "tags": [
+   "动态规划 DP",
+   "贪心",
+   "背包 DP"
+  ]
+ },
+ {
+  "pid": "P8904",
+  "name": "[USACO22DEC] Mountains G",
+  "difficulty": 5,
+  "tags": [
+   "模拟",
+   "数学",
+   "线段树"
+  ]
+ },
+ {
+  "pid": "P8905",
+  "name": "[USACO22DEC] Strongest Friendship Group G",
+  "difficulty": 5,
+  "tags": [
+   "并查集",
+   "枚举",
+   "连通块"
+  ]
+ },
+ {
+  "pid": "P8906",
+  "name": "[USACO22DEC] Breakdown P",
+  "difficulty": 6,
+  "tags": [
+   "最短路",
+   "均摊分析",
+   "折半搜索 meet in the middle"
+  ]
+ },
+ {
+  "pid": "P8907",
+  "name": "[USACO22DEC] Making Friends P",
+  "difficulty": 5,
+  "tags": [
+   "启发式合并"
+  ]
+ },
+ {
+  "pid": "P8908",
+  "name": "[USACO22DEC] Palindromes P",
+  "difficulty": 7,
+  "tags": [
+   "数学",
+   "树状数组",
+   "均摊分析"
+  ]
+ },
+ {
+  "pid": "P9010",
+  "name": "[USACO23JAN] Leaders B",
+  "difficulty": 2,
+  "tags": [
+   "贪心"
+  ]
+ },
+ {
+  "pid": "P9011",
+  "name": "[USACO23JAN] Air Cownditioning II B",
+  "difficulty": 2,
+  "tags": [
+   "深度优先搜索 DFS",
+   "差分"
+  ]
+ },
+ {
+  "pid": "P9012",
+  "name": "[USACO23JAN] Moo Operations B",
+  "difficulty": 2,
+  "tags": [
+   "贪心",
+   "分类讨论"
+  ]
+ },
+ {
+  "pid": "P9013",
+  "name": "[USACO23JAN] Find and Replace S",
+  "difficulty": 5,
+  "tags": [
+   "图论建模",
+   "基环树"
+  ]
+ },
+ {
+  "pid": "P9014",
+  "name": "[USACO23JAN] Following Directions S",
+  "difficulty": 3,
+  "tags": [
+   "模拟",
+   "动态规划 DP",
+   "搜索",
+   "深度优先搜索 DFS"
+  ]
+ },
+ {
+  "pid": "P9015",
+  "name": "[USACO23JAN] Moo Route S",
+  "difficulty": 3,
+  "tags": [
+   "贪心",
+   "构造",
+   "分类讨论"
+  ]
+ },
+ {
+  "pid": "P9016",
+  "name": "[USACO23JAN] Find and Replace G",
+  "difficulty": 5,
+  "tags": [
+   "模拟",
+   "字符串",
+   "搜索",
+   "递归"
+  ]
+ },
+ {
+  "pid": "P9017",
+  "name": "[USACO23JAN] Lights Off G",
+  "difficulty": 5,
+  "tags": [
+   "状压 DP"
+  ]
+ },
+ {
+  "pid": "P9018",
+  "name": "[USACO23JAN] Moo Route G",
+  "difficulty": 5,
+  "tags": [
+   "组合数学",
+   "排列组合"
+  ]
+ },
+ {
+  "pid": "P9019",
+  "name": "[USACO23JAN] Tractor Paths P",
+  "difficulty": 7,
+  "tags": [
+   "贪心",
+   "倍增",
+   "最短路"
+  ]
+ },
+ {
+  "pid": "P9020",
+  "name": "[USACO23JAN] Mana Collection P",
+  "difficulty": 7,
+  "tags": [
+   "凸包",
+   "李超线段树",
+   "状压 DP"
+  ]
+ },
+ {
+  "pid": "P9021",
+  "name": "[USACO23JAN] Subtree Activation P",
+  "difficulty": 7,
+  "tags": [
+   "树形 DP"
+  ]
+ },
+ {
+  "pid": "P9121",
+  "name": "[USACO23FEB] Hungry Cow B",
+  "difficulty": 2,
+  "tags": [
+   "模拟",
+   "贪心"
+  ]
+ },
+ {
+  "pid": "P9122",
+  "name": "[USACO23FEB] Stamp Grid B",
+  "difficulty": 2,
+  "tags": [
+   "模拟"
+  ]
+ },
+ {
+  "pid": "P9123",
+  "name": "[USACO23FEB] Watching Mooloo B",
+  "difficulty": 2,
+  "tags": [
+   "贪心"
+  ]
+ },
+ {
+  "pid": "P9124",
+  "name": "[USACO23FEB] Bakery S",
+  "difficulty": 4,
+  "tags": [
+   "数学",
+   "二分",
+   "分类讨论"
+  ]
+ },
+ {
+  "pid": "P9125",
+  "name": "[USACO23FEB] Cow-libi S",
+  "difficulty": 3,
+  "tags": [
+   "二分"
+  ]
+ },
+ {
+  "pid": "P9126",
+  "name": "[USACO23FEB] Moo Route II S",
+  "difficulty": 4,
+  "tags": [
+   "图论",
+   "最短路"
+  ]
+ },
+ {
+  "pid": "P9127",
+  "name": "[USACO23FEB] Equal Sum Subarrays G",
+  "difficulty": 4,
+  "tags": [
+   "排序",
+   "线性递推"
+  ]
+ },
+ {
+  "pid": "P9128",
+  "name": "[USACO23FEB] Fertilizing Pastures G",
+  "difficulty": 6,
+  "tags": [
+   "数学",
+   "贪心",
+   "排序",
+   "树形 DP"
+  ]
+ },
+ {
+  "pid": "P9129",
+  "name": "[USACO23FEB] Piling Papers G",
+  "difficulty": 7,
+  "tags": [
+   "数位 DP",
+   "区间 DP"
+  ]
+ },
+ {
+  "pid": "P9130",
+  "name": "[USACO23FEB] Hungry Cow P",
+  "difficulty": 7,
+  "tags": [
+   "线段树",
+   "分治"
+  ]
+ },
+ {
+  "pid": "P9131",
+  "name": "[USACO23FEB] Problem Setting P",
+  "difficulty": 7,
+  "tags": [
+   "快速沃尔什变换 FWT",
+   "状压 DP"
+  ]
+ },
+ {
+  "pid": "P9132",
+  "name": "[USACO23FEB] Watching Cowflix P",
+  "difficulty": 7,
+  "tags": [
+   "树形 DP",
+   "虚树",
+   "根号分治"
+  ]
+ },
+ {
+  "pid": "P9183",
+  "name": "[USACO23OPEN] FEB B",
+  "difficulty": 4,
+  "tags": [
+   "数学",
+   "贪心",
+   "分类讨论"
+  ]
+ },
+ {
+  "pid": "P9184",
+  "name": "[USACO23OPEN] Moo Language B",
+  "difficulty": 4,
+  "tags": [
+   "模拟",
+   "字符串",
+   "贪心",
+   "构造"
+  ]
+ },
+ {
+  "pid": "P9185",
+  "name": "[USACO23OPEN] Rotate and Shift B",
+  "difficulty": 4,
+  "tags": [
+   "模拟",
+   "数学",
+   "倍增"
+  ]
+ },
+ {
+  "pid": "P9186",
+  "name": "[USACO23OPEN] Milk Sum S",
+  "difficulty": 4,
+  "tags": [
+   "数学",
+   "二分",
+   "前缀和"
+  ]
+ },
+ {
+  "pid": "P9187",
+  "name": "[USACO23OPEN] Field Day S",
+  "difficulty": 4,
+  "tags": [
+   "动态规划 DP",
+   "数学",
+   "广度优先搜索 BFS",
+   "图论建模",
+   "最短路",
+   "位运算"
+  ]
+ },
+ {
+  "pid": "P9188",
+  "name": "[USACO23OPEN] Pareidolia S",
+  "difficulty": 4,
+  "tags": [
+   "动态规划 DP"
+  ]
+ },
+ {
+  "pid": "P9189",
+  "name": "[USACO23OPEN] Custodial Cleanup G",
+  "difficulty": 6,
+  "tags": [
+   "搜索",
+   "图论",
+   "广度优先搜索 BFS"
+  ]
+ },
+ {
+  "pid": "P9190",
+  "name": "[USACO23OPEN] Pareidolia G",
+  "difficulty": 5,
+  "tags": [
+   "字符串",
+   "动态规划 DP"
+  ]
+ },
+ {
+  "pid": "P9191",
+  "name": "[USACO23OPEN] Tree Merging G",
+  "difficulty": 5,
+  "tags": [
+   "数学",
+   "构造"
+  ]
+ },
+ {
+  "pid": "P9192",
+  "name": "[USACO23OPEN] Pareidolia P",
+  "difficulty": 7,
+  "tags": [
+   "动态规划 DP",
+   "线段树",
+   "矩阵加速"
+  ]
+ },
+ {
+  "pid": "P9193",
+  "name": "[USACO23OPEN] Good Bitstrings P",
+  "difficulty": 8,
+  "tags": [
+   "递推",
+   "向量",
+   "Stern-Brocot 树"
+  ]
+ },
+ {
+  "pid": "P9194",
+  "name": "[USACO23OPEN] Triples of Cows P",
+  "difficulty": 8,
+  "tags": [
+   "数学",
+   "并查集",
+   "仙人掌",
+   "圆方树"
+  ]
+ },
+ {
+  "pid": "P9286",
+  "name": "[ROI 2018] Extraction of radium",
+  "difficulty": 3,
+  "tags": [
+   "模拟",
+   "分类讨论"
+  ]
+ },
+ {
+  "pid": "P9287",
+  "name": "[ROI 2018] Viruses",
+  "difficulty": 3,
+  "tags": [
+   "模拟",
+   "贪心"
+  ]
+ },
+ {
+  "pid": "P9288",
+  "name": "[ROI 2018] Innophone",
+  "difficulty": 8,
+  "tags": [
+   "线段树",
+   "分块",
+   "凸包",
+   "扫描线",
+   "KTT / Kinetic Tournament Tree"
+  ]
+ },
+ {
+  "pid": "P9289",
+  "name": "[ROI 2018] Quantum teleportation",
+  "difficulty": 8,
+  "tags": []
+ },
+ {
+  "pid": "P9290",
+  "name": "[ROI 2018]  Decryption",
+  "difficulty": 4,
+  "tags": [
+   "动态规划 DP",
+   "线段树",
+   "分治",
+   "单调栈"
+  ]
+ },
+ {
+  "pid": "P9291",
+  "name": "[ROI 2018] Quick sort",
+  "difficulty": 7,
+  "tags": [
+   "随机化",
+   "构造"
+  ]
+ },
+ {
+  "pid": "P9292",
+  "name": "[ROI 2018] Robomarathon",
+  "difficulty": 5,
+  "tags": [
+   "树形数据结构",
+   "线段树",
+   "树状数组",
+   "扫描线"
+  ]
+ },
+ {
+  "pid": "P9293",
+  "name": "[ROI 2018] Addition without carry",
+  "difficulty": 8,
+  "tags": []
+ },
+ {
+  "pid": "P9294",
+  "name": "[POI 2020/2021 R1] Cukiernia / 糕点店",
+  "difficulty": 3,
+  "tags": [
+   "动态规划 DP",
+   "状压 DP"
+  ]
+ },
+ {
+  "pid": "P9295",
+  "name": "[POI 2020/2021 R1] Gang Biciaków / 布茨帮",
+  "difficulty": 7,
+  "tags": []
+ },
+ {
+  "pid": "P9296",
+  "name": "[POI 2020/2021 R1] Gra platformowa / 平台游戏",
+  "difficulty": 5,
+  "tags": [
+   "动态规划 DP"
+  ]
+ },
+ {
+  "pid": "P9297",
+  "name": "[POI 2020/2021 R1] Licznik długu / 债务计数器",
+  "difficulty": 5,
+  "tags": [
+   "线段树",
+   "分块"
+  ]
+ },
+ {
+  "pid": "P9298",
+  "name": "[POI 2020/2021 R1] Tablica binarna / 01 矩阵",
+  "difficulty": 2,
+  "tags": []
+ },
+ {
+  "pid": "P9330",
+  "name": "[JOIST 2023] JOI 国的节日 2 / Festivals in JOI Kingdom 2",
+  "difficulty": 8,
+  "tags": []
+ },
+ {
+  "pid": "P9331",
+  "name": "[JOIST 2023] 护照 / Passport",
+  "difficulty": 7,
+  "tags": [
+   "线段树",
+   "最短路"
+  ]
+ },
+ {
+  "pid": "P9332",
+  "name": "[JOIST 2023] 传送带 / Belt Conveyor",
+  "difficulty": 7,
+  "tags": []
+ },
+ {
+  "pid": "P9334",
+  "name": "[JOIST 2023] 水羊羹 2 / Mizuyokan 2",
+  "difficulty": 8,
+  "tags": []
+ },
+ {
+  "pid": "P9342",
+  "name": "[JOIST 2023] 比太郎之旅 / Bitaro's Travel",
+  "difficulty": 5,
+  "tags": []
+ },
+ {
+  "pid": "P9349",
+  "name": "[JOI 2023 Final] 石子排列 2 / Stone Arranging 2",
+  "difficulty": 4,
+  "tags": [
+   "模拟",
+   "线段树"
+  ]
+ },
+ {
+  "pid": "P9350",
+  "name": "[JOI 2023 Final] 宣传 2 / Advertisement 2",
+  "difficulty": 4,
+  "tags": [
+   "贪心",
+   "离散化",
+   "扫描线"
+  ]
+ },
+ {
+  "pid": "P9351",
+  "name": "[JOI 2023 Final] 迷宫 / Maze",
+  "difficulty": 7,
+  "tags": []
+ },
+ {
+  "pid": "P9352",
+  "name": "[JOI 2023 Final] 训猫 / Cat Exercise",
+  "difficulty": 6,
+  "tags": [
+   "动态规划 DP",
+   "并查集",
+   "最近公共祖先 LCA",
+   "笛卡尔树"
+  ]
+ },
+ {
+  "pid": "P9353",
+  "name": "[JOI 2023 Final] 现代机器 / Modern Machine",
+  "difficulty": 8,
+  "tags": [
+   "线段树"
+  ]
+ },
+ {
+  "pid": "P9401",
+  "name": "[POI 2020/2021 R3] 收藏家 2 / Kolekcjoner Bajtemonów 2",
+  "difficulty": 7,
+  "tags": [
+   "数学",
+   "ST 表"
+  ]
+ },
+ {
+  "pid": "P9402",
+  "name": "[POI 2020/2021 R3] Droga do domu",
+  "difficulty": 5,
+  "tags": [
+   "图论",
+   "图论建模",
+   "最短路"
+  ]
+ },
+ {
+  "pid": "P9403",
+  "name": "[POI 2020/2021 R3] Les Bitérables",
+  "difficulty": 5,
+  "tags": [
+   "差分",
+   "双指针 two-pointer"
+  ]
+ },
+ {
+  "pid": "P9404",
+  "name": "[POI 2020/2021 R3] 扫雪波特 / Surowa zima",
+  "difficulty": 8,
+  "tags": [
+   "模拟",
+   "贪心",
+   "线段树",
+   "构造",
+   "分类讨论"
+  ]
+ },
+ {
+  "pid": "P9405",
+  "name": "[POI 2020/2021 R3] 星间通信 / Komunikacja międzyplanetarn",
+  "difficulty": 8,
+  "tags": [
+   "数学",
+   "微积分",
+   "积分",
+   "其它技巧",
+   "近似算法",
+   "平面几何"
+  ]
+ },
+ {
+  "pid": "P9406",
+  "name": "[POI 2020/2021 R3] 嵌套 / Nawiasowania",
+  "difficulty": 5,
+  "tags": [
+   "贪心",
+   "线段树",
+   "优先队列",
+   "构造"
+  ]
+ },
+ {
+  "pid": "P9407",
+  "name": "[POI 2020/2021 R3] 素数和 / Suma liczb pierwszych",
+  "difficulty": 7,
+  "tags": [
+   "素数判断",
+   "双指针 two-pointer",
+   "根号分治"
+  ]
+ },
+ {
+  "pid": "P9416",
+  "name": "[POI 2021/2022 R1] Domino",
+  "difficulty": 4,
+  "tags": [
+   "动态规划 DP",
+   "搜索"
+  ]
+ },
+ {
+  "pid": "P9417",
+  "name": "[POI 2021/2022 R1] Druk",
+  "difficulty": 7,
+  "tags": [
+   "贪心",
+   "Ad-hoc"
+  ]
+ },
+ {
+  "pid": "P9418",
+  "name": "[POI 2021/2022 R1] Impreza krasnali",
+  "difficulty": 5,
+  "tags": []
+ },
+ {
+  "pid": "P9419",
+  "name": "[POI 2021/2022 R1] Układanie kart",
+  "difficulty": 8,
+  "tags": [
+   "模拟",
+   "递推"
+  ]
+ },
+ {
+  "pid": "P9478",
+  "name": "[NOI2023] 方格染色",
+  "difficulty": 6,
+  "tags": [
+   "线段树",
+   "离散化",
+   "扫描线"
+  ]
+ },
+ {
+  "pid": "P9479",
+  "name": "[NOI2023] 桂花树",
+  "difficulty": 8,
+  "tags": [
+   "动态规划 DP",
+   "虚树",
+   "状压 DP"
+  ]
+ },
+ {
+  "pid": "P9480",
+  "name": "[NOI2023] 深搜",
+  "difficulty": 8,
+  "tags": [
+   "线段树",
+   "离散化",
+   "动态规划优化",
+   "树形 DP",
+   "容斥原理"
+  ]
+ },
+ {
+  "pid": "P9481",
+  "name": "[NOI2023] 贸易",
+  "difficulty": 6,
+  "tags": [
+   "最短路",
+   "最近公共祖先 LCA",
+   "树论"
+  ]
+ },
+ {
+  "pid": "P9482",
+  "name": "[NOI2023] 字符串",
+  "difficulty": 7,
+  "tags": [
+   "字符串",
+   "树状数组",
+   "哈希 hashing",
+   "后缀数组 SA",
+   "Manacher 算法",
+   "bitset"
+  ]
+ },
+ {
+  "pid": "P9483",
+  "name": "[NOI2023] 合并书本",
+  "difficulty": 8,
+  "tags": [
+   "动态规划 DP",
+   "搜索",
+   "剪枝"
+  ]
+ },
+ {
+  "pid": "P9520",
+  "name": "[JOIST 2022] 监狱 / Jail",
+  "difficulty": 7,
+  "tags": [
+   "线段树",
+   "图论建模"
+  ]
+ },
+ {
+  "pid": "P9522",
+  "name": "[JOIST 2022] 错误拼写 / Misspelling",
+  "difficulty": 7,
+  "tags": [
+   "动态规划 DP",
+   "前缀和"
+  ]
+ },
+ {
+  "pid": "P9524",
+  "name": "[JOIST 2022] 飞机旅行 / Flights",
+  "difficulty": 8,
+  "tags": []
+ },
+ {
+  "pid": "P9525",
+  "name": "[JOIST 2022] 团队竞技 / Team Contest",
+  "difficulty": 5,
+  "tags": [
+   "贪心",
+   "优先队列"
+  ]
+ },
+ {
+  "pid": "P9526",
+  "name": "[JOIST 2022] 坏掉的设备 2 / Broken Device 2",
+  "difficulty": 8,
+  "tags": []
+ },
+ {
+  "pid": "P9527",
+  "name": "[JOIST 2022] 洒水器 / Sprinkler",
+  "difficulty": 6,
+  "tags": []
+ },
+ {
+  "pid": "P9528",
+  "name": "[JOIST 2022] 蚂蚁与方糖 / Ants and Sugar",
+  "difficulty": 8,
+  "tags": []
+ },
+ {
+  "pid": "P9529",
+  "name": "[JOIST 2022] 一流团子师傅 / Super Dango Maker",
+  "difficulty": 7,
+  "tags": [
+   "分治",
+   "构造"
+  ]
+ },
+ {
+  "pid": "P9530",
+  "name": "[JOIST 2022] 鱼 2 / Fish 2",
+  "difficulty": 8,
+  "tags": []
+ },
+ {
+  "pid": "P9734",
+  "name": "[JOISC 2021] 逃走経路 (Escape Route) (Day2)",
+  "difficulty": 8,
+  "tags": []
+ },
+ {
+  "pid": "P9804",
+  "name": "[POI 2022/2023 R1] kol",
+  "difficulty": 4,
+  "tags": [
+   "模拟"
+  ]
+ },
+ {
+  "pid": "P9805",
+  "name": "[POI 2022/2023 R1] ply",
+  "difficulty": 3,
+  "tags": []
+ },
+ {
+  "pid": "P9806",
+  "name": "[POI 2022/2023 R1] poc",
+  "difficulty": 3,
+  "tags": []
+ },
+ {
+  "pid": "P9807",
+  "name": "[POI 2022/2023 R1] wyp",
+  "difficulty": 7,
+  "tags": []
+ },
+ {
+  "pid": "P9808",
+  "name": "[POI 2022/2023 R1] zbo",
+  "difficulty": 7,
+  "tags": []
+ },
+ {
+  "pid": "P9863",
+  "name": "[POI 2021/2022 R2] arm",
+  "difficulty": 4,
+  "tags": []
+ },
+ {
+  "pid": "P9864",
+  "name": "[POI 2021/2022 R2] age",
+  "difficulty": 6,
+  "tags": [
+   "树形 DP"
+  ]
+ },
+ {
+  "pid": "P9865",
+  "name": "[POI 2021/2022 R2] lic",
+  "difficulty": 4,
+  "tags": []
+ },
+ {
+  "pid": "P9866",
+  "name": "[POI 2021/2022 R2] bom",
+  "difficulty": 5,
+  "tags": []
+ },
+ {
+  "pid": "P9867",
+  "name": "[POI 2021/2022 R2] kon",
+  "difficulty": 8,
+  "tags": []
+ },
+ {
+  "pid": "P9868",
+  "name": "[NOIP2023] 词典",
+  "difficulty": 2,
+  "tags": [
+   "贪心"
+  ]
+ },
+ {
+  "pid": "P9869",
+  "name": "[NOIP2023] 三值逻辑",
+  "difficulty": 4,
+  "tags": [
+   "并查集",
+   "广度优先搜索 BFS",
+   "2-SAT",
+   "Tarjan",
+   "二分图",
+   "基环树"
+  ]
+ },
+ {
+  "pid": "P9870",
+  "name": "[NOIP2023] 双序列拓展",
+  "difficulty": 7,
+  "tags": [
+   "动态规划 DP",
+   "贪心",
+   "Ad-hoc"
+  ]
+ },
+ {
+  "pid": "P9871",
+  "name": "[NOIP2023] 天天爱打卡",
+  "difficulty": 6,
+  "tags": [
+   "动态规划 DP",
+   "线段树",
+   "离散化",
+   "动态规划优化",
+   "扫描线"
+  ]
+ },
+ {
+  "pid": "P9921",
+  "name": "[POI 2023/2024 R1] Budowa lotniska",
+  "difficulty": 5,
+  "tags": [
+   "前缀和",
+   "分类讨论"
+  ]
+ },
+ {
+  "pid": "P9922",
+  "name": "[POI 2023/2024 R1] CzatBBB",
+  "difficulty": 7,
+  "tags": []
+ },
+ {
+  "pid": "P9923",
+  "name": "[POI 2023/2024 R1] Przyciski",
+  "difficulty": 5,
+  "tags": [
+   "图论",
+   "构造"
+  ]
+ },
+ {
+  "pid": "P9924",
+  "name": "[POI 2023/2024 R1] Satelity",
+  "difficulty": 8,
+  "tags": [
+   "构造"
+  ]
+ },
+ {
+  "pid": "P9925",
+  "name": "[POI 2023/2024 R1] Zapobiegliwy student",
+  "difficulty": 7,
+  "tags": [
+   "贪心",
+   "构造"
+  ]
+ },
+ {
+  "pid": "P9937",
+  "name": "[USACO21OPEN] Acowdemia I B",
+  "difficulty": 2,
+  "tags": [
+   "贪心",
+   "二分"
+  ]
+ },
+ {
+  "pid": "P9938",
+  "name": "[USACO21OPEN] Acowdemia II B",
+  "difficulty": 2,
+  "tags": [
+   "模拟"
+  ]
+ },
+ {
+  "pid": "P9939",
+  "name": "[USACO21OPEN] Acowdemia III B",
+  "difficulty": 3,
+  "tags": [
+   "贪心",
+   "分类讨论"
+  ]
+ },
+ {
+  "pid": "P9940",
+  "name": "[USACO21JAN] Uddered but not Herd B",
+  "difficulty": 1,
+  "tags": [
+   "模拟"
+  ]
+ },
+ {
+  "pid": "P9941",
+  "name": "[USACO21JAN] Even More Odd Photos B",
+  "difficulty": 2,
+  "tags": [
+   "数学",
+   "贪心"
+  ]
+ },
+ {
+  "pid": "P9942",
+  "name": "[USACO21JAN] Just Stalling B",
+  "difficulty": 2,
+  "tags": [
+   "贪心",
+   "排序"
+  ]
+ },
+ {
+  "pid": "P9943",
+  "name": "[USACO21FEB] Year of the Cow B",
+  "difficulty": 2,
+  "tags": [
+   "模拟"
+  ]
+ },
+ {
+  "pid": "P9944",
+  "name": "[USACO21FEB] Comfortable Cows B",
+  "difficulty": 2,
+  "tags": [
+   "模拟"
+  ]
+ },
+ {
+  "pid": "P9945",
+  "name": "[USACO21FEB] Clockwise Fence B",
+  "difficulty": 2,
+  "tags": [
+   "模拟",
+   "数学"
+  ]
+ },
+ {
+  "pid": "P9946",
+  "name": "[USACO20JAN] Word Processor B",
+  "difficulty": 1,
+  "tags": [
+   "模拟",
+   "字符串"
+  ]
+ },
+ {
+  "pid": "P9947",
+  "name": "[USACO20JAN] Photoshoot B",
+  "difficulty": 2,
+  "tags": [
+   "模拟",
+   "枚举"
+  ]
+ },
+ {
+  "pid": "P9948",
+  "name": "[USACO20JAN] Race B",
+  "difficulty": 3,
+  "tags": [
+   "数学",
+   "贪心",
+   "二分"
+  ]
+ },
+ {
+  "pid": "P9949",
+  "name": "[USACO20FEB] Triangles B",
+  "difficulty": 2,
+  "tags": [
+   "枚举"
+  ]
+ },
+ {
+  "pid": "P9950",
+  "name": "[USACO20FEB] Mad Scientist B",
+  "difficulty": 2,
+  "tags": [
+   "双指针 two-pointer"
+  ]
+ },
+ {
+  "pid": "P9951",
+  "name": "[USACO20FEB] Swapity Swap B",
+  "difficulty": 3,
+  "tags": [
+   "模拟",
+   "数学"
+  ]
+ },
+ {
+  "pid": "P9952",
+  "name": "[USACO20OPEN] Social Distancing I B",
+  "difficulty": 3,
+  "tags": [
+   "贪心",
+   "二分"
+  ]
+ },
+ {
+  "pid": "P9953",
+  "name": "[USACO20OPEN] Social Distancing II B",
+  "difficulty": 2,
+  "tags": [
+   "贪心",
+   "排序"
+  ]
+ },
+ {
+  "pid": "P9954",
+  "name": "[USACO20OPEN] Cowntact Tracing B",
+  "difficulty": 3,
+  "tags": [
+   "模拟",
+   "枚举",
+   "排序"
+  ]
+ },
+ {
+  "pid": "P9955",
+  "name": "[USACO20DEC] Do You Know Your ABCs? B",
+  "difficulty": 1,
+  "tags": [
+   "数学"
+  ]
+ },
+ {
+  "pid": "P9956",
+  "name": "[USACO20DEC] Daisy Chains B",
+  "difficulty": 2,
+  "tags": [
+   "模拟"
+  ]
+ },
+ {
+  "pid": "P9957",
+  "name": "[USACO20DEC] Stuck in a Rut B",
+  "difficulty": 3,
+  "tags": [
+   "枚举",
+   "排序"
+  ]
+ },
+ {
+  "pid": "P9958",
+  "name": "[USACO19JAN] Shell Game B",
+  "difficulty": 2,
+  "tags": [
+   "模拟"
+  ]
+ },
+ {
+  "pid": "P9959",
+  "name": "[USACO19JAN] Sleepy Cow Sorting B",
+  "difficulty": 2,
+  "tags": [
+   "排序"
+  ]
+ },
+ {
+  "pid": "P9960",
+  "name": "[USACO19JAN] Guess the Animal B",
+  "difficulty": 2,
+  "tags": [
+   "模拟"
+  ]
+ },
+ {
+  "pid": "P9974",
+  "name": "[USACO23DEC] Candy Cane Feast B",
+  "difficulty": 3,
+  "tags": [
+   "模拟"
+  ]
+ },
+ {
+  "pid": "P9975",
+  "name": "[USACO23DEC] Cowntact Tracing 2 B",
+  "difficulty": 3,
+  "tags": [
+   "贪心",
+   "二分"
+  ]
+ },
+ {
+  "pid": "P9976",
+  "name": "[USACO23DEC] Farmer John Actually Farms B",
+  "difficulty": 3,
+  "tags": [
+   "数学"
+  ]
+ },
+ {
+  "pid": "P9977",
+  "name": "[USACO23DEC] Bovine Acrobatics S",
+  "difficulty": 4,
+  "tags": [
+   "贪心",
+   "二分",
+   "堆",
+   "单调队列",
+   "排序",
+   "STL"
+  ]
+ },
+ {
+  "pid": "P9978",
+  "name": "[USACO23DEC] Cycle Correspondence S",
+  "difficulty": 3,
+  "tags": [
+   "枚举",
+   "分类讨论"
+  ]
+ },
+ {
+  "pid": "P9979",
+  "name": "[USACO23DEC] Target Practice S",
+  "difficulty": 4,
+  "tags": [
+   "模拟",
+   "分类讨论"
+  ]
+ },
+ {
+  "pid": "P9980",
+  "name": "[USACO23DEC] Flight Routes G",
+  "difficulty": 4,
+  "tags": [
+   "动态规划 DP",
+   "高斯消元",
+   "bitset"
+  ]
+ },
+ {
+  "pid": "P9981",
+  "name": "[USACO23DEC] Minimum Longest Trip G",
+  "difficulty": 6,
+  "tags": [
+   "动态规划 DP",
+   "倍增",
+   "排序",
+   "拓扑排序",
+   "哈希 hashing"
+  ]
+ },
+ {
+  "pid": "P9982",
+  "name": "[USACO23DEC] Haybale Distribution G",
+  "difficulty": 4,
+  "tags": [
+   "数学",
+   "二分",
+   "三分"
+  ]
+ },
+ {
+  "pid": "P9983",
+  "name": "[USACO23DEC] Cowntact Tracing P",
+  "difficulty": 8,
+  "tags": [
+   "动态规划 DP",
+   "贪心",
+   "点分治",
+   "树形 DP"
+  ]
+ },
+ {
+  "pid": "P9984",
+  "name": "[USACO23DEC] A Graph Problem P",
+  "difficulty": 6,
+  "tags": [
+   "线段树",
+   "并查集",
+   "Kruskal 重构树",
+   "生成树",
+   "哈希 hashing",
+   "启发式合并"
+  ]
+ },
+ {
+  "pid": "P9985",
+  "name": "[USACO23DEC] Train Scheduling P",
+  "difficulty": 7,
+  "tags": [
+   "动态规划 DP",
+   "动态规划优化"
+  ]
+ },
+ {
+  "pid": "P10122",
+  "name": "[USACO18OPEN] Team Tic Tac Toe B",
+  "difficulty": 2,
+  "tags": [
+   "模拟",
+   "枚举"
+  ]
+ },
+ {
+  "pid": "P10123",
+  "name": "[USACO18OPEN] Milking Order B",
+  "difficulty": 3,
+  "tags": [
+   "贪心"
+  ]
+ },
+ {
+  "pid": "P10124",
+  "name": "[USACO18OPEN] Family Tree B",
+  "difficulty": 3,
+  "tags": [
+   "模拟"
+  ]
+ },
+ {
+  "pid": "P10131",
+  "name": "[USACO24JAN] Majority Opinion B",
+  "difficulty": 2,
+  "tags": [
+   "数学"
+  ]
+ },
+ {
+  "pid": "P10132",
+  "name": "[USACO24JAN] Cannonball B",
+  "difficulty": 2,
+  "tags": [
+   "模拟"
+  ]
+ },
+ {
+  "pid": "P10133",
+  "name": "[USACO24JAN] Balancing Bacteria B",
+  "difficulty": 3,
+  "tags": [
+   "差分"
+  ]
+ },
+ {
+  "pid": "P10134",
+  "name": "[USACO24JAN] Cowmpetency S",
+  "difficulty": 5,
+  "tags": [
+   "贪心",
+   "线段树",
+   "排序"
+  ]
+ },
+ {
+  "pid": "P10135",
+  "name": "[USACO24JAN] Potion Farming S",
+  "difficulty": 3,
+  "tags": [
+   "树形 DP"
+  ]
+ },
+ {
+  "pid": "P10136",
+  "name": "[USACO24JAN] Cowlendar S",
+  "difficulty": 5,
+  "tags": [
+   "数论",
+   "鸽笼原理"
+  ]
+ },
+ {
+  "pid": "P10137",
+  "name": "[USACO24JAN] Walking in Manhattan G",
+  "difficulty": 5,
+  "tags": [
+   "倍增",
+   "Ad-hoc",
+   "分类讨论"
+  ]
+ },
+ {
+  "pid": "P10138",
+  "name": "[USACO24JAN] Cowmpetency G",
+  "difficulty": 6,
+  "tags": [
+   "动态规划 DP",
+   "动态规划优化",
+   "前缀和"
+  ]
+ },
+ {
+  "pid": "P10139",
+  "name": "[USACO24JAN] Nap Sort G",
+  "difficulty": 4,
+  "tags": [
+   "二分"
+  ]
+ },
+ {
+  "pid": "P10140",
+  "name": "[USACO24JAN] Island Vacation P",
+  "difficulty": 8,
+  "tags": [
+   "树形 DP",
+   "概率论",
+   "圆方树"
+  ]
+ },
+ {
+  "pid": "P10141",
+  "name": "[USACO24JAN] Merging Cells P",
+  "difficulty": 7,
+  "tags": [
+   "动态规划 DP",
+   "概率论"
+  ]
+ },
+ {
+  "pid": "P10142",
+  "name": "[USACO24JAN] Mooball Teams III P",
+  "difficulty": 6,
+  "tags": [
+   "线段树",
+   "容斥原理"
+  ]
+ },
+ {
+  "pid": "P10187",
+  "name": "[USACO24FEB] Palindrome Game B",
+  "difficulty": 2,
+  "tags": [
+   "数学",
+   "贪心",
+   "博弈论"
+  ]
+ },
+ {
+  "pid": "P10188",
+  "name": "[USACO24FEB] Milk Exchange B",
+  "difficulty": 4,
+  "tags": [
+   "数学",
+   "图论建模"
+  ]
+ },
+ {
+  "pid": "P10189",
+  "name": "[USACO24FEB] Maximizing Productivity B",
+  "difficulty": 2,
+  "tags": [
+   "二分",
+   "排序"
+  ]
+ },
+ {
+  "pid": "P10190",
+  "name": "[USACO24FEB] Target Practice II S",
+  "difficulty": 4,
+  "tags": [
+   "数学",
+   "二分"
+  ]
+ },
+ {
+  "pid": "P10191",
+  "name": "[USACO24FEB] Test Tubes S",
+  "difficulty": 5,
+  "tags": [
+   "模拟",
+   "贪心"
+  ]
+ },
+ {
+  "pid": "P10192",
+  "name": "[USACO24FEB] Moorbles S",
+  "difficulty": 4,
+  "tags": [
+   "动态规划 DP",
+   "贪心"
+  ]
+ },
+ {
+  "pid": "P10193",
+  "name": "[USACO24FEB] Bessla Motors G",
+  "difficulty": 5,
+  "tags": [
+   "贪心",
+   "最短路"
+  ]
+ },
+ {
+  "pid": "P10194",
+  "name": "[USACO24FEB] Milk Exchange G",
+  "difficulty": 5,
+  "tags": [
+   "前缀和",
+   "差分",
+   "单调栈"
+  ]
+ },
+ {
+  "pid": "P10195",
+  "name": "[USACO24FEB] Quantum Moochanics G",
+  "difficulty": 4,
+  "tags": [
+   "数学",
+   "堆"
+  ]
+ },
+ {
+  "pid": "P10196",
+  "name": "[USACO24FEB] Lazy Cow P",
+  "difficulty": 7,
+  "tags": [
+   "线段树",
+   "二分",
+   "凸包"
+  ]
+ },
+ {
+  "pid": "P10197",
+  "name": "[USACO24FEB] Minimum Sum of Maximums P",
+  "difficulty": 8,
+  "tags": [
+   "动态规划 DP",
+   "区间 DP",
+   "状压 DP"
+  ]
+ },
+ {
+  "pid": "P10198",
+  "name": "[USACO24FEB] Infinite Adventure P",
+  "difficulty": 8,
+  "tags": [
+   "倍增"
+  ]
+ },
+ {
+  "pid": "P10205",
+  "name": "[JOI 2024 Final] 室温 / Room Temperature",
+  "difficulty": 3,
+  "tags": [
+   "贪心"
+  ]
+ },
+ {
+  "pid": "P10206",
+  "name": "[JOI 2024 Final] 建设工程 2 / Construction Project 2",
+  "difficulty": 4,
+  "tags": [
+   "二分",
+   "最短路",
+   "双指针 two-pointer"
+  ]
+ },
+ {
+  "pid": "P10207",
+  "name": "[JOI 2024 Final] 马拉松比赛 2 / Marathon Race 2",
+  "difficulty": 7,
+  "tags": [
+   "动态规划 DP"
+  ]
+ },
+ {
+  "pid": "P10208",
+  "name": "[JOI 2024 Final] 礼物交换 / Gift Exchange",
+  "difficulty": 7,
+  "tags": [
+   "线段树",
+   "Hall 定理"
+  ]
+ },
+ {
+  "pid": "P10209",
+  "name": "[JOI 2024 Final] 路网服务 2 / Road Service 2",
+  "difficulty": 8,
+  "tags": [
+   "贪心",
+   "倍增"
+  ]
+ },
+ {
+  "pid": "P10274",
+  "name": "[USACO24OPEN] Logical Moos B",
+  "difficulty": 4,
+  "tags": [
+   "模拟",
+   "分类讨论"
+  ]
+ },
+ {
+  "pid": "P10275",
+  "name": "[USACO24OPEN] Walking Along a Fence B",
+  "difficulty": 3,
+  "tags": [
+   "模拟"
+  ]
+ },
+ {
+  "pid": "P10276",
+  "name": "[USACO24OPEN] Farmer John's Favorite Permutation B",
+  "difficulty": 3,
+  "tags": [
+   "数学"
+  ]
+ },
+ {
+  "pid": "P10277",
+  "name": "[USACO24OPEN] Bessie's Interview S",
+  "difficulty": 4,
+  "tags": [
+   "堆",
+   "图论建模",
+   "哈希表"
+  ]
+ },
+ {
+  "pid": "P10278",
+  "name": "[USACO24OPEN] Painting Fence Posts S",
+  "difficulty": 6,
+  "tags": [
+   "图论建模",
+   "扫描线",
+   "差分"
+  ]
+ },
+ {
+  "pid": "P10279",
+  "name": "[USACO24OPEN] The 'Winning' Gene S",
+  "difficulty": 6,
+  "tags": [
+   "哈希 hashing",
+   "单调栈"
+  ]
+ },
+ {
+  "pid": "P10280",
+  "name": "[USACO24OPEN] Cowreography G",
+  "difficulty": 6,
+  "tags": [
+   "数学",
+   "贪心"
+  ]
+ },
+ {
+  "pid": "P10281",
+  "name": "[USACO24OPEN] Grass Segments G",
+  "difficulty": 7,
+  "tags": [
+   "树状数组",
+   "cdq 分治",
+   "扫描线"
+  ]
+ },
+ {
+  "pid": "P10282",
+  "name": "[USACO24OPEN] Smaller Averages G",
+  "difficulty": 5,
+  "tags": [
+   "动态规划 DP",
+   "前缀和",
+   "双指针 two-pointer"
+  ]
+ },
+ {
+  "pid": "P10283",
+  "name": "[USACO24OPEN] Identity Theft P",
+  "difficulty": 7,
+  "tags": [
+   "贪心",
+   "可并堆",
+   "字典树 Trie",
+   "启发式合并"
+  ]
+ },
+ {
+  "pid": "P10284",
+  "name": "[USACO24OPEN] Splitting Haybales P",
+  "difficulty": 7,
+  "tags": [
+   "二分",
+   "平衡树",
+   "分块",
+   "扫描线",
+   "均摊分析",
+   "离线处理"
+  ]
+ },
+ {
+  "pid": "P10285",
+  "name": "[USACO24OPEN] Activating Robots P",
+  "difficulty": 7,
+  "tags": [
+   "二分",
+   "状压 DP"
+  ]
+ },
+ {
+  "pid": "P10431",
+  "name": "[JOIST 2024] 三色灯 / Tricolor Lights",
+  "difficulty": 8,
+  "tags": []
+ },
+ {
+  "pid": "P10432",
+  "name": "[JOIST 2024] 滑雪 2 / Ski 2",
+  "difficulty": 7,
+  "tags": []
+ },
+ {
+  "pid": "P10435",
+  "name": "[JOIST 2024] 有趣的家庭菜园 5 / Growing Vegetables is Fun 5",
+  "difficulty": 7,
+  "tags": []
+ },
+ {
+  "pid": "P10436",
+  "name": "[JOIST 2024] 卡牌收集 / Card Collection",
+  "difficulty": 8,
+  "tags": []
+ },
+ {
+  "pid": "P10439",
+  "name": "[JOIST 2024] 逃生路线 2 / Escape Route 2",
+  "difficulty": 7,
+  "tags": [
+   "贪心",
+   "倍增",
+   "根号分治"
+  ]
+ },
+ {
+  "pid": "P10441",
+  "name": "[JOIST 2024] 乒乓球 / Table Tennis",
+  "difficulty": 8,
+  "tags": [
+   "构造"
+  ]
+ },
+ {
+  "pid": "P10649",
+  "name": "[ROI 2017] 四轴飞行器编程 (Day 1)",
+  "difficulty": 4,
+  "tags": []
+ },
+ {
+  "pid": "P10650",
+  "name": "[ROI 2017] 排序幻觉 (Day 1)",
+  "difficulty": 4,
+  "tags": [
+   "贪心",
+   "位运算"
+  ]
+ },
+ {
+  "pid": "P10651",
+  "name": "[ROI 2017] 虎（征集交互库） (Day 1)",
+  "difficulty": 8,
+  "tags": [
+   "计算几何",
+   "凸包",
+   "随机化"
+  ]
+ },
+ {
+  "pid": "P10652",
+  "name": "[ROI 2017] 前往大都会 (Day 1)",
+  "difficulty": 7,
+  "tags": [
+   "动态规划 DP",
+   "斜率优化",
+   "最短路"
+  ]
+ },
+ {
+  "pid": "P10653",
+  "name": "[ROI 2017] 存储器 (Day 2)",
+  "difficulty": 6,
+  "tags": []
+ },
+ {
+  "pid": "P10654",
+  "name": "[ROI 2017] 水星上的服务器 (Day 2)",
+  "difficulty": 4,
+  "tags": []
+ },
+ {
+  "pid": "P10655",
+  "name": "[ROI 2017] 反物质 (Day 2)",
+  "difficulty": 4,
+  "tags": []
+ },
+ {
+  "pid": "P10656",
+  "name": "[ROI 2017] 学习轨迹 (Day 2)",
+  "difficulty": 8,
+  "tags": [
+   "动态规划 DP",
+   "贪心",
+   "线段树"
+  ]
+ },
+ {
+  "pid": "P10785",
+  "name": "[NOI2024] 集合",
+  "difficulty": 7,
+  "tags": [
+   "哈希 hashing",
+   "双指针 two-pointer"
+  ]
+ },
+ {
+  "pid": "P10786",
+  "name": "[NOI2024] 百万富翁",
+  "difficulty": 7,
+  "tags": [
+   "动态规划 DP",
+   "搜索",
+   "动态规划优化",
+   "决策单调性"
+  ]
+ },
+ {
+  "pid": "P10787",
+  "name": "[NOI2024] 树的定向",
+  "difficulty": 8,
+  "tags": [
+   "图论",
+   "贪心",
+   "倍增",
+   "并查集"
+  ]
+ },
+ {
+  "pid": "P10788",
+  "name": "[NOI2024] 分数",
+  "difficulty": 8,
+  "tags": [
+   "数学",
+   "深度优先搜索 DFS"
+  ]
+ },
+ {
+  "pid": "P10789",
+  "name": "[NOI2024] 登山",
+  "difficulty": 8,
+  "tags": [
+   "倍增",
+   "树状数组",
+   "树形 DP",
+   "树链剖分",
+   "线段树合并"
+  ]
+ },
+ {
+  "pid": "P10790",
+  "name": "[NOI2024] 树形图",
+  "difficulty": 8,
+  "tags": [
+   "树形 DP",
+   "Tarjan",
+   "启发式合并"
+  ]
+ },
+ {
+  "pid": "P11080",
+  "name": "[ROI 2019] 拍照 (Day 1)",
+  "difficulty": 4,
+  "tags": []
+ },
+ {
+  "pid": "P11081",
+  "name": "[ROI 2019] 自动驾驶 (Day 1)",
+  "difficulty": 7,
+  "tags": []
+ },
+ {
+  "pid": "P11082",
+  "name": "[ROI 2019] 高速电车 (Day 1)",
+  "difficulty": 8,
+  "tags": [
+   "拓扑排序",
+   "Ad-hoc",
+   "离线处理"
+  ]
+ },
+ {
+  "pid": "P11083",
+  "name": "[ROI 2019] 黑洞 (Day 1)",
+  "difficulty": 8,
+  "tags": []
+ },
+ {
+  "pid": "P11084",
+  "name": "[ROI 2019] 灯串 (Day 2)",
+  "difficulty": 4,
+  "tags": [
+   "调和级数"
+  ]
+ },
+ {
+  "pid": "P11085",
+  "name": "[ROI 2019] 学生座位 (Day 2)",
+  "difficulty": 7,
+  "tags": []
+ },
+ {
+  "pid": "P11086",
+  "name": "[ROI 2019] 机器人高尔夫 (Day 2)",
+  "difficulty": 7,
+  "tags": []
+ },
+ {
+  "pid": "P11087",
+  "name": "[ROI 2019] 考古 (Day 2)",
+  "difficulty": 8,
+  "tags": []
+ },
+ {
+  "pid": "P11088",
+  "name": "[ROI 2021] 穿孔卡片 (Day 1)",
+  "difficulty": 5,
+  "tags": [
+   "图论建模",
+   "拓扑排序"
+  ]
+ },
+ {
+  "pid": "P11089",
+  "name": "[ROI 2021] 手机游戏 (Day 1)",
+  "difficulty": 7,
+  "tags": [
+   "动态规划 DP",
+   "倍增",
+   "哈希 hashing",
+   "栈",
+   "单调栈"
+  ]
+ },
+ {
+  "pid": "P11090",
+  "name": "[ROI 2021] 间谍游戏（IO 交互 + 通信题，暂无数据） (Day 1)",
+  "difficulty": 8,
+  "tags": []
+ },
+ {
+  "pid": "P11091",
+  "name": "[ROI 2021] 工作报告 (Day 1)",
+  "difficulty": 8,
+  "tags": [
+   "动态规划 DP",
+   "二分",
+   "排序",
+   "区间 DP",
+   "树形 DP",
+   "双指针 two-pointer",
+   "均摊分析",
+   "单调栈",
+   "状压 DP"
+  ]
+ },
+ {
+  "pid": "P11092",
+  "name": "[ROI 2021] 莫斯科数字 (Day 2)",
+  "difficulty": 4,
+  "tags": []
+ },
+ {
+  "pid": "P11093",
+  "name": "[ROI 2021] 树制游戏 (Day 2)",
+  "difficulty": 4,
+  "tags": [
+   "贪心",
+   "构造"
+  ]
+ },
+ {
+  "pid": "P11094",
+  "name": "[ROI 2021] 砍树 (Day 2)",
+  "difficulty": 7,
+  "tags": []
+ },
+ {
+  "pid": "P11095",
+  "name": "[ROI 2021] 旅行 (Day 2)",
+  "difficulty": 8,
+  "tags": [
+   "线段树",
+   "并查集",
+   "生成树",
+   "双连通分量",
+   "动态树 LCT"
+  ]
+ },
+ {
+  "pid": "P11096",
+  "name": "[ROI 2022] 体育课 (Day 1)",
+  "difficulty": 3,
+  "tags": [
+   "贪心"
+  ]
+ },
+ {
+  "pid": "P11097",
+  "name": "[ROI 2022] 采购优化 (Day 1)",
+  "difficulty": 7,
+  "tags": []
+ },
+ {
+  "pid": "P11098",
+  "name": "[ROI 2022] 滑梯 (Day 1)",
+  "difficulty": 7,
+  "tags": [
+   "线段树",
+   "树状数组"
+  ]
+ },
+ {
+  "pid": "P11099",
+  "name": "[ROI 2022] 照明 (Day 1)",
+  "difficulty": 8,
+  "tags": []
+ },
+ {
+  "pid": "P11100",
+  "name": "[ROI 2022] 交换 (Day 2)",
+  "difficulty": 5,
+  "tags": []
+ },
+ {
+  "pid": "P11101",
+  "name": "[ROI 2022] 天狼星探险队 (Day 2)",
+  "difficulty": 4,
+  "tags": [
+   "二分",
+   "树状数组"
+  ]
+ },
+ {
+  "pid": "P11102",
+  "name": "[ROI 2022] 搬货 (Day 2)",
+  "difficulty": 7,
+  "tags": [
+   "图论",
+   "最短路",
+   "双连通分量"
+  ]
+ },
+ {
+  "pid": "P11103",
+  "name": "[ROI 2022] 挑战 (Day 2)",
+  "difficulty": 8,
+  "tags": []
+ },
+ {
+  "pid": "P11104",
+  "name": "[ROI 2023] 监控 (Day 1)",
+  "difficulty": 3,
+  "tags": []
+ },
+ {
+  "pid": "P11105",
+  "name": "[ROI 2023] 解密（数据有误） (Day 1)",
+  "difficulty": 7,
+  "tags": [
+   "Ad-hoc"
+  ]
+ },
+ {
+  "pid": "P11106",
+  "name": "[ROI 2023] 峰值 (Day 1)",
+  "difficulty": 7,
+  "tags": [
+   "线段树",
+   "树状数组"
+  ]
+ },
+ {
+  "pid": "P11107",
+  "name": "[ROI 2023] Ultra mex (Day 1)",
+  "difficulty": 8,
+  "tags": []
+ },
+ {
+  "pid": "P11108",
+  "name": "[ROI 2023] 蜗牛与富士山 (Day 2)",
+  "difficulty": 3,
+  "tags": []
+ },
+ {
+  "pid": "P11109",
+  "name": "[ROI 2023] 会议 (Day 2)",
+  "difficulty": 6,
+  "tags": []
+ },
+ {
+  "pid": "P11110",
+  "name": "[ROI 2023] 陶陶装苹果 (Day 2)",
+  "difficulty": 7,
+  "tags": []
+ },
+ {
+  "pid": "P11111",
+  "name": "[ROI 2023] 生产计划 (Day 2)",
+  "difficulty": 7,
+  "tags": []
+ },
+ {
+  "pid": "P11112",
+  "name": "[ROI 2024] 机器人物流 (Day 1)",
+  "difficulty": 4,
+  "tags": [
+   "前缀和"
+  ]
+ },
+ {
+  "pid": "P11113",
+  "name": "[ROI 2024] 2026 (Day 1)",
+  "difficulty": 7,
+  "tags": [
+   "模拟",
+   "倍增",
+   "置换"
+  ]
+ },
+ {
+  "pid": "P11114",
+  "name": "[ROI 2024] 小推车 (Day 1)",
+  "difficulty": 7,
+  "tags": [
+   "动态规划 DP"
+  ]
+ },
+ {
+  "pid": "P11115",
+  "name": "[ROI 2024] 白菜 (Day 1)",
+  "difficulty": 8,
+  "tags": [
+   "线段树",
+   "扫描线"
+  ]
+ },
+ {
+  "pid": "P11116",
+  "name": "[ROI 2024] 割草 (Day 2)",
+  "difficulty": 3,
+  "tags": []
+ },
+ {
+  "pid": "P11117",
+  "name": "[ROI 2024] 交互式通道 (Day 2)",
+  "difficulty": 5,
+  "tags": []
+ },
+ {
+  "pid": "P11118",
+  "name": "[ROI 2024] 无人机比赛 (Day 2)",
+  "difficulty": 8,
+  "tags": []
+ },
+ {
+  "pid": "P11119",
+  "name": "[ROI 2024] 保持连接 (Day 2)",
+  "difficulty": 7,
+  "tags": []
+ },
+ {
+  "pid": "P11361",
+  "name": "[NOIP2024] 编辑字符串",
+  "difficulty": 5,
+  "tags": [
+   "字符串",
+   "贪心",
+   "前缀和",
+   "Ad-hoc",
+   "分类讨论"
+  ]
+ },
+ {
+  "pid": "P11362",
+  "name": "[NOIP2024] 遗失的赋值",
+  "difficulty": 4,
+  "tags": [
+   "组合数学"
+  ]
+ },
+ {
+  "pid": "P11363",
+  "name": "[NOIP2024] 树的遍历",
+  "difficulty": 7,
+  "tags": [
+   "树形 DP",
+   "容斥原理"
+  ]
+ },
+ {
+  "pid": "P11364",
+  "name": "[NOIP2024] 树上查询",
+  "difficulty": 7,
+  "tags": [
+   "线段树",
+   "树上启发式合并",
+   "cdq 分治",
+   "最近公共祖先 LCA",
+   "扫描线",
+   "笛卡尔树",
+   "二区间合并（猫树分治）"
+  ]
+ },
+ {
+  "pid": "P11381",
+  "name": "[POI 2024/2025 R1] Bitada",
+  "difficulty": 5,
+  "tags": [
+   "树形 DP"
+  ]
+ },
+ {
+  "pid": "P11382",
+  "name": "[POI 2024/2025 R1] Kasyno（交互，无法评测）",
+  "difficulty": 0,
+  "tags": []
+ },
+ {
+  "pid": "P11383",
+  "name": "[POI 2024/2025 R1] Sprawiedliwy podział",
+  "difficulty": 7,
+  "tags": [
+   "数学",
+   "贪心",
+   "构造",
+   "Ad-hoc"
+  ]
+ },
+ {
+  "pid": "P11384",
+  "name": "[POI 2024/2025 R1] Usuwanie",
+  "difficulty": 1,
+  "tags": []
+ },
+ {
+  "pid": "P11385",
+  "name": "[POI 2024/2025 R1] Walki robotów",
+  "difficulty": 3,
+  "tags": []
+ },
+ {
+  "pid": "P11386",
+  "name": "[POI 2024/2025 R1] Zamek cykliczny",
+  "difficulty": 5,
+  "tags": []
+ },
+ {
+  "pid": "P11449",
+  "name": "[USACO24DEC] Roundabount Rounding B",
+  "difficulty": 3,
+  "tags": [
+   "数学"
+  ]
+ },
+ {
+  "pid": "P11450",
+  "name": "[USACO24DEC] Farmer John's Cheese Block B",
+  "difficulty": 2,
+  "tags": [
+   "模拟"
+  ]
+ },
+ {
+  "pid": "P11451",
+  "name": "[USACO24DEC] It's Mooin' Time B",
+  "difficulty": 3,
+  "tags": [
+   "字符串"
+  ]
+ },
+ {
+  "pid": "P11452",
+  "name": "[USACO24DEC] Cake Game S",
+  "difficulty": 3,
+  "tags": [
+   "贪心",
+   "前缀和"
+  ]
+ },
+ {
+  "pid": "P11453",
+  "name": "[USACO24DEC] Deforestation S",
+  "difficulty": 4,
+  "tags": [
+   "贪心",
+   "线段树",
+   "二分",
+   "并查集",
+   "堆",
+   "差分约束"
+  ]
+ },
+ {
+  "pid": "P11454",
+  "name": "[USACO24DEC] 2D Conveyer Belt S",
+  "difficulty": 5,
+  "tags": [
+   "图论",
+   "深度优先搜索 DFS",
+   "连通块",
+   "离线处理"
+  ]
+ },
+ {
+  "pid": "P11455",
+  "name": "[USACO24DEC] Cowdependence G",
+  "difficulty": 5,
+  "tags": [
+   "贪心",
+   "二分",
+   "根号分治"
+  ]
+ },
+ {
+  "pid": "P11456",
+  "name": "[USACO24DEC] Interstellar Intervals G",
+  "difficulty": 5,
+  "tags": [
+   "动态规划 DP",
+   "树状数组"
+  ]
+ },
+ {
+  "pid": "P11457",
+  "name": "[USACO24DEC] Job Completion G",
+  "difficulty": 5,
+  "tags": [
+   "贪心",
+   "堆",
+   "反悔贪心"
+  ]
+ },
+ {
+  "pid": "P11458",
+  "name": "[USACO24DEC] All Pairs Similarity P",
+  "difficulty": 8,
+  "tags": [
+   "容斥原理",
+   "快速沃尔什变换 FWT",
+   "状压 DP"
+  ]
+ },
+ {
+  "pid": "P11459",
+  "name": "[USACO24DEC] It's Mooin' Time P",
+  "difficulty": 7,
+  "tags": [
+   "动态规划 DP",
+   "动态规划优化",
+   "闵可夫斯基和 Minkowski sum"
+  ]
+ },
+ {
+  "pid": "P11460",
+  "name": "[USACO24DEC] Maximize Minimum Difference P",
+  "difficulty": 8,
+  "tags": [
+   "数学",
+   "分类讨论"
+  ]
+ },
+ {
+  "pid": "P11662",
+  "name": "[JOI 2025 Final] 方格染色 / Grid Coloring",
+  "difficulty": 4,
+  "tags": [
+   "贪心",
+   "二分",
+   "双指针 two-pointer"
+  ]
+ },
+ {
+  "pid": "P11663",
+  "name": "[JOI 2025 Final] 勇者比太郎 2 / Bitaro the Brave 2",
+  "difficulty": 4,
+  "tags": [
+   "线段树",
+   "二分",
+   "单调队列",
+   "前缀和",
+   "ST 表"
+  ]
+ },
+ {
+  "pid": "P11664",
+  "name": "[JOI 2025 Final] 缆车 / Mi Teleférico",
+  "difficulty": 7,
+  "tags": [
+   "并查集",
+   "树状数组",
+   "生成树",
+   "扫描线"
+  ]
+ },
+ {
+  "pid": "P11666",
+  "name": "[JOI 2025 Final] 邮局 / Post Office",
+  "difficulty": 8,
+  "tags": [
+   "线段树",
+   "基环树"
+  ]
+ },
+ {
+  "pid": "P11667",
+  "name": "[USACO25JAN] Astral Superposition B",
+  "difficulty": 3,
+  "tags": [
+   "模拟",
+   "分类讨论"
+  ]
+ },
+ {
+  "pid": "P11668",
+  "name": "[USACO25JAN] It's Mooin' Time II B",
+  "difficulty": 3,
+  "tags": [
+   "贪心"
+  ]
+ },
+ {
+  "pid": "P11669",
+  "name": "[USACO25JAN] Cow Checkups B",
+  "difficulty": 3,
+  "tags": [
+   "动态规划 DP",
+   "枚举",
+   "区间 DP",
+   "双指针 two-pointer"
+  ]
+ },
+ {
+  "pid": "P11670",
+  "name": "[USACO25JAN] Cow Checkups S",
+  "difficulty": 4,
+  "tags": [
+   "前缀和"
+  ]
+ },
+ {
+  "pid": "P11671",
+  "name": "[USACO25JAN] Farmer John's Favorite Operation S",
+  "difficulty": 4,
+  "tags": [
+   "贪心",
+   "二分",
+   "排序",
+   "双指针 two-pointer"
+  ]
+ },
+ {
+  "pid": "P11672",
+  "name": "[USACO25JAN] Table Recovery S",
+  "difficulty": 5,
+  "tags": [
+   "Ad-hoc"
+  ]
+ },
+ {
+  "pid": "P11673",
+  "name": "[USACO25JAN] Median Heap G",
+  "difficulty": 5,
+  "tags": [
+   "暴力数据结构",
+   "树形 DP",
+   "离线处理"
+  ]
+ },
+ {
+  "pid": "P11674",
+  "name": "[USACO25JAN] Reachable Pairs G",
+  "difficulty": 4,
+  "tags": [
+   "并查集"
+  ]
+ },
+ {
+  "pid": "P11675",
+  "name": "[USACO25JAN] Photo Op G",
+  "difficulty": 7,
+  "tags": []
+ },
+ {
+  "pid": "P11676",
+  "name": "[USACO25JAN] DFS Order P",
+  "difficulty": 5,
+  "tags": [
+   "区间 DP"
+  ]
+ },
+ {
+  "pid": "P11677",
+  "name": "[USACO25JAN] Shock Wave P",
+  "difficulty": 8,
+  "tags": [
+   "二分",
+   "分类讨论"
+  ]
+ },
+ {
+  "pid": "P11678",
+  "name": "[USACO25JAN] Watering the Plants P",
+  "difficulty": 8,
+  "tags": [
+   "平衡树",
+   "斜率维护技巧 slope trick"
+  ]
+ },
+ {
+  "pid": "P11788",
+  "name": "[JOI 2019 Final] 勇者比太郎 / Bitaro the Brave",
+  "difficulty": 3,
+  "tags": [
+   "模拟",
+   "前缀和"
+  ]
+ },
+ {
+  "pid": "P11789",
+  "name": "[JOI 2019 Final] 画展 / Exhibition",
+  "difficulty": 4,
+  "tags": [
+   "贪心",
+   "排序",
+   "双指针 two-pointer"
+  ]
+ },
+ {
+  "pid": "P11790",
+  "name": "[JOI 2017 Final] 焚风现象 / Foehn Phenomena",
+  "difficulty": 4,
+  "tags": [
+   "线段树",
+   "差分"
+  ]
+ },
+ {
+  "pid": "P11791",
+  "name": "[JOI 2017 Final] 准高速电车 / Semiexpress",
+  "difficulty": 5,
+  "tags": []
+ },
+ {
+  "pid": "P11792",
+  "name": "[JOI 2017 Final] JOIOI 王国 / Kingdom of JOIOI",
+  "difficulty": 5,
+  "tags": [
+   "二分"
+  ]
+ },
+ {
+  "pid": "P11793",
+  "name": "[JOI 2016 Final] 橙子装箱 / Oranges",
+  "difficulty": 3,
+  "tags": [
+   "动态规划 DP",
+   "贪心"
+  ]
+ },
+ {
+  "pid": "P11794",
+  "name": "[JOI 2016 Final] 集邮比赛 2 / Collecting Stamps 2",
+  "difficulty": 3,
+  "tags": [
+   "前缀和"
+  ]
+ },
+ {
+  "pid": "P11795",
+  "name": "[JOI 2016 Final] 铁路票价 / Train Fare",
+  "difficulty": 5,
+  "tags": [
+   "广度优先搜索 BFS",
+   "最短路",
+   "离线处理"
+  ]
+ },
+ {
+  "pid": "P11836",
+  "name": "[USACO25FEB] Reflection B",
+  "difficulty": 2,
+  "tags": [
+   "模拟"
+  ]
+ },
+ {
+  "pid": "P11837",
+  "name": "[USACO25FEB] Making Mexes B",
+  "difficulty": 2,
+  "tags": [
+   "贪心"
+  ]
+ },
+ {
+  "pid": "P11838",
+  "name": "[USACO25FEB] Printing Sequences B",
+  "difficulty": 4,
+  "tags": [
+   "模拟",
+   "递归",
+   "剪枝",
+   "区间 DP"
+  ]
+ },
+ {
+  "pid": "P11839",
+  "name": "[USACO25FEB] The Best Lineup S",
+  "difficulty": 4,
+  "tags": [
+   "模拟",
+   "贪心",
+   "排序",
+   "反悔贪心"
+  ]
+ },
+ {
+  "pid": "P11840",
+  "name": "[USACO25FEB] Vocabulary Quiz S",
+  "difficulty": 4,
+  "tags": [
+   "树的遍历"
+  ]
+ },
+ {
+  "pid": "P11841",
+  "name": "[USACO25FEB] Transforming Pairs S",
+  "difficulty": 3,
+  "tags": [
+   "贪心",
+   "数论"
+  ]
+ },
+ {
+  "pid": "P11842",
+  "name": "[USACO25FEB] Bessie's Function G",
+  "difficulty": 5,
+  "tags": [
+   "树形 DP",
+   "基环树"
+  ]
+ },
+ {
+  "pid": "P11843",
+  "name": "[USACO25FEB] The Best Subsequence G",
+  "difficulty": 6,
+  "tags": [
+   "贪心",
+   "二分",
+   "哈希 hashing"
+  ]
+ },
+ {
+  "pid": "P11844",
+  "name": "[USACO25FEB] Friendship Editing G",
+  "difficulty": 7,
+  "tags": [
+   "状压 DP"
+  ]
+ },
+ {
+  "pid": "P11845",
+  "name": "[USACO25FEB] Min Max Subarrays P",
+  "difficulty": 7,
+  "tags": [
+   "二分",
+   "分类讨论",
+   "单调栈"
+  ]
+ },
+ {
+  "pid": "P11846",
+  "name": "[USACO25FEB] Transforming Pairs P",
+  "difficulty": 8,
+  "tags": [
+   "数学",
+   "最大公约数 gcd",
+   "分类讨论"
+  ]
+ },
+ {
+  "pid": "P11847",
+  "name": "[USACO25FEB] True or False Test P",
+  "difficulty": 7,
+  "tags": [
+   "动态规划 DP",
+   "决策单调性"
+  ]
+ },
+ {
+  "pid": "P11983",
+  "name": "[JOIST 2025] 展览会 3 / Exhibition 3",
+  "difficulty": 8,
+  "tags": [
+   "贪心",
+   "线段树",
+   "倍增"
+  ]
+ },
+ {
+  "pid": "P11985",
+  "name": "[JOIST 2025] 比太郎之旅 2 / Bitaro's Travel 2",
+  "difficulty": 7,
+  "tags": [
+   "倍增",
+   "Kruskal 重构树"
+  ]
+ },
+ {
+  "pid": "P11986",
+  "name": "[JOIST 2025] 救护车 / Ambulance",
+  "difficulty": 8,
+  "tags": [
+   "贪心",
+   "背包 DP"
+  ]
+ },
+ {
+  "pid": "P11987",
+  "name": "[JOIST 2025] 集邮比赛 4 / Collecting Stamps 4",
+  "difficulty": 7,
+  "tags": []
+ },
+ {
+  "pid": "P11988",
+  "name": "[JOIST 2025] 宇宙怪盗 / Space Thief",
+  "difficulty": 8,
+  "tags": [
+   "点分治"
+  ]
+ },
+ {
+  "pid": "P11989",
+  "name": "[JOIST 2025] 勇者比太郎 3 / Bitaro the Brave 3",
+  "difficulty": 8,
+  "tags": [
+   "贪心",
+   "凸包",
+   "Hall 定理"
+  ]
+ },
+ {
+  "pid": "P11990",
+  "name": "[JOIST 2025] 大会 / Conference",
+  "difficulty": 8,
+  "tags": [
+   "动态规划 DP",
+   "贪心",
+   "分类讨论"
+  ]
+ },
+ {
+  "pid": "P11991",
+  "name": "[JOIST 2025] 多方通信 / Multi Communication",
+  "difficulty": 7,
+  "tags": [
+   "倍增"
+  ]
+ },
+ {
+  "pid": "P11992",
+  "name": "[JOIST 2025] 电路 2 / Circuit 2",
+  "difficulty": 8,
+  "tags": [
+   "二分",
+   "分块"
+  ]
+ },
+ {
+  "pid": "P11993",
+  "name": "[JOIST 2025] 迁移计划 / Migration Plan",
+  "difficulty": 7,
+  "tags": [
+   "线段树",
+   "线段树合并"
+  ]
+ },
+ {
+  "pid": "P11994",
+  "name": "[JOIST 2025] 外郎糕 / Uiro",
+  "difficulty": 8,
+  "tags": [
+   "贪心",
+   "二分",
+   "ST 表"
+  ]
+ },
+ {
+  "pid": "P12022",
+  "name": "[USACO25OPEN] Hoof Paper Scissors Minus One B",
+  "difficulty": 2,
+  "tags": [
+   "枚举"
+  ]
+ },
+ {
+  "pid": "P12023",
+  "name": "[USACO25OPEN] More Cow Photos B",
+  "difficulty": 2,
+  "tags": [
+   "构造"
+  ]
+ },
+ {
+  "pid": "P12024",
+  "name": "[USACO25OPEN] It's Mooin' Time III B",
+  "difficulty": 4,
+  "tags": [
+   "二分",
+   "枚举"
+  ]
+ },
+ {
+  "pid": "P12025",
+  "name": "[USACO25OPEN] Sequence Construction S",
+  "difficulty": 5,
+  "tags": [
+   "位运算",
+   "构造",
+   "Ad-hoc"
+  ]
+ },
+ {
+  "pid": "P12026",
+  "name": "[USACO25OPEN] Compatible Pairs S",
+  "difficulty": 4,
+  "tags": [
+   "图论",
+   "贪心",
+   "图论建模",
+   "拓扑排序"
+  ]
+ },
+ {
+  "pid": "P12027",
+  "name": "[USACO25OPEN] Ski Slope S",
+  "difficulty": 4,
+  "tags": [
+   "动态规划 DP",
+   "二分",
+   "树状数组",
+   "离散化",
+   "深度优先搜索 DFS",
+   "树形 DP",
+   "图论建模",
+   "前缀和"
+  ]
+ },
+ {
+  "pid": "P12028",
+  "name": "[USACO25OPEN] Moo Decomposition G",
+  "difficulty": 4,
+  "tags": [
+   "字符串",
+   "数学",
+   "组合数学",
+   "逆元"
+  ]
+ },
+ {
+  "pid": "P12029",
+  "name": "[USACO25OPEN] Election Queries G",
+  "difficulty": 5,
+  "tags": [
+   "模拟",
+   "线段树",
+   "双指针 two-pointer"
+  ]
+ },
+ {
+  "pid": "P12030",
+  "name": "[USACO25OPEN] OohMoo Milk G",
+  "difficulty": 5,
+  "tags": [
+   "贪心",
+   "博弈论",
+   "二分"
+  ]
+ },
+ {
+  "pid": "P12031",
+  "name": "[USACO25OPEN] Forklift Certified P",
+  "difficulty": 5,
+  "tags": [
+   "线段树",
+   "图论建模",
+   "拓扑排序",
+   "可持久化线段树",
+   "扫描线"
+  ]
+ },
+ {
+  "pid": "P12032",
+  "name": "[USACO25OPEN] Lazy Sort P",
+  "difficulty": 7,
+  "tags": []
+ },
+ {
+  "pid": "P12033",
+  "name": "[USACO25OPEN] Package Pickup P",
+  "difficulty": 8,
+  "tags": []
+ },
+ {
+  "pid": "P12506",
+  "name": "[ROI 2025 Day2] 沼泽里的青蛙",
+  "difficulty": 7,
+  "tags": [
+   "计算几何",
+   "并查集",
+   "分块",
+   "平面几何"
+  ]
+ },
+ {
+  "pid": "P12507",
+  "name": "[ROI 2025 Day2] 最小化逆序对",
+  "difficulty": 7,
+  "tags": []
+ },
+ {
+  "pid": "P12508",
+  "name": "[ROI 2025 Day2] 程序员的日常",
+  "difficulty": 8,
+  "tags": [
+   "贪心",
+   "线段树",
+   "ST 表",
+   "单调栈",
+   "离线处理"
+  ]
+ },
+ {
+  "pid": "P12736",
+  "name": "[POI 2016 R2] 圣诞灯链 Christmas chain",
+  "difficulty": 6,
+  "tags": [
+   "倍增",
+   "并查集"
+  ]
+ },
+ {
+  "pid": "P12737",
+  "name": "[POI 2016 R2] 可变方向道路 Vari-directional Streets",
+  "difficulty": 0,
+  "tags": []
+ },
+ {
+  "pid": "P12738",
+  "name": "[POI 2016 R2] 口吃 Stutter",
+  "difficulty": 5,
+  "tags": []
+ },
+ {
+  "pid": "P12739",
+  "name": "[POI 2016 R2] 快打砖块 Arkanoid",
+  "difficulty": 0,
+  "tags": []
+ },
+ {
+  "pid": "P12740",
+  "name": "[POI 2016 R2] 不是 Nim 游戏 Not Nim",
+  "difficulty": 7,
+  "tags": [
+   "数学",
+   "博弈论"
+  ]
+ },
+ {
+  "pid": "P12741",
+  "name": "[POI 2016 R3] 等价程序 Equivalent programs",
+  "difficulty": 5,
+  "tags": []
+ },
+ {
+  "pid": "P12742",
+  "name": "[POI 2016 R3] 信使 Messenger",
+  "difficulty": 7,
+  "tags": [
+   "动态规划 DP",
+   "组合数学",
+   "容斥原理"
+  ]
+ },
+ {
+  "pid": "P12743",
+  "name": "[POI 2016 R3] 勤奋的约翰尼 Diligent Johny",
+  "difficulty": 0,
+  "tags": []
+ },
+ {
+  "pid": "P12744",
+  "name": "[POI 2016 R3] 树篱 Hedge",
+  "difficulty": 0,
+  "tags": []
+ },
+ {
+  "pid": "P12745",
+  "name": "[POI 2016 R3] 俱乐部成员 Club members",
+  "difficulty": 8,
+  "tags": [
+   "图论",
+   "分治",
+   "二分图",
+   "位运算",
+   "Ad-hoc"
+  ]
+ },
+ {
+  "pid": "P12746",
+  "name": "[POI 2016 R3] 非凡旅行 Amusing journeys",
+  "difficulty": 7,
+  "tags": [
+   "深度优先搜索 DFS",
+   "双连通分量",
+   "分类讨论"
+  ]
+ },
+ {
+  "pid": "P12747",
+  "name": "[POI 2016 R3] 巡游 Parade",
+  "difficulty": 4,
+  "tags": [
+   "动态规划 DP",
+   "树形 DP"
+  ]
+ },
+ {
+  "pid": "P12748",
+  "name": "[POI 2017 R2] 体育比赛 Sports competition",
+  "difficulty": 4,
+  "tags": [
+   "图论建模"
+  ]
+ },
+ {
+  "pid": "P12749",
+  "name": "[POI 2017 R2] 罢工 Strikes",
+  "difficulty": 4,
+  "tags": []
+ },
+ {
+  "pid": "P12750",
+  "name": "[POI 2017 R2] 数字之和 Sum of digits",
+  "difficulty": 6,
+  "tags": [
+   "二分",
+   "数位 DP",
+   "前缀和"
+  ]
+ },
+ {
+  "pid": "P12751",
+  "name": "[POI 2017 R2] 集装箱 Shipping containers",
+  "difficulty": 4,
+  "tags": [
+   "根号分治"
+  ]
+ },
+ {
+  "pid": "P12752",
+  "name": "[POI 2017 R2] 城堡 Castle",
+  "difficulty": 0,
+  "tags": []
+ },
+ {
+  "pid": "P12753",
+  "name": "[POI 2017 R3] 披萨配送员 Pizza delivery",
+  "difficulty": 5,
+  "tags": [
+   "贪心",
+   "树链剖分"
+  ]
+ },
+ {
+  "pid": "P12754",
+  "name": "[POI 2017 R3] 米达斯 Midas",
+  "difficulty": 0,
+  "tags": []
+ },
+ {
+  "pid": "P12755",
+  "name": "[POI 2017 R3] 评分 Grades",
+  "difficulty": 0,
+  "tags": []
+ },
+ {
+  "pid": "P12756",
+  "name": "[POI 2017 R3] 烤三明治 Panini",
+  "difficulty": 0,
+  "tags": []
+ },
+ {
+  "pid": "P12757",
+  "name": "[POI 2017 R3] 厨师 Cook【交互题暂未配置】",
+  "difficulty": 7,
+  "tags": [
+   "动态规划 DP",
+   "递推",
+   "倍增",
+   "动态规划优化"
+  ]
+ },
+ {
+  "pid": "P12758",
+  "name": "[POI 2017 R3] 奇偶路口 Crossroads of parity",
+  "difficulty": 7,
+  "tags": [
+   "生成树",
+   "位运算"
+  ]
+ },
+ {
+  "pid": "P12759",
+  "name": "[POI 2018 R2] 转账 Transfers",
+  "difficulty": 0,
+  "tags": []
+ },
+ {
+  "pid": "P12760",
+  "name": "[POI 2018 R2] 自行车道 Bike paths",
+  "difficulty": 4,
+  "tags": [
+   "强连通分量",
+   "Tarjan"
+  ]
+ },
+ {
+  "pid": "P12761",
+  "name": "[POI 2018 R2] 列车员 Conductor",
+  "difficulty": 7,
+  "tags": [
+   "动态规划 DP",
+   "线段树"
+  ]
+ },
+ {
+  "pid": "P12762",
+  "name": "[POI 2018 R2] 电信中继站 Transceivers",
+  "difficulty": 5,
+  "tags": [
+   "线段树",
+   "分块",
+   "差分"
+  ]
+ },
+ {
+  "pid": "P12763",
+  "name": "[POI 2018 R2] 诗集 Book of poetry",
+  "difficulty": 6,
+  "tags": [
+   "贪心"
+  ]
+ },
+ {
+  "pid": "P12764",
+  "name": "[POI 2018 R3] 两个棋子 Two stones",
+  "difficulty": 7,
+  "tags": []
+ },
+ {
+  "pid": "P12765",
+  "name": "[POI 2018 R3] 三座塔 2 Three towers 2",
+  "difficulty": 7,
+  "tags": []
+ },
+ {
+  "pid": "P12766",
+  "name": "[POI 2018 R3] 完备数 Complete numbers",
+  "difficulty": 7,
+  "tags": []
+ },
+ {
+  "pid": "P12767",
+  "name": "[POI 2018 R3] 围栏 Fence",
+  "difficulty": 7,
+  "tags": [
+   "动态规划 DP",
+   "计算几何",
+   "动态规划优化",
+   "扫描线",
+   "极角排序"
+  ]
+ },
+ {
+  "pid": "P12768",
+  "name": "[POI 2018 R3] 三人编程锦标赛 Triinformathlon",
+  "difficulty": 7,
+  "tags": [
+   "图论",
+   "树形数据结构",
+   "cdq 分治",
+   "强连通分量"
+  ]
+ },
+ {
+  "pid": "P12769",
+  "name": "[POI 2018 R3] 两根长棒 Two long candy sticks",
+  "difficulty": 0,
+  "tags": []
+ },
+ {
+  "pid": "P12770",
+  "name": "[POI 2018 R3] 出租车 Taxis",
+  "difficulty": 4,
+  "tags": [
+   "线段树",
+   "STL"
+  ]
+ },
+ {
+  "pid": "P12771",
+  "name": "[POI 2018 R3] 多项式 Polynomial",
+  "difficulty": 7,
+  "tags": [
+   "快速数论变换 NTT"
+  ]
+ },
+ {
+  "pid": "P12772",
+  "name": "[POI 2018/2019 R1] 俱乐部成员 2 Club members 2",
+  "difficulty": 0,
+  "tags": []
+ },
+ {
+  "pid": "P12773",
+  "name": "[POI 2018/2019 R1] 马虎 Nonchalance",
+  "difficulty": 7,
+  "tags": [
+   "构造"
+  ]
+ },
+ {
+  "pid": "P12774",
+  "name": "[POI 2018/2019 R1] 一对项链 Pair of necklaces",
+  "difficulty": 0,
+  "tags": []
+ },
+ {
+  "pid": "P12775",
+  "name": "[POI 2018/2019 R1] 子序列 Subsequences",
+  "difficulty": 7,
+  "tags": [
+   "随机化",
+   "Ad-hoc"
+  ]
+ },
+ {
+  "pid": "P12776",
+  "name": "[POI 2018/2019 R1] 小机器人 Robby the little robot",
+  "difficulty": 0,
+  "tags": []
+ },
+ {
+  "pid": "P12895",
+  "name": "[POI 2019/2020 R2] 假期 Wakacje Bajtazara",
+  "difficulty": 4,
+  "tags": [
+   "动态规划 DP",
+   "树的直径"
+  ]
+ },
+ {
+  "pid": "P12896",
+  "name": "[POI 2019/2020 R2] 四叉树 Drzewo czwórkowe",
+  "difficulty": 0,
+  "tags": []
+ },
+ {
+  "pid": "P12897",
+  "name": "[POI 2019/2020 R2] 伟大倒塌 Wielki Upadek",
+  "difficulty": 0,
+  "tags": []
+ },
+ {
+  "pid": "P12898",
+  "name": "[POI 2019/2020 R2] 牢骚 Marudny Bajtazar",
+  "difficulty": 0,
+  "tags": []
+ },
+ {
+  "pid": "P12899",
+  "name": "[POI 2019/2020 R2] 幼儿园难题 Trudny dylemat przedszkolanina",
+  "difficulty": 5,
+  "tags": [
+   "搜索",
+   "数学"
+  ]
+ },
+ {
+  "pid": "P12911",
+  "name": "[POI 2020/2021 R2] 棋盘 / Projekt planszy",
+  "difficulty": 7,
+  "tags": [
+   "进制",
+   "构造",
+   "Ad-hoc"
+  ]
+ },
+ {
+  "pid": "P12912",
+  "name": "[POI 2020/2021 R2] 收拾背包 / Pakowanie plecaka",
+  "difficulty": 7,
+  "tags": [
+   "动态规划 DP",
+   "线段树",
+   "平衡树",
+   "堆"
+  ]
+ },
+ {
+  "pid": "P12913",
+  "name": "[POI 2020/2021 R2] 小矮人摄影 / Zdjęcia krasnali",
+  "difficulty": 7,
+  "tags": []
+ },
+ {
+  "pid": "P12914",
+  "name": "[POI 2020/2021 R2] 沙滩游客 / Plażowicze",
+  "difficulty": 4,
+  "tags": []
+ },
+ {
+  "pid": "P12915",
+  "name": "[POI 2020/2021 R2] 模板 / Szablon Bajtogrodu",
+  "difficulty": 5,
+  "tags": [
+   "哈希 hashing"
+  ]
+ },
+ {
+  "pid": "P12916",
+  "name": "[POI 2021/2022 R1] 剪辑师 / Montażysta",
+  "difficulty": 5,
+  "tags": [
+   "贪心",
+   "反悔贪心"
+  ]
+ },
+ {
+  "pid": "P12920",
+  "name": "[POI 2021/2022 R3] 河流 / Rzeki",
+  "difficulty": 0,
+  "tags": []
+ },
+ {
+  "pid": "P12921",
+  "name": "[POI 2021/2022 R3] 挑剔的 Bajtazar / Wybredny Bajtazar",
+  "difficulty": 5,
+  "tags": [
+   "线段树",
+   "二分"
+  ]
+ },
+ {
+  "pid": "P12922",
+  "name": "[POI 2021/2022 R3] 流星 / Meteory",
+  "difficulty": 7,
+  "tags": []
+ },
+ {
+  "pid": "P12923",
+  "name": "[POI 2021/2022 R3] 模板 2 / Szablon 2",
+  "difficulty": 7,
+  "tags": [
+   "字符串",
+   "贪心",
+   "并查集",
+   "Z 函数"
+  ]
+ },
+ {
+  "pid": "P12925",
+  "name": "[POI 2022/2023 R2] 病毒 / Wirus",
+  "difficulty": 5,
+  "tags": [
+   "矩阵加速",
+   "bitset"
+  ]
+ },
+ {
+  "pid": "P12927",
+  "name": "[POI 2022/2023 R2] 车厢 / Wagony",
+  "difficulty": 4,
+  "tags": []
+ },
+ {
+  "pid": "P12928",
+  "name": "[POI 2022/2023 R2] 伐木工人 / Drwale",
+  "difficulty": 4,
+  "tags": [
+   "动态规划 DP",
+   "位运算",
+   "bitset"
+  ]
+ },
+ {
+  "pid": "P12929",
+  "name": "[POI 2022/2023 R2] 攀登 / Wspinaczka",
+  "difficulty": 5,
+  "tags": [
+   "状压 DP"
+  ]
+ },
+ {
+  "pid": "P13271",
+  "name": "[NOI2025] 机器人",
+  "difficulty": 4,
+  "tags": [
+   "图论",
+   "图论建模",
+   "最短路"
+  ]
+ },
+ {
+  "pid": "P13272",
+  "name": "[NOI2025] 序列变换",
+  "difficulty": 7,
+  "tags": [
+   "动态规划 DP",
+   "动态规划优化"
+  ]
+ },
+ {
+  "pid": "P13273",
+  "name": "[NOI2025] 数字树",
+  "difficulty": 8,
+  "tags": [
+   "线段树",
+   "排序",
+   "动态树 LCT",
+   "可持久化线段树",
+   "哈希 hashing",
+   "线段树合并"
+  ]
+ },
+ {
+  "pid": "P13274",
+  "name": "[NOI2025] 三目运算符",
+  "difficulty": 6,
+  "tags": [
+   "线段树",
+   "分块"
+  ]
+ },
+ {
+  "pid": "P13275",
+  "name": "[NOI2025] 集合",
+  "difficulty": 8,
+  "tags": [
+   "容斥原理",
+   "快速沃尔什变换 FWT",
+   "集合幂级数，子集卷积"
+  ]
+ },
+ {
+  "pid": "P13276",
+  "name": "[NOI2025] 绝对防御",
+  "difficulty": 8,
+  "tags": [
+   "线段树",
+   "二分"
+  ]
+ },
+ {
+  "pid": "P14055",
+  "name": "[POI 2015 R3] 路标 Direction signs",
+  "difficulty": 7,
+  "tags": []
+ },
+ {
+  "pid": "P14204",
+  "name": "[JOIST 2023] 最后之战 / The Last Battle",
+  "difficulty": 8,
+  "tags": []
+ },
+ {
+  "pid": "P14205",
+  "name": "[ROI 2016 Day1] 要塞防御",
+  "difficulty": 3,
+  "tags": []
+ },
+ {
+  "pid": "P14206",
+  "name": "[ROI 2016 Day1] 机器人实验",
+  "difficulty": 5,
+  "tags": [
+   "图论",
+   "深度优先搜索 DFS",
+   "拓扑排序",
+   "Tarjan",
+   "构造",
+   "基环树"
+  ]
+ },
+ {
+  "pid": "P14207",
+  "name": "[ROI 2016 Day1] 捕捞，还是不捕捞？",
+  "difficulty": 5,
+  "tags": [
+   "贪心",
+   "线段树",
+   "二分",
+   "树状数组"
+  ]
+ },
+ {
+  "pid": "P14208",
+  "name": "[ROI 2016 Day1] 人烟之山",
+  "difficulty": 7,
+  "tags": []
+ },
+ {
+  "pid": "P14209",
+  "name": "[ROI 2016 Day2] 视频监控管理",
+  "difficulty": 3,
+  "tags": []
+ },
+ {
+  "pid": "P14210",
+  "name": "[ROI 2016 Day2] DNA 解码",
+  "difficulty": 4,
+  "tags": [
+   "二分"
+  ]
+ },
+ {
+  "pid": "P14211",
+  "name": "[ROI 2016 Day2] 快递服务",
+  "difficulty": 7,
+  "tags": [
+   "树上启发式合并",
+   "最近公共祖先 LCA"
+  ]
+ },
+ {
+  "pid": "P14212",
+  "name": "[ROI 2016 Day2] 二进制输入",
+  "difficulty": 8,
+  "tags": [
+   "字符串",
+   "字典树 Trie",
+   "后缀数组 SA",
+   "根号分治"
+  ]
+ },
+ {
+  "pid": "P14262",
+  "name": "[ROI 2015 Day1] 自动好友",
+  "difficulty": 3,
+  "tags": [
+   "排列组合",
+   "容斥原理"
+  ]
+ },
+ {
+  "pid": "P14263",
+  "name": "[ROI 2015 Day1] 纪念碑",
+  "difficulty": 4,
+  "tags": []
+ },
+ {
+  "pid": "P14264",
+  "name": "[ROI 2015 Day1] 珍珠刺绣",
+  "difficulty": 5,
+  "tags": []
+ },
+ {
+  "pid": "P14265",
+  "name": "[ROI 2015 Day1] 企鹅研究",
+  "difficulty": 7,
+  "tags": [
+   "贪心",
+   "线段树",
+   "堆",
+   "优先队列",
+   "链表",
+   "反悔贪心"
+  ]
+ },
+ {
+  "pid": "P14266",
+  "name": "[ROI 2015 Day2] 保护野生动物",
+  "difficulty": 3,
+  "tags": [
+   "位运算",
+   "构造"
+  ]
+ },
+ {
+  "pid": "P14267",
+  "name": "[ROI 2015 Day2] 潜水艇",
+  "difficulty": 4,
+  "tags": [
+   "动态规划 DP",
+   "贪心",
+   "枚举",
+   "前缀和"
+  ]
+ },
+ {
+  "pid": "P14268",
+  "name": "[ROI 2015 Day2] 路灯",
+  "difficulty": 7,
+  "tags": [
+   "线段树",
+   "吉司机线段树 segment tree beats"
+  ]
+ },
+ {
+  "pid": "P14269",
+  "name": "[ROI 2015 Day2] 警报系统",
+  "difficulty": 7,
+  "tags": [
+   "点分治",
+   "拓扑排序",
+   "强连通分量",
+   "Tarjan"
+  ]
+ },
+ {
+  "pid": "P14272",
+  "name": "[ROI 2014 Day1] 玩具自动售货机",
+  "difficulty": 4,
+  "tags": [
+   "动态规划 DP",
+   "树形 DP"
+  ]
+ },
+ {
+  "pid": "P14273",
+  "name": "[ROI 2014 Day1] 鲁滨逊与鳄鱼",
+  "difficulty": 4,
+  "tags": [
+   "搜索",
+   "图论",
+   "广度优先搜索 BFS",
+   "图论建模",
+   "拓扑排序"
+  ]
+ },
+ {
+  "pid": "P14274",
+  "name": "[ROI 2014 Day1] Petya 与机器人",
+  "difficulty": 5,
+  "tags": [
+   "线段树"
+  ]
+ },
+ {
+  "pid": "P14275",
+  "name": "[ROI 2014 Day1] 对撞机 2.0",
+  "difficulty": 7,
+  "tags": [
+   "计算几何"
+  ]
+ },
+ {
+  "pid": "P14276",
+  "name": "[ROI 2014 Day2] 电影学院",
+  "difficulty": 3,
+  "tags": [
+   "数学",
+   "贪心"
+  ]
+ },
+ {
+  "pid": "P14277",
+  "name": "[ROI 2014 Day2] 电影明星大会",
+  "difficulty": 4,
+  "tags": []
+ },
+ {
+  "pid": "P14278",
+  "name": "[ROI 2014 Day2] 健康饮食",
+  "difficulty": 5,
+  "tags": [
+   "动态规划 DP",
+   "树状数组"
+  ]
+ },
+ {
+  "pid": "P14279",
+  "name": "[ROI 2014 Day2] 乌拉尔高速公路",
+  "difficulty": 7,
+  "tags": [
+   "线段树",
+   "图论建模",
+   "拓扑排序"
+  ]
+ },
+ {
+  "pid": "P14340",
+  "name": "[JOISC 2019] 考试 / Examination",
+  "difficulty": 6,
+  "tags": [
+   "树状数组",
+   "cdq 分治",
+   "扫描线",
+   "离线处理"
+  ]
+ },
+ {
+  "pid": "P14341",
+  "name": "[JOISC 2019] 海狸的会面 / Meetings",
+  "difficulty": 7,
+  "tags": [
+   "随机化",
+   "树的重心"
+  ]
+ },
+ {
+  "pid": "P14342",
+  "name": "[JOISC 2019] 馕 / Naan",
+  "difficulty": 8,
+  "tags": [
+   "贪心"
+  ]
+ },
+ {
+  "pid": "P14343",
+  "name": "[JOISC 2019] 两个天线 / Two Antennas",
+  "difficulty": 7,
+  "tags": [
+   "扫描线",
+   "吉司机线段树 segment tree beats"
+  ]
+ },
+ {
+  "pid": "P14344",
+  "name": "[JOISC 2019] 两道料理 / Two Dishes",
+  "difficulty": 8,
+  "tags": [
+   "动态规划 DP",
+   "线段树",
+   "动态规划优化"
+  ]
+ },
+ {
+  "pid": "P14345",
+  "name": "[JOISC 2019] 两种交通 / Two Transportations",
+  "difficulty": 7,
+  "tags": [
+   "最短路"
+  ]
+ },
+ {
+  "pid": "P14346",
+  "name": "[JOISC 2019] 指定城市 / Designated Cities",
+  "difficulty": 7,
+  "tags": [
+   "贪心",
+   "线段树",
+   "树形 DP"
+  ]
+ },
+ {
+  "pid": "P14347",
+  "name": "[JOISC 2019] 灯 / Lamps",
+  "difficulty": 5,
+  "tags": [
+   "动态规划 DP"
+  ]
+ },
+ {
+  "pid": "P14348",
+  "name": "[JOISC 2019] 穿越时空 Bitaro / Bitaro, who Leaps through Time",
+  "difficulty": 7,
+  "tags": [
+   "线段树",
+   "分块"
+  ]
+ },
+ {
+  "pid": "P14349",
+  "name": "[JOISC 2019] 蛋糕 3 / Cake 3",
+  "difficulty": 7,
+  "tags": [
+   "动态规划 DP",
+   "四边形不等式",
+   "决策单调性"
+  ]
+ },
+ {
+  "pid": "P14350",
+  "name": "[JOISC 2019] 合并 / Mergers",
+  "difficulty": 5,
+  "tags": [
+   "并查集"
+  ]
+ },
+ {
+  "pid": "P14351",
+  "name": "[JOISC 2019] 矿物 / Minerals",
+  "difficulty": 7,
+  "tags": [
+   "动态规划 DP",
+   "分治",
+   "随机化"
+  ]
+ },
+ {
+  "pid": "P14365",
+  "name": "[JOISC 2018] 高速公路建设 / Construction of Highway",
+  "difficulty": 7,
+  "tags": [
+   "线段树",
+   "树状数组",
+   "颜色段均摊（珂朵莉树 ODT）",
+   "树链剖分"
+  ]
+ },
+ {
+  "pid": "P14366",
+  "name": "[JOISC 2018] 栅栏 / Fences",
+  "difficulty": 7,
+  "tags": [
+   "计算几何",
+   "最短路"
+  ]
+ },
+ {
+  "pid": "P14367",
+  "name": "[JOISC 2018] 帐篷 / Tents",
+  "difficulty": 5,
+  "tags": [
+   "动态规划 DP",
+   "组合数学"
+  ]
+ },
+ {
+  "pid": "P14368",
+  "name": "[JOISC 2018] 修行 / Asceticism",
+  "difficulty": 7,
+  "tags": [
+   "组合数学"
+  ]
+ },
+ {
+  "pid": "P14369",
+  "name": "[JOISC 2018] 路网服务 / Road Service",
+  "difficulty": 7,
+  "tags": [
+   "爬山算法 Local search",
+   "模拟退火"
+  ]
+ },
+ {
+  "pid": "P14370",
+  "name": "[JOISC 2018] 最差的记者 3 / Worst Reporter 3",
+  "difficulty": 4,
+  "tags": [
+   "数学"
+  ]
+ },
+ {
+  "pid": "P14371",
+  "name": "[JOISC 2018] 航空路线图 / Airline Route Map",
+  "difficulty": 8,
+  "tags": [
+   "图论"
+  ]
+ },
+ {
+  "pid": "P14372",
+  "name": "[JOISC 2018] 比太郎的聚会 / Bitaro's Party",
+  "difficulty": 7,
+  "tags": [
+   "根号分治"
+  ]
+ },
+ {
+  "pid": "P14373",
+  "name": "[JOISC 2018] 安全门 / Security Gate",
+  "difficulty": 8,
+  "tags": [
+   "动态规划 DP",
+   "动态规划优化"
+  ]
+ },
+ {
+  "pid": "P14374",
+  "name": "[JOISC 2018] 糖果 / Candies",
+  "difficulty": 6,
+  "tags": [
+   "贪心",
+   "链表",
+   "反悔贪心"
+  ]
+ },
+ {
+  "pid": "P14375",
+  "name": "[JOISC 2018] 图书馆 / Library",
+  "difficulty": 5,
+  "tags": [
+   "二分",
+   "分治",
+   "随机化"
+  ]
+ },
+ {
+  "pid": "P14376",
+  "name": "[JOISC 2018] 野猪 / Wild Boar",
+  "difficulty": 8,
+  "tags": [
+   "线段树",
+   "最短路"
+  ]
+ },
+ {
+  "pid": "P14382",
+  "name": "[JOISC 2017] 开荒者 / Cultivation",
+  "difficulty": 8,
+  "tags": [
+   "枚举"
+  ]
+ },
+ {
+  "pid": "P14383",
+  "name": "[JOISC 2017] 港口设施 / Port Facility",
+  "difficulty": 7,
+  "tags": [
+   "图论",
+   "线段树",
+   "并查集"
+  ]
+ },
+ {
+  "pid": "P14384",
+  "name": "[JOISC 2017] 烟花棒 / Sparklers",
+  "difficulty": 8,
+  "tags": [
+   "贪心",
+   "二分",
+   "Ad-hoc"
+  ]
+ },
+ {
+  "pid": "P14385",
+  "name": "[JOISC 2017] 门票安排 / Arranging Tickets",
+  "difficulty": 8,
+  "tags": [
+   "贪心",
+   "二分",
+   "Ad-hoc"
+  ]
+ },
+ {
+  "pid": "P14386",
+  "name": "[JOISC 2017] 故障机器",
+  "difficulty": 7,
+  "tags": [
+   "期望",
+   "线性基"
+  ]
+ },
+ {
+  "pid": "P14387",
+  "name": "[JOISC 2017] 火车旅行 / Railway Trip",
+  "difficulty": 7,
+  "tags": [
+   "图论",
+   "倍增"
+  ]
+ },
+ {
+  "pid": "P14388",
+  "name": "[JOISC 2017] 长途巴士 / Long Distance Coach",
+  "difficulty": 8,
+  "tags": [
+   "动态规划 DP",
+   "斜率优化"
+  ]
+ },
+ {
+  "pid": "P14389",
+  "name": "[JOISC 2017] 幽深府邸 / Long Mansion",
+  "difficulty": 7,
+  "tags": [
+   "图论",
+   "线段树",
+   "扫描线"
+  ]
+ },
+ {
+  "pid": "P14390",
+  "name": "[JOISC 2017] 自然公园 / Natural Park",
+  "difficulty": 8,
+  "tags": [
+   "点分治"
+  ]
+ },
+ {
+  "pid": "P14391",
+  "name": "[JOISC 2017] 绑架 2 / Abduction 2",
+  "difficulty": 7,
+  "tags": []
+ },
+ {
+  "pid": "P14392",
+  "name": "[JOISC 2017] 都市 / City",
+  "difficulty": 8,
+  "tags": []
+ },
+ {
+  "pid": "P14393",
+  "name": "[JOISC 2017] 龙 2 / Dragon 2",
+  "difficulty": 8,
+  "tags": [
+   "线段树",
+   "根号分治"
+  ]
+ },
+ {
+  "pid": "P14394",
+  "name": "[JOISC 2016] 俄罗斯套娃 / Matryoshka",
+  "difficulty": 7,
+  "tags": [
+   "动态规划 DP",
+   "贪心",
+   "树状数组",
+   "Dilworth 定理"
+  ]
+ },
+ {
+  "pid": "P14395",
+  "name": "[JOISC 2016] 神经衰弱 / Memory2",
+  "difficulty": 7,
+  "tags": []
+ },
+ {
+  "pid": "P14396",
+  "name": "[JOISC 2016] 棋盘游戏 / Solitaire",
+  "difficulty": 7,
+  "tags": [
+   "动态规划 DP",
+   "组合数学"
+  ]
+ },
+ {
+  "pid": "P14397",
+  "name": "[JOISC 2016] 雇佣计划 / Employment",
+  "difficulty": 5,
+  "tags": [
+   "树状数组",
+   "离散化",
+   "分块"
+  ]
+ },
+ {
+  "pid": "P14398",
+  "name": "[JOISC 2016] 三明治 / Sandwich",
+  "difficulty": 7,
+  "tags": [
+   "搜索",
+   "分治",
+   "记忆化搜索"
+  ]
+ },
+ {
+  "pid": "P14399",
+  "name": "[JOISC 2016] 地牢 2 / Dungeon 2",
+  "difficulty": 7,
+  "tags": [
+   "进制"
+  ]
+ },
+ {
+  "pid": "P14400",
+  "name": "[JOISC 2016] 回转寿司 / Sushi",
+  "difficulty": 7,
+  "tags": [
+   "分块"
+  ]
+ },
+ {
+  "pid": "P14401",
+  "name": "[JOISC 2016] 电报 / Telegraph",
+  "difficulty": 5,
+  "tags": [
+   "贪心",
+   "强连通分量",
+   "基环树"
+  ]
+ },
+ {
+  "pid": "P14402",
+  "name": "[JOISC 2016] 危险的滑冰 / Dangerous Skating",
+  "difficulty": 6,
+  "tags": [
+   "图论",
+   "贪心",
+   "图论建模",
+   "最短路"
+  ]
+ },
+ {
+  "pid": "P14403",
+  "name": "[JOISC 2016] 雪中的道路 / Snowy Roads【通信题暂无法评测】",
+  "difficulty": 7,
+  "tags": []
+ },
+ {
+  "pid": "P14404",
+  "name": "[JOISC 2016] 最差的记者 2 / Worst Reporter 2",
+  "difficulty": 7,
+  "tags": [
+   "贪心",
+   "线段树",
+   "二分图"
+  ]
+ },
+ {
+  "pid": "P14405",
+  "name": "[JOISC 2015] 复制粘贴 2 / Copy and Paste 2",
+  "difficulty": 4,
+  "tags": [
+   "动态规划 DP"
+  ]
+ },
+ {
+  "pid": "P14406",
+  "name": "[JOISC 2015] 愉快的标志设计 / En-JOI-able Logo Design",
+  "difficulty": 3,
+  "tags": [
+   "递归",
+   "前缀和"
+  ]
+ },
+ {
+  "pid": "P14407",
+  "name": "[JOISC 2015] 有趣的家庭菜园 2 / Growing Vegetables is Fun 2",
+  "difficulty": 5,
+  "tags": [
+   "动态规划 DP",
+   "线段树"
+  ]
+ },
+ {
+  "pid": "P14408",
+  "name": "[JOISC 2015] IOIOI 卡牌占卜 / IOIOI Cards",
+  "difficulty": 4,
+  "tags": [
+   "最短路",
+   "差分"
+  ]
+ },
+ {
+  "pid": "P14409",
+  "name": "[JOISC 2015] 建筑装饰 3 / Building 3",
+  "difficulty": 4,
+  "tags": [
+   "组合数学"
+  ]
+ },
+ {
+  "pid": "P14410",
+  "name": "[JOISC 2015] 钥匙 / Keys",
+  "difficulty": 7,
+  "tags": [
+   "动态规划 DP",
+   "背包 DP"
+  ]
+ },
+ {
+  "pid": "P14411",
+  "name": "[JOISC 2015] 道路建设 / Road Development",
+  "difficulty": 6,
+  "tags": [
+   "线段树",
+   "并查集",
+   "树链剖分"
+  ]
+ },
+ {
+  "pid": "P14412",
+  "name": "[JOISC 2015] AAQQZ",
+  "difficulty": 7,
+  "tags": []
+ },
+ {
+  "pid": "P14413",
+  "name": "[JOISC 2015] 有趣的卡牌游戏 / Card Game Is Great Fun",
+  "difficulty": 5,
+  "tags": [
+   "动态规划 DP"
+  ]
+ },
+ {
+  "pid": "P14414",
+  "name": "[JOISC 2015] 导航 / Navigation【通信题暂无法评测】",
+  "difficulty": 7,
+  "tags": []
+ },
+ {
+  "pid": "P14415",
+  "name": "[JOISC 2015] 遗产继承 / Inheritance",
+  "difficulty": 5,
+  "tags": [
+   "二分",
+   "并查集",
+   "生成树"
+  ]
+ },
+ {
+  "pid": "P14416",
+  "name": "[JOISC 2015] 有限记忆 / Limited Memory",
+  "difficulty": 7,
+  "tags": []
+ },
+ {
+  "pid": "P14417",
+  "name": "[JOISC 2015] 防壁 / Walls",
+  "difficulty": 7,
+  "tags": [
+   "链表"
+  ]
+ },
+ {
+  "pid": "P14418",
+  "name": "[JOISC 2014] 巴士走读 / Bus",
+  "difficulty": 5,
+  "tags": [
+   "贪心"
+  ]
+ },
+ {
+  "pid": "P14419",
+  "name": "[JOISC 2014] 有趣的家庭菜园 / Growing Vegetables is Fun",
+  "difficulty": 4,
+  "tags": [
+   "树状数组"
+  ]
+ },
+ {
+  "pid": "P14420",
+  "name": "[JOISC 2014] 历史的研究 / Historical Research",
+  "difficulty": 6,
+  "tags": [
+   "莫队"
+  ]
+ },
+ {
+  "pid": "P14421",
+  "name": "[JOISC 2014] 拉面比较 / Ramen",
+  "difficulty": 3,
+  "tags": []
+ },
+ {
+  "pid": "P14422",
+  "name": "[JOISC 2014] 水壶 / Water Bottle",
+  "difficulty": 5,
+  "tags": [
+   "图论",
+   "倍增",
+   "并查集",
+   "Kruskal 重构树",
+   "广度优先搜索 BFS",
+   "生成树",
+   "最近公共祖先 LCA",
+   "树链剖分"
+  ]
+ },
+ {
+  "pid": "P14423",
+  "name": "[JOISC 2014] 有趣的交朋友 / Making Friends is Fun",
+  "difficulty": 4,
+  "tags": [
+   "图论",
+   "并查集",
+   "广度优先搜索 BFS"
+  ]
+ },
+ {
+  "pid": "P14424",
+  "name": "[JOISC 2014] 邮戳收集 / Collecting Stamps",
+  "difficulty": 7,
+  "tags": [
+   "动态规划 DP"
+  ]
+ },
+ {
+  "pid": "P14425",
+  "name": "[JOISC 2014] JOIOJI",
+  "difficulty": 4,
+  "tags": [
+   "前缀和"
+  ]
+ },
+ {
+  "pid": "P14426",
+  "name": "[JOISC 2014] 稻草人 / Scarecrows",
+  "difficulty": 7,
+  "tags": [
+   "线段树",
+   "二分",
+   "cdq 分治",
+   "分块",
+   "扫描线",
+   "吉司机线段树 segment tree beats",
+   "单调栈"
+  ]
+ },
+ {
+  "pid": "P14427",
+  "name": "[JOISC 2014] 电压 / Voltage",
+  "difficulty": 5,
+  "tags": [
+   "深度优先搜索 DFS",
+   "生成树",
+   "二分图",
+   "差分"
+  ]
+ },
+ {
+  "pid": "P14428",
+  "name": "[JOISC 2014] 二人的星座 / Constellation 2",
+  "difficulty": 7,
+  "tags": [
+   "计算几何",
+   "极角排序"
+  ]
+ },
+ {
+  "pid": "P14429",
+  "name": "[JOISC 2014] 汉字接龙 / Kanji Shiritori",
+  "difficulty": 8,
+  "tags": []
+ },
+ {
+  "pid": "P14430",
+  "name": "[JOISC 2013] 公交换乘 / Bus Tour",
+  "difficulty": 5,
+  "tags": []
+ },
+ {
+  "pid": "P14431",
+  "name": "[JOISC 2013] 有趣的图像收集 / Collecting Images is Fun",
+  "difficulty": 5,
+  "tags": []
+ },
+ {
+  "pid": "P14432",
+  "name": "[JOISC 2013] 通信阻塞 / Communication Jamming",
+  "difficulty": 7,
+  "tags": []
+ },
+ {
+  "pid": "P14433",
+  "name": "[JOISC 2013] JOI 海报 / JOI Poster",
+  "difficulty": 3,
+  "tags": []
+ },
+ {
+  "pid": "P14434",
+  "name": "[JOISC 2013] 建设项目 / Construction Project",
+  "difficulty": 7,
+  "tags": []
+ },
+ {
+  "pid": "P14435",
+  "name": "[JOISC 2013] 收拾吉祥物 / Mascots",
+  "difficulty": 4,
+  "tags": []
+ },
+ {
+  "pid": "P14436",
+  "name": "[JOISC 2013] 间谍 / Spy",
+  "difficulty": 4,
+  "tags": [
+   "搜索",
+   "树状数组",
+   "深度优先搜索 DFS",
+   "扫描线",
+   "bitset"
+  ]
+ },
+ {
+  "pid": "P14438",
+  "name": "[JOISC 2013] 切割蛋糕 / Cake",
+  "difficulty": 7,
+  "tags": []
+ },
+ {
+  "pid": "P14439",
+  "name": "[JOISC 2013] 考拉 / Koala",
+  "difficulty": 5,
+  "tags": [
+   "动态规划 DP",
+   "线段树"
+  ]
+ },
+ {
+  "pid": "P14440",
+  "name": "[JOISC 2013] 山岳救援队 / Mountain Rescue Team",
+  "difficulty": 4,
+  "tags": []
+ },
+ {
+  "pid": "P14441",
+  "name": "[JOISC 2013] 信息传递 / Messenger",
+  "difficulty": 0,
+  "tags": []
+ },
+ {
+  "pid": "P14442",
+  "name": "[JOISC 2013] 礼物 / Presents",
+  "difficulty": 5,
+  "tags": [
+   "基环树"
+  ]
+ },
+ {
+  "pid": "P14443",
+  "name": "[JOISC 2013] 星际飞船 / Spaceships",
+  "difficulty": 7,
+  "tags": [
+   "最近公共祖先 LCA",
+   "动态树 LCT"
+  ]
+ },
+ {
+  "pid": "P14552",
+  "name": "[ROI 2013 Day1] 乌拉尔冰球赛",
+  "difficulty": 3,
+  "tags": [
+   "图论建模",
+   "图遍历",
+   "二分图"
+  ]
+ },
+ {
+  "pid": "P14553",
+  "name": "[ROI 2013 Day1] 装配机器人",
+  "difficulty": 0,
+  "tags": []
+ },
+ {
+  "pid": "P14554",
+  "name": "[ROI 2013 Day1] 图形编辑器",
+  "difficulty": 0,
+  "tags": []
+ },
+ {
+  "pid": "P14555",
+  "name": "[ROI 2013 Day1] 古老王朝",
+  "difficulty": 7,
+  "tags": [
+   "动态规划 DP",
+   "单调队列",
+   "动态规划优化"
+  ]
+ },
+ {
+  "pid": "P14556",
+  "name": "[ROI 2013 Day2] 星际航程",
+  "difficulty": 4,
+  "tags": [
+   "动态规划 DP",
+   "线段树",
+   "堆",
+   "动态规划优化"
+  ]
+ },
+ {
+  "pid": "P14557",
+  "name": "[ROI 2013 Day2] 海战",
+  "difficulty": 4,
+  "tags": [
+   "数学"
+  ]
+ },
+ {
+  "pid": "P14558",
+  "name": "[ROI 2013 Day2] 大规模预测",
+  "difficulty": 7,
+  "tags": []
+ },
+ {
+  "pid": "P14559",
+  "name": "[ROI 2013 Day2] 快闪活动",
+  "difficulty": 7,
+  "tags": []
+ },
+ {
+  "pid": "P14635",
+  "name": "[NOIP2025] 糖果店",
+  "difficulty": 3,
+  "tags": [
+   "贪心",
+   "二分",
+   "排序",
+   "反悔贪心"
+  ]
+ },
+ {
+  "pid": "P14636",
+  "name": "[NOIP2025] 清仓甩卖",
+  "difficulty": 7,
+  "tags": [
+   "数学",
+   "枚举",
+   "组合数学",
+   "排列组合",
+   "双指针 two-pointer"
+  ]
+ },
+ {
+  "pid": "P14637",
+  "name": "[NOIP2025] 树的价值",
+  "difficulty": 8,
+  "tags": [
+   "动态规划 DP",
+   "树状数组",
+   "动态规划优化",
+   "树形 DP",
+   "树链剖分",
+   "根号分治"
+  ]
+ },
+ {
+  "pid": "P14638",
+  "name": "[NOIP2025] 序列询问",
+  "difficulty": 8,
+  "tags": [
+   "倍增",
+   "单调队列",
+   "分治",
+   "分块",
+   "ST 表",
+   "单调栈"
+  ]
+ },
+ {
+  "pid": "P14643",
+  "name": "[POI 2025/2026 #1] 托运 / Carry-on luggage",
+  "difficulty": 2,
+  "tags": []
+ },
+ {
+  "pid": "P14644",
+  "name": "[POI 2025/2026 #1] 表达式 / Arithmetic expression",
+  "difficulty": 3,
+  "tags": [
+   "动态规划 DP"
+  ]
+ },
+ {
+  "pid": "P14645",
+  "name": "[POI 2025/2026 #1] 传话 / Dostawy",
+  "difficulty": 5,
+  "tags": [
+   "贪心",
+   "线段树",
+   "广度优先搜索 BFS"
+  ]
+ },
+ {
+  "pid": "P14646",
+  "name": "[POI 2025/2026 #1] 并非哈诺塔 / Hanoj",
+  "difficulty": 4,
+  "tags": []
+ },
+ {
+  "pid": "P14647",
+  "name": "[POI 2025/2026 #1] 太空探测车 / Łazik kosmiczny",
+  "difficulty": 7,
+  "tags": [
+   "数学",
+   "构造"
+  ]
+ },
+ {
+  "pid": "P14648",
+  "name": "[POI 2025/2026 #1] 浏览器 / Przeglądarka internetowa",
+  "difficulty": 7,
+  "tags": [
+   "动态规划 DP",
+   "贪心",
+   "字典树 Trie"
+  ]
+ },
+ {
+  "pid": "P14649",
+  "name": "[POI 2025/2026 #1] 互不侵犯 / Rozwiązanie pokojowe",
+  "difficulty": 0,
+  "tags": []
+ },
+ {
+  "pid": "P14650",
+  "name": "[POI 2025/2026 #1] 菜鸟健身房 / Siłownia dla początkujących",
+  "difficulty": 2,
+  "tags": [
+   "数学",
+   "数论"
+  ]
+ },
+ {
+  "pid": "P15294",
+  "name": "[ROI 2012 Day 1] password 密码",
+  "difficulty": 2,
+  "tags": []
+ },
+ {
+  "pid": "P15295",
+  "name": "[ROI 2012 Day 1] virus 病毒与杀毒软件",
+  "difficulty": 5,
+  "tags": [
+   "树状数组",
+   "树上启发式合并",
+   "树论"
+  ]
+ },
+ {
+  "pid": "P15296",
+  "name": "[ROI 2012 Day 1] apricot 杏干",
+  "difficulty": 0,
+  "tags": [
+   "动态规划 DP",
+   "二分"
+  ]
+ },
+ {
+  "pid": "P15297",
+  "name": "[ROI 2012 Day 1] calendar 古代日历",
+  "difficulty": 0,
+  "tags": []
+ },
+ {
+  "pid": "P15298",
+  "name": "[ROI 2012 Day 2] mosaic 马赛克",
+  "difficulty": 4,
+  "tags": [
+   "贪心",
+   "线段树",
+   "二分",
+   "构造"
+  ]
+ },
+ {
+  "pid": "P15299",
+  "name": "[ROI 2012 Day 2] theatre 剧院始于演员",
+  "difficulty": 4,
+  "tags": [
+   "哈希表",
+   "STL"
+  ]
+ },
+ {
+  "pid": "P15300",
+  "name": "[ROI 2012 Day 2] horse 迷雾中的刺猬",
+  "difficulty": 0,
+  "tags": []
+ },
+ {
+  "pid": "P15301",
+  "name": "[ROI 2012 Day 2] army 汗国军队",
+  "difficulty": 7,
+  "tags": [
+   "DP 套 DP",
+   "状压 DP"
+  ]
+ },
+ {
+  "pid": "P15570",
+  "name": "[USACO26FEB] Make All Distinct B",
+  "difficulty": 3,
+  "tags": [
+   "数学",
+   "贪心",
+   "并查集"
+  ]
+ },
+ {
+  "pid": "P15571",
+  "name": "[USACO26FEB] Strange Function B",
+  "difficulty": 3,
+  "tags": [
+   "数学",
+   "递推"
+  ]
+ },
+ {
+  "pid": "P15572",
+  "name": "[USACO26FEB] Swap to Win B",
+  "difficulty": 3,
+  "tags": [
+   "模拟",
+   "贪心",
+   "构造"
+  ]
+ },
+ {
+  "pid": "P15573",
+  "name": "[USACO26FEB] Clash! S",
+  "difficulty": 4,
+  "tags": [
+   "模拟",
+   "贪心",
+   "二分",
+   "优先队列",
+   "前缀和",
+   "队列",
+   "分类讨论"
+  ]
+ },
+ {
+  "pid": "P15574",
+  "name": "[USACO26FEB] Milk Buckets S",
+  "difficulty": 5,
+  "tags": [
+   "数学",
+   "线段树"
+  ]
+ },
+ {
+  "pid": "P15575",
+  "name": "[USACO26FEB] Point Elimination S",
+  "difficulty": 5,
+  "tags": [
+   "贪心",
+   "排序",
+   "STL"
+  ]
+ },
+ {
+  "pid": "P15576",
+  "name": "[USACO26FEB] Good Cyclic Shifts G",
+  "difficulty": 5,
+  "tags": [
+   "线段树",
+   "树状数组",
+   "前缀和",
+   "差分",
+   "单调栈"
+  ]
+ },
+ {
+  "pid": "P15577",
+  "name": "[USACO26FEB] Picking Flowers G",
+  "difficulty": 4,
+  "tags": [
+   "动态规划 DP",
+   "图论",
+   "拓扑排序",
+   "最短路"
+  ]
+ },
+ {
+  "pid": "P15578",
+  "name": "[USACO26FEB] Random Tree Generation G",
+  "difficulty": 5,
+  "tags": [
+   "树形 DP",
+   "概率论",
+   "逆元"
+  ]
+ },
+ {
+  "pid": "P15579",
+  "name": "[USACO26FEB] All Pairs Shortest Paths P",
+  "difficulty": 7,
+  "tags": [
+   "组合数学"
+  ]
+ },
+ {
+  "pid": "P15580",
+  "name": "[USACO26FEB] Blast Damage P",
+  "difficulty": 8,
+  "tags": [
+   "贪心",
+   "构造"
+  ]
+ },
+ {
+  "pid": "P15581",
+  "name": "[USACO26FEB] Min Max Subarrays II P",
+  "difficulty": 7,
+  "tags": [
+   "线段树",
+   "优先队列",
+   "扫描线"
+  ]
+ },
+ {
+  "pid": "P15806",
+  "name": "[JOI 2013 Final] 彩灯 / Illumination",
+  "difficulty": 2,
+  "tags": []
+ },
+ {
+  "pid": "P15807",
+  "name": "[JOI 2013 Final] 搭乘 IOI 火车 / Take the IOI train",
+  "difficulty": 3,
+  "tags": []
+ },
+ {
+  "pid": "P15808",
+  "name": "[JOI 2013 Final] 现代豪宅 / Modern Mansion",
+  "difficulty": 4,
+  "tags": [
+   "图论",
+   "最短路"
+  ]
+ },
+ {
+  "pid": "P15809",
+  "name": "[JOI 2013 Final] JOIOI 塔 / Tower of JOIOI",
+  "difficulty": 4,
+  "tags": [
+   "贪心",
+   "二分"
+  ]
+ },
+ {
+  "pid": "P15810",
+  "name": "[JOI 2013 Final] 冒泡排序 / Bubble Sort",
+  "difficulty": 7,
+  "tags": [
+   "线段树",
+   "树状数组",
+   "扫描线"
+  ]
+ },
+ {
+  "pid": "P15811",
+  "name": "[JOI 2014 Final] JOI 徽章 / JOI Emblem",
+  "difficulty": 3,
+  "tags": [
+   "枚举"
+  ]
+ },
+ {
+  "pid": "P15812",
+  "name": "[JOI 2014 Final] IOI 馒头 / IOI Manju",
+  "difficulty": 3,
+  "tags": [
+   "动态规划 DP",
+   "贪心",
+   "排序",
+   "背包 DP"
+  ]
+ },
+ {
+  "pid": "P15813",
+  "name": "[JOI 2014 Final] 年轮蛋糕 / Baumkuchen",
+  "difficulty": 4,
+  "tags": [
+   "二分"
+  ]
+ },
+ {
+  "pid": "P15814",
+  "name": "[JOI 2014 Final] 蜜袋鼯 / Sugar Glider",
+  "difficulty": 5,
+  "tags": []
+ },
+ {
+  "pid": "P15815",
+  "name": "[JOI 2014 Final] 裁剪线 / Cutting",
+  "difficulty": 7,
+  "tags": []
+ },
+ {
+  "pid": "P15816",
+  "name": "[JOI 2015 Final] 铁路旅行 / Railroad Trip",
+  "difficulty": 3,
+  "tags": [
+   "贪心",
+   "前缀和",
+   "差分"
+  ]
+ },
+ {
+  "pid": "P15817",
+  "name": "[JOI 2015 Final] 分蛋糕 2 / Cake 2",
+  "difficulty": 4,
+  "tags": [
+   "动态规划 DP",
+   "区间 DP"
+  ]
+ },
+ {
+  "pid": "P15818",
+  "name": "[JOI 2015 Final] JOI 公园 / JOI Park",
+  "difficulty": 4,
+  "tags": [
+   "图论",
+   "最短路"
+  ]
+ },
+ {
+  "pid": "P15819",
+  "name": "[JOI 2015 Final] 舞会 / Ball",
+  "difficulty": 6,
+  "tags": [
+   "动态规划 DP",
+   "二分",
+   "树形 DP"
+  ]
+ },
+ {
+  "pid": "P15820",
+  "name": "[JOI 2015 Final] 城墙 / Rampart",
+  "difficulty": 5,
+  "tags": []
+ },
+ {
+  "pid": "P15939",
+  "name": "[JOI Final 2026] 传奇团子吃家 / Legendary Dango Eater",
+  "difficulty": 7,
+  "tags": [
+   "线段树",
+   "倍增",
+   "并查集",
+   "平衡树",
+   "颜色段均摊（珂朵莉树 ODT）"
+  ]
+ },
+ {
+  "pid": "P15940",
+  "name": "[JOI Final 2026] 花园 3 / Garden 3",
+  "difficulty": 7,
+  "tags": []
+ },
+ {
+  "pid": "P15941",
+  "name": "[JOI Final 2026] 多方通信 2 / Multi Communication 2",
+  "difficulty": 8,
+  "tags": []
+ },
+ {
+  "pid": "P15942",
+  "name": "[JOI Final 2026] 赌场 / Casino",
+  "difficulty": 7,
+  "tags": []
+ },
+ {
+  "pid": "P15943",
+  "name": "[JOI Final 2026] JOI 之旅 2 / JOI Tour 2",
+  "difficulty": 8,
+  "tags": [
+   "莫队",
+   "线性代数"
+  ]
+ },
+ {
+  "pid": "P15944",
+  "name": "[JOI Final 2026] 传送机 2 / Teleporter 2",
+  "difficulty": 7,
+  "tags": [
+   "线段树",
+   "凸完全单调性（wqs 二分）"
+  ]
+ },
+ {
+  "pid": "P15945",
+  "name": "[JOI Final 2026] 雨落三角 / Triangular Rainfall",
+  "difficulty": 8,
+  "tags": [
+   "颜色段均摊（珂朵莉树 ODT）",
+   "扫描线"
+  ]
+ },
+ {
+  "pid": "P15946",
+  "name": "[JOI Final 2026] 稻草人 2 / Scarecrows 2",
+  "difficulty": 7,
+  "tags": []
+ },
+ {
+  "pid": "P15947",
+  "name": "[JOI Final 2026] 集邮 5 / Collecting Stamps 5",
+  "difficulty": 7,
+  "tags": [
+   "点分治",
+   "树状数组",
+   "树形 DP",
+   "扫描线"
+  ]
+ },
+ {
+  "pid": "P15948",
+  "name": "[JOI Final 2026] 面包师 / Baker",
+  "difficulty": 7,
+  "tags": [
+   "凸包",
+   "Hall 定理"
+  ]
+ },
+ {
+  "pid": "P15949",
+  "name": "[JOI Final 2026] JOI 国的节日 3 / Festivals in JOI Kingdom 3",
+  "difficulty": 8,
+  "tags": []
+ },
+ {
+  "pid": "P15950",
+  "name": "[JOI Final 2026] 电压 2 / Voltage 2",
+  "difficulty": 7,
+  "tags": [
+   "二分",
+   "分治"
+  ]
+ },
+ {
+  "pid": "P16572",
+  "name": "[USACO26OPEN] Arranging Cows",
+  "difficulty": 8,
+  "tags": [
+   "区间 DP"
+  ]
+ },
+ {
+  "pid": "P16573",
+  "name": "[USACO26OPEN] Haybale Stacks",
+  "difficulty": 7,
+  "tags": [
+   "动态规划 DP",
+   "数学"
+  ]
+ },
+ {
+  "pid": "P16574",
+  "name": "[USACO26OPEN] Perfect Binary Trees",
+  "difficulty": 7,
+  "tags": [
+   "树形 DP"
+  ]
+ },
+ {
+  "pid": "P17018",
+  "name": "[ROI 2026 Day1] 分布式系统",
+  "difficulty": 4,
+  "tags": [
+   "图论",
+   "双指针 two-pointer"
+  ]
+ },
+ {
+  "pid": "P17019",
+  "name": "[ROI 2026 Day1] 泰莫利亚的调查",
+  "difficulty": 7,
+  "tags": [
+   "动态规划 DP",
+   "贪心",
+   "线段树",
+   "网络流",
+   "反悔贪心",
+   "闵可夫斯基和 Minkowski sum"
+  ]
+ },
+ {
+  "pid": "P17020",
+  "name": "[ROI 2026 Day1] 括号和树【暂未配置评测】",
+  "difficulty": 8,
+  "tags": []
+ },
+ {
+  "pid": "P17021",
+  "name": "[ROI 2026 Day1] 体育训练",
+  "difficulty": 8,
+  "tags": []
+ },
+ {
+  "pid": "P17022",
+  "name": "[ROI 2026 Day2] 广义象棋",
+  "difficulty": 4,
+  "tags": []
+ },
+ {
+  "pid": "P17023",
+  "name": "[ROI 2026 Day2] 夜，街道，路灯，药房",
+  "difficulty": 6,
+  "tags": [
+   "动态规划 DP",
+   "动态规划优化",
+   "容斥原理"
+  ]
+ },
+ {
+  "pid": "P17024",
+  "name": "[ROI 2026 Day2] 火星背包",
+  "difficulty": 7,
+  "tags": [
+   "分治"
+  ]
+ },
+ {
+  "pid": "P17025",
+  "name": "[ROI 2026 Day2] 好的染色 - 8",
+  "difficulty": 8,
+  "tags": []
+ },
+ {
+  "pid": "P17140",
+  "name": "[NOI 2026] 线段",
+  "difficulty": 6,
+  "tags": [
+   "动态规划 DP",
+   "前缀和"
+  ]
+ },
+ {
+  "pid": "P17141",
+  "name": "[NOI 2026] 传送",
+  "difficulty": 7,
+  "tags": [
+   "数学",
+   "贪心",
+   "二分",
+   "点分治",
+   "三分"
+  ]
+ },
+ {
+  "pid": "P17142",
+  "name": "[NOI 2026] 布丁",
+  "difficulty": 8,
+  "tags": [
+   "信息论",
+   "模拟退火",
+   "随机化",
+   "构造"
+  ]
+ },
+ {
+  "pid": "P17143",
+  "name": "[NOI 2026] 中位数",
+  "difficulty": 7,
+  "tags": [
+   "二分",
+   "树状数组",
+   "分类讨论"
+  ]
+ },
+ {
+  "pid": "P17144",
+  "name": "[NOI 2026] 木棉",
+  "difficulty": 8,
+  "tags": [
+   "莫队",
+   "线段树",
+   "树状数组",
+   "树套树",
+   "Prüfer 序列"
+  ]
+ },
+ {
+  "pid": "P17145",
+  "name": "[NOI 2026] 彩虹树",
+  "difficulty": 8,
+  "tags": [
+   "动态规划 DP",
+   "多项式",
+   "动态规划优化",
+   "树形 DP",
+   "容斥原理",
+   "差分"
+  ]
+ },
+ {
+  "pid": "P18115",
+  "name": "[NOIP2026] 和弦 / chord（官方数据）",
+  "difficulty": 3,
+  "tags": [
+   "数学",
+   "枚举",
+   "最大公约数 gcd"
+  ]
+ },
+ {
+  "pid": "P18116",
+  "name": "[NOIP2026] 勇者 / brave（官方数据）",
+  "difficulty": 7,
+  "tags": [
+   "倍增",
+   "ST 表",
+   "单调栈"
+  ]
+ },
+ {
+  "pid": "P18117",
+  "name": "[NOIP2026] 青鸟 / bird（官方数据）",
+  "difficulty": 8,
+  "tags": [
+   "动态规划 DP",
+   "组合数学",
+   "容斥原理"
+  ]
+ },
+ {
+  "pid": "P18118",
+  "name": "[NOIP2026] 拆弹 / bomb（官方数据）",
+  "difficulty": 8,
+  "tags": [
+   "动态规划 DP",
+   "数学",
+   "线段树",
+   "平衡树",
+   "树状数组",
+   "树形 DP",
+   "最近公共祖先 LCA",
+   "树链剖分",
+   "扫描线",
+   "启发式合并"
+  ]
+ },
+ {
+  "pid": "P18164",
+  "name": "[JOISC 2012] 装饰大楼 2 / Building 2",
+  "difficulty": 7,
+  "tags": [
+   "动态规划 DP",
+   "线段树",
+   "线段树合并",
+   "启发式合并"
+  ]
+ },
+ {
+  "pid": "P18165",
+  "name": "[JOISC 2012] 鱼 / Fish",
+  "difficulty": 6,
+  "tags": [
+   "线段树",
+   "扫描线"
+  ]
+ },
+ {
+  "pid": "P18166",
+  "name": "[JOISC 2012] 日本信奥旗 / JOI Flag",
+  "difficulty": 4,
+  "tags": []
+ },
+ {
+  "pid": "P18167",
+  "name": "[JOISC 2012] 电视广播 / Broadcasting",
+  "difficulty": 7,
+  "tags": []
+ },
+ {
+  "pid": "P18168",
+  "name": "[JOISC 2012] 星座 / Constellation",
+  "difficulty": 7,
+  "tags": [
+   "动态规划 DP",
+   "计算几何",
+   "凸包"
+  ]
+ },
+ {
+  "pid": "P18169",
+  "name": "[JOISC 2012] 旋转 / Rotate",
+  "difficulty": 7,
+  "tags": []
+ },
+ {
+  "pid": "P18170",
+  "name": "[JOISC 2012] 占卜 / Fortune Telling",
+  "difficulty": 6,
+  "tags": []
+ },
+ {
+  "pid": "P18171",
+  "name": "[JOISC 2012] 袋鼠 / Kangaroo",
+  "difficulty": 6,
+  "tags": [
+   "动态规划 DP",
+   "数学"
+  ]
+ },
+ {
+  "pid": "P18172",
+  "name": "[JOISC 2012] 推箱子 / Sokoban",
+  "difficulty": 7,
+  "tags": []
+ },
+ {
+  "pid": "P18173",
+  "name": "[JOISC 2012] 中华料理 / Chinese",
+  "difficulty": 4,
+  "tags": []
+ },
+ {
+  "pid": "P18174",
+  "name": "[JOISC 2012] 复制与粘贴 / Copy and Paste",
+  "difficulty": 7,
+  "tags": []
+ },
+ {
+  "pid": "P18175",
+  "name": "[JOISC 2012] 邀请 / Invitation",
+  "difficulty": 7,
+  "tags": []
+ },
+ {
+  "pid": "P18176",
+  "name": "[JOISC 2011] 横幅 / Banner",
+  "difficulty": 4,
+  "tags": []
+ },
+ {
+  "pid": "P18177",
+  "name": "[JOISC 2011] 巨龙 / Dragon",
+  "difficulty": 6,
+  "tags": []
+ },
+ {
+  "pid": "P18178",
+  "name": "[JOISC 2011] Joitter",
+  "difficulty": 5,
+  "tags": []
+ },
+ {
+  "pid": "P18179",
+  "name": "[JOISC 2011] 猜数 / Guess Them All",
+  "difficulty": 5,
+  "tags": []
+ },
+ {
+  "pid": "P18180",
+  "name": "[JOISC 2011] 房卡 / Keycards",
+  "difficulty": 5,
+  "tags": [
+   "组合数学",
+   "容斥原理"
+  ]
+ },
+ {
+  "pid": "P18181",
+  "name": "[JOISC 2011] 词语接龙 / Shiritori",
+  "difficulty": 6,
+  "tags": []
+ },
+ {
+  "pid": "P18182",
+  "name": "[JOISC 2011] 解读 / Deciphering",
+  "difficulty": 4,
+  "tags": []
+ },
+ {
+  "pid": "P18183",
+  "name": "[JOISC 2011] 报告 / Report",
+  "difficulty": 6,
+  "tags": []
+ },
+ {
+  "pid": "P18184",
+  "name": "[JOISC 2011] UFO 飞行场 / UFO ",
+  "difficulty": 8,
+  "tags": []
+ },
+ {
+  "pid": "P18185",
+  "name": "[JOISC 2011] 苹果出货 / Apples",
+  "difficulty": 6,
+  "tags": []
+ },
+ {
+  "pid": "P18186",
+  "name": "[JOISC 2011] 书架 / Bookshelf",
+  "difficulty": 4,
+  "tags": [
+   "贪心",
+   "树状数组"
+  ]
+ },
+ {
+  "pid": "P18187",
+  "name": "[JOISC 2011] IOI",
+  "difficulty": 3,
+  "tags": [
+   "模拟",
+   "贪心",
+   "二分",
+   "STL"
+  ]
+ },
+ {
+  "pid": "P18188",
+  "name": "[JOISC 2011] 定向越野 / Orienteering",
+  "difficulty": 6,
+  "tags": []
+ }
+]

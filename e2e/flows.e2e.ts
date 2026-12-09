@@ -15,6 +15,8 @@ test("поиск по олимпиаде находит задачи с исто
   await page.goto("/problems/qoj-20848");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Flight Routes");
   await expect(page.getByRole("link", { name: /Решать на QOJ/ })).toHaveAttribute("href", "https://qoj.ac/problem/20848");
+  // Темы олимпиадных задач — из Luogu: тег ведёт в каталог.
+  await expect(page.getByRole("link", { name: "дп", exact: true })).toHaveAttribute("href", /tag=/);
 });
 
 test("⌘K находит раздел лекции и ведёт к нему", async ({ page }) => {
