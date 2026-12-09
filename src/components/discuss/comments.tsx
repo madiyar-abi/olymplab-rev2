@@ -350,9 +350,9 @@ export function Comments({ problemId }: { problemId: string }) {
 
       <div className="mt-8">
         {/* Плашку входа рисуем сразу (и на сервере): иначе её поздняя отрисовка становится LCP.
-            Вошедшие увидят её на мгновение, пока читается сессия. */}
+            Вошедшим её прячет CSS по html[data-auth], пока читается сессия. */}
         {!viewer && (
-          <div className="flex flex-col items-start gap-3 rounded-lg border border-border bg-bg-alt p-4 sm:flex-row sm:items-center">
+          <div className="signin-prompt flex flex-col items-start gap-3 rounded-lg border border-border bg-bg-alt p-4 sm:flex-row sm:items-center">
             <p className="flex-1 text-fg-muted">
               {canSignIn
                 ? "Войдите через GitHub, чтобы написать комментарий."

@@ -34,6 +34,8 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     const { data } = sb.auth.onAuthStateChange((_event, session) => {
       setViewer(toViewer(session?.user));
       setReady(true);
+      // Признак сессии для CSS (его же до отрисовки ставит скрипт в layout): прячет плашку входа без мелькания.
+      document.documentElement.toggleAttribute("data-auth", Boolean(session));
     });
     // Кнопки входа показываем, только если провайдер GitHub реально включён.
     fetch(`${process.env.NEXT_PUBLIC_SUPABASE_URL}/auth/v1/settings`, {

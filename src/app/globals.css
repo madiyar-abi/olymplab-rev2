@@ -134,3 +134,8 @@ body {
     outline-offset: 2px;
   }
 }
+
+/* Есть сохранённая сессия Supabase: плашку «Войдите…» не показываем, пока читается сессия */
+[data-auth] .signin-prompt {
+  display: none;
+}

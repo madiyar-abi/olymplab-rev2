@@ -29,7 +29,7 @@ export const metadata: Metadata = {
 };
 
 // Тема ставится до первой отрисовки, чтобы не было вспышки.
-const themeScript = `(function(){try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}})()`;
+const themeScript = `(function(){try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);for(var i=0;i<localStorage.length;i++)if(/^sb-.+-auth-token$/.test(localStorage.key(i)))document.documentElement.setAttribute("data-auth","")}catch(e){}})()`;
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   // Комментарии, счётчики и прогресс идут в Supabase прямо из браузера.
