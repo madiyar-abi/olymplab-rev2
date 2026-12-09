@@ -37,9 +37,9 @@ export default async function ProblemPage({ params }: PageProps<"/[lang]/problem
   const tr = await getT();
   const p = await getProblem((await params).id, tr.lang);
   if (!p) notFound();
-  const [similar, lectures, walkthroughs] = await Promise.all([getSimilarProblems(p, tr.lang), getLectureSlugs(), getWalkthroughs()]);
+  const [similar, lectures, walkthroughs] = await Promise.all([getSimilarProblems(p, tr.lang), getLectureSlugs(), getWalkthroughs(tr.lang)]);
   const walkthrough = walkthroughs[p.id];
-  const hint = getHint(p.id);
+  const hint = getHint(p.id, tr.lang);
 
   return (
     <div className="max-w-3xl">

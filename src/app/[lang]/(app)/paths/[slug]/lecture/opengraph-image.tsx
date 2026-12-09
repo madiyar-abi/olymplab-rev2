@@ -28,7 +28,7 @@ export default async function Image({ params }: { params: Promise<{ lang: string
   const { lang, slug } = await params;
   const l = isLang(lang) ? lang : "ru";
   const t = makeT(l);
-  const [path, lecture] = await Promise.all([getPath(slug, l), getLecture(slug)]);
+  const [path, lecture] = await Promise.all([getPath(slug, l), getLecture(slug, l)]);
   const lines = lecture ? snippet(lecture.blocks) : [];
 
   return new ImageResponse(

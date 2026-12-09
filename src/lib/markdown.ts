@@ -87,12 +87,12 @@ export const headingId = (text: string) =>
     .trim()
     .replace(/\s+/g, "-");
 
-// Разделы «Разбор: …» и задача, на которую ссылается первый абзац раздела (/problems/<id>).
+// Разделы «Разбор: …» (в английских лекциях «Walkthrough: …») и задача, на которую ссылается первый абзац раздела (/problems/<id>).
 export function walkthroughs(blocks: Block[]): { problemId: string; heading: string }[] {
   const out: { problemId: string; heading: string }[] = [];
   let heading: string | null = null;
   for (const b of blocks) {
-    if (b.type === "h2") heading = b.text.startsWith("Разбор:") ? b.text : null;
+    if (b.type === "h2") heading = /^(Разбор|Walkthrough):/.test(b.text) ? b.text : null;
     else if (heading && b.type === "p") {
       const m = b.text.match(/\]\(\/problems\/([\w-]+)\)/);
       if (m) out.push({ problemId: m[1], heading });

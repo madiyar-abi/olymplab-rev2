@@ -83,3 +83,16 @@ test("английская версия: данные из базы на анг�
   await page.goto("/paths");
   await expect(page.getByText("Основы и реализация")).toBeVisible();
 });
+
+test("английская версия: переведённая лекция и ссылка на её разбор", async ({ page }) => {
+  await page.goto("/en/paths/basics/lecture");
+  await expect(page.getByRole("heading", { level: 2, name: "Walkthrough: Increasing Array" })).toBeVisible();
+  expect(await page.locator("article").innerText()).not.toMatch(/[а-яё]/i);
+  await page.goto("/en/problems/cses-1094");
+  await expect(page.getByRole("link", { name: "Explained in the lecture" })).toHaveAttribute(
+    "href",
+    "/en/paths/basics/lecture#walkthrough-increasing-array",
+  );
+  await page.goto("/paths/basics/lecture");
+  await expect(page.getByRole("heading", { level: 2, name: "Разбор: Increasing Array" })).toBeVisible();
+});

@@ -12,6 +12,6 @@ export async function GET(req: NextRequest) {
   const l = req.nextUrl.searchParams.get("lang") ?? undefined;
   const lang = isLang(l) ? l : "ru";
   const [catalog, paths] = await Promise.all([searchCatalog(q, lang), getPaths(lang)]);
-  const lectures = searchLectures(await getLectureIndex(Object.fromEntries(paths.map((p) => [p.slug, p.title]))), q);
+  const lectures = searchLectures(await getLectureIndex(Object.fromEntries(paths.map((p) => [p.slug, p.title])), lang), q);
   return NextResponse.json({ ...catalog, lectures }, { headers: { "Cache-Control": "public, max-age=300" } });
 }

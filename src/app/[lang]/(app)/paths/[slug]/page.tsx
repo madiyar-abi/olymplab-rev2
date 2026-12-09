@@ -32,7 +32,7 @@ export async function generateStaticParams() {
 export default async function PathPage({ params }: PageProps<"/[lang]/paths/[slug]">) {
   const t = await getT();
   const { slug } = await params;
-  const [path, lecture, paths] = await Promise.all([getPath(slug, t.lang), getLecture(slug), getPaths(t.lang)]);
+  const [path, lecture, paths] = await Promise.all([getPath(slug, t.lang), getLecture(slug, t.lang), getPaths(t.lang)]);
   if (!path) notFound();
   const index = paths.findIndex((p) => p.slug === slug);
   const next = index >= 0 ? paths[index + 1] : undefined;
