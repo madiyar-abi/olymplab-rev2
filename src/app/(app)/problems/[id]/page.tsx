@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import { getDailyProblems, getProblem, getSimilarProblems } from "@/lib/db";
 import { difficultyLabel } from "@/lib/data";
+import { tourYear } from "@/lib/archive";
 import { Card, DifficultyBadge, ExternalLink } from "@/components/ui";
 import { DiscussLink } from "@/components/discuss/discuss-link";
 import { SolvedMark } from "@/components/progress/solved-mark";
@@ -50,7 +51,13 @@ export default async function ProblemPage({ params }: PageProps<"/problems/[id]"
         <div className="min-w-0">
           <h1 className="text-2xl font-medium tracking-tight">{p.title}</h1>
           <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-fg-muted">
-            <span>{p.source ?? p.platform.name}</span>
+            {p.source ? (
+              <Link href={`/olympiads/${p.platform.id}#y${tourYear(p.source)}`} className="hover:text-fg hover:underline">
+                {p.source}
+              </Link>
+            ) : (
+              <span>{p.platform.name}</span>
+            )}
             <DifficultyBadge value={p.difficulty} />
             {p.rating != null && <span className="font-mono text-xs">рейтинг {p.rating}</span>}
           </div>

@@ -39,7 +39,8 @@ export function parseProgressFile(text: string): ProgressSnapshot {
     practiceHistory: mergeHistory(
       history.filter(
         (h): h is HistoryItem =>
-          !!h && isNum(h.level) && isNum(h.startedAt) && isNum(h.solved) && isNum(h.total) && (h.tag === undefined || typeof h.tag === "string"),
+          !!h && isNum(h.level) && isNum(h.startedAt) && isNum(h.solved) && isNum(h.total) && (h.tag === undefined || typeof h.tag === "string") &&
+          (h.title === undefined || typeof h.title === "string"),
       ),
       [],
     ),

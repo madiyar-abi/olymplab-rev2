@@ -46,6 +46,25 @@ test("тренировка: старт, отметка, итог и истори
   await expect(page.getByText("Прошлые тренировки")).toBeVisible();
 });
 
+test("архив олимпиады: тур с задачами, виртуальный тур с таймером", async ({ page }) => {
+  await page.goto("/olympiads");
+  await page.getByRole("link", { name: /USACO/ }).first().click();
+  await expect(page).toHaveURL(/\/olympiads\/usaco$/);
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Архив USACO");
+  const tour = page.locator("li").filter({ has: page.getByRole("heading", { name: "декабрь, Gold", exact: true }) }).first();
+  await expect(tour.getByRole("link")).toHaveCount(3);
+  await tour.getByRole("button", { name: /Виртуальный тур, 4 ч/ }).click();
+  await expect(page).toHaveURL(/\/practice$/);
+  await expect(page.getByText(/Осталось, USACO \d{4}, декабрь, Gold/)).toBeVisible();
+  await expect(page.getByText(/^3:59:/)).toBeVisible();
+  await page.getByRole("button", { name: "Завершить" }).click();
+  await expect(page.getByText("0 из 3")).toBeVisible();
+
+  // Источник на странице задачи ведёт в архив к нужному году.
+  await page.goto("/problems/qoj-20848");
+  await expect(page.getByRole("link", { name: "USACO 2023, декабрь, Gold" })).toHaveAttribute("href", "/olympiads/usaco#y2023");
+});
+
 test("отложенная задача появляется на «Обзоре»", async ({ page }) => {
   await page.goto("/problems/cses-1633");
   await page.getByRole("button", { name: "Отложить", exact: true }).click();

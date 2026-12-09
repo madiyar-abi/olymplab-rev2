@@ -166,6 +166,22 @@ export async function getPath(slug: string): Promise<(Path & { problems: Problem
   return { ...p, problemCount: problems.length, items: problems.map(({ title, url }) => ({ title, url })), problems };
 }
 
+// Олимпиады с архивом задач (импорт с QOJ): у всех их задач есть источник.
+export const ARCHIVE_PLATFORMS = ["usaco", "joi", "poi", "noi", "roi", "izho"];
+
+export type ArchiveRow = { id: string; title: string; url: string; difficulty: Difficulty; source: string };
+
+export async function getArchive(platform: string): Promise<ArchiveRow[]> {
+  "use cache";
+  cacheLife("hours");
+  cacheTag("catalog");
+  if (!ARCHIVE_PLATFORMS.includes(platform)) return [];
+  const rows = must(
+    await supabase.from("problems").select("id, title, url, difficulty, source").eq("platform_id", platform).not("source", "is", null).limit(1000),
+  );
+  return rows.map((r) => ({ ...r, difficulty: r.difficulty as Difficulty, source: r.source! }));
+}
+
 export async function getOlympiads(): Promise<Olympiad[]> {
   "use cache";
   cacheLife("hours");

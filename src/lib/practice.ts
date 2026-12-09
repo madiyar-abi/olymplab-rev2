@@ -39,7 +39,22 @@ export function formatClock(ms: number): string {
   return h ? `${h}:${String(m).padStart(2, "0")}:${ss}` : `${m}:${ss}`;
 }
 
-export type HistoryItem = { level: number; tag?: string; startedAt: number; solved: number; total: number };
+// title — у виртуального тура архива олимпиад («USACO 2023, декабрь, Gold»); level у него 0.
+export type HistoryItem = { level: number; tag?: string; title?: string; startedAt: number; solved: number; total: number };
+
+export type PracticeProblem = { id: string; title: string; url: string; rating: number | null; platform: string };
+export type PracticeSession = {
+  level: number;
+  tag?: string;
+  title?: string;
+  minutes: number;
+  startedAt: number;
+  endedAt?: number;
+  problems: PracticeProblem[];
+};
+
+// Идёт ли тренировка или тур: не завершена и время не вышло.
+export const isRunning = (s: PracticeSession | null, now: number) => !!s && s.endedAt === undefined && now < s.startedAt + s.minutes * 60_000;
 
 // Объединение двух историй: без повторов по времени начала, новые сверху, не больше 10.
 export function mergeHistory(a: HistoryItem[], b: HistoryItem[]): HistoryItem[] {

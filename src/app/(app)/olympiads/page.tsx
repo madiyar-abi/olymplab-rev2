@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
-import { formatDuration } from "@/lib/data";
-import { getOlympiads, getRecentContests, getUpcomingContests } from "@/lib/db";
+import { formatDuration, plural } from "@/lib/data";
+import Link from "next/link";
+import { ARCHIVE_PLATFORMS, getOlympiads, getPlatforms, getRecentContests, getUpcomingContests } from "@/lib/db";
 import { CalendarPlus } from "lucide-react";
 import { Card, ExternalLink, PageHeader } from "@/components/ui";
 import { LocalTime } from "@/components/local-time";
@@ -9,11 +10,12 @@ import { ContestSolved } from "@/components/progress/contest-solved";
 export const metadata: Metadata = { alternates: { canonical: "/olympiads" }, title: "Олимпиады", description: "Ближайшие раунды Codeforces и главные олимпиады по информатике." };
 
 export default async function OlympiadsPage() {
-  const [olympiads, contests, recent] = await Promise.all([getOlympiads(), getUpcomingContests(), getRecentContests()]);
+  const [olympiads, contests, recent, platforms] = await Promise.all([getOlympiads(), getUpcomingContests(), getRecentContests(), getPlatforms()]);
+  const archives = platforms.filter((p) => ARCHIVE_PLATFORMS.includes(p.id) && p.problemCount > 0);
 
   return (
     <>
-      <PageHeader title="Олимпиады" description="Ближайшие раунды и главные олимпиады со ссылками на официальные сайты." />
+      <PageHeader title="Олимпиады" description="Ближайшие раунды, архив задач олимпиад и главные олимпиады со ссылками на официальные сайты." />
 
       <section className="mb-10">
         <div className="mb-3 flex items-baseline justify-between gap-3">
@@ -94,6 +96,26 @@ export default async function OlympiadsPage() {
           </ul>
         </section>
       )}
+
+      <section className="mb-10">
+        <h2 className="mb-3 font-medium">
+          Архив задач
+          <span className="ml-2 text-xs font-normal text-fg-subtle">по годам и турам, с виртуальным туром на время</span>
+        </h2>
+        <ul className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+          {archives.map((p) => (
+            <li key={p.id}>
+              <Link
+                href={`/olympiads/${p.id}`}
+                className="flex items-baseline justify-between gap-3 rounded-lg border border-border bg-surface px-4 py-3 transition-colors hover:border-border-strong hover:bg-surface-hover"
+              >
+                <span className="font-medium">{p.name}</span>
+                <span className="text-xs text-fg-subtle">{plural(p.problemCount, ["задача", "задачи", "задач"])}</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </section>
 
       <section>
         <h2 className="mb-3 font-medium">Олимпиады</h2>

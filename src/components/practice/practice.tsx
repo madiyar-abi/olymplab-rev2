@@ -3,9 +3,17 @@
 import { useEffect, useState } from "react";
 import { Loader2, RefreshCw } from "lucide-react";
 import { supabaseBrowser } from "@/lib/supabase-browser";
-import { localStore, parseJson } from "@/lib/local-store";
-import { historyStore } from "./history-store";
-import { formatClock, mergeHistory, pickPractice, practiceTargets, PRACTICE_SIZE, type HistoryItem } from "@/lib/practice";
+import { parseJson } from "@/lib/local-store";
+import { historyStore, sessionStore } from "./history-store";
+import {
+  formatClock,
+  mergeHistory,
+  pickPractice,
+  practiceTargets,
+  PRACTICE_SIZE,
+  type HistoryItem,
+  type PracticeSession as Session,
+} from "@/lib/practice";
 import { plural } from "@/lib/data";
 import { rankColor } from "@/lib/ranks";
 import { Card, ExternalLink } from "@/components/ui";
@@ -13,10 +21,6 @@ import { SolvedMark } from "@/components/progress/solved-mark";
 import { useProgress } from "@/components/progress/provider";
 import { bookmarksStore, parseBookmarks, setBookmarks, useBookmarks } from "@/components/progress/bookmarks";
 
-type PracticeProblem = { id: string; title: string; url: string; rating: number; platform: string };
-type Session = { level: number; tag?: string; minutes: number; startedAt: number; endedAt?: number; problems: PracticeProblem[] };
-
-const sessionStore = localStore("olymplab:practice");
 const levels = Array.from({ length: 17 }, (_, i) => 800 + i * 100);
 const durations = [60, 90, 120];
 
@@ -171,7 +175,7 @@ function Running({ session }: { session: Session }) {
 
   function finish() {
     const history = parseJson<HistoryItem[]>(historyStore.get(), []);
-    const item = { level: session.level, tag: session.tag, startedAt: session.startedAt, solved, total: session.problems.length };
+    const item = { level: session.level, tag: session.tag, title: session.title, startedAt: session.startedAt, solved, total: session.problems.length };
     // Через mergeHistory: если тренировка открыта в двух вкладках, итог не задвоится.
     historyStore.set(JSON.stringify(mergeHistory(history, [item])));
     sessionStore.set(JSON.stringify({ ...session, endedAt: Math.min(Date.now(), end) }));
@@ -189,7 +193,8 @@ function Running({ session }: { session: Session }) {
       <div className="flex flex-wrap items-center justify-between gap-4 border-b border-border p-5 sm:p-6">
         <div>
           <p className="text-xs text-fg-subtle">
-            {finished ? "Тренировка завершена" : "Осталось"}, уровень {session.level}
+            {finished ? (session.title ? "Тур завершён" : "Тренировка завершена") : "Осталось"},{" "}
+            {session.title ?? `уровень ${session.level}`}
             {session.tag && `, тема «${session.tag}»`}
           </p>
           <p className="font-mono text-3xl font-medium tracking-tight tabular-nums" aria-live="off">
@@ -244,7 +249,7 @@ function Running({ session }: { session: Session }) {
       <ol className="divide-y divide-border">
         {session.problems.map((p, i) => (
           <li key={p.url} className="flex items-center gap-4 px-5 py-3 sm:px-6">
-            <span className="w-4 font-mono text-fg-subtle">{"ABCD"[i]}</span>
+            <span className="w-4 font-mono text-fg-subtle">{String.fromCharCode(65 + i)}</span>
             <SolvedMark url={p.url} />
             <span className="min-w-0 flex-1">
               <ExternalLink href={p.url} className="min-w-0 font-medium">
@@ -252,9 +257,11 @@ function Running({ session }: { session: Session }) {
               </ExternalLink>
               <span className="block text-xs text-fg-subtle">{p.platform}</span>
             </span>
-            <span className="font-mono text-xs" style={{ color: rankColor(p.rating) }}>
-              {p.rating}
-            </span>
+            {p.rating !== null && (
+              <span className="font-mono text-xs" style={{ color: rankColor(p.rating) }}>
+                {p.rating}
+              </span>
+            )}
           </li>
         ))}
       </ol>
@@ -270,7 +277,7 @@ function History({ items }: { items: HistoryItem[] }) {
         {items.map((h) => (
           <li key={h.startedAt} className="flex items-center justify-between gap-3 py-2.5">
             <span className="text-fg-muted">
-              {new Date(h.startedAt).toLocaleDateString("ru-RU", { day: "numeric", month: "long" })}, уровень {h.level}
+              {new Date(h.startedAt).toLocaleDateString("ru-RU", { day: "numeric", month: "long" })}, {h.title ?? `уровень ${h.level}`}
               {h.tag && `, «${h.tag}»`}
             </span>
             <span className="font-mono text-xs">
