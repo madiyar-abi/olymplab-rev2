@@ -47,6 +47,26 @@ vector<int> prefixFunction(const string& s) {
 
 Z-функция решает те же задачи: `z[i]` — длина самого длинного общего префикса строки и её суффикса, начинающегося в `i`.
 
+## Разбор: Prefixes and Suffixes
+
+[Prefixes and Suffixes](/problems/cf-432D): для каждого префикса строки, совпадающего с её суффиксом, выведите, сколько раз он встречается в строке.
+
+Длины таких префиксов — это цепочка `n`, `pi[n−1]`, `pi[pi[n−1]−1]`, … Каждая позиция `i` — конец вхождения префикса длины `pi[i]`, а значит, и всех более коротких префиксов из его цепочки. Посчитаем, сколько раз встречается каждое значение `pi`, протолкнём счётчики от длинных префиксов к коротким и прибавим по одному за сам префикс.
+
+```cpp
+int n = s.size();
+vector<int> pi = prefixFunction(s);
+vector<long long> cnt(n + 1, 0);
+for (int i = 0; i < n; i++) cnt[pi[i]]++;
+for (int len = n; len >= 1; len--) cnt[pi[len - 1]] += cnt[len];
+for (int len = 1; len <= n; len++) cnt[len]++;     // сам префикс
+vector<int> lens;
+for (int len = n; len > 0; len = pi[len - 1]) lens.push_back(len);
+reverse(lens.begin(), lens.end());
+cout << lens.size() << '\n';
+for (int len : lens) cout << len << ' ' << cnt[len] << '\n';
+```
+
 ## Типичные ошибки
 
 - Хеш с одним модулем на антихеш-тестах, которые авторы задачи подготовили заранее.

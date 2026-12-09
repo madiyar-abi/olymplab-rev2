@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { ChevronRight } from "lucide-react";
 import { headingId, parseInline, type Block } from "@/lib/markdown";
 import { highlightCpp, type Token } from "@/lib/highlight";
@@ -39,6 +40,10 @@ function Inline({ text }: { text: string }) {
       <strong key={i} className="font-semibold text-fg">
         {n.v}
       </strong>
+    ) : n.t === "link" && n.href.startsWith("/") ? (
+      <Link key={i} href={n.href} className="text-fg underline underline-offset-2 hover:text-accent">
+        {n.v}
+      </Link>
     ) : n.t === "link" ? (
       <a
         key={i}

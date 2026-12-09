@@ -78,6 +78,44 @@ while (!pq.empty()) {
 
 Сложность `O(m log n)`. С отрицательными рёбрами Дейкстра даёт неверный ответ: нужен Форд — Беллман. Если вершин не больше 500, расстояния между всеми парами проще найти Флойдом за `O(n³)`.
 
+## Разбор: Labyrinth
+
+[Labyrinth](/problems/cses-1193): в сетке со стенами найдите кратчайший путь от `A` до `B` и выведите его строкой из `L`, `R`, `U`, `D`.
+
+Клетки — вершины, соседние клетки пола — рёбра, веса одинаковые, значит, нужен BFS. Чтобы восстановить путь, для каждой клетки запомним ход, которым в неё пришли. Потом идём от `B` назад и разворачиваем строку.
+
+```cpp
+int dr[] = {-1, 1, 0, 0}, dc[] = {0, 0, -1, 1};
+string dir = "UDLR";
+vector<vector<int>> how(n, vector<int>(m, -1));   // каким ходом пришли
+queue<pair<int, int>> q;
+q.push(A);
+how[A.first][A.second] = 4;                       // старт: посещён, хода нет
+while (!q.empty()) {
+    auto [r, c] = q.front(); q.pop();
+    for (int k = 0; k < 4; k++) {
+        int nr = r + dr[k], nc = c + dc[k];
+        if (nr < 0 || nr >= n || nc < 0 || nc >= m) continue;
+        if (g[nr][nc] == '#' || how[nr][nc] != -1) continue;
+        how[nr][nc] = k;
+        q.push({nr, nc});
+    }
+}
+if (how[B.first][B.second] == -1) {
+    cout << "NO\n";
+} else {
+    string path;
+    int r = B.first, c = B.second;
+    while (how[r][c] != 4) {
+        int k = how[r][c];
+        path += dir[k];
+        r -= dr[k], c -= dc[k];
+    }
+    reverse(path.begin(), path.end());
+    cout << "YES\n" << path.size() << '\n' << path << '\n';
+}
+```
+
 ## Типичные ошибки
 
 - Расстояния в `int`, хотя сумма весов доходит до 10¹⁴.

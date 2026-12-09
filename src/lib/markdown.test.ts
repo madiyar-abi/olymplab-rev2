@@ -55,6 +55,11 @@ describe("parseInline", () => {
     expect(parseInline("`a**b**`")).toEqual([{ t: "code", v: "a**b**" }]);
     expect(parseInline("[x](javascript:alert(1))")).toEqual([{ t: "text", v: "[x](javascript:alert(1))" }]);
   });
+
+  it("accepts site-internal links but not protocol-relative ones", () => {
+    expect(parseInline("[Labyrinth](/problems/cses-1193)")).toEqual([{ t: "link", v: "Labyrinth", href: "/problems/cses-1193" }]);
+    expect(parseInline("[x](//evil.com)")).toEqual([{ t: "text", v: "[x](//evil.com)" }]);
+  });
 });
 
 describe("readingMinutes", () => {

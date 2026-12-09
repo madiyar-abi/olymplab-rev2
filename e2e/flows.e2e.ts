@@ -60,3 +60,11 @@ test("подсказка: из списка темы открыта сразу, 
   await hint.locator("summary").click();
   await expect(hint).toHaveAttribute("open", "");
 });
+
+test("разбор в лекции ведёт на страницу задачи внутри сайта", async ({ page }) => {
+  await page.goto("/paths/graphs/lecture");
+  const link = page.locator("article").getByRole("link", { name: "Labyrinth" }).first();
+  await expect(link).not.toHaveAttribute("target", "_blank");
+  await link.click();
+  await expect(page).toHaveURL(/\/problems\/cses-1193$/);
+});

@@ -1,4 +1,4 @@
-// Маленький Markdown для лекций: заголовки, абзацы, списки, блоки кода, `код`, **жирный**, [ссылки](https://…),
+// Маленький Markdown для лекций: заголовки, абзацы, списки, блоки кода, `код`, **жирный**, [ссылки](https://… или /путь),
 // вопросы для самопроверки (`?? вопрос`, следующие строки до пустой — ответ).
 // Своё, а не библиотека: тексты пишем сами, а этого подмножества хватает.
 
@@ -63,7 +63,7 @@ export function parseMarkdown(src: string): Block[] {
 
 export function parseInline(text: string): Inline[] {
   const out: Inline[] = [];
-  const re = /`([^`]+)`|\*\*(.+?)\*\*|\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g;
+  const re = /`([^`]+)`|\*\*(.+?)\*\*|\[([^\]]+)\]\((https?:\/\/[^\s)]+|\/(?!\/)[^\s)]*)\)/g;
   let last = 0;
   for (const m of text.matchAll(re)) {
     if (m.index > last) out.push({ t: "text", v: text.slice(last, m.index) });
