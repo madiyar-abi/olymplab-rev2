@@ -2,7 +2,6 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { Loader2 } from "lucide-react";
 import { supabaseBrowser } from "@/lib/supabase-browser";
 import { plural, timeAgo } from "@/lib/data";
 import { useAuth, type Viewer } from "@/components/auth/auth-provider";
@@ -243,7 +242,7 @@ function CommentItem({
 
 // Комментарии читаются и пишутся прямо из браузера: права проверяет RLS в базе.
 export function Comments({ problemId }: { problemId: string }) {
-  const { viewer, ready, canSignIn } = useAuth();
+  const { viewer, canSignIn } = useAuth();
   const [comments, setComments] = useState<Comment[] | null>(null);
   const [loadError, setLoadError] = useState(false);
   const [replyTo, setReplyTo] = useState<number | null>(null);
@@ -296,9 +295,11 @@ export function Comments({ problemId }: { problemId: string }) {
       </h2>
 
       {loadError && <p className="text-fg-muted">Не удалось загрузить комментарии.</p>}
-      {!comments && !loadError && <Loader2 className="size-4 animate-spin text-fg-subtle" />}
-      {comments?.length === 0 && (
-        <p className="text-fg-muted">Пока никто не писал. Поделитесь идеей решения или спросите, где застряли.</p>
+      {/* Короткие фразы: появляются после загрузки и не должны становиться самым большим элементом (LCP). */}
+      {!loadError && (!comments || comments.length === 0) && (
+        <p className={comments ? "text-fg-muted" : "text-fg-subtle"}>
+          {comments ? "Пока никто не писал." : "Загружаем обсуждение…"}
+        </p>
       )}
 
       {top.length > 0 && (
@@ -348,7 +349,9 @@ export function Comments({ problemId }: { problemId: string }) {
       )}
 
       <div className="mt-8">
-        {ready && !viewer && (
+        {/* Плашку входа рисуем сразу (и на сервере): иначе её поздняя отрисовка становится LCP.
+            Вошедшие увидят её на мгновение, пока читается сессия. */}
+        {!viewer && (
           <div className="flex flex-col items-start gap-3 rounded-lg border border-border bg-bg-alt p-4 sm:flex-row sm:items-center">
             <p className="flex-1 text-fg-muted">
               {canSignIn

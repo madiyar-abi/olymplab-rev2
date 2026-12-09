@@ -25,7 +25,9 @@ function toViewer(u: User | null | undefined): Viewer | null {
 export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [viewer, setViewer] = useState<Viewer | null>(null);
   const [ready, setReady] = useState(false);
-  const [canSignIn, setCanSignIn] = useState(false);
+  // По умолчанию вход считаем включённым (так и есть в production): тогда серверная разметка
+  // совпадает с клиентской. Проверка ниже выключит кнопки, если провайдер отключат.
+  const [canSignIn, setCanSignIn] = useState(true);
 
   useEffect(() => {
     const sb = supabaseBrowser();

@@ -24,7 +24,8 @@ const durations = [60, 90, 120];
 export function Practice({ tags }: { tags: string[] }) {
   const raw = sessionStore.useValue();
   const history = parseJson<HistoryItem[]>(historyStore.useValue(), []);
-  if (raw === undefined) return <div className="h-64 animate-pulse rounded-lg border border-border bg-surface" />;
+  // На сервере (raw === undefined) рисуем настройку: у большинства тренировки нет, а так страница
+  // показывает содержимое сразу; идущая тренировка подменит её после загрузки.
   const session = parseJson<Session | null>(raw, null);
   return (
     <div className="flex flex-col gap-8">
