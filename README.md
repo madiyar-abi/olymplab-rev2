@@ -75,6 +75,9 @@ insert into public.admins (username) values ('github-login');
 
 ```bash
 npm test        # vitest: разбор API, фильтры, форматирование
+npm run build && npm run e2e   # Playwright: основные страницы (десктоп и телефон, axe) и главные сценарии
 npm run lint
 npm run build
 ```
+
+GitHub Actions (`.github/workflows/ci.yml`) на каждый push и PR запускает lint, проверку типов, Vitest и e2e-тесты против production-сборки.
