@@ -59,15 +59,15 @@ export function StatsView({ index, paths }: { index: CatalogIndex; paths: PathLi
 
   return (
     <div className="flex flex-col gap-6">
-      <div className="grid gap-3 sm:grid-cols-3">
+      <div className="grid grid-cols-3 gap-2 sm:gap-3">
         {[
           { value: syncedCount + manualCount, label: "решено всего", hint: "по никам и вручную" },
           { value: stats.solved, label: `из ${stats.total} в каталоге`, hint: `${Math.round((stats.solved / stats.total) * 100)}% каталога olymplab` },
           { value: finished, label: `из ${paths.length} тем пройдено`, hint: "все задачи темы решены" },
         ].map((t) => (
-          <Card key={t.label} className="p-5">
-            <p className="text-3xl font-medium tracking-tight">{t.value}</p>
-            <p className="mt-1">{t.label}</p>
+          <Card key={t.label} className="p-3 sm:p-5">
+            <p className="text-2xl font-medium tracking-tight sm:text-3xl">{t.value}</p>
+            <p className="mt-1 text-sm sm:text-base">{t.label}</p>
             <p className="text-xs text-fg-subtle">{t.hint}</p>
           </Card>
         ))}

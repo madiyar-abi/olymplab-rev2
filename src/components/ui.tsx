@@ -28,7 +28,7 @@ export function ExternalLink({ href, children, className = "" }: { href: string;
       className={`group inline-flex items-center gap-1 ${className}`}
     >
       {children}
-      <ArrowUpRight className="size-3.5 text-fg-subtle transition-[color,transform] duration-200 group-hover:-translate-y-px group-hover:translate-x-px group-hover:text-fg" />
+      <ArrowUpRight className="size-3.5 shrink-0 text-fg-subtle transition-[color,transform] duration-200 group-hover:-translate-y-px group-hover:translate-x-px group-hover:text-fg" />
     </a>
   );
 }
