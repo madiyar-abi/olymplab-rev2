@@ -36,8 +36,6 @@ export async function generateMetadata(): Promise<Metadata> {
     title: { default: t("olymplab — задачи и олимпиады по программированию"), template: "%s — olymplab" },
     description: t("Задачи с Codeforces, AtCoder и CSES в одном каталоге, темы по порядку, прогресс по никам и календарь раундов."),
     openGraph: { siteName: "olymplab", locale: t.lang === "en" ? "en_US" : "ru_RU", type: "website" },
-    // Английская версия ещё переводится — пока не индексируем.
-    ...(t.lang === "en" && { robots: { index: false } }),
   };
 }
 
