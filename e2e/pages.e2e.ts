@@ -39,7 +39,7 @@ test("несуществующая страница отдаёт 404", async ({ 
 });
 
 test("у темы, лекции и задачи свои картинки для соцсетей", async ({ page, request }) => {
-  for (const path of ["/paths/dp", "/paths/dp/lecture", "/problems/cses-1633"]) {
+  for (const path of ["/paths/dp", "/paths/dp/lecture", "/problems/cses-1633", "/problems/qoj-6756"]) {
     await page.goto(path);
     const og = await page.locator('meta[property="og:image"]').getAttribute("content");
     const url = new URL(og!);

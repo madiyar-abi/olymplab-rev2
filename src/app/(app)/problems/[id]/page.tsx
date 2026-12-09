@@ -50,7 +50,7 @@ export default async function ProblemPage({ params }: PageProps<"/problems/[id]"
         <div className="min-w-0">
           <h1 className="text-2xl font-medium tracking-tight">{p.title}</h1>
           <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-fg-muted">
-            <span>{p.platform.name}</span>
+            <span>{p.source ?? p.platform.name}</span>
             <DifficultyBadge value={p.difficulty} />
             {p.rating != null && <span className="font-mono text-xs">рейтинг {p.rating}</span>}
           </div>
@@ -78,7 +78,7 @@ export default async function ProblemPage({ params }: PageProps<"/problems/[id]"
           rel="noreferrer"
           className="group inline-flex h-9 items-center gap-1.5 rounded-md bg-accent px-4 font-medium text-accent-fg transition-[opacity,transform] hover:opacity-90 active:scale-95"
         >
-          Решать на {p.platform.name}
+          Решать на {p.url.startsWith("https://qoj.ac/") ? "QOJ" : p.platform.name}
           <ArrowUpRight className="size-4 transition-transform group-hover:translate-x-0.5" />
         </a>
         <BookmarkButton id={p.id} title={p.title} />

@@ -68,8 +68,8 @@ export function ProblemFilters({ filters, platforms }: { filters: Filters; platf
         <input
           value={query}
           onChange={(e) => setQuery(e.target.value)}
-          placeholder="Название задачи"
-          aria-label="Поиск по названию"
+          placeholder="Задача или олимпиада"
+          aria-label="Поиск по названию задачи или олимпиаде"
           className={`${control} w-full pl-8 placeholder:text-fg-subtle sm:w-64`}
         />
       </div>

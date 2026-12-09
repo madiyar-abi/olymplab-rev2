@@ -68,6 +68,7 @@ export function ProblemCard({ problem: p }: { problem: Problem }) {
         </span>
         <span className="shrink-0 text-xs text-fg-subtle">{p.platform.name}</span>
       </div>
+      {p.source && <p className="-mt-1.5 text-xs text-fg-subtle">{p.source}</p>}
       <div className="mt-auto flex items-end gap-2">
         <div className="flex flex-1 flex-wrap items-center gap-2">
           <DifficultyBadge value={p.difficulty} />

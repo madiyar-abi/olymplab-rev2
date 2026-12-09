@@ -12,6 +12,8 @@ const sync: Record<string, string> = {
   atcoder: "Решённые подтягиваются по нику из «Моего прогресса».",
   cses: "Решённые отмечайте вручную кружком у задачи.",
 };
+// Олимпиады с QOJ: прогресс на QOJ закрыт входом, отмечаем вручную.
+for (const id of ["usaco", "joi", "poi", "noi", "roi", "izho"]) sync[id] = sync.cses;
 
 // Площадки, где в каталоге меньше 30 задач, без счётчика: по ним каталог не собран.
 export default async function PlatformsPage() {

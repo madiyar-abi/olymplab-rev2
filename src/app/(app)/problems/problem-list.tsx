@@ -76,6 +76,7 @@ export function ProblemList({ items, filters, total }: { items: Problem[]; filte
                     <SolvedMark url={p.url} />
                     <span className="min-w-0">
                       <ExternalLink href={p.url}>{p.title}</ExternalLink>
+                      {p.source && <span className="mt-0.5 block text-xs text-fg-subtle">{p.source}</span>}
                       {/* на телефоне колонки площадки и сложности скрыты — показываем их под названием */}
                       <span className="mt-0.5 flex items-center gap-2 text-xs text-fg-subtle sm:hidden">
                         {p.platform.name} <DifficultyBadge value={p.difficulty} />

@@ -1,9 +1,12 @@
-// Импорт каталога задач в Supabase: Codeforces, CSES, AtCoder (ABC C–F).
+// Импорт каталога задач в Supabase: Codeforces, CSES, AtCoder (ABC C–F), олимпиады с QOJ.
 // Запуск: node scripts/import-catalog.mts   (нужен SUPABASE_SECRET_KEY в .env.local)
+// Только одна площадка: node scripts/import-catalog.mts QOJ
 // Повторный запуск безопасен: upsert по url, строки обновляются, дублей нет.
+import { readFileSync } from "node:fs";
 import { createClient } from "@supabase/supabase-js";
 import { normalizeProblemUrl, ratingToDifficulty, translateTag } from "../src/lib/catalog.ts";
 import type { Difficulty } from "../src/lib/data.ts";
+import { qojRows } from "../src/lib/qoj.ts";
 
 process.loadEnvFile(".env.local");
 const supabase = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.SUPABASE_SECRET_KEY!, {
@@ -18,6 +21,7 @@ type Row = {
   difficulty: Difficulty;
   tags: string[];
   rating: number | null;
+  source?: string;
 };
 
 const UA = { "User-Agent": "olymplab-catalog-import" };
@@ -133,6 +137,11 @@ async function atcoder(): Promise<Row[]> {
   return rows;
 }
 
+// Олимпиады: снимок QOJ из scripts/fetch-qoj.mts (сам QOJ закрыт Cloudflare).
+async function qoj(): Promise<Row[]> {
+  return qojRows(JSON.parse(readFileSync("content/qoj.json", "utf8")));
+}
+
 async function upsert(rows: Row[]) {
   for (let i = 0; i < rows.length; i += 500) {
     const { error } = await supabase.from("problems").upsert(rows.slice(i, i + 500), { onConflict: "url" });
@@ -144,7 +153,9 @@ for (const [name, load] of [
   ["Codeforces", codeforces],
   ["CSES", cses],
   ["AtCoder", atcoder],
+  ["QOJ", qoj],
 ] as const) {
+  if (process.argv[2] && process.argv[2] !== name) continue;
   const rows = await load();
   await upsert(rows);
   console.log(`${name}: ${rows.length}`);

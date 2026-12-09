@@ -19,7 +19,7 @@ function must<T>(res: { data: T | null; error: { message: string } | null }): T 
   return res.data as T;
 }
 
-const problemSelect = "id, title, url, difficulty, tags, rating, platform:platforms!inner(id, name)";
+const problemSelect = "id, title, url, difficulty, tags, rating, source, platform:platforms!inner(id, name)";
 
 type ProblemRow = {
   id: string;
@@ -28,6 +28,7 @@ type ProblemRow = {
   difficulty: string;
   tags: string[];
   rating: number | null;
+  source: string | null;
   platform: { id: string; name: string };
 };
 
@@ -50,7 +51,7 @@ export const PAGE_SIZE = 30;
 
 type FilterableQuery = {
   eq(column: string, value: string): FilterableQuery;
-  ilike(column: string, pattern: string): FilterableQuery;
+  or(filters: string): FilterableQuery;
   contains(column: string, value: string[]): FilterableQuery;
   gte(column: string, value: number): FilterableQuery;
   lte(column: string, value: number): FilterableQuery;
@@ -60,7 +61,11 @@ function applyFilters<Q>(query: Q, f: Omit<ProblemFilters, "page" | "view">): Q 
   let q = query as unknown as FilterableQuery;
   if (f.platform) q = q.eq("platform_id", f.platform);
   if (f.difficulty) q = q.eq("difficulty", f.difficulty);
-  if (f.q) q = q.ilike("title", `%${f.q}%`);
+  // Каждое слово ищем в названии или в источнике: «USACO 2023 Gold» находит «USACO 2023, декабрь, Gold».
+  for (const word of f.q?.split(/\s+/).filter(Boolean) ?? []) {
+    const pattern = `"%${word.replace(/["\\]/g, "\\$&")}%"`; // в кавычках PostgREST не путает значение с синтаксисом
+    q = q.or(`title.ilike.${pattern},source.ilike.${pattern}`);
+  }
   if (f.tag) q = q.contains("tags", [f.tag]);
   if (f.rmin !== undefined) q = q.gte("rating", f.rmin);
   if (f.rmax !== undefined) q = q.lte("rating", f.rmax);
@@ -121,6 +126,7 @@ export async function getDailyProblems(): Promise<Problem[]> {
       difficulty: r.difficulty,
       tags: r.tags,
       rating: r.rating,
+      source: r.source,
       platform: { id: r.platform_id, name: names.get(r.platform_id) ?? r.platform_id },
     }),
   );

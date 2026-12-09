@@ -207,6 +207,7 @@ export type Database = {
           mix: string | null
           platform_id: string
           rating: number | null
+          source: string | null
           tags: string[]
           title: string
           url: string
@@ -220,6 +221,7 @@ export type Database = {
           mix?: never
           platform_id: string
           rating?: number | null
+          source?: string | null
           tags?: string[]
           title: string
           url: string
@@ -232,6 +234,7 @@ export type Database = {
           mix?: never
           platform_id?: string
           rating?: number | null
+          source?: string | null
           tags?: string[]
           title?: string
           url?: string
@@ -332,6 +335,7 @@ export type Database = {
           mix: string | null
           platform_id: string
           rating: number | null
+          source: string | null
           tags: string[]
           title: string
           url: string

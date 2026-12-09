@@ -2,8 +2,19 @@ import { expect, test } from "@playwright/test";
 
 test("поиск в каталоге находит задачу", async ({ page }) => {
   await page.goto("/problems");
-  await page.getByPlaceholder("Название задачи").fill("Dice Combinations");
+  await page.getByPlaceholder("Задача или олимпиада").fill("Dice Combinations");
   await expect(page.getByRole("link", { name: "Dice Combinations" }).first()).toBeVisible();
+});
+
+test("поиск по олимпиаде находит задачи с источником, страница ведёт на QOJ", async ({ page }) => {
+  await page.goto("/problems");
+  await page.getByPlaceholder("Задача или олимпиада").fill("USACO 2023 декабрь Gold");
+  await expect(page.getByRole("link", { name: "Flight Routes" }).first()).toBeVisible();
+  await expect(page.getByText("USACO 2023, декабрь, Gold").first()).toBeVisible();
+
+  await page.goto("/problems/qoj-20848");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Flight Routes");
+  await expect(page.getByRole("link", { name: /Решать на QOJ/ })).toHaveAttribute("href", "https://qoj.ac/problem/20848");
 });
 
 test("⌘K находит раздел лекции и ведёт к нему", async ({ page }) => {

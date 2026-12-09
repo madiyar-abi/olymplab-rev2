@@ -17,6 +17,8 @@ export type Problem = {
   difficulty: Difficulty;
   tags: string[];
   rating: number | null;
+  // Олимпиада, год и этап — для задач олимпиад с QOJ.
+  source: string | null;
   platform: { id: string; name: string };
 };
 

@@ -10,7 +10,7 @@ export const contentType = "image/png";
 export default async function Image({ params }: { params: Promise<{ id: string }> }) {
   const p = await getProblem((await params).id);
   const meta = p
-    ? [p.platform.name, p.rating ? `рейтинг ${p.rating}` : difficultyLabel[p.difficulty].toLowerCase()].join(", ")
+    ? [p.source ?? p.platform.name, p.rating ? `рейтинг ${p.rating}` : difficultyLabel[p.difficulty].toLowerCase()].join(", ")
     : "Задача";
   const topic = p?.paths[0];
 
