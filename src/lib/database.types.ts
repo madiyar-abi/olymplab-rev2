@@ -34,7 +34,8 @@ export type Database = {
           edited_at: string | null
           id: number
           parent_id: number | null
-          problem_id: string
+          post_id: number | null
+          problem_id: string | null
           user_id: string
         }
         ComputedFields: never
@@ -44,7 +45,8 @@ export type Database = {
           edited_at?: string | null
           id?: never
           parent_id?: number | null
-          problem_id: string
+          post_id?: number | null
+          problem_id?: string | null
           user_id?: string
         }
         Update: {
@@ -53,7 +55,8 @@ export type Database = {
           edited_at?: string | null
           id?: never
           parent_id?: number | null
-          problem_id?: string
+          post_id?: number | null
+          problem_id?: string | null
           user_id?: string
         }
         Relationships: [
@@ -62,6 +65,13 @@ export type Database = {
             columns: ["parent_id"]
             isOneToOne: false
             referencedRelation: "comments"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "comments_post_id_fkey"
+            columns: ["post_id"]
+            isOneToOne: false
+            referencedRelation: "posts"
             referencedColumns: ["id"]
           },
           {
@@ -198,6 +208,76 @@ export type Database = {
         }
         Relationships: []
       }
+      post_likes: {
+        Row: {
+          created_at: string
+          post_id: number
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          post_id: number
+          user_id?: string
+        }
+        Update: {
+          created_at?: string
+          post_id?: number
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "post_likes_post_id_fkey"
+            columns: ["post_id"]
+            isOneToOne: false
+            referencedRelation: "posts"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "post_likes_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      posts: {
+        Row: {
+          body: string
+          created_at: string
+          edited_at: string | null
+          id: number
+          title: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          body: string
+          created_at?: string
+          edited_at?: string | null
+          id?: never
+          title: string
+          user_id?: string
+        }
+        Update: {
+          body?: string
+          created_at?: string
+          edited_at?: string | null
+          id?: never
+          title?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "posts_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       problems: {
         Row: {
           created_at: string
@@ -251,22 +331,34 @@ export type Database = {
       }
       profiles: {
         Row: {
+          atcoder_handle: string
           avatar_url: string | null
+          bio: string
+          cf_handle: string
           created_at: string
           id: string
+          location: string
           username: string
         }
         ComputedFields: never
         Insert: {
+          atcoder_handle?: string
           avatar_url?: string | null
+          bio?: string
+          cf_handle?: string
           created_at?: string
           id: string
+          location?: string
           username: string
         }
         Update: {
+          atcoder_handle?: string
           avatar_url?: string | null
+          bio?: string
+          cf_handle?: string
           created_at?: string
           id?: string
+          location?: string
           username?: string
         }
         Relationships: []

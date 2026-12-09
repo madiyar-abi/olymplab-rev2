@@ -26,7 +26,8 @@ function Code({ lang, text }: { lang: string; text: string }) {
   );
 }
 
-function Inline({ text }: { text: string }) {
+// ugc — текст пользователя (посты блога): внешние ссылки с nofollow.
+function Inline({ text, ugc = false }: { text: string; ugc?: boolean }) {
   return parseInline(text).map((n, i) =>
     n.t === "code" ? (
       <code
@@ -49,7 +50,7 @@ function Inline({ text }: { text: string }) {
         key={i}
         href={n.href}
         target="_blank"
-        rel="noreferrer"
+        rel={ugc ? "nofollow ugc noreferrer" : "noreferrer"}
         className="text-fg underline underline-offset-2 hover:text-accent"
       >
         {n.v}
@@ -61,10 +62,12 @@ function Inline({ text }: { text: string }) {
 }
 
 // Текст лекции. Заголовок h1 рисует страница, поэтому здесь он пропускается.
-export function Markdown({ blocks }: { blocks: Block[] }) {
+// В постах (ugc) заголовок страницы — название поста, а «# …» из текста показываем как h2.
+export function Markdown({ blocks, ugc = false }: { blocks: Block[]; ugc?: boolean }) {
+  const shown = ugc ? blocks.map((b): Block => (b.type === "h1" ? { ...b, type: "h2" } : b)) : blocks;
   return (
     <div className="text-[15px] leading-[1.7] text-fg-muted">
-      {blocks.map((b, i) => {
+      {shown.map((b, i) => {
         switch (b.type) {
           case "h1":
             return null;
@@ -75,7 +78,7 @@ export function Markdown({ blocks }: { blocks: Block[] }) {
                 id={headingId(b.text)}
                 className="group mb-3 mt-10 scroll-mt-6 text-lg font-semibold tracking-tight text-fg first:mt-0"
               >
-                <Inline text={b.text} />
+                <Inline ugc={ugc} text={b.text} />
                 <a
                   href={`#${headingId(b.text)}`}
                   aria-label="Ссылка на раздел"
@@ -88,13 +91,13 @@ export function Markdown({ blocks }: { blocks: Block[] }) {
           case "h3":
             return (
               <h3 key={i} className="mb-2 mt-6 font-semibold text-fg">
-                <Inline text={b.text} />
+                <Inline ugc={ugc} text={b.text} />
               </h3>
             );
           case "p":
             return (
               <p key={i} className="my-3">
-                <Inline text={b.text} />
+                <Inline ugc={ugc} text={b.text} />
               </p>
             );
           case "ul":
@@ -107,7 +110,7 @@ export function Markdown({ blocks }: { blocks: Block[] }) {
               >
                 {b.items.map((it, j) => (
                   <li key={j} className="pl-1">
-                    <Inline text={it} />
+                    <Inline ugc={ugc} text={it} />
                   </li>
                 ))}
               </List>
@@ -132,11 +135,11 @@ export function Markdown({ blocks }: { blocks: Block[] }) {
                 <summary className="flex cursor-pointer list-none items-start gap-3 px-4 py-3 text-fg [&::-webkit-details-marker]:hidden">
                   <ChevronRight className="mt-1 size-3.5 shrink-0 text-fg-subtle transition-transform group-open:rotate-90" />
                   <span>
-                    <Inline text={b.q} />
+                    <Inline ugc={ugc} text={b.q} />
                   </span>
                 </summary>
                 <p className="px-4 pb-3 pl-[42px]">
-                  <Inline text={b.a} />
+                  <Inline ugc={ugc} text={b.a} />
                 </p>
               </details>
             );

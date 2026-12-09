@@ -22,6 +22,9 @@ type Comment = {
   author: { username: string; avatar_url: string | null } | null;
 };
 
+// Под чем комментарий: под задачей или под постом блога.
+export type CommentTarget = { problem_id: string } | { post_id: number };
+
 const errorText = (message: string) =>
   message.includes("rate_limited")
     ? "Слишком часто — подождите несколько минут."
@@ -29,14 +32,14 @@ const errorText = (message: string) =>
 
 function CommentForm({
   viewer,
-  problemId,
+  target,
   parentId = null,
   disabled,
   onSent,
   onCancel,
 }: {
   viewer: Viewer;
-  problemId: string;
+  target: CommentTarget;
   parentId?: number | null;
   disabled?: boolean;
   onSent: (c: Comment) => void;
@@ -54,7 +57,7 @@ function CommentForm({
     setError("");
     const { data, error } = await supabaseBrowser()
       .from("comments")
-      .insert({ problem_id: problemId, body, parent_id: parentId })
+      .insert({ ...target, body, parent_id: parentId })
       .select(select)
       .single();
     setSending(false);
@@ -76,7 +79,9 @@ function CommentForm({
           }}
           rows={parentId ? 2 : 3}
           autoFocus={Boolean(parentId)}
-          placeholder={parentId ? "Ответ…" : "Идея, вопрос или подсказка (без полного решения)…"}
+          placeholder={
+            parentId ? "Ответ…" : "problem_id" in target ? "Идея, вопрос или подсказка (без полного решения)…" : "Комментарий…"
+          }
           aria-label={parentId ? "Текст ответа" : "Текст комментария"}
           className="w-full resize-y rounded-md border border-border bg-transparent px-3 py-2 text-fg outline-none transition-colors placeholder:text-fg-subtle hover:border-border-strong focus:border-accent"
         />
@@ -241,7 +246,8 @@ function CommentItem({
 }
 
 // Комментарии читаются и пишутся прямо из браузера: права проверяет RLS в базе.
-export function Comments({ problemId }: { problemId: string }) {
+export function Comments({ target }: { target: CommentTarget }) {
+  const key = "problem_id" in target ? `p:${target.problem_id}` : `b:${target.post_id}`;
   const { viewer, canSignIn } = useAuth();
   const [comments, setComments] = useState<Comment[] | null>(null);
   const [loadError, setLoadError] = useState(false);
@@ -253,7 +259,7 @@ export function Comments({ problemId }: { problemId: string }) {
     supabaseBrowser()
       .from("comments")
       .select(select)
-      .eq("problem_id", problemId)
+      .match(target)
       .order("created_at")
       .then(({ data, error }) => {
         if (cancelled) return;
@@ -263,7 +269,9 @@ export function Comments({ problemId }: { problemId: string }) {
     return () => {
       cancelled = true;
     };
-  }, [problemId]);
+    // target — новый объект на каждый рендер; меняется только вместе с key.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [key]);
 
   // Админ видит «Удалить» у всех комментариев; право всё равно проверяет база.
   useEffect(() => {
@@ -331,7 +339,7 @@ export function Comments({ problemId }: { problemId: string }) {
                     {viewer && replyTo === c.id && (
                       <CommentForm
                         viewer={viewer}
-                        problemId={problemId}
+                        target={target}
                         parentId={c.id}
                         onSent={(r) => {
                           add(r);
@@ -361,7 +369,7 @@ export function Comments({ problemId }: { problemId: string }) {
             {canSignIn && <SignInButton />}
           </div>
         )}
-        {viewer && <CommentForm viewer={viewer} problemId={problemId} disabled={!comments} onSent={add} />}
+        {viewer && <CommentForm viewer={viewer} target={target} disabled={!comments} onSent={add} />}
       </div>
     </section>
   );

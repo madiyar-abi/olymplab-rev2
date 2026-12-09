@@ -6,7 +6,13 @@ import { supabaseBrowser } from "@/lib/supabase-browser";
 import { timeAgo } from "@/lib/data";
 import { commentPreview } from "@/lib/comment-format";
 
-type Row = { id: number; body: string; created_at: string; problem: { id: string; title: string } };
+type Row = {
+  id: number;
+  body: string;
+  created_at: string;
+  problem: { id: string; title: string } | null;
+  post: { id: number; title: string } | null;
+};
 
 // Компактный блок для обзора: последние комментарии. Пока обсуждений нет — не показываем.
 export function DiscussingNow() {
@@ -15,7 +21,7 @@ export function DiscussingNow() {
   useEffect(() => {
     supabaseBrowser()
       .from("comments")
-      .select("id, body, created_at, problem:problems!inner(id, title)")
+      .select("id, body, created_at, problem:problems(id, title), post:posts(id, title)")
       .order("created_at", { ascending: false })
       .limit(5)
       .then(({ data }) => data && setRows(data));
@@ -33,9 +39,9 @@ export function DiscussingNow() {
       <ul className="divide-y divide-border border-y border-border">
         {rows.map((r) => (
           <li key={r.id}>
-            <Link href={`/problems/${r.problem.id}#discussion`} className="group block py-3">
+            <Link href={r.problem ? `/problems/${r.problem.id}#discussion` : `/blog/${r.post?.id}#discussion`} className="group block py-3">
               <span className="flex items-baseline justify-between gap-3">
-                <span className="truncate text-fg group-hover:underline">{r.problem.title}</span>
+                <span className="truncate text-fg group-hover:underline">{r.problem?.title ?? r.post?.title}</span>
                 <time dateTime={r.created_at} className="shrink-0 text-xs text-fg-subtle">
                   {timeAgo(r.created_at)}
                 </time>

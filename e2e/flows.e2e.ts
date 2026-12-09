@@ -96,3 +96,22 @@ test("тема ведёт к следующей по порядку изучен
   await page.goto("/paths/techniques");
   await expect(page.getByRole("link", { name: /Следующая тема/ })).toHaveCount(0);
 });
+
+test("блоги: без входа редактор просит войти, чужого поста нет, у профиля есть посты и комментарии", async ({ page }) => {
+  await page.goto("/blog");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Блоги");
+
+  await page.goto("/blog/new");
+  await expect(page.getByText("Войдите через GitHub, чтобы писать посты.")).toBeVisible();
+
+  // Несуществующий пост: 404 (при стриминге — метка noindex).
+  const res = await page.goto("/blog/999999999");
+  const html = await res!.text();
+  expect(res!.status() === 404 || html.includes('<meta name="robots" content="noindex"/>')).toBe(true);
+  await expect(page.getByRole("heading", { name: "Блоги" })).toHaveCount(0);
+
+  await page.goto("/u/madiyar-abi");
+  await expect(page.getByRole("heading", { name: "madiyar-abi" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: /^Посты/ })).toBeVisible();
+  await expect(page.getByRole("heading", { name: /^Комментарии/ })).toBeVisible();
+});

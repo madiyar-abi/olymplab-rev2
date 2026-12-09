@@ -126,7 +126,7 @@ export default async function ProblemPage({ params }: PageProps<"/problems/[id]"
         </div>
       ))}
 
-      <Comments problemId={p.id} />
+      <Comments target={{ problem_id: p.id }} />
 
       {similar.length > 0 && (
         <section className="mt-12">

@@ -2,33 +2,60 @@
 
 import { use, useEffect, useState } from "react";
 import Link from "next/link";
-import { Loader2 } from "lucide-react";
+import { Loader2, MapPin } from "lucide-react";
 import { supabaseBrowser } from "@/lib/supabase-browser";
 import { plural, timeAgo } from "@/lib/data";
 import { commentPreview } from "@/lib/comment-format";
+import { rankColor } from "@/lib/ranks";
+import { useAuth } from "@/components/auth/auth-provider";
 import { Card } from "@/components/ui";
+import { PostList } from "@/components/blog/post-list";
 import { Avatar } from "./avatar";
 
+const select =
+  "id, username, avatar_url, created_at, bio, location, cf_handle, atcoder_handle, " +
+  "posts!posts_user_id_fkey(id, title, body, created_at, post_likes(count), comments(count)), " +
+  "comments(id, body, created_at, problem:problems(id, title), post:posts(id, title))";
+
 type Data = {
+  id: string;
   username: string;
   avatar_url: string | null;
   created_at: string;
-  comments: { id: number; body: string; created_at: string; problem: { id: string; title: string } }[];
+  bio: string;
+  location: string;
+  cf_handle: string;
+  atcoder_handle: string;
+  posts: { id: number; title: string; body: string; created_at: string; post_likes: { count: number }[]; comments: { count: number }[] }[];
+  comments: {
+    id: number;
+    body: string;
+    created_at: string;
+    problem: { id: string; title: string } | null;
+    post: { id: number; title: string } | null;
+  }[];
 };
+
+const HANDLE_RE = /^[A-Za-z0-9_.-]{0,24}$/;
+const field =
+  "w-full rounded-md border border-border bg-bg px-3 py-1.5 text-fg placeholder:text-fg-subtle focus-visible:border-border-strong focus-visible:outline-none";
 
 export function Profile({ params }: { params: Promise<{ username: string }> }) {
   const username = decodeURIComponent(use(params).username);
+  const { viewer } = useAuth();
   const [state, setState] = useState<{ for: string; data: Data | null; failed: boolean } | null>(null);
+  const [editing, setEditing] = useState(false);
 
   useEffect(() => {
     supabaseBrowser()
       .from("profiles")
-      .select("username, avatar_url, created_at, comments(id, body, created_at, problem:problems!inner(id, title))")
+      .select(select)
       .eq("username", username)
+      .order("created_at", { referencedTable: "posts", ascending: false })
       .order("created_at", { referencedTable: "comments", ascending: false })
       .limit(50, { referencedTable: "comments" })
       .maybeSingle()
-      .then(({ data, error }) => setState({ for: username, data: data as Data | null, failed: Boolean(error) }));
+      .then(({ data, error }) => setState({ for: username, data: data as unknown as Data | null, failed: Boolean(error) }));
   }, [username]);
 
   if (!state || state.for !== username) return <Loader2 className="size-4 animate-spin text-fg-subtle" />;
@@ -45,25 +72,71 @@ export function Profile({ params }: { params: Promise<{ username: string }> }) {
     );
 
   const p = state.data;
+  const mine = viewer?.id === p.id;
+  const update = (patch: Partial<Data>) => setState({ ...state, data: { ...p, ...patch } });
+  const posts = p.posts.map((x) => ({
+    ...x,
+    author: { username: p.username, avatar_url: p.avatar_url },
+    likes: x.post_likes[0]?.count ?? 0,
+    comments: x.comments[0]?.count ?? 0,
+  }));
+
   return (
     <div className="max-w-3xl">
-      <div className="mb-8 flex items-center gap-4">
-        <Avatar name={p.username} url={p.avatar_url} size={56} />
-        <div>
-          <h1 className="text-xl font-semibold tracking-tight">{p.username}</h1>
-          <p className="mt-0.5 text-fg-muted">
-            <a
-              href={`https://github.com/${p.username}`}
-              target="_blank"
-              rel="noreferrer"
-              className="text-fg underline-offset-2 hover:underline"
-            >
-              GitHub
-            </a>
-            , на сайте с {new Date(p.created_at).toLocaleDateString("ru-RU", { day: "numeric", month: "long", year: "numeric" })}
-          </p>
+      <div className="mb-8 flex items-start gap-4">
+        <Avatar name={p.username} url={p.avatar_url} size={64} />
+        <div className="min-w-0 flex-1">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <h1 className="text-xl font-semibold tracking-tight">{p.username}</h1>
+            {mine && !editing && (
+              <button type="button" onClick={() => setEditing(true)} className="text-fg-muted hover:text-fg">
+                Изменить профиль
+              </button>
+            )}
+          </div>
+          {editing ? (
+            <ProfileForm data={p} onSaved={(patch) => (update(patch), setEditing(false))} onCancel={() => setEditing(false)} />
+          ) : (
+            <>
+              {p.bio && <p className="mt-1 whitespace-pre-wrap break-words text-fg">{p.bio}</p>}
+              <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-fg-muted">
+                {p.location && (
+                  <span className="inline-flex items-center gap-1">
+                    <MapPin className="size-3.5" /> {p.location}
+                  </span>
+                )}
+                {p.cf_handle && <CodeforcesHandle handle={p.cf_handle} />}
+                {p.atcoder_handle && (
+                  <a href={`https://atcoder.jp/users/${p.atcoder_handle}`} target="_blank" rel="noreferrer" className="hover:text-fg">
+                    AtCoder: <span className="text-fg">{p.atcoder_handle}</span>
+                  </a>
+                )}
+                <a href={`https://github.com/${p.username}`} target="_blank" rel="noreferrer" className="hover:text-fg">
+                  GitHub
+                </a>
+              </div>
+              <p className="mt-1 text-xs text-fg-subtle">
+                На сайте с {new Date(p.created_at).toLocaleDateString("ru-RU", { day: "numeric", month: "long", year: "numeric" })}
+              </p>
+            </>
+          )}
         </div>
       </div>
+
+      <section className="mb-10" aria-labelledby="posts">
+        <div className="mb-3 flex items-center justify-between">
+          <h2 id="posts" className="font-medium">
+            Посты
+            {posts.length > 0 && <span className="ml-2 text-fg-subtle">{posts.length}</span>}
+          </h2>
+          {mine && (
+            <Link href="/blog/new" className="text-fg-muted hover:text-fg">
+              Написать пост
+            </Link>
+          )}
+        </div>
+        {posts.length === 0 ? <p className="text-fg-muted">Постов пока нет.</p> : <PostList posts={posts} />}
+      </section>
 
       <h2 className="mb-3 font-medium">
         Комментарии
@@ -81,11 +154,11 @@ export function Profile({ params }: { params: Promise<{ username: string }> }) {
             {p.comments.map((c) => (
               <li key={c.id}>
                 <Link
-                  href={`/problems/${c.problem.id}#discussion`}
+                  href={c.problem ? `/problems/${c.problem.id}#discussion` : `/blog/${c.post?.id}#discussion`}
                   className="block px-4 py-3.5 transition-colors hover:bg-surface-hover"
                 >
                   <span className="flex items-baseline justify-between gap-3 text-xs">
-                    <span className="truncate text-fg">{c.problem.title}</span>
+                    <span className="truncate text-fg">{c.problem?.title ?? c.post?.title}</span>
                     <time dateTime={c.created_at} className="shrink-0 text-fg-subtle">
                       {timeAgo(c.created_at)}
                     </time>
@@ -98,5 +171,91 @@ export function Profile({ params }: { params: Promise<{ username: string }> }) {
         </Card>
       )}
     </div>
+  );
+}
+
+// Ник Codeforces с текущим рейтингом в цвете ранга.
+function CodeforcesHandle({ handle }: { handle: string }) {
+  const [rating, setRating] = useState<{ for: string; value: number | null } | null>(null);
+  useEffect(() => {
+    fetch(`/api/cf-rating?handle=${encodeURIComponent(handle)}`)
+      .then((r) => r.json())
+      .then((r: { rating?: number }) => setRating({ for: handle, value: r.rating ?? null }))
+      .catch(() => setRating({ for: handle, value: null }));
+  }, [handle]);
+  const value = rating?.for === handle ? rating.value : null;
+  return (
+    <a href={`https://codeforces.com/profile/${handle}`} target="_blank" rel="noreferrer" className="hover:text-fg">
+      Codeforces:{" "}
+      <span className="font-medium" style={value ? { color: rankColor(value) } : undefined}>
+        {handle}
+      </span>
+      {value !== null && <span className="ml-1 font-mono text-xs">{value}</span>}
+    </a>
+  );
+}
+
+type Editable = Pick<Data, "bio" | "location" | "cf_handle" | "atcoder_handle">;
+
+function ProfileForm({ data, onSaved, onCancel }: { data: Data; onSaved: (patch: Editable) => void; onCancel: () => void }) {
+  const [v, setV] = useState<Editable>({
+    bio: data.bio,
+    location: data.location,
+    cf_handle: data.cf_handle,
+    atcoder_handle: data.atcoder_handle,
+  });
+  const [saving, setSaving] = useState(false);
+  const [error, setError] = useState("");
+  const set = (k: keyof Editable, max: number) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>
+    setV({ ...v, [k]: e.target.value.slice(0, max) });
+
+  async function save(e: React.FormEvent) {
+    e.preventDefault();
+    const patch = { bio: v.bio.trim(), location: v.location.trim(), cf_handle: v.cf_handle.trim(), atcoder_handle: v.atcoder_handle.trim() };
+    if (!HANDLE_RE.test(patch.cf_handle) || !HANDLE_RE.test(patch.atcoder_handle))
+      return setError("В нике только латиница, цифры, точка, дефис и подчёркивание.");
+    setSaving(true);
+    setError("");
+    const { error } = await supabaseBrowser().from("profiles").update(patch).eq("id", data.id);
+    setSaving(false);
+    if (error) return setError("Не удалось сохранить. Попробуйте ещё раз.");
+    onSaved(patch);
+  }
+
+  return (
+    <form onSubmit={save} className="mt-3 flex flex-col gap-3">
+      <label className="flex flex-col gap-1 text-xs text-fg-muted">
+        О себе
+        <textarea value={v.bio} onChange={set("bio", 300)} rows={3} placeholder="Класс, любимые темы, к чему готовитесь" className={`${field} text-sm`} />
+      </label>
+      <label className="flex flex-col gap-1 text-xs text-fg-muted">
+        Город или школа
+        <input value={v.location} onChange={set("location", 60)} placeholder="Актобе, БИЛ" className={`${field} text-sm`} />
+      </label>
+      <div className="grid gap-3 sm:grid-cols-2">
+        <label className="flex flex-col gap-1 text-xs text-fg-muted">
+          Ник на Codeforces
+          <input value={v.cf_handle} onChange={set("cf_handle", 24)} className={`${field} text-sm`} />
+        </label>
+        <label className="flex flex-col gap-1 text-xs text-fg-muted">
+          Ник на AtCoder
+          <input value={v.atcoder_handle} onChange={set("atcoder_handle", 24)} className={`${field} text-sm`} />
+        </label>
+      </div>
+      <div className="flex items-center gap-3">
+        <button
+          type="submit"
+          disabled={saving}
+          className="inline-flex h-8 items-center gap-1.5 rounded-md bg-accent px-3 font-medium text-accent-fg transition-opacity hover:opacity-90 disabled:opacity-60"
+        >
+          {saving && <Loader2 className="size-3.5 animate-spin" />}
+          Сохранить
+        </button>
+        <button type="button" onClick={onCancel} className="text-fg-muted hover:text-fg">
+          Отмена
+        </button>
+        {error && <span className="text-rose-500">{error}</span>}
+      </div>
+    </form>
   );
 }

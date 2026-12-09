@@ -16,11 +16,12 @@ type Row = {
   body: string;
   created_at: string;
   author: { username: string; avatar_url: string | null } | null;
-  problem: { id: string; title: string; platform: { name: string } };
+  problem: { id: string; title: string; platform: { name: string } } | null;
+  post: { id: number; title: string } | null;
 };
 
 const fields =
-  "id, body, created_at, author:profiles(username, avatar_url), problem:problems!inner(id, title, platform:platforms!inner(name))";
+  "id, body, created_at, author:profiles(username, avatar_url), problem:problems(id, title, platform:platforms!inner(name)), post:posts(id, title)";
 
 // Лента обсуждений: все последние комментарии или, для вошедших, ответы на мои.
 export function RecentComments() {
@@ -117,15 +118,16 @@ function List({ rows }: { rows: Row[] }) {
           return (
             <li key={r.id}>
               <Link
-                href={`/problems/${r.problem.id}#discussion`}
+                href={r.problem ? `/problems/${r.problem.id}#discussion` : `/blog/${r.post?.id}#discussion`}
                 className="flex gap-3 px-4 py-3.5 transition-colors hover:bg-surface-hover"
               >
                 <Avatar name={name} url={r.author?.avatar_url ?? null} />
                 <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-baseline gap-x-2 text-xs text-fg-subtle">
-                    <span className="font-medium text-fg">{name}</span>в задаче
-                    <span className="text-fg">{r.problem.title}</span>
-                    <span>· {r.problem.platform.name}</span>
+                    <span className="font-medium text-fg">{name}</span>
+                    {r.problem ? "в задаче" : "в посте"}
+                    <span className="text-fg">{r.problem?.title ?? r.post?.title}</span>
+                    {r.problem && <span>· {r.problem.platform.name}</span>}
                     <time dateTime={r.created_at} className="ml-auto">
                       {timeAgo(r.created_at)}
                     </time>
