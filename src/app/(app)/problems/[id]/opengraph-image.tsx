@@ -1,0 +1,55 @@
+import { ImageResponse } from "next/og";
+import { getProblem } from "@/lib/db";
+import { difficultyLabel } from "@/lib/data";
+import { ogFonts, OgBrand, ogSize } from "@/lib/og";
+
+export const alt = "Задача на olymplab";
+export const size = ogSize;
+export const contentType = "image/png";
+
+export default async function Image({ params }: { params: Promise<{ id: string }> }) {
+  const p = await getProblem((await params).id);
+  const meta = p
+    ? [p.platform.name, p.rating ? `рейтинг ${p.rating}` : difficultyLabel[p.difficulty].toLowerCase()].join(", ")
+    : "Задача";
+  const topic = p?.paths[0];
+
+  return new ImageResponse(
+    (
+      <div
+        style={{
+          width: "100%",
+          height: "100%",
+          display: "flex",
+          flexDirection: "column",
+          justifyContent: "space-between",
+          padding: "64px 80px",
+          background: "#121212",
+          color: "#ededed",
+          fontFamily: "Inter, InterCyr",
+        }}
+      >
+        <OgBrand />
+        <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
+          <span style={{ fontSize: 28, color: "#a8a8a8" }}>{meta}</span>
+          <span style={{ fontSize: 68, fontWeight: 700, letterSpacing: -2.5, lineHeight: 1.05, maxWidth: 1000 }}>
+            {p ? (p.title.length > 50 ? p.title.slice(0, 47) + "..." : p.title) : "olymplab"}
+          </span>
+        </div>
+        <div style={{ display: "flex", flexWrap: "wrap", gap: 12, fontSize: 24, minHeight: 48 }}>
+          {topic && (
+            <span style={{ padding: "8px 16px", borderRadius: 999, background: "#2a2540", color: "#c4b5fd" }}>
+              {`Тема «${topic.title}»`}
+            </span>
+          )}
+          {p?.tags.slice(0, 4).map((t) => (
+            <span key={t} style={{ padding: "8px 16px", borderRadius: 999, border: "1px solid #2e2e2e", color: "#a8a8a8" }}>
+              {t}
+            </span>
+          ))}
+        </div>
+      </div>
+    ),
+    { ...size, fonts: await ogFonts() },
+  );
+}
