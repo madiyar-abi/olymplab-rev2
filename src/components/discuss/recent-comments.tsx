@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { Loader2, MessagesSquare } from "lucide-react";
+import { Heart, Loader2, MessagesSquare } from "lucide-react";
 import { supabaseBrowser } from "@/lib/supabase-browser";
 import { timeAgo } from "@/lib/data";
 import { commentPreview } from "@/lib/comment-format";
@@ -10,6 +10,7 @@ import { Card } from "@/components/ui";
 import { useAuth } from "@/components/auth/auth-provider";
 import { Avatar } from "./avatar";
 import { markRepliesSeen } from "./unread";
+import { commentFilter, noticeTargets } from "./notices";
 
 type Row = {
   id: number;
@@ -19,17 +20,20 @@ type Row = {
   problem: { id: string; title: string; platform: { name: string } } | null;
   post: { id: number; title: string } | null;
 };
+type Like = { post_id: number; user_id: string; created_at: string; author: Row["author"]; post: { id: number; title: string } | null };
+type Item = Row | Like;
 
 const fields =
   "id, body, created_at, author:profiles(username, avatar_url), problem:problems(id, title, platform:platforms!inner(name)), post:posts(id, title)";
 
-// Лента обсуждений: все последние комментарии или, для вошедших, ответы на мои.
+// Лента обсуждений: все последние комментарии или, для вошедших, уведомления: ответы на мои комментарии,
+// комментарии и лайки под моими постами.
 export function RecentComments() {
   const { viewer } = useAuth();
   const [tab, setTab] = useState<"all" | "replies">("all");
   const mode = viewer ? tab : "all";
   const viewerId = viewer?.id;
-  const [state, setState] = useState<{ key: string; rows: Row[] | null; failed: boolean }>({
+  const [state, setState] = useState<{ key: string; rows: Item[] | null; failed: boolean }>({
     key: "",
     rows: null,
     failed: false,
@@ -39,22 +43,32 @@ export function RecentComments() {
   useEffect(() => {
     const sb = supabaseBrowser();
     (async () => {
-      let q = sb.from("comments").select(fields);
       if (mode === "replies" && viewerId) {
-        // Ответы на мои комментарии: сначала мои (последние 200), потом чужие ответы на них.
-        const mine = await sb
-          .from("comments")
-          .select("id")
-          .eq("user_id", viewerId)
-          .is("parent_id", null)
-          .order("created_at", { ascending: false })
-          .limit(200);
-        if (mine.error) return setState({ key, rows: null, failed: true });
-        q = q.in("parent_id", mine.data.map((c) => c.id)).neq("user_id", viewerId);
+        const t = await noticeTargets(sb, viewerId);
+        if (!t) return setState({ key, rows: null, failed: true });
+        const filter = commentFilter(t);
+        const [comments, likes] = await Promise.all([
+          filter
+            ? sb.from("comments").select(fields).or(filter).neq("user_id", viewerId).order("created_at", { ascending: false }).limit(40)
+            : { data: [], error: null },
+          t.posts.length
+            ? sb
+                .from("post_likes")
+                .select("post_id, user_id, created_at, author:profiles(username, avatar_url), post:posts(id, title)")
+                .in("post_id", t.posts)
+                .neq("user_id", viewerId)
+                .order("created_at", { ascending: false })
+                .limit(40)
+            : { data: [], error: null },
+        ]);
+        const failed = Boolean(comments.error || likes.error);
+        const rows = failed ? null : [...comments.data!, ...likes.data!].sort((a, b) => b.created_at.localeCompare(a.created_at)).slice(0, 40);
+        setState({ key, rows, failed });
+        if (!failed) markRepliesSeen();
+        return;
       }
-      const { data, error } = await q.order("created_at", { ascending: false }).limit(40);
+      const { data, error } = await sb.from("comments").select(fields).order("created_at", { ascending: false }).limit(40);
       setState({ key, rows: error ? null : data, failed: Boolean(error) });
-      if (mode === "replies" && !error) markRepliesSeen();
     })();
   }, [key, mode, viewerId]);
 
@@ -66,7 +80,7 @@ export function RecentComments() {
           {(
             [
               ["all", "Все"],
-              ["replies", "Мне ответили"],
+              ["replies", "Уведомления"],
             ] as const
           ).map(([id, label]) => (
             <button
@@ -89,7 +103,7 @@ export function RecentComments() {
       ) : state.failed ? (
         <p className="text-fg-muted">Не удалось загрузить обсуждения.</p>
       ) : mode === "replies" && state.rows!.length === 0 ? (
-        <p className="text-fg-muted">Пока никто не ответил на ваши комментарии.</p>
+        <p className="text-fg-muted">Здесь появятся ответы на ваши комментарии, а также комментарии и лайки под вашими постами.</p>
       ) : (
         <List rows={state.rows!} />
       )}
@@ -97,7 +111,7 @@ export function RecentComments() {
   );
 }
 
-function List({ rows }: { rows: Row[] }) {
+function List({ rows }: { rows: Item[] }) {
   if (rows.length === 0)
     return (
       <Card className="flex flex-col items-center gap-3 p-14 text-center">
@@ -115,6 +129,7 @@ function List({ rows }: { rows: Row[] }) {
       <ul className="divide-y divide-border">
         {rows.map((r) => {
           const name = r.author?.username ?? "удалённый пользователь";
+          if ("post_id" in r && "user_id" in r) return <LikeRow key={`like-${r.post_id}-${r.user_id}`} like={r} name={name} />;
           return (
             <li key={r.id}>
               <Link
@@ -140,5 +155,22 @@ function List({ rows }: { rows: Row[] }) {
         })}
       </ul>
     </Card>
+  );
+}
+
+function LikeRow({ like, name }: { like: Like; name: string }) {
+  return (
+    <li>
+      <Link href={`/blog/${like.post_id}`} className="flex items-center gap-3 px-4 py-3.5 transition-colors hover:bg-surface-hover">
+        <Avatar name={name} url={like.author?.avatar_url ?? null} />
+        <p className="min-w-0 flex-1 text-xs text-fg-subtle">
+          <span className="font-medium text-fg">{name}</span> <Heart className="mx-0.5 inline size-3 fill-rose-500 text-rose-500" /> оценил(а)
+          ваш пост <span className="text-fg">{like.post?.title}</span>
+        </p>
+        <time dateTime={like.created_at} className="shrink-0 text-xs text-fg-subtle">
+          {timeAgo(like.created_at)}
+        </time>
+      </Link>
+    </li>
   );
 }

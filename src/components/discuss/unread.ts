@@ -1,10 +1,11 @@
 "use client";
 
-// Новые ответы на мои комментарии с прошлого открытия вкладки «Мне ответили».
-// Время визита хранится в localStorage, число ответов спрашиваем у базы.
+// Новые уведомления (ответы, комментарии и лайки под моими постами) с прошлого открытия вкладки «Уведомления».
+// Время визита хранится в localStorage, число уведомлений спрашиваем у базы.
 import { useEffect, useState, useSyncExternalStore } from "react";
 import { supabaseBrowser } from "@/lib/supabase-browser";
 import { useAuth } from "@/components/auth/auth-provider";
+import { countNotices } from "./notices";
 
 const KEY = "olymplab:replies-seen";
 const listeners = new Set<() => void>();
@@ -42,16 +43,8 @@ export function useUnreadReplies(): number {
     if (!seen) return markRepliesSeen();
     let cancelled = false;
     const load = async () => {
-      const sb = supabaseBrowser();
-      const mine = await sb.from("comments").select("id").eq("user_id", viewerId).is("parent_id", null).limit(200);
-      if (cancelled || mine.error || mine.data.length === 0) return;
-      const { count } = await sb
-        .from("comments")
-        .select("id", { count: "exact", head: true })
-        .in("parent_id", mine.data.map((c) => c.id))
-        .neq("user_id", viewerId)
-        .gt("created_at", seen);
-      if (!cancelled) setState({ key, n: count ?? 0 });
+      const n = await countNotices(supabaseBrowser(), viewerId, seen);
+      if (!cancelled && n !== null) setState({ key, n });
     };
     load();
     window.addEventListener("focus", load);
