@@ -89,11 +89,14 @@ export default async function ProblemPage({ params }: PageProps<"/problems/[id]"
             <Link href={`/paths/${path.slug}`} className="text-fg hover:underline">
               {path.title}
             </Link>
-            <span className="ml-2 font-mono text-xs text-fg-subtle">
+            <span className="ml-2 whitespace-nowrap font-mono text-xs text-fg-subtle">
               {path.position} / {path.total}
             </span>
             {lectures.includes(path.slug) && (
-              <Link href={`/paths/${path.slug}/lecture`} className="ml-3 text-xs text-fg-muted underline-offset-2 hover:text-fg hover:underline">
+              <Link
+                href={`/paths/${path.slug}/lecture`}
+                className="block text-xs text-fg-muted underline-offset-2 hover:text-fg hover:underline sm:ml-3 sm:inline"
+              >
                 Лекция по теме
               </Link>
             )}

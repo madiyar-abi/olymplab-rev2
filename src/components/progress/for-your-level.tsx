@@ -64,10 +64,10 @@ export function ForYourLevel() {
   const [from, to] = levelRange(ready.rating);
   return (
     <section className="mb-10">
-      <div className="mb-3 flex items-baseline justify-between gap-3">
+      <div className="mb-3 flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-3">
         <h2 className="font-medium">
           Под ваш уровень
-          <span className="ml-2 font-normal text-fg-subtle">
+          <span className="block font-normal text-fg-subtle sm:ml-2 sm:inline">
             {ready.rating ? `рейтинг ${ready.rating}` : "без рейтинга"}, задачи {from}–{to}
           </span>
         </h2>
