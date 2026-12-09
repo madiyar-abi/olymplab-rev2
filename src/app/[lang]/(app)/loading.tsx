@@ -1,7 +1,9 @@
+import { getT } from "@/lib/i18n-server";
 // Скелет на время загрузки страницы.
-export default function Loading() {
+export default async function Loading() {
+  const t = await getT();
   return (
-    <div className="animate-pulse" aria-busy="true" aria-label="Загрузка">
+    <div className="animate-pulse" aria-busy="true" aria-label={t("Загрузка")}>
       <div className="mb-2 h-7 w-48 rounded bg-surface-hover" />
       <div className="mb-8 h-4 w-80 max-w-full rounded bg-surface-hover" />
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">

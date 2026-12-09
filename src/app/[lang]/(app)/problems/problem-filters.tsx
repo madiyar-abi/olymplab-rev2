@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState, useTransition } from "react";
-import { useLocalPath, useRouter } from "@/components/i18n";
+import { useLocalPath, useRouter, useT } from "@/components/i18n";
 import { LayoutGrid, List, Search, Shuffle, X } from "lucide-react";
 import { difficultyLabel, type Difficulty, type Platform } from "@/lib/data";
 import { rankBands, rangeLabel } from "@/lib/ranks";
@@ -28,6 +28,7 @@ const control =
   "h-8 rounded-md border border-border bg-transparent px-3 text-fg outline-none transition-colors hover:border-border-strong focus:border-border-strong";
 
 export function ProblemFilters({ filters, platforms }: { filters: Filters; platforms: Platform[] }) {
+  const tr = useT();
   const router = useRouter();
   const pathname = useLocalPath();
   const [pending, startTransition] = useTransition();
@@ -68,18 +69,18 @@ export function ProblemFilters({ filters, platforms }: { filters: Filters; platf
         <input
           value={query}
           onChange={(e) => setQuery(e.target.value)}
-          placeholder="Задача или олимпиада"
-          aria-label="Поиск по названию задачи или олимпиаде"
+          placeholder={tr("Задача или олимпиада")}
+          aria-label={tr("Поиск по названию задачи или олимпиаде")}
           className={`${control} w-full pl-8 placeholder:text-fg-subtle sm:w-64`}
         />
       </div>
       <select
         value={filters.platform ?? ""}
         onChange={(e) => go({ platform: e.target.value || undefined })}
-        aria-label="Платформа"
+        aria-label={tr("Платформа")}
         className={control}
       >
-        <option value="">Все платформы</option>
+        <option value="">{tr("Все платформы")}</option>
         {platforms.map((p) => (
           <option key={p.id} value={p.id}>
             {p.name}
@@ -89,13 +90,13 @@ export function ProblemFilters({ filters, platforms }: { filters: Filters; platf
       <select
         value={filters.difficulty ?? ""}
         onChange={(e) => go({ difficulty: (e.target.value || undefined) as Difficulty | undefined })}
-        aria-label="Сложность"
+        aria-label={tr("Сложность")}
         className={control}
       >
-        <option value="">Любая сложность</option>
+        <option value="">{tr("Любая сложность")}</option>
         {(Object.keys(difficultyLabel) as Difficulty[]).map((d) => (
           <option key={d} value={d}>
-            {difficultyLabel[d]}
+            {tr(difficultyLabel[d])}
           </option>
         ))}
       </select>
@@ -105,28 +106,28 @@ export function ProblemFilters({ filters, platforms }: { filters: Filters; platf
           const [rmin, rmax] = e.target.value ? e.target.value.split("-").map(Number) : [undefined, undefined];
           go({ rmin, rmax });
         }}
-        aria-label="Рейтинг"
+        aria-label={tr("Рейтинг")}
         className={control}
       >
-        <option value="">Любой рейтинг</option>
+        <option value="">{tr("Любой рейтинг")}</option>
         {rankBands.map((b) => (
           <option key={b.min} value={`${b.min}-${b.max}`}>
-            {b.label}
+            {tr(b.label)}
           </option>
         ))}
         {(filters.rmin !== undefined || filters.rmax !== undefined) &&
           !rankBands.some((b) => b.min === (filters.rmin ?? 0) && b.max === (filters.rmax ?? 5000)) && (
-            <option value={`${filters.rmin ?? 0}-${filters.rmax ?? 5000}`}>{rangeLabel(filters.rmin, filters.rmax)}</option>
+            <option value={`${filters.rmin ?? 0}-${filters.rmax ?? 5000}`}>{rangeLabel(filters.rmin, filters.rmax, tr)}</option>
           )}
       </select>
       <select
         value={filters.sort ?? ""}
         onChange={(e) => go({ sort: e.target.value === "hard" ? "hard" : undefined })}
-        aria-label="Порядок"
+        aria-label={tr("Порядок")}
         className={control}
       >
-        <option value="">Сначала простые</option>
-        <option value="hard">Сначала сложные</option>
+        <option value="">{tr("Сначала простые")}</option>
+        <option value="hard">{tr("Сначала сложные")}</option>
       </select>
       {filters.tag && (
         <button
@@ -135,7 +136,7 @@ export function ProblemFilters({ filters, platforms }: { filters: Filters; platf
           className="inline-flex h-8 items-center gap-1.5 rounded-md border border-accent/40 bg-accent-soft px-2.5 text-fg transition-colors hover:border-accent"
         >
           #{filters.tag}
-          <X className="size-3.5" aria-label="Убрать тег" />
+          <X className="size-3.5" aria-label={tr("Убрать тег")} />
         </button>
       )}
 
@@ -148,7 +149,7 @@ export function ProblemFilters({ filters, platforms }: { filters: Filters; platf
                 key={v}
                 type="button"
                 onClick={() => go({ view: v, page: filters.page })}
-                aria-label={v === "grid" ? "Сеткой" : "Списком"}
+                aria-label={v === "grid" ? tr("Сеткой") : tr("Списком")}
                 aria-pressed={filters.view === v}
                 className={`grid size-7 place-items-center rounded transition-colors ${
                   filters.view === v ? "bg-surface-hover text-fg" : "text-fg-subtle hover:text-fg"
@@ -167,11 +168,11 @@ export function ProblemFilters({ filters, platforms }: { filters: Filters; platf
             e.preventDefault();
             openRandomUnsolved(filtersToQuery(filters, { page: 1, view: "list" }), isSolved);
           }}
-          title="Случайная нерешённая задача под текущие фильтры"
+          title={tr("Случайная нерешённая задача под текущие фильтры")}
           className="inline-flex h-8 items-center gap-2 rounded-md bg-accent px-3 font-medium text-accent-fg transition-[opacity,transform] hover:opacity-90 active:scale-95"
         >
           <Shuffle className="size-3.5" />
-          Случайная
+          {tr("Случайная")}
         </a>
       </div>
     </div>

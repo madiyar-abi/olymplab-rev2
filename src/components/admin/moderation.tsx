@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
-import { Link } from "@/components/i18n";
+import { Link, useT } from "@/components/i18n";
 import { Loader2 } from "lucide-react";
 import { supabaseBrowser } from "@/lib/supabase-browser";
 import { timeAgo } from "@/lib/data";
@@ -63,6 +63,7 @@ function toCases(reports: Report[]): Case[] {
 
 // Модерация для админов: жалобы и заблокированные. Права проверяет база (RLS и set_ban).
 export function Moderation() {
+  const t = useT();
   const { viewer, ready } = useAuth();
   const [admin, setAdmin] = useState<boolean | null>(null);
   const [cases, setCases] = useState<Case[] | null>(null);
@@ -75,10 +76,10 @@ export function Moderation() {
       sb.from("reports").select(select).order("created_at", { ascending: false }).limit(200),
       sb.from("profiles").select("id, username, banned_at").not("banned_at", "is", null).order("banned_at", { ascending: false }),
     ]);
-    if (reports.error || bans.error) return setError("Не удалось загрузить жалобы.");
+    if (reports.error || bans.error) return setError(t("Не удалось загрузить жалобы."));
     setCases(toCases(reports.data as unknown as Report[]));
     setBanned(bans.data as Banned[]);
-  }, []);
+  }, [t]);
 
   useEffect(() => {
     if (!viewer) return;
@@ -93,12 +94,12 @@ export function Moderation() {
   async function act(run: () => PromiseLike<{ error: unknown }>) {
     setError("");
     const { error } = await run();
-    if (error) return setError("Не получилось. Попробуйте ещё раз.");
+    if (error) return setError(t("Не получилось. Попробуйте ещё раз."));
     await load();
   }
 
   if (!ready || (viewer && admin === null)) return <Loader2 className="size-4 animate-spin text-fg-subtle" />;
-  if (!viewer || !admin) return <p className="text-fg-muted">Эта страница только для модераторов.</p>;
+  if (!viewer || !admin) return <p className="text-fg-muted">{t("Эта страница только для модераторов.")}</p>;
 
   const sb = supabaseBrowser();
   const button = "rounded-md border border-border px-2.5 py-1 text-xs text-fg-muted transition-colors hover:border-border-strong hover:text-fg";
@@ -108,42 +109,42 @@ export function Moderation() {
       {error && <p className="text-rose-500">{error}</p>}
       <section>
         <h2 className="mb-3 font-medium">
-          Жалобы {cases && cases.length > 0 && <span className="text-fg-subtle">{cases.length}</span>}
+          {t("Жалобы")} {cases && cases.length > 0 && <span className="text-fg-subtle">{cases.length}</span>}
         </h2>
         {!cases ? (
           <Loader2 className="size-4 animate-spin text-fg-subtle" />
         ) : cases.length === 0 ? (
-          <p className="text-fg-muted">Жалоб нет.</p>
+          <p className="text-fg-muted">{t("Жалоб нет.")}</p>
         ) : (
           <ul className="flex flex-col gap-3">
             {cases.map((c) => (
               <li key={c.key}>
                 <Card className="p-4">
                   <p className="text-xs text-fg-subtle">
-                    {c.kind === "comment" ? "Комментарий" : "Пост"}{" "}
+                    {c.kind === "comment" ? t("Комментарий") : t("Пост")}{" "}
                     <Link href={`/u/${encodeURIComponent(c.author)}`} className="text-fg hover:underline">
                       {c.author}
                     </Link>{" "}
                     <Link href={c.href} className="hover:text-fg hover:underline">
-                      открыть
+                      {t("открыть")}
                     </Link>
                   </p>
                   <p className="mt-1 line-clamp-3 break-words">{c.text}</p>
                   <ul className="mt-2 flex flex-col gap-0.5 text-xs text-fg-muted">
                     {c.reports.map((r) => (
                       <li key={r.id}>
-                        {reasonLabel[r.reason] ?? r.reason}
-                        {r.note && `: ${r.note}`} <span className="text-fg-subtle">({r.reporter?.username ?? "?"}, {timeAgo(r.created_at)})</span>
+                        {t(reasonLabel[r.reason] ?? r.reason)}
+                        {r.note && `: ${r.note}`} <span className="text-fg-subtle">({r.reporter?.username ?? "?"}, {timeAgo(r.created_at, undefined, t.lang)})</span>
                       </li>
                     ))}
                   </ul>
                   <div className="mt-3 flex flex-wrap gap-2">
                     <button type="button" className={button} onClick={() => act(() => sb.from(c.kind === "comment" ? "comments" : "posts").delete().eq("id", c.id))}>
-                      Удалить {c.kind === "comment" ? "комментарий" : "пост"}
+                      {t("Удалить")} {c.kind === "comment" ? t("комментарий") : t("пост")}
                     </button>
                     {c.userId !== viewer.id && (
                       <button type="button" className={button} onClick={() => act(() => sb.rpc("set_ban", { target: c.userId, banned: true }))}>
-                        Заблокировать автора
+                        {t("Заблокировать автора")}
                       </button>
                     )}
                     <button
@@ -151,7 +152,7 @@ export function Moderation() {
                       className={button}
                       onClick={() => act(() => sb.from("reports").delete().in("id", c.reports.map((r) => r.id)))}
                     >
-                      Отклонить жалобы
+                      {t("Отклонить жалобы")}
                     </button>
                   </div>
                 </Card>
@@ -161,9 +162,9 @@ export function Moderation() {
         )}
       </section>
       <section>
-        <h2 className="mb-3 font-medium">Заблокированные</h2>
+        <h2 className="mb-3 font-medium">{t("Заблокированные")}</h2>
         {banned.length === 0 ? (
-          <p className="text-fg-muted">Никого.</p>
+          <p className="text-fg-muted">{t("Никого.")}</p>
         ) : (
           <ul className="divide-y divide-border border-y border-border">
             {banned.map((b) => (
@@ -172,10 +173,10 @@ export function Moderation() {
                   <Link href={`/u/${encodeURIComponent(b.username)}`} className="hover:underline">
                     {b.username}
                   </Link>{" "}
-                  <span className="text-xs text-fg-subtle">{timeAgo(b.banned_at)}</span>
+                  <span className="text-xs text-fg-subtle">{timeAgo(b.banned_at, undefined, t.lang)}</span>
                 </span>
                 <button type="button" className={button} onClick={() => act(() => sb.rpc("set_ban", { target: b.id, banned: false }))}>
-                  Разблокировать
+                  {t("Разблокировать")}
                 </button>
               </li>
             ))}

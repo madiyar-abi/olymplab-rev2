@@ -1,9 +1,9 @@
 "use client";
 
 import { useMemo } from "react";
-import { Link } from "@/components/i18n";
+import { Link, useT } from "@/components/i18n";
 import { ArrowRight, BarChart3 } from "lucide-react";
-import { difficultyLabel, plural } from "@/lib/data";
+import { difficultyLabel } from "@/lib/data";
 import { computeStats, type CatalogIndex } from "@/lib/stats";
 import { rankColor } from "@/lib/ranks";
 import { Card } from "@/components/ui";
@@ -38,6 +38,7 @@ function Row({ label, solved, total }: { label: React.ReactNode; solved: number;
 const diffColor = { easy: "from-emerald-500 to-emerald-400", medium: "from-amber-500 to-amber-400", hard: "from-rose-500 to-rose-400" };
 
 export function StatsView({ index, paths }: { index: CatalogIndex; paths: PathLite[] }) {
+  const tr = useT();
   const { isSolved, hasAny, syncedCount, manualCount, handles, days } = useProgress();
   const stats = useMemo(() => computeStats(index, isSolved), [index, isSolved]);
 
@@ -45,9 +46,9 @@ export function StatsView({ index, paths }: { index: CatalogIndex; paths: PathLi
     return (
       <Card className="flex flex-col items-center gap-3 p-14 text-center">
         <BarChart3 className="size-6 text-fg-subtle" strokeWidth={1.5} />
-        <p className="font-medium">Пока нечего считать</p>
+        <p className="font-medium">{tr("Пока нечего считать")}</p>
         <p className="max-w-sm text-fg-muted">
-          Укажите ники Codeforces и AtCoder — решённые задачи подтянутся сами. Задачи CSES отмечайте кружком.
+          {tr("Укажите ники Codeforces и AtCoder — решённые задачи подтянутся сами. Задачи CSES отмечайте кружком.")}
         </p>
         <ProgressButton />
       </Card>
@@ -61,9 +62,9 @@ export function StatsView({ index, paths }: { index: CatalogIndex; paths: PathLi
     <div className="flex flex-col gap-6">
       <div className="grid grid-cols-3 gap-2 sm:gap-3">
         {[
-          { value: syncedCount + manualCount, label: "решено всего", hint: "по никам и вручную" },
-          { value: stats.solved, label: `из ${stats.total} в каталоге`, hint: `${Math.round((stats.solved / stats.total) * 100)}% каталога olymplab` },
-          { value: finished, label: `из ${paths.length} тем пройдено`, hint: "все задачи темы решены" },
+          { value: syncedCount + manualCount, label: tr("решено всего"), hint: tr("по никам и вручную") },
+          { value: stats.solved, label: tr("из {0} в каталоге", stats.total), hint: tr("{0}% каталога olymplab", Math.round((stats.solved / stats.total) * 100)) },
+          { value: finished, label: tr("из {0} тем пройдено", paths.length), hint: tr("все задачи темы решены") },
         ].map((t) => (
           <Card key={t.label} className="p-3 sm:p-5">
             <p className="text-2xl font-medium tracking-tight sm:text-3xl">{t.value}</p>
@@ -75,26 +76,26 @@ export function StatsView({ index, paths }: { index: CatalogIndex; paths: PathLi
 
       {(handles.cf || handles.at) && (
         <Card className="p-5">
-          <h2 className="mb-4 font-medium">Активность</h2>
+          <h2 className="mb-4 font-medium">{tr("Активность")}</h2>
           <ActivityHeatmap days={days} />
         </Card>
       )}
 
       <Card className="p-5">
         <div className="mb-4 flex flex-wrap items-baseline justify-between gap-2">
-          <h2 className="font-medium">По рейтингу</h2>
-          <span className="text-xs text-fg-subtle">Цветом — решённые, бледным — все задачи каталога в этой сотне</span>
+          <h2 className="font-medium">{tr("По рейтингу")}</h2>
+          <span className="text-xs text-fg-subtle">{tr("Цветом — решённые, бледным — все задачи каталога в этой сотне")}</span>
         </div>
         <RatingBars buckets={stats.byRating} />
       </Card>
 
       <div className="grid gap-6 lg:grid-cols-2">
         <Card className="p-5">
-          <h2 className="mb-4 font-medium">По сложности</h2>
+          <h2 className="mb-4 font-medium">{tr("По сложности")}</h2>
           <ul className="flex flex-col gap-3">
             {stats.byDifficulty.map((d) => (
               <li key={d.key} className="flex items-center gap-3">
-                <span className="w-28 shrink-0 text-fg-muted">{difficultyLabel[d.key]}</span>
+                <span className="w-28 shrink-0 text-fg-muted">{tr(difficultyLabel[d.key])}</span>
                 <Bar value={d.solved} max={d.total} className={diffColor[d.key]} />
                 <span className="w-20 shrink-0 text-right font-mono text-xs text-fg-muted">
                   {d.solved} / {d.total}
@@ -102,7 +103,7 @@ export function StatsView({ index, paths }: { index: CatalogIndex; paths: PathLi
               </li>
             ))}
           </ul>
-          <h2 className="mb-4 mt-8 font-medium">По площадкам</h2>
+          <h2 className="mb-4 mt-8 font-medium">{tr("По площадкам")}</h2>
           <ul className="flex flex-col gap-3">
             {stats.byPlatform.map((p) => (
               <Row key={p.name} label={p.name} solved={p.solved} total={p.total} />
@@ -111,7 +112,7 @@ export function StatsView({ index, paths }: { index: CatalogIndex; paths: PathLi
         </Card>
 
         <Card className="p-5">
-          <h2 className="mb-4 font-medium">Темы</h2>
+          <h2 className="mb-4 font-medium">{tr("Темы")}</h2>
           <ul className="flex flex-col gap-2.5">
             {paths.map((p) => (
               <li key={p.slug} className="flex items-center justify-between gap-3">
@@ -128,7 +129,7 @@ export function StatsView({ index, paths }: { index: CatalogIndex; paths: PathLi
       <div className="grid gap-6 lg:grid-cols-2">
         {stats.topTags.length > 0 && (
           <Card className="p-5">
-            <h2 className="mb-4 font-medium">Чаще всего решаете</h2>
+            <h2 className="mb-4 font-medium">{tr("Чаще всего решаете")}</h2>
             <ul className="flex flex-col gap-3">
               {stats.topTags.map((t) => (
                 <li key={t.tag} className="flex items-center gap-3">
@@ -142,8 +143,8 @@ export function StatsView({ index, paths }: { index: CatalogIndex; paths: PathLi
         )}
         {stats.solved >= 10 && (
           <Card className="p-5">
-            <h2 className="font-medium">Что подтянуть</h2>
-            <p className="mb-4 text-xs text-fg-subtle">Теги, где решена наименьшая доля задач каталога</p>
+            <h2 className="font-medium">{tr("Что подтянуть")}</h2>
+            <p className="mb-4 text-xs text-fg-subtle">{tr("Теги, где решена наименьшая доля задач каталога")}</p>
             <ul className="flex flex-col divide-y divide-border">
               {stats.weakTags.map((t) => (
                 <li key={t.tag} className="flex items-center gap-3">
@@ -153,17 +154,17 @@ export function StatsView({ index, paths }: { index: CatalogIndex; paths: PathLi
                   >
                     <span className="flex-1 text-fg">{t.tag}</span>
                     <span className="text-xs text-fg-subtle">
-                      {t.solved} из {plural(t.total, ["задачи", "задач", "задач"])}
+                      {t.solved} {tr("из")} {tr.plural(t.total, ["задачи", "задач", "задач"])}
                     </span>
                     <ArrowRight className="size-3.5 text-fg-subtle transition-transform group-hover:translate-x-0.5 group-hover:text-fg" />
                   </Link>
                   <Link
                     href={`/practice?tag=${encodeURIComponent(t.tag)}`}
-                    aria-label={`Тренировка по теме «${t.tag}»`}
-                    title="Тренировка по этой теме"
+                    aria-label={tr("Тренировка по теме «{0}»", t.tag)}
+                    title={tr("Тренировка по этой теме")}
                     className="rounded-md px-2 py-1 text-xs text-fg-muted transition-colors hover:bg-surface-hover hover:text-fg"
                   >
-                    тренировка
+                    {tr("тренировка")}
                   </Link>
                 </li>
               ))}
@@ -179,6 +180,7 @@ const ratingLabel = (from: number) => (from === 700 ? "до 800" : from === 2500
 
 // Решённые задачи по сотням рейтинга в цветах рангов Codeforces.
 export function RatingBars({ buckets }: { buckets: { from: number; solved: number; total: number }[] }) {
+  const tr = useT();
   const max = Math.max(...buckets.map((b) => b.total), 1);
   return (
     <figure>
@@ -189,8 +191,8 @@ export function RatingBars({ buckets }: { buckets: { from: number; solved: numbe
             <Link
               key={b.from}
               href={`/problems?rmin=${b.from === 700 ? 0 : b.from}&rmax=${b.from === 2500 ? 5000 : b.from + 99}`}
-              title={`${ratingLabel(b.from)}: решено ${b.solved} из ${b.total}`}
-              aria-label={`Рейтинг ${ratingLabel(b.from)}: решено ${b.solved} из ${b.total}`}
+              title={tr("{0}: решено {1} из {2}", tr(ratingLabel(b.from)), b.solved, b.total)}
+              aria-label={tr("Рейтинг {0}: решено {1} из {2}", tr(ratingLabel(b.from)), b.solved, b.total)}
               className="relative flex h-full flex-1 items-end"
             >
               <span className="absolute inset-x-0 bottom-0 rounded-t-[2px] opacity-20" style={{ height: `${(b.total / max) * 100}%`, backgroundColor: color }} />

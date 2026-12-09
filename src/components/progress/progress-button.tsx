@@ -1,9 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { Link } from "@/components/i18n";
+import { Link, useT } from "@/components/i18n";
 import { CircleCheckBig, Loader2, RefreshCw, X } from "lucide-react";
-import { plural } from "@/lib/data";
 import { useProgress } from "./provider";
 import { ProgressFile } from "./progress-file";
 
@@ -11,6 +10,7 @@ const input =
   "h-9 w-full rounded-md border border-border bg-transparent px-3 text-fg outline-none transition-colors placeholder:text-fg-subtle hover:border-border-strong focus:border-accent";
 
 export function ProgressButton() {
+  const t = useT();
   const { handles, saveHandles, syncedCount, manualCount, loading, errors, refresh } = useProgress();
   const dialog = useRef<HTMLDialogElement>(null);
   const [draft, setDraft] = useState(handles);
@@ -44,7 +44,7 @@ export function ProgressButton() {
         className="inline-flex h-8 items-center gap-2 rounded-md border border-border px-2.5 text-fg-muted transition-colors hover:bg-surface-hover hover:text-fg"
       >
         {loading ? <Loader2 className="size-4 animate-spin" /> : <CircleCheckBig className="size-4" />}
-        <span className="sr-only sm:not-sr-only">Мой прогресс</span>
+        <span className="sr-only sm:not-sr-only">{t("Мой прогресс")}</span>
         {total > 0 && <span className="font-mono text-xs text-fg">{total}</span>}
       </button>
 
@@ -56,15 +56,15 @@ export function ProgressButton() {
         <form onSubmit={save} className="flex flex-col gap-4 p-5">
           <div className="flex items-start justify-between gap-4">
             <div>
-              <h2 className="font-medium">Мой прогресс</h2>
+              <h2 className="font-medium">{t("Мой прогресс")}</h2>
               <p className="mt-1 text-fg-muted">
-                Укажите ники — решённые задачи отметятся в каталоге и темах. Ники хранятся в этом браузере, а после входа и в аккаунте.
+                {t("Укажите ники — решённые задачи отметятся в каталоге и темах. Ники хранятся в этом браузере, а после входа и в аккаунте.")}
               </p>
             </div>
             <button
               type="button"
               onClick={() => dialog.current?.close()}
-              aria-label="Закрыть"
+              aria-label={t("Закрыть")}
               className="grid size-7 shrink-0 place-items-center rounded-md text-fg-subtle hover:bg-surface-hover hover:text-fg"
             >
               <X className="size-4" />
@@ -77,11 +77,11 @@ export function ProgressButton() {
               className={input}
               value={draft.cf}
               onChange={(e) => setDraft({ ...draft, cf: e.target.value })}
-              placeholder="ник на codeforces.com"
+              placeholder={t("ник на codeforces.com")}
               autoComplete="off"
               spellCheck={false}
             />
-            {errors.cf && <span className="text-xs text-rose-500">{errors.cf}</span>}
+            {errors.cf && <span className="text-xs text-rose-500">{t(errors.cf)}</span>}
           </label>
           <label className="flex flex-col gap-1.5">
             <span className="text-xs text-fg-muted">AtCoder</span>
@@ -89,17 +89,17 @@ export function ProgressButton() {
               className={input}
               value={draft.at}
               onChange={(e) => setDraft({ ...draft, at: e.target.value })}
-              placeholder="ник на atcoder.jp"
+              placeholder={t("ник на atcoder.jp")}
               autoComplete="off"
               spellCheck={false}
             />
-            {errors.at && <span className="text-xs text-rose-500">{errors.at}</span>}
+            {errors.at && <span className="text-xs text-rose-500">{t(errors.at)}</span>}
           </label>
 
           <div className="rounded-md bg-bg-alt px-3 py-2.5 text-xs text-fg-muted">
             {loading
-              ? "Загружаем решённые задачи…"
-              : `По никам: ${plural(syncedCount, ["задача", "задачи", "задач"])}. Вручную: ${manualCount}. CSES и другие площадки отмечайте кружком у задачи.`}
+              ? t("Загружаем решённые задачи…")
+              : t("По никам: {0}. Вручную: {1}. CSES и другие площадки отмечайте кружком у задачи.", t.plural(syncedCount, ["задача", "задачи", "задач"]), manualCount)}
           </div>
 
           {total > 0 && (
@@ -108,7 +108,7 @@ export function ProgressButton() {
               onClick={() => dialog.current?.close()}
               className="-mt-1 text-xs text-fg-muted underline-offset-2 hover:text-fg hover:underline"
             >
-              Подробная статистика →
+              {t("Подробная статистика →")}
             </Link>
           )}
 
@@ -122,7 +122,7 @@ export function ProgressButton() {
                 disabled={loading}
                 className="mr-auto inline-flex h-9 items-center gap-1.5 rounded-md px-3 text-fg-muted transition-colors hover:bg-surface-hover hover:text-fg disabled:opacity-50"
               >
-                <RefreshCw className={`size-3.5 ${loading ? "animate-spin" : ""}`} /> Обновить
+                <RefreshCw className={`size-3.5 ${loading ? "animate-spin" : ""}`} /> {t("Обновить")}
               </button>
             )}
             <button
@@ -130,7 +130,7 @@ export function ProgressButton() {
               disabled={loading}
               className="h-9 rounded-md bg-accent px-4 font-medium text-accent-fg transition-[opacity,transform] hover:opacity-90 active:scale-95 disabled:opacity-50"
             >
-              Сохранить
+              {t("Сохранить")}
             </button>
           </div>
         </form>

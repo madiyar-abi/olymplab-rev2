@@ -1,6 +1,6 @@
 "use client";
 
-import { Link, useLocalPath } from "@/components/i18n";
+import { Link, useLocalPath, useT } from "@/components/i18n";
 import { isActive, navItems } from "./nav";
 import { UnreadBadge } from "./discuss/unread-badge";
 
@@ -8,6 +8,7 @@ import { UnreadBadge } from "./discuss/unread-badge";
 // раскрывается поверх контента, ничего не сдвигая.
 export function Sidebar() {
   const pathname = useLocalPath();
+  const t = useT();
 
   return (
     <div className="relative hidden w-14 shrink-0 md:block">
@@ -19,7 +20,7 @@ export function Sidebar() {
               <Link
                 key={href}
                 href={href}
-                title={label}
+                title={t(label)}
                 aria-current={active ? "page" : undefined}
                 className={`relative flex h-9 items-center gap-3 rounded-md px-[11px] transition-colors ${
                   active
@@ -35,7 +36,7 @@ export function Sidebar() {
                   {href === "/discuss" && <UnreadBadge />}
                 </span>
                 <span className="whitespace-nowrap opacity-0 transition-opacity duration-150 group-hover/side:opacity-100 group-hover/side:delay-75 group-has-[:focus-visible]/side:opacity-100">
-                  {label}
+                  {t(label)}
                 </span>
               </Link>
             );

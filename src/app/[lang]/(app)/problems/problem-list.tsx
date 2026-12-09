@@ -6,6 +6,7 @@ import { SolvedMark } from "@/components/progress/solved-mark";
 import { BookmarkButton } from "@/components/progress/bookmarks";
 import { UnlessHidden } from "@/components/progress/hide-solved";
 import { DiscussLink } from "@/components/discuss/discuss-link";
+import { getT } from "@/lib/i18n-server";
 
 function TagLink({ tag, filters }: { tag: string; filters: ProblemFilters }) {
   return (
@@ -19,13 +20,14 @@ function TagLink({ tag, filters }: { tag: string; filters: ProblemFilters }) {
   );
 }
 
-export function ProblemList({ items, filters, total }: { items: Problem[]; filters: ProblemFilters; total: number }) {
+export async function ProblemList({ items, filters, total }: { items: Problem[]; filters: ProblemFilters; total: number }) {
+  const tr = await getT();
   if (items.length === 0 && total > 0) {
     return (
       <Card className="p-10 text-center text-fg-muted">
-        Такой страницы нет.{" "}
+        {tr("Такой страницы нет.")}{" "}
         <Link href={`/problems${filtersToQuery(filters, { page: 1 })}`} className="text-fg underline underline-offset-4">
-          К первой странице
+          {tr("К первой странице")}
         </Link>
       </Card>
     );
@@ -33,9 +35,9 @@ export function ProblemList({ items, filters, total }: { items: Problem[]; filte
   if (items.length === 0) {
     return (
       <Card className="p-10 text-center text-fg-muted">
-        Под эти фильтры задач нет.{" "}
+        {tr("Под эти фильтры задач нет.")}{" "}
         <Link href="/problems" className="text-fg underline underline-offset-4">
-          Сбросить фильтры
+          {tr("Сбросить фильтры")}
         </Link>
       </Card>
     );
@@ -58,13 +60,13 @@ export function ProblemList({ items, filters, total }: { items: Problem[]; filte
       <table className="w-full text-left">
         <thead className="border-b border-border bg-bg-alt text-xs text-fg-muted">
           <tr>
-            <th className="px-4 py-2.5 font-normal">Задача</th>
-            <th className="hidden px-4 py-2.5 font-normal sm:table-cell">Платформа</th>
-            <th className="hidden px-4 py-2.5 font-normal sm:table-cell">Сложность</th>
-            <th className="hidden px-4 py-2.5 font-normal sm:table-cell" title="Рейтинг Codeforces или оценка AtCoder Problems">
-              Рейтинг
+            <th className="px-4 py-2.5 font-normal">{tr("Задача")}</th>
+            <th className="hidden px-4 py-2.5 font-normal sm:table-cell">{tr("Платформа")}</th>
+            <th className="hidden px-4 py-2.5 font-normal sm:table-cell">{tr("Сложность")}</th>
+            <th className="hidden px-4 py-2.5 font-normal sm:table-cell" title={tr("Рейтинг Codeforces или оценка AtCoder Problems")}>
+              {tr("Рейтинг")}
             </th>
-            <th className="hidden px-4 py-2.5 font-normal md:table-cell">Теги</th>
+            <th className="hidden px-4 py-2.5 font-normal md:table-cell">{tr("Теги")}</th>
           </tr>
         </thead>
         <tbody className="divide-y divide-border">

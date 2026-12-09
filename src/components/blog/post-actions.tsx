@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Link } from "@/components/i18n";
+import { Link, useT } from "@/components/i18n";
 import { useRouter } from "@/components/i18n";
 import { supabaseBrowser } from "@/lib/supabase-browser";
 import { useAuth } from "@/components/auth/auth-provider";
@@ -11,6 +11,7 @@ import { ReportForm } from "@/components/discuss/report-form";
 // «Изменить» — автору, «Удалить» — автору и админу, «Пожаловаться» — остальным вошедшим.
 // Удаление подтверждается второй кнопкой, без диалогов браузера.
 export function PostActions({ postId, authorId }: { postId: number; authorId: string }) {
+  const t = useT();
   const { viewer } = useAuth();
   const router = useRouter();
   const [isAdmin, setIsAdmin] = useState(false);
@@ -32,13 +33,13 @@ export function PostActions({ postId, authorId }: { postId: number; authorId: st
       <ReportForm target={{ post_id: postId }} onClose={() => setReporting(false)} />
     ) : (
       <button type="button" onClick={() => setReporting(true)} className="text-fg-muted hover:text-fg">
-        Пожаловаться
+        {t("Пожаловаться")}
       </button>
     );
 
   async function remove() {
     const { error } = await supabaseBrowser().from("posts").delete().eq("id", postId);
-    if (error) return setError("Не удалось удалить. Попробуйте ещё раз.");
+    if (error) return setError(t("Не удалось удалить. Попробуйте ещё раз."));
     await revalidateBlog();
     router.push("/blog");
     router.refresh();
@@ -48,21 +49,21 @@ export function PostActions({ postId, authorId }: { postId: number; authorId: st
     <div className="flex flex-wrap items-center gap-3 text-fg-muted">
       {mine && (
         <Link href={`/blog/${postId}/edit`} className="hover:text-fg">
-          Изменить
+          {t("Изменить")}
         </Link>
       )}
       {confirming ? (
         <>
           <button type="button" onClick={remove} className="text-rose-500 hover:underline">
-            Удалить навсегда
+            {t("Удалить навсегда")}
           </button>
           <button type="button" onClick={() => setConfirming(false)} className="hover:text-fg">
-            Отмена
+            {t("Отмена")}
           </button>
         </>
       ) : (
         <button type="button" onClick={() => setConfirming(true)} className="hover:text-fg">
-          Удалить
+          {t("Удалить")}
         </button>
       )}
       {error && <span className="text-rose-500">{error}</span>}

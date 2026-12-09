@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Link } from "@/components/i18n";
+import { Link, useT } from "@/components/i18n";
 import { useRouter } from "@/components/i18n";
 import { Timer } from "lucide-react";
 import type { ArchiveYear } from "@/lib/archive";
@@ -33,6 +33,7 @@ export function TourList({ years }: { years: ArchiveYear<Problem>[] }) {
 }
 
 function TourRow({ tour }: { tour: ArchiveYear<Problem>["tours"][number] }) {
+  const tr = useT();
   const { isSolved } = useProgress();
   const router = useRouter();
   const [busy, setBusy] = useState(false);
@@ -59,27 +60,27 @@ function TourRow({ tour }: { tour: ArchiveYear<Problem>["tours"][number] }) {
           {tour.label}
           {solved > 0 && (
             <span className="ml-2 rounded bg-emerald-500/10 px-1.5 py-px text-xs font-normal text-emerald-600 dark:text-emerald-400">
-              {solved} из {tour.problems.length}
+              {solved} {tr("из")} {tour.problems.length}
             </span>
           )}
         </h3>
         <button
           type="button"
           onClick={start}
-          aria-label={`Виртуальный тур, ${formatDuration(tour.minutes)}`}
-          title="Виртуальный тур: задачи с таймером на настоящую длительность тура"
+          aria-label={tr("Виртуальный тур, {0}", formatDuration(tour.minutes, tr.lang))}
+          title={tr("Виртуальный тур: задачи с таймером на настоящую длительность тура")}
           className="inline-flex h-7 shrink-0 items-center gap-1.5 rounded-md border border-border px-2 text-xs text-fg-muted transition-colors hover:border-border-strong hover:text-fg"
         >
-          <Timer className="size-3.5" /> {formatDuration(tour.minutes)}
+          <Timer className="size-3.5" /> {formatDuration(tour.minutes, tr.lang)}
         </button>
       </div>
       {busy && (
         <p className="mt-2 text-fg-muted">
-          Сейчас идёт тренировка.{" "}
+          {tr("Сейчас идёт тренировка.")}{" "}
           <Link href="/practice" className="text-fg underline">
-            Завершите её
+            {tr("Завершите её")}
           </Link>
-          , чтобы начать тур.
+          {tr(", чтобы начать тур.")}
         </p>
       )}
       <ol className="mt-2 flex flex-col gap-1.5">

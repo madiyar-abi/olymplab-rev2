@@ -1,20 +1,20 @@
-import type { Metadata } from "next";
 import { Suspense } from "react";
 import { PageHeader } from "@/components/ui";
 import { parseFilters } from "@/lib/catalog";
 import { getPlatforms, getProblemsPage, PAGE_SIZE } from "@/lib/db";
-import { plural } from "@/lib/data";
 import { ProblemFilters } from "./problem-filters";
 import { ProblemList } from "./problem-list";
 import { Pagination } from "./pagination";
 import { HideSolvedToggle } from "@/components/progress/hide-solved";
+import { getT, pageMeta } from "@/lib/i18n-server";
 
-export const metadata: Metadata = { alternates: { canonical: "/problems" }, title: "Задачи", description: "Каталог задач Codeforces, AtCoder и CSES с фильтрами по сложности, площадке и тегам." };
+export const generateMetadata = () => pageMeta({ path: "/problems", title: "Задачи", description: "Каталог задач Codeforces, AtCoder и CSES с фильтрами по сложности, площадке и тегам." });
 
-export default function ProblemsPage({ searchParams }: PageProps<"/[lang]/problems">) {
+export default async function ProblemsPage({ searchParams }: PageProps<"/[lang]/problems">) {
+  const t = await getT();
   return (
     <>
-      <PageHeader title="Задачи" description="Решаешь на самой площадке, а здесь ищешь, что решать дальше." />
+      <PageHeader title={t("Задачи")} description={t("Решаешь на самой площадке, а здесь ищешь, что решать дальше.")} />
       <Suspense fallback={<ResultsSkeleton />}>
         <Results searchParams={searchParams} />
       </Suspense>
@@ -23,6 +23,7 @@ export default function ProblemsPage({ searchParams }: PageProps<"/[lang]/proble
 }
 
 async function Results({ searchParams }: { searchParams: PageProps<"/[lang]/problems">["searchParams"] }) {
+  const t = await getT();
   const filters = parseFilters(await searchParams);
   const [{ items, total }, platforms] = await Promise.all([getProblemsPage(filters), getPlatforms()]);
   const pages = Math.max(1, Math.ceil(total / PAGE_SIZE));
@@ -32,7 +33,7 @@ async function Results({ searchParams }: { searchParams: PageProps<"/[lang]/prob
       <ProblemFilters filters={filters} platforms={platforms} />
       <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
         <p className="text-xs text-fg-subtle" aria-live="polite">
-          {total === 0 ? "Ничего не нашлось" : `Найдено: ${plural(total, ["задача", "задачи", "задач"])}`}
+          {total === 0 ? t("Ничего не нашлось") : t("Найдено: {0}", t.plural(total, ["задача", "задачи", "задач"]))}
         </p>
         <HideSolvedToggle urls={items.map((p) => p.url)} />
       </div>

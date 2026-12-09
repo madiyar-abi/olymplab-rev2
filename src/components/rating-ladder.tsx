@@ -1,5 +1,6 @@
-import { Link } from "@/components/i18n";
-import { plural } from "@/lib/data";
+"use client";
+
+import { Link, useT } from "@/components/i18n";
 import { rankColor } from "@/lib/ranks";
 
 const axis = [800, 1200, 1600, 2000, 2400];
@@ -34,20 +35,21 @@ export function RatingLadder({
   buckets: { from: number; count: number }[];
   height?: string;
 }) {
+  const t = useT();
   const full = buckets.map((b) => ({ lo: b.from, hi: b.from, count: b.count }));
   return (
     <figure>
       <Bars bars={pairs(buckets)} height={height} className="flex sm:hidden" />
       <Bars bars={full} height={height} className="hidden sm:flex" />
       <figcaption className="mt-3 text-xs text-fg-subtle">
-        Задачи каталога по рейтингу Codeforces или оценке AtCoder Problems. Нажмите на столбец, чтобы открыть задачи
-        этого уровня.
+        {t("Задачи каталога по рейтингу Codeforces или оценке AtCoder Problems. Нажмите на столбец, чтобы открыть задачи этого уровня.")}
       </figcaption>
     </figure>
   );
 }
 
 function Bars({ bars, height, className }: { bars: Bar[]; height: string; className: string }) {
+  const t = useT();
   const max = Math.max(...bars.map((b) => b.count), 1);
   return (
     <div className={`${className} flex-col`}>
@@ -58,7 +60,7 @@ function Bars({ bars, height, className }: { bars: Bar[]; height: string; classN
             <Link
               key={b.lo}
               href={`/problems?rmin=${r.rmin}&rmax=${r.rmax}`}
-              aria-label={`Рейтинг ${r.label}: ${plural(b.count, ["задача", "задачи", "задач"])}`}
+              aria-label={t("Рейтинг {0}: {1}", t(r.label), t.plural(b.count, ["задача", "задачи", "задач"]))}
               className="group/bar relative flex h-full flex-1 items-end transition-opacity duration-150 group-hover/ladder:opacity-40 hover:!opacity-100 focus-visible:!opacity-100"
             >
               <span
@@ -72,7 +74,7 @@ function Bars({ bars, height, className }: { bars: Bar[]; height: string; classN
               <span className={`pointer-events-none absolute bottom-full z-10 mb-2 whitespace-nowrap ${
                   i < 3 ? "left-0" : i > bars.length - 4 ? "right-0" : "left-1/2 -translate-x-1/2"
                 } rounded-md border border-border bg-surface px-2 py-1 text-xs text-fg opacity-0 shadow-lg transition-opacity group-hover/bar:opacity-100 group-focus-visible/bar:opacity-100`}>
-                {r.label}: {plural(b.count, ["задача", "задачи", "задач"])}
+                {t(r.label)}: {t.plural(b.count, ["задача", "задачи", "задач"])}
               </span>
             </Link>
           );

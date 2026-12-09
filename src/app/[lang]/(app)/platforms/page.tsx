@@ -1,10 +1,9 @@
-import type { Metadata } from "next";
 import { Link } from "@/components/i18n";
-import { plural } from "@/lib/data";
 import { getPlatforms } from "@/lib/db";
 import { Card, ExternalLink, PageHeader } from "@/components/ui";
+import { getT, pageMeta } from "@/lib/i18n-server";
 
-export const metadata: Metadata = { alternates: { canonical: "/platforms" }, title: "Платформы", description: "Где решать задачи: архивы, раунды и онлайн-судьи." };
+export const generateMetadata = () => pageMeta({ path: "/platforms", title: "Платформы", description: "Где решать задачи: архивы, раунды и онлайн-судьи." });
 
 // Как решённые задачи попадают в прогресс.
 const sync: Record<string, string> = {
@@ -17,10 +16,11 @@ for (const id of ["usaco", "joi", "poi", "noi", "roi", "izho"]) sync[id] = sync.
 
 // Площадки, где в каталоге меньше 30 задач, без счётчика: по ним каталог не собран.
 export default async function PlatformsPage() {
+  const t = await getT();
   const platforms = await getPlatforms();
   return (
     <>
-      <PageHeader title="Платформы" description="Где решать: архивы, раунды и онлайн-судьи." />
+      <PageHeader title={t("Платформы")} description={t("Где решать: архивы, раунды и онлайн-судьи.")} />
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {platforms.map((p) => {
           const count = p.problemCount;
@@ -30,12 +30,12 @@ export default async function PlatformsPage() {
                 {p.name}
               </ExternalLink>
               <p className="text-fg-muted">{p.description}</p>
-              {sync[p.id] && <p className="text-xs text-fg-subtle">{sync[p.id]}</p>}
+              {sync[p.id] && <p className="text-xs text-fg-subtle">{t(sync[p.id])}</p>}
               <div className="mt-auto flex items-center justify-between pt-3 text-xs text-fg-subtle">
                 <span className="font-mono">{p.lang}</span>
                 {count >= 30 && (
                   <Link href={`/problems?platform=${p.id}`} className="underline-offset-2 hover:text-fg hover:underline">
-                    {plural(count, ["задача", "задачи", "задач"])} в каталоге
+                    {t.plural(count, ["задача", "задачи", "задач"])} {t("в каталоге")}
                   </Link>
                 )}
               </div>

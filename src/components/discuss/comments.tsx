@@ -1,9 +1,9 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Link } from "@/components/i18n";
+import { Link, useT } from "@/components/i18n";
 import { supabaseBrowser } from "@/lib/supabase-browser";
-import { plural, timeAgo } from "@/lib/data";
+import { timeAgo } from "@/lib/data";
 import { useAuth, type Viewer } from "@/components/auth/auth-provider";
 import { SignInButton } from "@/components/auth/user-menu";
 import { ReportForm } from "./report-form";
@@ -48,6 +48,7 @@ function CommentForm({
   onSent: (c: Comment) => void;
   onCancel?: () => void;
 }) {
+  const t = useT();
   const [text, setText] = useState("");
   const [sending, setSending] = useState(false);
   const [error, setError] = useState("");
@@ -64,7 +65,7 @@ function CommentForm({
       .select(select)
       .single();
     setSending(false);
-    if (error) return setError(errorText(error.message));
+    if (error) return setError(t(errorText(error.message)));
     onSent(data);
     setText("");
   }
@@ -83,23 +84,23 @@ function CommentForm({
           rows={parentId ? 2 : 3}
           autoFocus={Boolean(parentId)}
           placeholder={
-            parentId ? "Ответ…" : "problem_id" in target ? "Идея, вопрос или подсказка (без полного решения)…" : "Комментарий…"
+            parentId ? t("Ответ…") : "problem_id" in target ? t("Идея, вопрос или подсказка (без полного решения)…") : t("Комментарий…")
           }
-          aria-label={parentId ? "Текст ответа" : "Текст комментария"}
+          aria-label={parentId ? t("Текст ответа") : t("Текст комментария")}
           className="w-full resize-y rounded-md border border-border bg-transparent px-3 py-2 text-fg outline-none transition-colors placeholder:text-fg-subtle hover:border-border-strong focus:border-accent"
         />
         <div className="mt-2 flex flex-wrap items-center gap-3">
           {error ? (
             <span className="text-xs text-rose-500">{error}</span>
           ) : (
-            <span className="font-mono text-[11px] text-fg-subtle">```код``` · `код` · ||спойлер||</span>
+            <span className="font-mono text-[11px] text-fg-subtle">{t("```код``` · `код` · ||спойлер||")}</span>
           )}
           <span className="ml-auto font-mono text-[11px] text-fg-subtle">
             {text.length > MAX - 200 && `${text.length}/${MAX}`}
           </span>
           {onCancel && (
             <button type="button" onClick={onCancel} className="h-8 px-2 text-fg-muted hover:text-fg">
-              Отмена
+              {t("Отмена")}
             </button>
           )}
           <button
@@ -107,7 +108,7 @@ function CommentForm({
             disabled={!text.trim() || sending || disabled}
             className="h-8 rounded-md bg-accent px-3.5 font-medium text-accent-fg transition-[opacity,transform] hover:opacity-90 active:scale-95 disabled:opacity-50"
           >
-            {sending ? "Отправляем…" : parentId ? "Ответить" : "Отправить"}
+            {sending ? t("Отправляем…") : parentId ? t("Ответить") : t("Отправить")}
           </button>
         </div>
       </div>
@@ -116,6 +117,7 @@ function CommentForm({
 }
 
 function EditForm({ c, onSaved, onCancel }: { c: Comment; onSaved: (c: Comment) => void; onCancel: () => void }) {
+  const t = useT();
   const [text, setText] = useState(c.body);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState("");
@@ -128,7 +130,7 @@ function EditForm({ c, onSaved, onCancel }: { c: Comment; onSaved: (c: Comment) 
     setSaving(true);
     const { data, error } = await supabaseBrowser().from("comments").update({ body }).eq("id", c.id).select(select).single();
     setSaving(false);
-    if (error) return setError(error.message.includes("banned") ? "Ваш аккаунт заблокирован модератором." : "Не удалось сохранить. Попробуйте ещё раз.");
+    if (error) return setError(error.message.includes("banned") ? t("Ваш аккаунт заблокирован модератором.") : t("Не удалось сохранить. Попробуйте ещё раз."));
     onSaved(data);
   }
 
@@ -143,20 +145,20 @@ function EditForm({ c, onSaved, onCancel }: { c: Comment; onSaved: (c: Comment) 
         }}
         rows={3}
         autoFocus
-        aria-label="Текст комментария"
+        aria-label={t("Текст комментария")}
         className="w-full resize-y rounded-md border border-border bg-transparent px-3 py-2 text-fg outline-none transition-colors hover:border-border-strong focus:border-accent"
       />
       <div className="mt-2 flex items-center justify-end gap-3">
         {error && <span className="mr-auto text-xs text-rose-500">{error}</span>}
         <button type="button" onClick={onCancel} className="h-8 px-2 text-fg-muted hover:text-fg">
-          Отмена
+          {t("Отмена")}
         </button>
         <button
           type="submit"
           disabled={!text.trim() || saving}
           className="h-8 rounded-md bg-accent px-3.5 font-medium text-accent-fg transition-[opacity,transform] hover:opacity-90 active:scale-95 disabled:opacity-50"
         >
-          {saving ? "Сохраняем…" : "Сохранить"}
+          {saving ? t("Сохраняем…") : t("Сохранить")}
         </button>
       </div>
     </form>
@@ -180,10 +182,11 @@ function CommentItem({
   onEdited: (c: Comment) => void;
   onReply?: () => void;
 }) {
+  const t = useT();
   const [confirm, setConfirm] = useState(false);
   const [editing, setEditing] = useState(false);
   const [reporting, setReporting] = useState(false);
-  const name = c.author?.username ?? "удалённый пользователь";
+  const name = c.author?.username ?? t("удалённый пользователь");
   const small = c.parent_id !== null;
   return (
     <div className="page-enter flex gap-3">
@@ -197,28 +200,28 @@ function CommentItem({
           ) : (
             <span className="font-medium text-fg">{name}</span>
           )}
-          <time dateTime={c.created_at} title={new Date(c.created_at).toLocaleString("ru-RU")} className="text-fg-subtle">
-            {timeAgo(c.created_at)}
+          <time dateTime={c.created_at} title={new Date(c.created_at).toLocaleString(t.locale)} className="text-fg-subtle">
+            {timeAgo(c.created_at, undefined, t.lang)}
           </time>
           {c.edited_at && (
-            <span className="text-fg-subtle" title={new Date(c.edited_at).toLocaleString("ru-RU")}>
-              изменено
+            <span className="text-fg-subtle" title={new Date(c.edited_at).toLocaleString(t.locale)}>
+              {t("изменено")}
             </span>
           )}
           <span className="ml-auto flex gap-3">
             {onReply && !confirm && !editing && (
               <button type="button" onClick={onReply} className="text-fg-subtle transition-colors hover:text-fg">
-                Ответить
+                {t("Ответить")}
               </button>
             )}
             {canEdit && !confirm && !editing && (
               <button type="button" onClick={() => setEditing(true)} className="text-fg-subtle transition-colors hover:text-fg">
-                Изменить
+                {t("Изменить")}
               </button>
             )}
             {canReport && !reporting && (
               <button type="button" onClick={() => setReporting(true)} className="text-fg-subtle transition-colors hover:text-fg">
-                Пожаловаться
+                {t("Пожаловаться")}
               </button>
             )}
             {canDelete &&
@@ -226,15 +229,15 @@ function CommentItem({
               (confirm ? (
                 <>
                   <button type="button" onClick={() => onDelete(c.id)} className="text-rose-500 hover:underline">
-                    {small ? "Удалить" : "Удалить с ответами"}
+                    {small ? t("Удалить") : t("Удалить с ответами")}
                   </button>
                   <button type="button" onClick={() => setConfirm(false)} className="text-fg-subtle hover:text-fg">
-                    Отмена
+                    {t("Отмена")}
                   </button>
                 </>
               ) : (
                 <button type="button" onClick={() => setConfirm(true)} className="text-fg-subtle transition-colors hover:text-fg">
-                  Удалить
+                  {t("Удалить")}
                 </button>
               ))}
           </span>
@@ -259,6 +262,7 @@ function CommentItem({
 
 // Комментарии читаются и пишутся прямо из браузера: права проверяет RLS в базе.
 export function Comments({ target }: { target: CommentTarget }) {
+  const t = useT();
   const key = "problem_id" in target ? `p:${target.problem_id}` : `b:${target.post_id}`;
   const { viewer, canSignIn } = useAuth();
   const [comments, setComments] = useState<Comment[] | null>(null);
@@ -306,19 +310,19 @@ export function Comments({ target }: { target: CommentTarget }) {
   return (
     <section className="mt-12" aria-labelledby="discussion">
       <h2 id="discussion" className="mb-4 font-medium">
-        Обсуждение
+        {t("Обсуждение")}
         {comments && comments.length > 0 && (
           <span className="ml-2 text-fg-subtle">
-            {plural(comments.length, ["комментарий", "комментария", "комментариев"])}
+            {t.plural(comments.length, ["комментарий", "комментария", "комментариев"])}
           </span>
         )}
       </h2>
 
-      {loadError && <p className="text-fg-muted">Не удалось загрузить комментарии.</p>}
+      {loadError && <p className="text-fg-muted">{t("Не удалось загрузить комментарии.")}</p>}
       {/* Короткие фразы: появляются после загрузки и не должны становиться самым большим элементом (LCP). */}
       {!loadError && (!comments || comments.length === 0) && (
         <p className={comments ? "text-fg-muted" : "text-fg-subtle"}>
-          {comments ? "Пока никто не писал." : "Загружаем обсуждение…"}
+          {comments ? t("Пока никто не писал.") : t("Загружаем обсуждение…")}
         </p>
       )}
 
@@ -377,8 +381,8 @@ export function Comments({ target }: { target: CommentTarget }) {
           <div className="signin-prompt flex flex-col items-start gap-3 rounded-lg border border-border bg-bg-alt p-4 sm:flex-row sm:items-center">
             <p className="flex-1 text-fg-muted">
               {canSignIn
-                ? "Войдите, чтобы написать комментарий."
-                : "Вход временно выключен, комментарии пока только для чтения."}
+                ? t("Войдите, чтобы написать комментарий.")
+                : t("Вход временно выключен, комментарии пока только для чтения.")}
             </p>
             {canSignIn && <SignInButton />}
           </div>

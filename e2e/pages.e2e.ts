@@ -52,3 +52,16 @@ test("у темы, лекции и задачи свои картинки для
     expect(res.headers()["content-type"]).toBe("image/png");
   }
 });
+
+test("английская версия: /en, переключатель языка и ссылки с префиксом", async ({ page }) => {
+  await page.goto("/en/problems");
+  await expect(page.locator("html")).toHaveAttribute("lang", "en");
+  await expect(page.getByRole("heading", { level: 1, name: "Problems" })).toBeVisible();
+  await expect(page.locator('a[hreflang="ru"]').first()).toHaveAttribute("href", "/problems");
+  await page.goto("/problems");
+  await expect(page.locator('a[hreflang="en"]').first()).toHaveAttribute("href", "/en/problems");
+  await page.goto("/en/paths");
+  await expect(page.getByRole("heading", { level: 1, name: "Topics" })).toBeVisible();
+  await page.locator('a[href^="/en/paths/"]').first().click();
+  await expect(page).toHaveURL(/\/en\/paths\/[a-z-]+$/);
+});

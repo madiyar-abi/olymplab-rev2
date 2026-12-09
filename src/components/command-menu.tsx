@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { useRouter } from "@/components/i18n";
+import { useRouter, useT } from "@/components/i18n";
 import { BookOpen, CornerDownLeft, ListChecks, Loader2, Route, Search } from "lucide-react";
 import { headingId } from "@/lib/markdown";
 import { navItems } from "./nav";
@@ -21,6 +21,7 @@ type Results = {
 
 // Палитра ⌘K: разделы сайта, темы, лекции и задачи каталога.
 export function CommandMenu() {
+  const tr = useT();
   const router = useRouter();
   const dialog = useRef<HTMLDialogElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
@@ -76,6 +77,7 @@ export function CommandMenu() {
     const term = q.trim().toLowerCase();
     const short = term.length < 2;
     const pageItems: Item[] = navItems
+      .map((p) => ({ ...p, label: tr(p.label) }))
       .filter((p) => !term || p.label.toLowerCase().includes(term))
       .map((p) => ({ kind: "page", label: p.label, href: p.href, icon: p.icon }));
     if (short) return pageItems;
@@ -94,7 +96,7 @@ export function CommandMenu() {
         (p): Item => ({ kind: "problem", label: p.title, href: `/problems/${p.id}`, external: p.url, hint: p.platform }),
       ),
     ];
-  }, [q, results]);
+  }, [q, results, tr]);
 
   // Enter — страница на сайте; ⌘/Ctrl+Enter у задачи — сразу на площадку.
   function choose(item: Item, external = false) {
@@ -117,7 +119,7 @@ export function CommandMenu() {
   }
 
   const term = q.trim();
-  const heading = { page: "Разделы", path: "Темы", lecture: "Лекции", problem: "Задачи" } as const;
+  const heading = { page: tr("Разделы"), path: tr("Темы"), lecture: tr("Лекции"), problem: tr("Задачи") } as const;
 
   return (
     <>
@@ -127,7 +129,7 @@ export function CommandMenu() {
         className="flex h-8 items-center gap-2 rounded-full border border-border px-2 text-fg-subtle transition-colors hover:border-border-strong hover:text-fg sm:w-56 sm:px-3"
       >
         <Search className="size-3.5" />
-        <span className="sr-only sm:not-sr-only">Поиск...</span>
+        <span className="sr-only sm:not-sr-only">{tr("Поиск...")}</span>
         <kbd className="ml-auto hidden font-mono text-[11px] sm:inline">⌘K</kbd>
       </button>
 
@@ -147,8 +149,8 @@ export function CommandMenu() {
             value={q}
             onChange={(e) => setQ(e.target.value)}
             onKeyDown={onKeyDown}
-            placeholder="Задача, тема, лекция или раздел…"
-            aria-label="Поиск по сайту"
+            placeholder={tr("Задача, тема, лекция или раздел…")}
+            aria-label={tr("Поиск по сайту")}
             role="combobox"
             aria-expanded="true"
             aria-controls="command-list"
@@ -187,12 +189,12 @@ export function CommandMenu() {
             );
           })}
           {term.length >= 2 && !loading && items.length === 0 && (
-            <li className="px-2 py-6 text-center text-fg-muted">Ничего не нашлось</li>
+            <li className="px-2 py-6 text-center text-fg-muted">{tr("Ничего не нашлось")}</li>
           )}
         </ul>
         {items.some((i) => i.kind === "problem") && (
           <p className="border-t border-border px-4 py-2 text-[11px] text-fg-subtle">
-            <kbd className="font-mono">↵</kbd> страница задачи · <kbd className="font-mono">⌘↵</kbd> сразу на площадку
+            <kbd className="font-mono">↵</kbd> {tr("страница задачи ·")} <kbd className="font-mono">⌘↵</kbd> {tr("сразу на площадку")}
           </p>
         )}
       </dialog>

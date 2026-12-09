@@ -4,6 +4,7 @@
 // на текущей странице и пишем, сколько скрыто; нумерация страниц от этого не меняется.
 import { localStore } from "@/lib/local-store";
 import { useProgress } from "./provider";
+import { useT } from "@/components/i18n";
 
 const store = localStore("olymplab:hide-solved");
 
@@ -13,20 +14,21 @@ function useHideSolved() {
 }
 
 export function HideSolvedToggle({ urls }: { urls: string[] }) {
+  const t = useT();
   const { hasAny, isSolved } = useProgress();
   const on = useHideSolved();
   if (!hasAny) return null;
   const hidden = on ? urls.filter(isSolved).length : 0;
   return (
     <label className="flex cursor-pointer items-center gap-2 text-xs text-fg-muted">
-      {hidden > 0 && <span className="text-fg-subtle">скрыто на странице: {hidden}</span>}
+      {hidden > 0 && <span className="text-fg-subtle">{t("скрыто на странице:")} {hidden}</span>}
       <input
         type="checkbox"
         checked={on}
         onChange={(e) => store.set(e.target.checked ? "1" : null)}
         className="size-3.5 accent-[var(--accent)]"
       />
-      Скрыть решённые
+      {t("Скрыть решённые")}
     </label>
   );
 }

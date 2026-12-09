@@ -5,9 +5,11 @@ import { Heart } from "lucide-react";
 import { supabaseBrowser } from "@/lib/supabase-browser";
 import { useAuth } from "@/components/auth/auth-provider";
 import { revalidateBlog } from "./revalidate";
+import { useT } from "@/components/i18n";
 
 // Лайк поста. Без входа — просто счётчик; права проверяет база (один лайк от пользователя).
 export function LikeButton({ postId, initial }: { postId: number; initial: number }) {
+  const t = useT();
   const { viewer } = useAuth();
   const [count, setCount] = useState(initial);
   const [liked, setLiked] = useState<{ for: string; value: boolean } | null>(null);
@@ -46,14 +48,14 @@ export function LikeButton({ postId, initial }: { postId: number; initial: numbe
       onClick={toggle}
       disabled={!viewer || busy}
       aria-pressed={on}
-      title={viewer ? undefined : "Войдите, чтобы ставить лайки"}
+      title={viewer ? undefined : t("Войдите, чтобы ставить лайки")}
       className={`inline-flex h-8 items-center gap-1.5 rounded-md border px-2.5 transition-colors disabled:cursor-default ${
         on ? "border-rose-500/40 text-rose-500" : "border-border text-fg-muted enabled:hover:text-fg"
       }`}
     >
       <Heart className={`size-4 ${on ? "fill-current" : ""}`} />
       <span className="font-mono text-xs">{count}</span>
-      <span className="sr-only">{on ? "Убрать лайк" : "Поставить лайк"}</span>
+      <span className="sr-only">{on ? t("Убрать лайк") : t("Поставить лайк")}</span>
     </button>
   );
 }

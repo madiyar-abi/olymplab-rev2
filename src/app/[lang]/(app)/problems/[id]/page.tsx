@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { alternates } from "@/lib/i18n";
 import { Link } from "@/components/i18n";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
@@ -13,16 +14,16 @@ import { Comments } from "@/components/discuss/comments";
 import { getLectureSlugs, getWalkthroughs } from "@/lib/lectures";
 import { getHint } from "@/lib/hints";
 import { Hint } from "@/components/problem/hint";
+import { getT, getLang } from "@/lib/i18n-server";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/problems/[id]">): Promise<Metadata> {
+  const tr = await getT();
   const p = await getProblem((await params).id);
   if (!p) return {};
   return {
     title: `${p.title} (${p.platform.name})`,
-    alternates: { canonical: `/problems/${p.id}` },
-    description: `Задача «${p.title}» на ${p.platform.name}: ${difficultyLabel[p.difficulty].toLowerCase()}${
-      p.tags.length ? `, ${p.tags.join(", ")}` : ""
-    }. Обсуждение и разборы на olymplab.`,
+    alternates: alternates(await getLang(), `/problems/${p.id}`),
+    description: tr("Задача «{0}» на {1}: {2}{3}. Обсуждение и разборы на olymplab.", p.title, p.platform.name, tr(difficultyLabel[p.difficulty]).toLowerCase(), p.tags.length ? `, ${p.tags.join(", ")}` : ""),
   };
 }
 
@@ -32,6 +33,7 @@ export async function generateStaticParams() {
 }
 
 export default async function ProblemPage({ params }: PageProps<"/[lang]/problems/[id]">) {
+  const tr = await getT();
   const p = await getProblem((await params).id);
   if (!p) notFound();
   const [similar, lectures, walkthroughs] = await Promise.all([getSimilarProblems(p), getLectureSlugs(), getWalkthroughs()]);
@@ -41,7 +43,7 @@ export default async function ProblemPage({ params }: PageProps<"/[lang]/problem
   return (
     <div className="max-w-3xl">
       <Link href="/problems" className="mb-6 inline-flex items-center gap-1 text-fg-muted hover:text-fg">
-        <ArrowLeft className="size-3.5" /> Все задачи
+        <ArrowLeft className="size-3.5" /> {tr("Все задачи")}
       </Link>
 
       <div className="flex items-start gap-3">
@@ -59,7 +61,7 @@ export default async function ProblemPage({ params }: PageProps<"/[lang]/problem
               <span>{p.platform.name}</span>
             )}
             <DifficultyBadge value={p.difficulty} />
-            {p.rating != null && <span className="font-mono text-xs">рейтинг {p.rating}</span>}
+            {p.rating != null && <span className="font-mono text-xs">{tr("рейтинг")} {p.rating}</span>}
           </div>
         </div>
       </div>
@@ -85,7 +87,7 @@ export default async function ProblemPage({ params }: PageProps<"/[lang]/problem
           rel="noreferrer"
           className="group inline-flex h-9 items-center gap-1.5 rounded-md bg-accent px-4 font-medium text-accent-fg transition-[opacity,transform] hover:opacity-90 active:scale-95"
         >
-          Решать на {p.url.startsWith("https://qoj.ac/") ? "QOJ" : p.url.startsWith("https://oj.uz/") ? "oj.uz" : p.platform.name}
+          {tr("Решать на")} {p.url.startsWith("https://qoj.ac/") ? "QOJ" : p.url.startsWith("https://oj.uz/") ? "oj.uz" : p.platform.name}
           <ArrowUpRight className="size-4 transition-transform group-hover:translate-x-0.5" />
         </a>
         <BookmarkButton id={p.id} title={p.title} />
@@ -99,7 +101,7 @@ export default async function ProblemPage({ params }: PageProps<"/[lang]/problem
           className="mt-6 flex flex-col gap-2 rounded-lg border border-border bg-bg-alt px-4 py-3 sm:flex-row sm:items-center"
         >
           <p className="flex-1 text-fg-muted">
-            Тема{" "}
+            {tr("Тема")}{" "}
             <Link href={`/paths/${path.slug}`} className="text-fg hover:underline">
               {path.title}
             </Link>
@@ -115,7 +117,7 @@ export default async function ProblemPage({ params }: PageProps<"/[lang]/problem
                 }
                 className="block py-1 text-xs text-fg-muted underline-offset-2 hover:text-fg hover:underline sm:ml-3 sm:inline sm:py-0"
               >
-                {walkthrough?.slug === path.slug ? "Разбор в лекции" : "Лекция по теме"}
+                {walkthrough?.slug === path.slug ? tr("Разбор в лекции") : tr("Лекция по теме")}
               </Link>
             )}
           </p>
@@ -124,11 +126,11 @@ export default async function ProblemPage({ params }: PageProps<"/[lang]/problem
               href={`/problems/${path.next.id}`}
               className="group inline-flex items-center gap-1.5 text-fg-muted hover:text-fg"
             >
-              Следующая: <span className="text-fg">{path.next.title}</span>
+              {tr("Следующая:")} <span className="text-fg">{path.next.title}</span>
               <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-0.5" />
             </Link>
           ) : (
-            <span className="text-xs text-fg-subtle">Последняя задача темы</span>
+            <span className="text-xs text-fg-subtle">{tr("Последняя задача темы")}</span>
           )}
         </div>
       ))}
@@ -137,8 +139,8 @@ export default async function ProblemPage({ params }: PageProps<"/[lang]/problem
 
       {similar.length > 0 && (
         <section className="mt-12">
-          <h2 className="font-medium">Похожие задачи</h2>
-          <p className="mb-3 text-xs text-fg-subtle">Тег «{p.tags[0]}», та же сложность</p>
+          <h2 className="font-medium">{tr("Похожие задачи")}</h2>
+          <p className="mb-3 text-xs text-fg-subtle">{tr("Тег «{0}», та же сложность", p.tags[0])}</p>
           <Card className="overflow-hidden">
             <ul className="divide-y divide-border">
               {similar.map((s) => (

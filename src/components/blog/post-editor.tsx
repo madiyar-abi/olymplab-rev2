@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Link } from "@/components/i18n";
+import { Link, useT } from "@/components/i18n";
 import { useRouter } from "@/components/i18n";
 import { Loader2 } from "lucide-react";
 import { supabaseBrowser } from "@/lib/supabase-browser";
@@ -24,6 +24,7 @@ const errorText = (message: string) =>
 
 // Новый пост (без id) или правка своего. Пишется прямо из браузера, права проверяет база.
 export function PostEditor({ id }: { id?: number }) {
+  const t = useT();
   const { viewer, ready, canSignIn } = useAuth();
   const router = useRouter();
   const [title, setTitle] = useState("");
@@ -54,7 +55,7 @@ export function PostEditor({ id }: { id?: number }) {
     return (
       <div className="flex flex-col items-start gap-3 rounded-lg border border-border bg-bg-alt p-4 sm:flex-row sm:items-center">
         <p className="flex-1 text-fg-muted">
-          {canSignIn ? "Войдите, чтобы писать посты." : "Вход временно выключен."}
+          {canSignIn ? t("Войдите, чтобы писать посты.") : t("Вход временно выключен.")}
         </p>
         {canSignIn && <SignInButton />}
       </div>
@@ -63,9 +64,9 @@ export function PostEditor({ id }: { id?: number }) {
   if (loaded !== "yes")
     return (
       <p className="text-fg-muted">
-        {loaded === "missing" ? "Такого поста нет." : "Изменять пост может только автор."}{" "}
+        {loaded === "missing" ? t("Такого поста нет.") : t("Изменять пост может только автор.")}{" "}
         <Link href="/blog" className="text-fg underline underline-offset-2">
-          К блогам
+          {t("К блогам")}
         </Link>
       </p>
     );
@@ -73,7 +74,7 @@ export function PostEditor({ id }: { id?: number }) {
   async function save(e: React.FormEvent) {
     e.preventDefault();
     const invalid = validatePost(title, body);
-    if (invalid) return setError(invalid);
+    if (invalid) return setError(t(invalid));
     setSaving(true);
     setError("");
     const values = { title: title.trim(), body: body.trim() };
@@ -83,7 +84,7 @@ export function PostEditor({ id }: { id?: number }) {
       : await sb.insert(values).select("id").single();
     if (error) {
       setSaving(false);
-      return setError(errorText(error.message));
+      return setError(t(errorText(error.message)));
     }
     await revalidateBlog();
     router.push(`/blog/${data.id}`);
@@ -98,18 +99,18 @@ export function PostEditor({ id }: { id?: number }) {
       <input
         value={title}
         onChange={(e) => setTitle(e.target.value.slice(0, TITLE_MAX))}
-        placeholder="Заголовок"
-        aria-label="Заголовок поста"
+        placeholder={t("Заголовок")}
+        aria-label={t("Заголовок поста")}
         className={`${field} text-lg font-medium`}
       />
       <div>
         <div className="mb-2 flex items-center justify-between gap-3">
-          <div role="tablist" aria-label="Режим редактора" className="inline-flex rounded-md border border-border p-0.5">
+          <div role="tablist" aria-label={t("Режим редактора")} className="inline-flex rounded-md border border-border p-0.5">
             <button type="button" role="tab" aria-selected={tab === "write"} onClick={() => setTab("write")} className={tabClass(tab === "write")}>
-              Текст
+              {t("Текст")}
             </button>
             <button type="button" role="tab" aria-selected={tab === "preview"} onClick={() => setTab("preview")} className={tabClass(tab === "preview")}>
-              Предпросмотр
+              {t("Предпросмотр")}
             </button>
           </div>
           <span className="font-mono text-xs text-fg-subtle">
@@ -121,18 +122,18 @@ export function PostEditor({ id }: { id?: number }) {
             value={body}
             onChange={(e) => setBody(e.target.value.slice(0, BODY_MAX))}
             rows={18}
-            placeholder={"Разбор задачи, впечатления от олимпиады, полезные приёмы…"}
-            aria-label="Текст поста"
+            placeholder={t("Разбор задачи, впечатления от олимпиады, полезные приёмы…")}
+            aria-label={t("Текст поста")}
             className={`${field} font-mono text-[13px] leading-relaxed`}
           />
         ) : (
           <div className="min-h-[200px] rounded-md border border-border px-4 py-3">
-            {body.trim() ? <Markdown blocks={parseMarkdown(body)} ugc /> : <p className="text-fg-subtle">Пока пусто.</p>}
+            {body.trim() ? <Markdown blocks={parseMarkdown(body)} ugc /> : <p className="text-fg-subtle">{t("Пока пусто.")}</p>}
           </div>
         )}
         <p className="mt-2 text-xs text-fg-subtle">
-          Разметка: <code># Заголовок</code>, <code>**жирный**</code>, <code>`код`</code>, <code>[ссылка](https://…)</code>, списки{" "}
-          <code>- пункт</code>, блок кода — между строками <code>```cpp</code> и <code>```</code>.
+          {t("Разметка:")} <code>{t("# Заголовок")}</code>, <code>{t("**жирный**")}</code>, <code>{t("`код`")}</code>, <code>{t("[ссылка](https://…)")}</code>{t(", списки")}{" "}
+          <code>{t("- пункт")}</code>{t(", блок кода — между строками")} <code>```cpp</code> {t("и")} <code>```</code>.
         </p>
       </div>
       <div className="flex items-center gap-3">
@@ -142,10 +143,10 @@ export function PostEditor({ id }: { id?: number }) {
           className="inline-flex h-9 items-center gap-1.5 rounded-md bg-accent px-4 font-medium text-accent-fg transition-opacity hover:opacity-90 disabled:opacity-60"
         >
           {saving && <Loader2 className="size-4 animate-spin" />}
-          {id ? "Сохранить" : "Опубликовать"}
+          {id ? t("Сохранить") : t("Опубликовать")}
         </button>
         <Link href={id ? `/blog/${id}` : "/blog"} className="text-fg-muted hover:text-fg">
-          Отмена
+          {t("Отмена")}
         </Link>
         {error && <span className="text-rose-500">{error}</span>}
       </div>

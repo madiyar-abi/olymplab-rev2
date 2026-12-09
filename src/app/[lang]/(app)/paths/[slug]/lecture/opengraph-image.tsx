@@ -1,5 +1,5 @@
 import { ImageResponse } from "next/og";
-import { langs } from "@/lib/i18n";
+import { isLang, langs, makeT } from "@/lib/i18n";
 import { getPath, getPaths } from "@/lib/db";
 import { getLecture } from "@/lib/lectures";
 import { ogFonts, OgBrand, ogSize } from "@/lib/og";
@@ -24,8 +24,9 @@ function snippet(blocks: NonNullable<Awaited<ReturnType<typeof getLecture>>>["bl
     .slice(0, 5);
 }
 
-export default async function Image({ params }: { params: Promise<{ slug: string }> }) {
-  const { slug } = await params;
+export default async function Image({ params }: { params: Promise<{ lang: string; slug: string }> }) {
+  const { lang, slug } = await params;
+  const t = makeT(isLang(lang) ? lang : "ru");
   const [path, lecture] = await Promise.all([getPath(slug), getLecture(slug)]);
   const lines = lecture ? snippet(lecture.blocks) : [];
 
@@ -47,7 +48,7 @@ export default async function Image({ params }: { params: Promise<{ slug: string
         <OgBrand />
         <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
           <span style={{ fontSize: 28, color: "#a8a8a8" }}>
-            {`Лекция${lecture ? `, ${lecture.minutes} мин чтения` : ""}${path ? `. ${path.level} уровень` : ""}`}
+            {[lecture ? t("Лекция, {0} мин чтения", lecture.minutes) : t("Лекция"), path && t("{0} уровень", t(path.level))].filter(Boolean).join(". ")}
           </span>
           <span style={{ fontSize: 68, fontWeight: 700, letterSpacing: -2.5, lineHeight: 1.05, maxWidth: 1000 }}>
             {path?.title ?? "olymplab"}

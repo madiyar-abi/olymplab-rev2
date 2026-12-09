@@ -1,6 +1,6 @@
 "use client";
 
-import { Link, useLocalPath } from "@/components/i18n";
+import { Link, useLocalPath, useT } from "@/components/i18n";
 import { isActive, navItems } from "./nav";
 import { UnreadBadge } from "./discuss/unread-badge";
 
@@ -8,6 +8,7 @@ import { UnreadBadge } from "./discuss/unread-badge";
 // «Обзор» открывает логотип.
 export function MobileNav() {
   const pathname = useLocalPath();
+  const t = useT();
 
   return (
     <nav className="fixed inset-x-0 bottom-0 z-30 border-t border-border bg-bg/90 pb-[env(safe-area-inset-bottom)] backdrop-blur md:hidden">
@@ -29,7 +30,7 @@ export function MobileNav() {
                     <Icon className={`size-5 transition-transform ${active ? "scale-110" : ""}`} strokeWidth={1.75} />
                     {href === "/discuss" && <UnreadBadge />}
                   </span>
-                  <span className="max-w-full truncate">{label}</span>
+                  <span className="max-w-full truncate">{t(label)}</span>
                 </Link>
               </li>
             );

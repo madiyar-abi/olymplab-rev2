@@ -1,3 +1,5 @@
+import { makeT, type T } from "./i18n";
+
 // Диапазоны рейтинга по рангам Codeforces и их привычные цвета (подстроены под обе темы).
 export type RankBand = { min: number; max: number; label: string; color: string };
 
@@ -13,9 +15,9 @@ export const rankBands: RankBand[] = [
 
 export const rankColor = (rating: number) => rankBands.find((b) => rating <= b.max)!.color;
 
-export function rangeLabel(min?: number, max?: number) {
+export function rangeLabel(min?: number, max?: number, t: T = makeT("ru")) {
   const band = rankBands.find((b) => b.min === (min ?? 0) && b.max === (max ?? 5000));
-  if (band) return band.label;
+  if (band) return t(band.label);
   if (min !== undefined && max !== undefined) return `${min}–${max}`;
-  return min !== undefined ? `от ${min}` : `до ${max}`;
+  return min !== undefined ? t("от {0}", min) : t("до {0}", max!);
 }

@@ -3,6 +3,7 @@
 // Прочитанные лекции: список slug тем в localStorage этого браузера.
 import { Check } from "lucide-react";
 import { localStore, parseJson } from "@/lib/local-store";
+import { useT } from "@/components/i18n";
 
 export const lecturesStore = localStore("olymplab:lectures-read");
 const store = lecturesStore;
@@ -22,6 +23,7 @@ function toggle(slug: string) {
 
 // Кнопка в конце лекции.
 export function MarkLectureRead({ slug }: { slug: string }) {
+  const t = useT();
   const done = useLecturesRead().includes(slug);
   return (
     <button
@@ -33,20 +35,21 @@ export function MarkLectureRead({ slug }: { slug: string }) {
       }`}
     >
       <Check className="size-3.5" />
-      {done ? "Прочитано" : "Отметить как прочитанную"}
+      {done ? t("Прочитано") : t("Отметить как прочитанную")}
     </button>
   );
 }
 
 // Пометка рядом со ссылкой на лекцию.
 export function LectureReadMark({ slug, label = false }: { slug: string; label?: boolean }) {
+  const t = useT();
   const done = useLecturesRead().includes(slug);
   if (!done) return null;
   return label ? (
     <span className="inline-flex items-center gap-1 text-xs text-fg-muted">
-      <Check className="size-3 text-accent" /> прочитано
+      <Check className="size-3 text-accent" /> {t("прочитано")}
     </span>
   ) : (
-    <Check className="size-3 text-accent" aria-label="прочитано" />
+    <Check className="size-3 text-accent" aria-label={t("прочитано")} />
   );
 }

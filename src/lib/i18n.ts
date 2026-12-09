@@ -38,6 +38,11 @@ export function localHref(lang: Lang, href: string) {
   return href === "/" ? "/en" : `/en${href}`;
 }
 
+// Канонический адрес и пара ru/en для метаданных.
+export function alternates(lang: Lang, path: string) {
+  return { canonical: localHref(lang, path), languages: { ru: path, en: localHref("en", path) } };
+}
+
 // Путь без языка: /en/problems и /ru/problems (так его видит сервер после переписывания) → /problems.
 export function stripLang(pathname: string) {
   return pathname.replace(/^\/(ru|en)(?=\/|$)/, "") || "/";

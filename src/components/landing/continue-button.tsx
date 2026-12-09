@@ -1,7 +1,7 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
-import { Link } from "@/components/i18n";
+import { Link, useT } from "@/components/i18n";
 
 // Вернувшийся пользователь (вошёл или уже вёл прогресс) идёт сразу в обзор, новый — в каталог.
 function isReturning() {
@@ -21,13 +21,14 @@ const subscribe = (cb: () => void) => {
 };
 
 export function ContinueButton() {
+  const t = useT();
   const returning = useSyncExternalStore(subscribe, isReturning, () => false);
   return (
     <Link
       href={returning ? "/overview" : "/problems"}
       className="inline-flex h-8 items-center rounded-md bg-accent px-3.5 font-medium text-accent-fg transition-[opacity,transform] hover:opacity-90 active:scale-95"
     >
-      {returning ? "Продолжить" : "Открыть каталог"}
+      {returning ? t("Продолжить") : t("Открыть каталог")}
     </Link>
   );
 }

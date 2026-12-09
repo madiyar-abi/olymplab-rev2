@@ -6,11 +6,13 @@ import type { Problem } from "@/lib/data";
 import { ProblemCard } from "@/components/ui";
 import { setBookmarks, useBookmarks } from "./bookmarks";
 import { useProgress } from "./provider";
+import { useT } from "@/components/i18n";
 
 const SHOWN = 6;
 
 // «Отложенные» на «Обзоре»: сначала нерешённые, в порядке добавления.
 export function Bookmarked() {
+  const t = useT();
   const ids = useBookmarks();
   const { isSolved } = useProgress();
   const key = ids.join(",");
@@ -45,9 +47,9 @@ export function Bookmarked() {
     <section className="mb-10">
       <div className="mb-3 flex flex-wrap items-baseline justify-between gap-3">
         <h2 className="font-medium">
-          Отложенные
+          {t("Отложенные")}
           <span className="ml-2 font-normal text-fg-subtle">
-            {open.length ? `дорешать: ${open.length}` : "всё решено"}
+            {open.length ? t("дорешать: {0}", open.length) : t("всё решено")}
           </span>
         </h2>
         <span className="flex gap-4">
@@ -57,12 +59,12 @@ export function Bookmarked() {
               onClick={() => setBookmarks(ids.filter((id) => !done.some((p) => p.id === id)))}
               className="text-fg-muted hover:text-fg"
             >
-              Убрать решённые ({done.length})
+              {t("Убрать решённые (")}{done.length})
             </button>
           )}
           {(open.length > SHOWN || done.length > 0) && (
             <button type="button" onClick={() => setAll((v) => !v)} className="text-fg-muted hover:text-fg">
-              {all ? "Свернуть" : "Показать все"}
+              {all ? t("Свернуть") : t("Показать все")}
             </button>
           )}
         </span>

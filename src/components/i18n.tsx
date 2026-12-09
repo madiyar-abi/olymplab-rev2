@@ -46,3 +46,22 @@ export function useRouter() {
     [router, lang],
   );
 }
+
+// Переключатель языка: та же страница на другом языке. Обычная ссылка, а не <Link>: по /en клиентский
+// роутер выучил бы шаблон /[lang] и стал бы принимать русские адреса вроде /practice за главную.
+export function LangSwitch({ className = "" }: { className?: string }) {
+  const lang = useLang();
+  const path = useLocalPath();
+  const other: Lang = lang === "en" ? "ru" : "en";
+  return (
+    <a
+      href={localHref(other, path)}
+      hrefLang={other}
+      lang={other}
+      title={other === "en" ? "English version" : "Русская версия"}
+      className={`grid h-8 min-w-8 place-items-center rounded-full border border-border px-2 font-mono text-[11px] uppercase text-fg-muted transition-colors hover:bg-surface-hover hover:text-fg ${className}`}
+    >
+      {other}
+    </a>
+  );
+}

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Link } from "@/components/i18n";
+import { Link, useT } from "@/components/i18n";
 import { supabaseBrowser } from "@/lib/supabase-browser";
 import { timeAgo } from "@/lib/data";
 import { commentPreview } from "@/lib/comment-format";
@@ -16,6 +16,7 @@ type Row = {
 
 // Компактный блок для обзора: последние комментарии. Пока обсуждений нет — не показываем.
 export function DiscussingNow() {
+  const t = useT();
   const [rows, setRows] = useState<Row[]>([]);
 
   useEffect(() => {
@@ -31,9 +32,9 @@ export function DiscussingNow() {
   return (
     <div className="page-enter mt-8">
       <div className="mb-3 flex items-center justify-between">
-        <h2 className="font-medium">Обсуждают сейчас</h2>
+        <h2 className="font-medium">{t("Обсуждают сейчас")}</h2>
         <Link href="/discuss" className="text-fg-muted hover:text-fg">
-          Все
+          {t("Все")}
         </Link>
       </div>
       <ul className="divide-y divide-border border-y border-border">
@@ -43,7 +44,7 @@ export function DiscussingNow() {
               <span className="flex items-baseline justify-between gap-3">
                 <span className="truncate text-fg group-hover:underline">{r.problem?.title ?? r.post?.title}</span>
                 <time dateTime={r.created_at} className="shrink-0 text-xs text-fg-subtle">
-                  {timeAgo(r.created_at)}
+                  {timeAgo(r.created_at, undefined, t.lang)}
                 </time>
               </span>
               <span className="mt-0.5 line-clamp-1 text-xs text-fg-muted">{commentPreview(r.body)}</span>

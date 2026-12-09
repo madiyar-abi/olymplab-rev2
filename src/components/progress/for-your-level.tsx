@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { Link } from "@/components/i18n";
+import { Link, useT } from "@/components/i18n";
 import { ArrowRight } from "lucide-react";
 import { supabaseBrowser } from "@/lib/supabase-browser";
 import type { Problem } from "@/lib/data";
@@ -15,6 +15,7 @@ const today = () => Math.floor(Date.now() / 86_400_000);
 
 // Задачи чуть выше текущего рейтинга Codeforces, которые человек ещё не решал.
 export function ForYourLevel() {
+  const t = useT();
   const { handles, isSolved } = useProgress();
   const handle = handles.cf;
   const [state, setState] = useState<State | null>(null);
@@ -48,15 +49,15 @@ export function ForYourLevel() {
   if (!handle)
     return (
       <p className="mb-10 text-fg-muted">
-        Укажите ник Codeforces в{" "}
+        {t("Укажите ник Codeforces в")}{" "}
         <button
           type="button"
           onClick={() => window.dispatchEvent(new Event("olymplab:open-progress"))}
           className="text-fg underline underline-offset-2"
         >
-          «Моём прогрессе»
+          {t("«Моём прогрессе»")}
         </button>
-        , и здесь появятся задачи под ваш рейтинг.
+        {t(", и здесь появятся задачи под ваш рейтинг.")}
       </p>
     );
   if (!ready || ready.error || picks.length === 0) return null;
@@ -66,20 +67,20 @@ export function ForYourLevel() {
     <section className="mb-10">
       <div className="mb-3 flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-3">
         <h2 className="font-medium">
-          Под ваш уровень
+          {t("Под ваш уровень")}
           <span className="block font-normal text-fg-subtle sm:ml-2 sm:inline">
-            {ready.rating ? `рейтинг ${ready.rating}` : "без рейтинга"}, задачи {from}–{to}
+            {ready.rating ? t("рейтинг {0}", ready.rating) : t("без рейтинга")}{t(", задачи")} {from}–{to}
           </span>
         </h2>
         <span className="flex shrink-0 gap-4">
           <Link href="/practice" className="text-fg-muted hover:text-fg">
-            Тренировка
+            {t("Тренировка")}
           </Link>
           <Link
             href={`/problems?rmin=${from}&rmax=${to - 1}`}
             className="inline-flex items-center gap-1 text-fg-muted hover:text-fg"
           >
-            Ещё <ArrowRight className="size-3.5" />
+            {t("Ещё")} <ArrowRight className="size-3.5" />
           </Link>
         </span>
       </div>

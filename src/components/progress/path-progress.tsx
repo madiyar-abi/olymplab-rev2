@@ -1,9 +1,11 @@
 "use client";
 
 import { useProgress } from "./provider";
+import { useT } from "@/components/i18n";
 
 // «5 / 12» и полоска. Пока ничего не отмечено — не показываем, чтобы не пугать нулями.
 export function PathProgress({ urls, compact = false }: { urls: string[]; compact?: boolean }) {
+  const t = useT();
   const { isSolved, hasAny } = useProgress();
   if (!hasAny) return null;
   const done = urls.filter(isSolved).length;
@@ -17,7 +19,7 @@ export function PathProgress({ urls, compact = false }: { urls: string[]; compac
         aria-valuenow={done}
         aria-valuemin={0}
         aria-valuemax={urls.length}
-        aria-label="Прогресс по теме"
+        aria-label={t("Прогресс по теме")}
       >
         <div
           className="h-full rounded-full bg-gradient-to-r from-[#7c86ff] to-[#c084fc] transition-[width] duration-500"

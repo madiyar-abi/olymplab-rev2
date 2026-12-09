@@ -1,4 +1,4 @@
-import { Link } from "@/components/i18n";
+import { LangSwitch, Link } from "@/components/i18n";
 import { CommandMenu } from "./command-menu";
 import { Logo } from "./logo";
 import { ThemeToggle } from "./theme-toggle";
@@ -8,7 +8,7 @@ import { UserMenu } from "./auth/user-menu";
 export function Topbar() {
   return (
     <header className="flex h-12 shrink-0 items-center gap-3 border-b border-border bg-bg px-4">
-      <Link href="/overview" className="group" aria-label="olymplab — обзор">
+      <Link href="/overview" className="group" aria-label="olymplab">
         <Logo />
       </Link>
       <span className="text-fg-subtle">/</span>
@@ -19,6 +19,7 @@ export function Topbar() {
       <div className="ml-auto flex items-center gap-2">
         <CommandMenu />
         <ProgressButton />
+        <LangSwitch />
         <ThemeToggle />
         <UserMenu />
       </div>

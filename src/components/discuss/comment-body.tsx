@@ -2,14 +2,16 @@
 
 import { useState } from "react";
 import { parseCommentBody, type Inline } from "@/lib/comment-format";
+import { useT } from "@/components/i18n";
 
 function Spoiler({ children }: { children: string }) {
+  const t = useT();
   const [open, setOpen] = useState(false);
   return (
     <button
       type="button"
       onClick={() => setOpen(true)}
-      aria-label={open ? undefined : "Показать спойлер"}
+      aria-label={open ? undefined : t("Показать спойлер")}
       className={`rounded px-1 transition-[filter,background-color] ${
         open ? "cursor-text bg-surface-hover" : "cursor-pointer select-none bg-surface-hover blur-[5px] hover:blur-[4px]"
       }`}

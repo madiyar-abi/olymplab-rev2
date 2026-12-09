@@ -14,12 +14,12 @@ import {
   type HistoryItem,
   type PracticeSession as Session,
 } from "@/lib/practice";
-import { plural } from "@/lib/data";
 import { rankColor } from "@/lib/ranks";
 import { Card, ExternalLink } from "@/components/ui";
 import { SolvedMark } from "@/components/progress/solved-mark";
 import { useProgress } from "@/components/progress/provider";
 import { bookmarksStore, parseBookmarks, setBookmarks, useBookmarks } from "@/components/progress/bookmarks";
+import { useT } from "@/components/i18n";
 
 const levels = Array.from({ length: 17 }, (_, i) => 800 + i * 100);
 const durations = [60, 90, 120];
@@ -40,6 +40,7 @@ export function Practice({ tags }: { tags: string[] }) {
 }
 
 function Setup({ tags }: { tags: string[] }) {
+  const tr = useT();
   const { handles, isSolved } = useProgress();
   const [level, setLevel] = useState<number | null>(null);
   const [minutes, setMinutes] = useState(120);
@@ -94,14 +95,13 @@ function Setup({ tags }: { tags: string[] }) {
 
   return (
     <Card className="p-5 sm:p-6">
-      <h2 className="font-medium">Новая тренировка</h2>
+      <h2 className="font-medium">{tr("Новая тренировка")}</h2>
       <p className="mt-1 max-w-prose text-fg-muted">
-        Четыре задачи, которые вы ещё не решали: от {targets[0]} до {targets[PRACTICE_SIZE - 1]}. Решайте на площадке, решения
-        подтягиваются по никам из «Моего прогресса» или отмечаются вручную.
+        {tr("Четыре задачи, которые вы ещё не решали: от")} {targets[0]} {tr("до")} {targets[PRACTICE_SIZE - 1]}{tr(". Решайте на площадке, решения подтягиваются по никам из «Моего прогресса» или отмечаются вручную.")}
       </p>
       <div className="mt-5 flex flex-wrap items-end gap-4">
         <label className="flex flex-col gap-1.5">
-          <span className="text-xs text-fg-subtle">Уровень</span>
+          <span className="text-xs text-fg-subtle">{tr("Уровень")}</span>
           <select
             value={lvl}
             onChange={(e) => setLevel(Number(e.target.value))}
@@ -115,9 +115,9 @@ function Setup({ tags }: { tags: string[] }) {
           </select>
         </label>
         <label className="flex flex-col gap-1.5">
-          <span className="text-xs text-fg-subtle">Тема</span>
+          <span className="text-xs text-fg-subtle">{tr("Тема")}</span>
           <select value={tag} onChange={(e) => setTag(e.target.value)} className="h-9 rounded-md border border-border bg-bg px-2">
-            <option value="">любая</option>
+            <option value="">{tr("любая")}</option>
             {tags.map((t) => (
               <option key={t} value={t}>
                 {t}
@@ -126,7 +126,7 @@ function Setup({ tags }: { tags: string[] }) {
           </select>
         </label>
         <fieldset className="flex flex-col gap-1.5">
-          <legend className="mb-1.5 text-xs text-fg-subtle">Время</legend>
+          <legend className="mb-1.5 text-xs text-fg-subtle">{tr("Время")}</legend>
           <div className="flex rounded-md border border-border p-0.5">
             {durations.map((d) => (
               <button
@@ -136,7 +136,7 @@ function Setup({ tags }: { tags: string[] }) {
                 onClick={() => setMinutes(d)}
                 className={`h-8 rounded px-3 transition-colors ${minutes === d ? "bg-surface-hover text-fg" : "text-fg-muted hover:text-fg"}`}
               >
-                {d === 60 ? "1 час" : d === 90 ? "1,5 часа" : "2 часа"}
+                {d === 60 ? tr("1 час") : d === 90 ? tr("1,5 часа") : tr("2 часа")}
               </button>
             ))}
           </div>
@@ -148,17 +148,18 @@ function Setup({ tags }: { tags: string[] }) {
           className="inline-flex h-9 items-center gap-2 rounded-md bg-accent px-4 font-medium text-accent-fg transition-[opacity,transform] hover:opacity-90 active:scale-95 disabled:opacity-60"
         >
           {state === "loading" && <Loader2 className="size-4 animate-spin" />}
-          Начать тренировку
+          {tr("Начать тренировку")}
         </button>
       </div>
       {state === "empty" && (
-        <p className="mt-4 text-fg-muted">Нерешённых задач с такими уровнем и темой не нашлось. Выберите другие.</p>
+        <p className="mt-4 text-fg-muted">{tr("Нерешённых задач с такими уровнем и темой не нашлось. Выберите другие.")}</p>
       )}
     </Card>
   );
 }
 
 function Running({ session }: { session: Session }) {
+  const tr = useT();
   const { isSolved, refresh, handles } = useProgress();
   const [now, setNow] = useState(() => Date.now());
   const end = session.startedAt + session.minutes * 60_000;
@@ -193,14 +194,14 @@ function Running({ session }: { session: Session }) {
       <div className="flex flex-wrap items-center justify-between gap-4 border-b border-border p-5 sm:p-6">
         <div>
           <p className="text-xs text-fg-subtle">
-            {finished ? (session.title ? "Тур завершён" : "Тренировка завершена") : "Осталось"},{" "}
-            {session.title ?? `уровень ${session.level}`}
-            {session.tag && `, тема «${session.tag}»`}
+            {finished ? (session.title ? tr("Тур завершён") : tr("Тренировка завершена")) : tr("Осталось")},{" "}
+            {session.title ?? tr("уровень {0}", session.level)}
+            {session.tag && tr(", тема «{0}»", session.tag)}
           </p>
           <p className="font-mono text-3xl font-medium tracking-tight tabular-nums" aria-live="off">
-            {finished ? `${solved} из ${session.problems.length}` : formatClock(end - now)}
+            {finished ? tr("{0} из {1}", solved, session.problems.length) : formatClock(end - now)}
           </p>
-          {finished && <p className="text-fg-muted">длилась {formatClock(elapsed)}</p>}
+          {finished && <p className="text-fg-muted">{tr("длилась")} {formatClock(elapsed)}</p>}
         </div>
         <div className="flex flex-wrap gap-2">
           {(handles.cf || handles.at) && (
@@ -209,7 +210,7 @@ function Running({ session }: { session: Session }) {
               onClick={refresh}
               className="inline-flex h-9 items-center gap-1.5 rounded-md border border-border px-3 text-fg-muted transition-colors hover:border-border-strong hover:text-fg"
             >
-              <RefreshCw className="size-3.5" /> Обновить решения
+              <RefreshCw className="size-3.5" /> {tr("Обновить решения")}
             </button>
           )}
           {finished && unsolved.length > 0 && (
@@ -219,7 +220,7 @@ function Running({ session }: { session: Session }) {
               onClick={() => setBookmarks([...unsolved.map((p) => p.id), ...parseBookmarks(bookmarksStore.get())])}
               className="inline-flex h-9 items-center rounded-md border border-border px-3 text-fg-muted transition-colors hover:border-border-strong hover:text-fg disabled:opacity-60"
             >
-              {unsolved.every((p) => bookmarks.includes(p.id)) ? "Нерешённые отложены" : "Отложить нерешённые"}
+              {unsolved.every((p) => bookmarks.includes(p.id)) ? tr("Нерешённые отложены") : tr("Отложить нерешённые")}
             </button>
           )}
           {finished ? (
@@ -228,7 +229,7 @@ function Running({ session }: { session: Session }) {
               onClick={() => sessionStore.set(null)}
               className="inline-flex h-9 items-center rounded-md bg-accent px-4 font-medium text-accent-fg transition-[opacity,transform] hover:opacity-90 active:scale-95"
             >
-              Новая тренировка
+              {tr("Новая тренировка")}
             </button>
           ) : (
             <button
@@ -236,7 +237,7 @@ function Running({ session }: { session: Session }) {
               onClick={finish}
               className="inline-flex h-9 items-center rounded-md border border-border px-3 text-fg-muted transition-colors hover:border-border-strong hover:text-fg"
             >
-              Завершить
+              {tr("Завершить")}
             </button>
           )}
         </div>
@@ -270,15 +271,16 @@ function Running({ session }: { session: Session }) {
 }
 
 function History({ items }: { items: HistoryItem[] }) {
+  const tr = useT();
   return (
     <section>
-      <h2 className="mb-3 font-medium">Прошлые тренировки</h2>
+      <h2 className="mb-3 font-medium">{tr("Прошлые тренировки")}</h2>
       <ul className="divide-y divide-border border-y border-border">
         {items.map((h) => (
           <li key={h.startedAt} className="flex items-center justify-between gap-3 py-2.5">
             <span className="text-fg-muted">
-              {new Date(h.startedAt).toLocaleDateString("ru-RU", { day: "numeric", month: "long" })}, {h.title ?? `уровень ${h.level}`}
-              {h.tag && `, «${h.tag}»`}
+              {new Date(h.startedAt).toLocaleDateString(tr.locale, { day: "numeric", month: "long" })}, {h.title ?? tr("уровень {0}", h.level)}
+              {h.tag && tr(", тема «{0}»", h.tag)}
             </span>
             <span className="font-mono text-xs">
               {h.solved} / {h.total}
@@ -287,7 +289,7 @@ function History({ items }: { items: HistoryItem[] }) {
         ))}
       </ul>
       <p className="mt-2 text-xs text-fg-subtle">
-        {plural(items.length, ["тренировка", "тренировки", "тренировок"])}, хранятся в этом браузере.
+        {tr.plural(items.length, ["тренировка", "тренировки", "тренировок"])}{tr(", хранятся в этом браузере.")}
       </p>
     </section>
   );

@@ -8,12 +8,14 @@ import { daysFromHours, localOffset, type Hours } from "@/lib/activity";
 import { Card } from "@/components/ui";
 import { ActivityHeatmap } from "./activity-heatmap";
 import { Bar, RatingBars } from "./stats-view";
+import { useT } from "@/components/i18n";
 
 export type PathLite = { slug: string; title: string; urls: string[] };
 type Solved = { for: string; keys: string[]; hours: Hours; errors: { cf?: string; at?: string } };
 
 // Решения в профиле — по никам Codeforces и AtCoder из профиля (ручные отметки остаются личными).
 export function ProfileSolved({ cf, at, index, paths }: { cf: string; at: string; index: CatalogIndex; paths: PathLite[] }) {
+  const tr = useT();
   const query = new URLSearchParams({ cf, at }).toString();
   const [data, setData] = useState<Solved | null>(null);
 
@@ -46,7 +48,7 @@ export function ProfileSolved({ cf, at, index, paths }: { cf: string; at: string
   return (
     <section className="mb-10" aria-labelledby="solved">
       <h2 id="solved" className="mb-3 font-medium">
-        Решения
+        {tr("Решения")}
       </h2>
       {!ready || !view ? (
         <Loader2 className="size-4 animate-spin text-fg-subtle" />
@@ -54,18 +56,18 @@ export function ProfileSolved({ cf, at, index, paths }: { cf: string; at: string
         <div className="flex flex-col gap-4">
           {(ready.errors.cf || ready.errors.at) && (
             <p className="text-fg-muted">
-              {ready.errors.cf && `Codeforces: ${ready.errors.cf}. `}
-              {ready.errors.at && `AtCoder: ${ready.errors.at}.`}
+              {ready.errors.cf && `Codeforces: ${tr(ready.errors.cf)}. `}
+              {ready.errors.at && `AtCoder: ${tr(ready.errors.at)}.`}
             </p>
           )}
           <div className="grid grid-cols-3 gap-2 sm:gap-3">
             {[
-              { value: ready.keys.length, label: "решено на площадках", hint: [cf && "Codeforces", at && "AtCoder"].filter(Boolean).join(" и ") },
-              { value: view.stats.solved, label: `из ${view.stats.total} в каталоге`, hint: "задачи olymplab" },
+              { value: ready.keys.length, label: tr("решено на площадках"), hint: [cf && "Codeforces", at && "AtCoder"].filter(Boolean).join(tr(" и ")) },
+              { value: view.stats.solved, label: tr("из {0} в каталоге", view.stats.total), hint: tr("задачи olymplab") },
               {
                 value: view.paths.filter((p) => p.solved === p.urls.length).length,
-                label: `из ${view.paths.length} тем пройдено`,
-                hint: "все задачи темы решены",
+                label: tr("из {0} тем пройдено", view.paths.length),
+                hint: tr("все задачи темы решены"),
               },
             ].map((t) => (
               <Card key={t.label} className="p-3 sm:p-4">
@@ -76,21 +78,21 @@ export function ProfileSolved({ cf, at, index, paths }: { cf: string; at: string
             ))}
           </div>
           <Card className="p-5">
-            <h3 className="mb-4 font-medium">Активность</h3>
+            <h3 className="mb-4 font-medium">{tr("Активность")}</h3>
             <ActivityHeatmap days={view.days} />
           </Card>
           {view.stats.solved > 0 && (
             <Card className="p-5">
-              <h3 className="mb-4 font-medium">По рейтингу</h3>
+              <h3 className="mb-4 font-medium">{tr("По рейтингу")}</h3>
               <RatingBars buckets={view.stats.byRating} />
             </Card>
           )}
           {started.length > 0 && (
             <Card className="p-5">
               <h3 className="mb-4 font-medium">
-                Темы olymplab
+                {tr("Темы olymplab")}
                 <span className="ml-2 text-xs font-normal text-fg-subtle">
-                  начато {started.length} из {view.paths.length}
+                  {tr("начато")} {started.length} {tr("из")} {view.paths.length}
                 </span>
               </h3>
               <ul className="grid gap-x-8 gap-y-2.5 sm:grid-cols-2">

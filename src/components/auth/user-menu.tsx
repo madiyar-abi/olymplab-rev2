@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Link } from "@/components/i18n";
+import { Link, useT } from "@/components/i18n";
 import { Flag, LogOut, NotebookPen, ShieldCheck, UserRound, Users } from "lucide-react";
 import { supabaseBrowser } from "@/lib/supabase-browser";
 import { Avatar } from "@/components/discuss/avatar";
@@ -32,6 +32,7 @@ const buttonClass =
 
 // Один провайдер — сразу кнопка; два — «Войти» раскрывается на месте в «GitHub» и «Google».
 export function SignInButton({ className = "" }: { className?: string }) {
+  const t = useT();
   const { signIn, providers } = useAuth();
   const [choosing, setChoosing] = useState(false);
   if (providers.length === 1 || choosing)
@@ -42,7 +43,7 @@ export function SignInButton({ className = "" }: { className?: string }) {
           return (
             <button key={p} type="button" onClick={() => signIn(p)} className={buttonClass}>
               <Icon className="size-4" />
-              {providers.length === 1 ? "Войти" : label}
+              {providers.length === 1 ? t("Войти") : label}
             </button>
           );
         })}
@@ -50,13 +51,14 @@ export function SignInButton({ className = "" }: { className?: string }) {
     );
   return (
     <button type="button" onClick={() => setChoosing(true)} className={`${buttonClass} ${className}`}>
-      Войти
+      {t("Войти")}
     </button>
   );
 }
 
 // В шапке: «Войти» (на телефоне войти можно из обсуждения) или аватар с меню.
 export function UserMenu() {
+  const t = useT();
   const { viewer, ready, canSignIn, signOut } = useAuth();
   if (!ready) return null;
   if (!viewer)
@@ -71,7 +73,7 @@ export function UserMenu() {
       <button
         type="button"
         popoverTarget="user-menu"
-        aria-label={`Аккаунт ${viewer.username}`}
+        aria-label={t("Аккаунт {0}", viewer.username)}
         className="rounded-full transition-opacity hover:opacity-80"
       >
         <Avatar name={viewer.username} url={viewer.avatarUrl} />
@@ -82,13 +84,13 @@ export function UserMenu() {
         className="fixed inset-auto right-4 top-12 m-0 w-52 rounded-lg border border-border bg-surface p-1 text-fg shadow-xl"
       >
         <p className="truncate px-2.5 py-2 text-xs text-fg-muted">
-          Вы вошли как <span className="text-fg">{viewer.username}</span>
+          {t("Вы вошли как")} <span className="text-fg">{viewer.username}</span>
         </p>
         {[
-          { href: `/u/${encodeURIComponent(viewer.username)}`, label: "Мой профиль", Icon: UserRound },
-          { href: "/groups", label: "Мои группы", Icon: Users },
-          { href: "/blog/new", label: "Написать пост", Icon: NotebookPen },
-          { href: "/privacy", label: "Персональные данные", Icon: ShieldCheck },
+          { href: `/u/${encodeURIComponent(viewer.username)}`, label: t("Мой профиль"), Icon: UserRound },
+          { href: "/groups", label: t("Мои группы"), Icon: Users },
+          { href: "/blog/new", label: t("Написать пост"), Icon: NotebookPen },
+          { href: "/privacy", label: t("Персональные данные"), Icon: ShieldCheck },
         ].map(({ href, label, Icon }) => (
           <Link
             key={href}
@@ -105,7 +107,7 @@ export function UserMenu() {
           onClick={signOut}
           className="flex w-full items-center gap-2 rounded-md px-2.5 py-2 text-left text-fg-muted transition-colors hover:bg-surface-hover hover:text-fg"
         >
-          <LogOut className="size-4" /> Выйти
+          <LogOut className="size-4" /> {t("Выйти")}
         </button>
       </div>
     </>
@@ -114,6 +116,7 @@ export function UserMenu() {
 
 // Только админам: «Модерация» с числом жалоб.
 function ModerationLink({ viewerId }: { viewerId: string }) {
+  const t = useT();
   const [reports, setReports] = useState<number | null>(null);
   useEffect(() => {
     const sb = supabaseBrowser();
@@ -130,7 +133,7 @@ function ModerationLink({ viewerId }: { viewerId: string }) {
       onClick={() => document.getElementById("user-menu")?.hidePopover()}
       className="flex w-full items-center gap-2 rounded-md px-2.5 py-2 text-fg-muted transition-colors hover:bg-surface-hover hover:text-fg"
     >
-      <Flag className="size-4" /> Модерация
+      <Flag className="size-4" /> {t("Модерация")}
       {reports > 0 && <span className="ml-auto rounded-full bg-accent px-1.5 font-mono text-[10px] text-accent-fg">{reports}</span>}
     </Link>
   );

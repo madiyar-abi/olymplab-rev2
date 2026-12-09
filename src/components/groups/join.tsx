@@ -1,7 +1,7 @@
 "use client";
 
 import { use, useEffect, useState } from "react";
-import { Link } from "@/components/i18n";
+import { Link, useT } from "@/components/i18n";
 import { useRouter } from "@/components/i18n";
 import { Loader2 } from "lucide-react";
 import { supabaseBrowser } from "@/lib/supabase-browser";
@@ -13,6 +13,7 @@ type Found = { id: number; name: string; owner: string; joined: boolean };
 
 // Вступление по ссылке-приглашению. До вступления видно только название группы и тренера.
 export function JoinGroup({ params }: { params: Promise<{ code: string }> }) {
+  const t = useT();
   const { code } = use(params);
   const { viewer, ready, canSignIn } = useAuth();
   const router = useRouter();
@@ -37,7 +38,7 @@ export function JoinGroup({ params }: { params: Promise<{ code: string }> }) {
   if (!viewer)
     return (
       <Card className="flex max-w-lg flex-col items-start gap-3 p-6">
-        <p>Вас пригласили в группу на olymplab. Войдите, чтобы вступить.</p>
+        <p>{t("Вас пригласили в группу на olymplab. Войдите, чтобы вступить.")}</p>
         {canSignIn && <SignInButton />}
       </Card>
     );
@@ -45,9 +46,9 @@ export function JoinGroup({ params }: { params: Promise<{ code: string }> }) {
   if (!found.group)
     return (
       <p className="text-fg-muted">
-        Приглашение не найдено. Возможно, тренер сменил ссылку: попросите новую.{" "}
+        {t("Приглашение не найдено. Возможно, тренер сменил ссылку: попросите новую.")}{" "}
         <Link href="/groups" className="text-fg underline underline-offset-2">
-          Мои группы
+          {t("Мои группы")}
         </Link>
       </p>
     );
@@ -56,16 +57,15 @@ export function JoinGroup({ params }: { params: Promise<{ code: string }> }) {
   return (
     <Card className="flex max-w-lg flex-col items-start gap-3 p-6">
       <h2 className="text-lg font-medium">{g.name}</h2>
-      <p className="text-fg-muted">Тренер: {g.owner}</p>
+      <p className="text-fg-muted">{t("Тренер:")} {g.owner}</p>
       {g.joined ? (
         <Link href={`/groups/${g.id}`} className="text-fg underline underline-offset-2">
-          Вы уже в группе, открыть
+          {t("Вы уже в группе, открыть")}
         </Link>
       ) : (
         <>
           <p className="text-fg-muted">
-            Тренер увидит ваши ники Codeforces и AtCoder и задачи, решённые по ним или отмеченные вручную (из вашего аккаунта). Выйти из группы можно в любой
-            момент.
+            {t("Тренер увидит ваши ники Codeforces и AtCoder и задачи, решённые по ним или отмеченные вручную (из вашего аккаунта). Выйти из группы можно в любой момент.")}
           </p>
           <button
             type="button"
@@ -74,9 +74,9 @@ export function JoinGroup({ params }: { params: Promise<{ code: string }> }) {
             className="inline-flex h-9 items-center gap-2 rounded-md bg-accent px-4 font-medium text-accent-fg transition-opacity hover:opacity-90 disabled:opacity-60"
           >
             {state === "joining" && <Loader2 className="size-4 animate-spin" />}
-            Вступить в группу
+            {t("Вступить в группу")}
           </button>
-          {state === "error" && <p className="text-rose-500">Не удалось вступить. Попробуйте ещё раз.</p>}
+          {state === "error" && <p className="text-rose-500">{t("Не удалось вступить. Попробуйте ещё раз.")}</p>}
         </>
       )}
     </Card>

@@ -1,11 +1,11 @@
 "use client";
 
 import { use, useEffect, useState } from "react";
-import { Link } from "@/components/i18n";
+import { Link, useT } from "@/components/i18n";
 import { useRouter } from "@/components/i18n";
 import { Loader2, MapPin } from "lucide-react";
 import { supabaseBrowser } from "@/lib/supabase-browser";
-import { plural, timeAgo } from "@/lib/data";
+import { timeAgo } from "@/lib/data";
 import { commentPreview } from "@/lib/comment-format";
 import { rankColor } from "@/lib/ranks";
 import { useAuth } from "@/components/auth/auth-provider";
@@ -46,6 +46,7 @@ const field =
   "w-full rounded-md border border-border bg-bg px-3 py-1.5 text-fg placeholder:text-fg-subtle focus-visible:border-border-strong focus-visible:outline-none";
 
 export function Profile({ params, index, paths }: { params: Promise<{ username: string }>; index: CatalogIndex; paths: PathLite[] }) {
+  const t = useT();
   const username = decodeURIComponent(use(params).username);
   const { viewer, refreshViewer } = useAuth();
   const router = useRouter();
@@ -65,14 +66,14 @@ export function Profile({ params, index, paths }: { params: Promise<{ username: 
   }, [username]);
 
   if (!state || state.for !== username) return <Loader2 className="size-4 animate-spin text-fg-subtle" />;
-  if (state.failed) return <p className="text-fg-muted">Не удалось загрузить профиль.</p>;
+  if (state.failed) return <p className="text-fg-muted">{t("Не удалось загрузить профиль.")}</p>;
   if (!state.data)
     return (
       <div className="flex flex-col items-start gap-3">
-        <h1 className="text-xl font-semibold tracking-tight">Нет такого пользователя</h1>
-        <p className="text-fg-muted">Профиль появляется после первого входа на сайт. Если ник сменили, старая ссылка не работает.</p>
+        <h1 className="text-xl font-semibold tracking-tight">{t("Нет такого пользователя")}</h1>
+        <p className="text-fg-muted">{t("Профиль появляется после первого входа на сайт. Если ник сменили, старая ссылка не работает.")}</p>
         <Link href="/discuss" className="text-fg underline underline-offset-2">
-          К обсуждениям
+          {t("К обсуждениям")}
         </Link>
       </div>
     );
@@ -95,11 +96,11 @@ export function Profile({ params, index, paths }: { params: Promise<{ username: 
           <div className="flex flex-wrap items-center justify-between gap-2">
             <h1 className="text-xl font-semibold tracking-tight">
               {p.username}
-              {p.banned_at && <span className="ml-2 align-middle text-xs font-normal text-rose-500">заблокирован модератором</span>}
+              {p.banned_at && <span className="ml-2 align-middle text-xs font-normal text-rose-500">{t("заблокирован модератором")}</span>}
             </h1>
             {mine && !editing && (
               <button type="button" onClick={() => setEditing(true)} className="text-fg-muted hover:text-fg">
-                Изменить профиль
+                {t("Изменить профиль")}
               </button>
             )}
           </div>
@@ -137,7 +138,7 @@ export function Profile({ params, index, paths }: { params: Promise<{ username: 
                 )}
               </div>
               <p className="mt-1 text-xs text-fg-subtle">
-                На сайте с {new Date(p.created_at).toLocaleDateString("ru-RU", { day: "numeric", month: "long", year: "numeric" })}
+                {t("На сайте с")} {new Date(p.created_at).toLocaleDateString(t.locale, { day: "numeric", month: "long", year: "numeric" })}
               </p>
             </>
           )}
@@ -149,7 +150,7 @@ export function Profile({ params, index, paths }: { params: Promise<{ username: 
       ) : (
         mine && (
           <p className="mb-10 text-fg-muted">
-            Укажите ники Codeforces или AtCoder в профиле, и здесь появятся решённые задачи, активность и прогресс по темам.
+            {t("Укажите ники Codeforces или AtCoder в профиле, и здесь появятся решённые задачи, активность и прогресс по темам.")}
           </p>
         )
       )}
@@ -157,28 +158,28 @@ export function Profile({ params, index, paths }: { params: Promise<{ username: 
       <section className="mb-10" aria-labelledby="posts">
         <div className="mb-3 flex items-center justify-between">
           <h2 id="posts" className="font-medium">
-            Посты
+            {t("Посты")}
             {posts.length > 0 && <span className="ml-2 text-fg-subtle">{posts.length}</span>}
           </h2>
           {mine && (
             <Link href="/blog/new" className="text-fg-muted hover:text-fg">
-              Написать пост
+              {t("Написать пост")}
             </Link>
           )}
         </div>
-        {posts.length === 0 ? <p className="text-fg-muted">Постов пока нет.</p> : <PostList posts={posts} />}
+        {posts.length === 0 ? <p className="text-fg-muted">{t("Постов пока нет.")}</p> : <PostList posts={posts} />}
       </section>
 
       <h2 className="mb-3 font-medium">
-        Комментарии
+        {t("Комментарии")}
         {p.comments.length > 0 && (
           <span className="ml-2 text-fg-subtle">
-            {p.comments.length === 50 ? "последние 50" : plural(p.comments.length, ["комментарий", "комментария", "комментариев"])}
+            {p.comments.length === 50 ? t("последние 50") : t.plural(p.comments.length, ["комментарий", "комментария", "комментариев"])}
           </span>
         )}
       </h2>
       {p.comments.length === 0 ? (
-        <p className="text-fg-muted">Пока ничего не писал(а).</p>
+        <p className="text-fg-muted">{t("Пока ничего не писал(а).")}</p>
       ) : (
         <Card className="overflow-hidden">
           <ul className="divide-y divide-border">
@@ -191,7 +192,7 @@ export function Profile({ params, index, paths }: { params: Promise<{ username: 
                   <span className="flex items-baseline justify-between gap-3 text-xs">
                     <span className="truncate text-fg">{c.problem?.title ?? c.post?.title}</span>
                     <time dateTime={c.created_at} className="shrink-0 text-fg-subtle">
-                      {timeAgo(c.created_at)}
+                      {timeAgo(c.created_at, undefined, t.lang)}
                     </time>
                   </span>
                   <span className="mt-1 line-clamp-2 break-words text-fg-muted">{commentPreview(c.body)}</span>
@@ -230,6 +231,7 @@ type Editable = Pick<Data, "username" | "bio" | "location" | "cf_handle" | "atco
 const USERNAME_RE = /^[A-Za-z0-9_-]{3,24}$/;
 
 function ProfileForm({ data, onSaved, onCancel }: { data: Data; onSaved: (patch: Editable) => void; onCancel: () => void }) {
+  const t = useT();
   const [v, setV] = useState<Editable>({
     username: data.username,
     bio: data.bio,
@@ -251,9 +253,9 @@ function ProfileForm({ data, onSaved, onCancel }: { data: Data; onSaved: (patch:
       cf_handle: v.cf_handle.trim(),
       atcoder_handle: v.atcoder_handle.trim(),
     };
-    if (!USERNAME_RE.test(patch.username)) return setError("Ник на сайте: от 3 до 24 знаков, латиница, цифры, дефис и подчёркивание.");
+    if (!USERNAME_RE.test(patch.username)) return setError(t("Ник на сайте: от 3 до 24 знаков, латиница, цифры, дефис и подчёркивание."));
     if (!HANDLE_RE.test(patch.cf_handle) || !HANDLE_RE.test(patch.atcoder_handle))
-      return setError("В нике только латиница, цифры, точка, дефис и подчёркивание.");
+      return setError(t("В нике только латиница, цифры, точка, дефис и подчёркивание."));
     setSaving(true);
     setError("");
     const { error } = await supabaseBrowser().from("profiles").update(patch).eq("id", data.id);
@@ -261,10 +263,10 @@ function ProfileForm({ data, onSaved, onCancel }: { data: Data; onSaved: (patch:
     if (error)
       return setError(
         error.message.includes("banned")
-          ? "Ваш аккаунт заблокирован модератором."
+          ? t("Ваш аккаунт заблокирован модератором.")
           : error.code === "23505"
-            ? "Этот ник уже занят."
-            : "Не удалось сохранить. Попробуйте ещё раз.",
+            ? t("Этот ник уже занят.")
+            : t("Не удалось сохранить. Попробуйте ещё раз."),
       );
     onSaved(patch);
   }
@@ -273,25 +275,25 @@ function ProfileForm({ data, onSaved, onCancel }: { data: Data; onSaved: (patch:
     <>
     <form onSubmit={save} className="mt-3 flex flex-col gap-3">
       <label className="flex flex-col gap-1 text-xs text-fg-muted">
-        Ник на сайте
+        {t("Ник на сайте")}
         <input value={v.username} onChange={set("username", 24)} className={`${field} text-sm`} />
-        <span className="text-fg-subtle">После смены старая ссылка на профиль перестанет работать.</span>
+        <span className="text-fg-subtle">{t("После смены старая ссылка на профиль перестанет работать.")}</span>
       </label>
       <label className="flex flex-col gap-1 text-xs text-fg-muted">
-        О себе
-        <textarea value={v.bio} onChange={set("bio", 300)} rows={3} placeholder="Класс, любимые темы, к чему готовитесь" className={`${field} text-sm`} />
+        {t("О себе")}
+        <textarea value={v.bio} onChange={set("bio", 300)} rows={3} placeholder={t("Класс, любимые темы, к чему готовитесь")} className={`${field} text-sm`} />
       </label>
       <label className="flex flex-col gap-1 text-xs text-fg-muted">
-        Город или школа
-        <input value={v.location} onChange={set("location", 60)} placeholder="Актобе, БИЛ" className={`${field} text-sm`} />
+        {t("Город или школа")}
+        <input value={v.location} onChange={set("location", 60)} placeholder={t("Актобе, БИЛ")} className={`${field} text-sm`} />
       </label>
       <div className="grid gap-3 sm:grid-cols-2">
         <label className="flex flex-col gap-1 text-xs text-fg-muted">
-          Ник на Codeforces
+          {t("Ник на Codeforces")}
           <input value={v.cf_handle} onChange={set("cf_handle", 24)} className={`${field} text-sm`} />
         </label>
         <label className="flex flex-col gap-1 text-xs text-fg-muted">
-          Ник на AtCoder
+          {t("Ник на AtCoder")}
           <input value={v.atcoder_handle} onChange={set("atcoder_handle", 24)} className={`${field} text-sm`} />
         </label>
       </div>
@@ -302,10 +304,10 @@ function ProfileForm({ data, onSaved, onCancel }: { data: Data; onSaved: (patch:
           className="inline-flex h-8 items-center gap-1.5 rounded-md bg-accent px-3 font-medium text-accent-fg transition-opacity hover:opacity-90 disabled:opacity-60"
         >
           {saving && <Loader2 className="size-3.5 animate-spin" />}
-          Сохранить
+          {t("Сохранить")}
         </button>
         <button type="button" onClick={onCancel} className="text-fg-muted hover:text-fg">
-          Отмена
+          {t("Отмена")}
         </button>
         {error && <span className="text-rose-500">{error}</span>}
       </div>
@@ -317,6 +319,7 @@ function ProfileForm({ data, onSaved, onCancel }: { data: Data; onSaved: (patch:
 
 // Удаление аккаунта: профиль, посты, комментарии, лайки и облачный прогресс. Прогресс в этом браузере остаётся.
 function DeleteAccount() {
+  const t = useT();
   const { signOut } = useAuth();
   const router = useRouter();
   const [step, setStep] = useState<"idle" | "confirm" | "deleting" | "failed">("idle");
@@ -332,15 +335,14 @@ function DeleteAccount() {
   if (step === "idle")
     return (
       <button type="button" onClick={() => setStep("confirm")} className="mt-6 self-start text-xs text-fg-subtle hover:text-rose-500">
-        Удалить аккаунт
+        {t("Удалить аккаунт")}
       </button>
     );
   return (
     <div className="mt-6 rounded-md border border-rose-500/40 p-3">
-      <p className="text-fg">Удалить аккаунт навсегда?</p>
+      <p className="text-fg">{t("Удалить аккаунт навсегда?")}</p>
       <p className="mt-1 text-fg-muted">
-        Исчезнут профиль, посты, комментарии (вместе с ответами на них), лайки и прогресс в аккаунте. Вернуть их будет нельзя. Прогресс в
-        этом браузере останется.
+        {t("Исчезнут профиль, посты, комментарии (вместе с ответами на них), лайки и прогресс в аккаунте. Вернуть их будет нельзя. Прогресс в этом браузере останется.")}
       </p>
       <div className="mt-3 flex items-center gap-3">
         <button
@@ -350,12 +352,12 @@ function DeleteAccount() {
           className="inline-flex h-8 items-center gap-1.5 rounded-md bg-rose-600 px-3 font-medium text-white transition-opacity hover:opacity-90 disabled:opacity-60"
         >
           {step === "deleting" && <Loader2 className="size-3.5 animate-spin" />}
-          Удалить навсегда
+          {t("Удалить навсегда")}
         </button>
         <button type="button" onClick={() => setStep("idle")} className="text-fg-muted hover:text-fg">
-          Отмена
+          {t("Отмена")}
         </button>
-        {step === "failed" && <span className="text-rose-500">Не удалось удалить. Попробуйте ещё раз.</span>}
+        {step === "failed" && <span className="text-rose-500">{t("Не удалось удалить. Попробуйте ещё раз.")}</span>}
       </div>
     </div>
   );

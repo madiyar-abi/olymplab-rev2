@@ -2,6 +2,7 @@
 
 import { useEffect, useSyncExternalStore } from "react";
 import { useProgress } from "./provider";
+import { useT } from "@/components/i18n";
 
 // Плашка «Отмечено решённой … Отменить» после ручной отметки: клик срабатывает сразу,
 // а случайный легко заметить и откатить. Одна плашка на всё приложение, новая заменяет старую.
@@ -31,6 +32,7 @@ function hide(id: number) {
 const HIDE_MS = 5000;
 
 export function UndoToast() {
+  const tr = useT();
   const toast = useSyncExternalStore(subscribe, () => current, () => null);
   const { isManual, toggleManual } = useProgress();
 
@@ -55,11 +57,11 @@ export function UndoToast() {
           className="pointer-events-auto flex max-w-md animate-[enter_150ms_ease-out] items-center gap-4 rounded-lg border border-border bg-surface px-4 py-2.5 shadow-xl motion-reduce:animate-none"
         >
           <p className="min-w-0 truncate">
-            {toast.solved ? "Отмечено решённой" : "Отметка снята"}
+            {toast.solved ? tr("Отмечено решённой") : tr("Отметка снята")}
             {toast.title && <span className="text-fg-muted">: {toast.title}</span>}
           </p>
           <button type="button" onClick={undo} className="shrink-0 font-medium text-accent hover:underline">
-            Отменить
+            {tr("Отменить")}
           </button>
         </div>
       )}

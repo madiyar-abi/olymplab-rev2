@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Link } from "@/components/i18n";
+import { Link, useT } from "@/components/i18n";
 import { Heart, Loader2, MessagesSquare } from "lucide-react";
 import { supabaseBrowser } from "@/lib/supabase-browser";
 import { timeAgo } from "@/lib/data";
@@ -29,6 +29,7 @@ const fields =
 // Лента обсуждений: все последние комментарии или, для вошедших, уведомления: ответы на мои комментарии,
 // комментарии и лайки под моими постами.
 export function RecentComments() {
+  const tr = useT();
   const { viewer } = useAuth();
   const [tab, setTab] = useState<"all" | "replies">("all");
   const mode = viewer ? tab : "all";
@@ -76,11 +77,11 @@ export function RecentComments() {
   return (
     <>
       {viewer && (
-        <div role="tablist" aria-label="Какие комментарии показать" className="mb-4 inline-flex rounded-md border border-border p-0.5">
+        <div role="tablist" aria-label={tr("Какие комментарии показать")} className="mb-4 inline-flex rounded-md border border-border p-0.5">
           {(
             [
-              ["all", "Все"],
-              ["replies", "Уведомления"],
+              ["all", tr("Все")],
+              ["replies", tr("Уведомления")],
             ] as const
           ).map(([id, label]) => (
             <button
@@ -101,9 +102,9 @@ export function RecentComments() {
       {!ready ? (
         <Loader2 className="size-4 animate-spin text-fg-subtle" />
       ) : state.failed ? (
-        <p className="text-fg-muted">Не удалось загрузить обсуждения.</p>
+        <p className="text-fg-muted">{tr("Не удалось загрузить обсуждения.")}</p>
       ) : mode === "replies" && state.rows!.length === 0 ? (
-        <p className="text-fg-muted">Здесь появятся ответы на ваши комментарии, а также комментарии и лайки под вашими постами.</p>
+        <p className="text-fg-muted">{tr("Здесь появятся ответы на ваши комментарии, а также комментарии и лайки под вашими постами.")}</p>
       ) : (
         <List rows={state.rows!} />
       )}
@@ -112,14 +113,14 @@ export function RecentComments() {
 }
 
 function List({ rows }: { rows: Item[] }) {
+  const tr = useT();
   if (rows.length === 0)
     return (
       <Card className="flex flex-col items-center gap-3 p-14 text-center">
         <MessagesSquare className="size-6 text-fg-subtle" strokeWidth={1.5} />
-        <p className="font-medium">Пока тихо</p>
+        <p className="font-medium">{tr("Пока тихо")}</p>
         <p className="max-w-sm text-fg-muted">
-          Откройте любую задачу в <Link href="/problems" className="text-fg underline underline-offset-2">каталоге</Link> и
-          начните обсуждение — вопрос, идея или подсказка.
+          {tr("Откройте любую задачу в")} <Link href="/problems" className="text-fg underline underline-offset-2">{tr("каталоге")}</Link> {tr("и начните обсуждение — вопрос, идея или подсказка.")}
         </p>
       </Card>
     );
@@ -128,7 +129,7 @@ function List({ rows }: { rows: Item[] }) {
     <Card className="overflow-hidden">
       <ul className="divide-y divide-border">
         {rows.map((r) => {
-          const name = r.author?.username ?? "удалённый пользователь";
+          const name = r.author?.username ?? tr("удалённый пользователь");
           if ("post_id" in r && "user_id" in r) return <LikeRow key={`like-${r.post_id}-${r.user_id}`} like={r} name={name} />;
           return (
             <li key={r.id}>
@@ -140,11 +141,11 @@ function List({ rows }: { rows: Item[] }) {
                 <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-baseline gap-x-2 text-xs text-fg-subtle">
                     <span className="font-medium text-fg">{name}</span>
-                    {r.problem ? "в задаче" : "в посте"}
+                    {r.problem ? tr("в задаче") : tr("в посте")}
                     <span className="text-fg">{r.problem?.title ?? r.post?.title}</span>
                     {r.problem && <span>· {r.problem.platform.name}</span>}
                     <time dateTime={r.created_at} className="ml-auto">
-                      {timeAgo(r.created_at)}
+                      {timeAgo(r.created_at, undefined, tr.lang)}
                     </time>
                   </div>
                   <p className="mt-1 line-clamp-2 break-words text-fg-muted">{commentPreview(r.body)}</p>
@@ -159,16 +160,16 @@ function List({ rows }: { rows: Item[] }) {
 }
 
 function LikeRow({ like, name }: { like: Like; name: string }) {
+  const tr = useT();
   return (
     <li>
       <Link href={`/blog/${like.post_id}`} className="flex items-center gap-3 px-4 py-3.5 transition-colors hover:bg-surface-hover">
         <Avatar name={name} url={like.author?.avatar_url ?? null} />
         <p className="min-w-0 flex-1 text-xs text-fg-subtle">
-          <span className="font-medium text-fg">{name}</span> <Heart className="mx-0.5 inline size-3 fill-rose-500 text-rose-500" /> оценил(а)
-          ваш пост <span className="text-fg">{like.post?.title}</span>
+          <span className="font-medium text-fg">{name}</span> <Heart className="mx-0.5 inline size-3 fill-rose-500 text-rose-500" /> {tr("оценил(а) ваш пост")} <span className="text-fg">{like.post?.title}</span>
         </p>
         <time dateTime={like.created_at} className="shrink-0 text-xs text-fg-subtle">
-          {timeAgo(like.created_at)}
+          {timeAgo(like.created_at, undefined, tr.lang)}
         </time>
       </Link>
     </li>

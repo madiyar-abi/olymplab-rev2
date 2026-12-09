@@ -1,5 +1,5 @@
 import { ImageResponse } from "next/og";
-import { langs } from "@/lib/i18n";
+import { isLang, langs, makeT } from "@/lib/i18n";
 import { getRatingHistogram } from "@/lib/db";
 import { rankColor } from "@/lib/ranks";
 import { ogFonts, OgBrand, ogSize } from "@/lib/og";
@@ -12,7 +12,9 @@ export async function generateStaticParams() {
   return langs.map((lang) => ({ lang }));
 }
 
-export default async function Image() {
+export default async function Image({ params }: { params: Promise<{ lang: string }> }) {
+  const lang = (await params).lang;
+  const t = makeT(isLang(lang) ? lang : "ru");
   const buckets = await getRatingHistogram();
   const max = Math.max(...buckets.map((b) => b.count), 1);
 
@@ -34,11 +36,11 @@ export default async function Image() {
         <OgBrand />
         <div style={{ display: "flex", flexDirection: "column", gap: 18 }}>
           <span style={{ fontSize: 64, fontWeight: 700, letterSpacing: -2.5, lineHeight: 1.05, display: "flex", flexDirection: "column" }}>
-            <span>Олимпиадное программирование:</span>
-            <span>что решать дальше</span>
+            <span>{t("Олимпиадное программирование:")}</span>
+            <span>{t("что решать дальше")}</span>
           </span>
           <span style={{ fontSize: 28, color: "#a8a8a8" }}>
-            Задачи Codeforces, AtCoder и CSES по рейтингу и темам
+            {t("Задачи Codeforces, AtCoder и CSES по рейтингу и темам")}
           </span>
         </div>
         <div style={{ display: "flex", alignItems: "flex-end", gap: 6, height: 120 }}>

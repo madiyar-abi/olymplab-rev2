@@ -1,7 +1,6 @@
 import { ImageResponse } from "next/og";
-import { langs } from "@/lib/i18n";
+import { isLang, langs, makeT } from "@/lib/i18n";
 import { getPath, getPaths } from "@/lib/db";
-import { plural } from "@/lib/data";
 import { ogFonts, OgBrand, ogSize } from "@/lib/og";
 
 export const alt = "Тема olymplab";
@@ -14,8 +13,10 @@ export async function generateStaticParams() {
   return langs.flatMap((lang) => paths.map((p) => ({ lang, slug: p.slug })));
 }
 
-export default async function Image({ params }: { params: Promise<{ slug: string }> }) {
-  const path = await getPath((await params).slug);
+export default async function Image({ params }: { params: Promise<{ lang: string; slug: string }> }) {
+  const { lang, slug } = await params;
+  const t = makeT(isLang(lang) ? lang : "ru");
+  const path = await getPath(slug);
   const first = path?.problems.slice(0, 4) ?? [];
 
   return new ImageResponse(
@@ -36,7 +37,7 @@ export default async function Image({ params }: { params: Promise<{ slug: string
         <OgBrand />
         <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
           <span style={{ fontSize: 28, color: "#a8a8a8" }}>
-            {path ? `Тема. ${path.level} уровень, ${plural(path.problemCount, ["задача", "задачи", "задач"])}` : "Тема"}
+            {path ? t("Тема. {0} уровень, {1}", t(path.level), t.plural(path.problemCount, ["задача", "задачи", "задач"])) : t("Тема")}
           </span>
           <span style={{ fontSize: 68, fontWeight: 700, letterSpacing: -2.5, lineHeight: 1.05, maxWidth: 1000 }}>
             {path?.title ?? "olymplab"}

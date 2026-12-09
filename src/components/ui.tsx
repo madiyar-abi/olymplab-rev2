@@ -1,6 +1,6 @@
 import { ArrowUpRight } from "lucide-react";
-import type { Difficulty, Problem } from "@/lib/data";
-import { difficultyLabel } from "@/lib/data";
+import type { Problem } from "@/lib/data";
+import { DifficultyBadge } from "./difficulty-badge";
 import { SolvedMark } from "./progress/solved-mark";
 import { DiscussLink } from "./discuss/discuss-link";
 
@@ -33,20 +33,7 @@ export function ExternalLink({ href, children, className = "" }: { href: string;
   );
 }
 
-const diffDot: Record<Difficulty, string> = {
-  easy: "bg-emerald-500",
-  medium: "bg-amber-500",
-  hard: "bg-rose-500",
-};
-
-export function DifficultyBadge({ value }: { value: Difficulty }) {
-  return (
-    <span className="inline-flex items-center gap-1.5 text-fg-muted">
-      <span className={`size-1.5 rounded-full ${diffDot[value]}`} />
-      {difficultyLabel[value]}
-    </span>
-  );
-}
+export { DifficultyBadge };
 
 export function Tag({ children }: { children: React.ReactNode }) {
   return (

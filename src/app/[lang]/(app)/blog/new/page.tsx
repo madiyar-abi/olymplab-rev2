@@ -1,13 +1,14 @@
-import type { Metadata } from "next";
 import { PageHeader } from "@/components/ui";
 import { PostEditor } from "@/components/blog/post-editor";
+import { getT, pageMeta } from "@/lib/i18n-server";
 
-export const metadata: Metadata = { title: "Новый пост", robots: { index: false } };
+export const generateMetadata = () => pageMeta({ title: "Новый пост", noindex: true });
 
-export default function NewPostPage() {
+export default async function NewPostPage() {
+  const t = await getT();
   return (
     <>
-      <PageHeader title="Новый пост" />
+      <PageHeader title={t("Новый пост")} />
       <PostEditor />
     </>
   );

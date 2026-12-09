@@ -1,7 +1,7 @@
 "use client";
 
 import { use, useCallback, useEffect, useMemo, useState } from "react";
-import { Link } from "@/components/i18n";
+import { Link, useT } from "@/components/i18n";
 import { useRouter } from "@/components/i18n";
 import { Check, Copy, Loader2, X } from "lucide-react";
 import { supabaseBrowser } from "@/lib/supabase-browser";
@@ -21,6 +21,7 @@ const button = "rounded-md border border-border px-2.5 py-1 text-xs text-fg-mute
 
 // Группа: тренер видит задания, ссылку-приглашение и таблицу прогресса учеников; ученик — задания и свой прогресс.
 export function GroupView({ params, paths }: { params: Promise<{ id: string }>; paths: PathLite[] }) {
+  const tr = useT();
   const id = Number(use(params).id);
   const { viewer, ready } = useAuth();
   const [group, setGroup] = useState<{ for: number; data: Group | null } | null>(null);
@@ -66,9 +67,9 @@ export function GroupView({ params, paths }: { params: Promise<{ id: string }>; 
   if (!viewer || !group?.data)
     return (
       <p className="text-fg-muted">
-        Группа не найдена или вы в ней не состоите.{" "}
+        {tr("Группа не найдена или вы в ней не состоите.")}{" "}
         <Link href="/groups" className="text-fg underline underline-offset-2">
-          Мои группы
+          {tr("Мои группы")}
         </Link>
       </p>
     );
@@ -79,10 +80,10 @@ export function GroupView({ params, paths }: { params: Promise<{ id: string }>; 
     <div className="flex flex-col gap-8">
       <div>
         <Link href="/groups" className="text-fg-muted hover:text-fg">
-          Мои группы
+          {tr("Мои группы")}
         </Link>
         <h1 className="mt-2 text-2xl font-medium tracking-tight">{g.name}</h1>
-        <p className="mt-1 text-fg-muted">{coach ? "Вы тренер этой группы." : `Тренер: ${g.owner?.username ?? "?"}`}</p>
+        <p className="mt-1 text-fg-muted">{coach ? tr("Вы тренер этой группы.") : tr("Тренер: {0}", g.owner?.username ?? "?")}</p>
       </div>
       {coach ? (
         <Coach group={g} tasks={tasks} info={info} paths={paths} onTasksChanged={loadTasks} onGroupChanged={(patch) => setGroup({ for: id, data: { ...g, ...patch } })} />
@@ -94,16 +95,18 @@ export function GroupView({ params, paths }: { params: Promise<{ id: string }>; 
 }
 
 function TaskTitle({ t, info }: { t: GroupTask; info: Map<string, TaskInfo> }) {
+  const tr = useT();
   const i = info.get(`${t.kind}:${t.ref}`);
   if (!i) return <span className="text-fg-subtle">{t.ref}</span>;
   return (
     <Link href={i.href} className="hover:underline">
-      {t.kind === "path" ? `Тема «${i.title}»` : i.title}
+      {t.kind === "path" ? tr("Тема «{0}»", i.title) : i.title}
     </Link>
   );
 }
 
 function Student({ group, tasks, info }: { group: Group; tasks: GroupTask[]; info: Map<string, TaskInfo> }) {
+  const tr = useT();
   const { isSolved } = useProgress();
   const router = useRouter();
   const { viewer } = useAuth();
@@ -117,9 +120,9 @@ function Student({ group, tasks, info }: { group: Group; tasks: GroupTask[]; inf
   return (
     <>
       <section>
-        <h2 className="mb-3 font-medium">Задания</h2>
+        <h2 className="mb-3 font-medium">{tr("Задания")}</h2>
         {tasks.length === 0 ? (
-          <p className="text-fg-muted">Тренер пока ничего не задал.</p>
+          <p className="text-fg-muted">{tr("Тренер пока ничего не задал.")}</p>
         ) : (
           <ul className="divide-y divide-border rounded-lg border border-border bg-surface">
             {tasks.map((t) => {
@@ -142,22 +145,22 @@ function Student({ group, tasks, info }: { group: Group; tasks: GroupTask[]; inf
           </ul>
         )}
         <p className="mt-2 text-xs text-fg-subtle">
-          Тренер видит решённое по никам из «Моего прогресса» и ручные отметки, когда вы вошли в аккаунт.
+          {tr("Тренер видит решённое по никам из «Моего прогресса» и ручные отметки, когда вы вошли в аккаунт.")}
         </p>
       </section>
       <div>
         {leaving ? (
           <span className="flex items-center gap-3">
             <button type="button" onClick={leave} className="text-rose-500 hover:underline">
-              Выйти из группы
+              {tr("Выйти из группы")}
             </button>
             <button type="button" onClick={() => setLeaving(false)} className="text-fg-muted hover:text-fg">
-              Отмена
+              {tr("Отмена")}
             </button>
           </span>
         ) : (
           <button type="button" onClick={() => setLeaving(true)} className="text-fg-muted hover:text-fg">
-            Выйти из группы
+            {tr("Выйти из группы")}
           </button>
         )}
       </div>
@@ -180,6 +183,7 @@ function Coach({
   onTasksChanged: () => void;
   onGroupChanged: (patch: Partial<Group>) => void;
 }) {
+  const tr = useT();
   const router = useRouter();
   const [members, setMembers] = useState<Member[] | null>(null);
   const [solved, setSolved] = useState<Record<string, MemberSolved>>({});
@@ -242,8 +246,8 @@ function Coach({
   return (
     <>
       <section>
-        <h2 className="mb-2 font-medium">Приглашение</h2>
-        <p className="mb-3 text-fg-muted">Отправьте ссылку ученикам. Вступив, они разрешают вам видеть свои ники и решённые задачи.</p>
+        <h2 className="mb-2 font-medium">{tr("Приглашение")}</h2>
+        <p className="mb-3 text-fg-muted">{tr("Отправьте ссылку ученикам. Вступив, они разрешают вам видеть свои ники и решённые задачи.")}</p>
         <div className="flex flex-wrap items-center gap-2">
           <code className="min-w-0 max-w-full truncate rounded-md border border-border bg-bg px-2.5 py-1.5 font-mono text-xs">{link}</code>
           <button
@@ -251,16 +255,16 @@ function Coach({
             className={`${button} inline-flex items-center gap-1.5`}
             onClick={() => navigator.clipboard.writeText(link).then(() => setCopied(true))}
           >
-            {copied ? <Check className="size-3.5" /> : <Copy className="size-3.5" />} {copied ? "Скопировано" : "Скопировать"}
+            {copied ? <Check className="size-3.5" /> : <Copy className="size-3.5" />} {copied ? tr("Скопировано") : tr("Скопировать")}
           </button>
-          <button type="button" className={button} onClick={newLink} title="Старая ссылка перестанет работать">
-            Новая ссылка
+          <button type="button" className={button} onClick={newLink} title={tr("Старая ссылка перестанет работать")}>
+            {tr("Новая ссылка")}
           </button>
         </div>
       </section>
 
       <section>
-        <h2 className="mb-3 font-medium">Задания</h2>
+        <h2 className="mb-3 font-medium">{tr("Задания")}</h2>
         {tasks.length > 0 && (
           <ul className="mb-3 divide-y divide-border rounded-lg border border-border bg-surface">
             {tasks.map((t) => (
@@ -268,7 +272,7 @@ function Coach({
                 <span className="min-w-0 truncate">
                   <TaskTitle t={t} info={info} />
                 </span>
-                <button type="button" onClick={() => removeTask(t.id)} aria-label="Убрать задание" className="text-fg-subtle hover:text-fg">
+                <button type="button" onClick={() => removeTask(t.id)} aria-label={tr("Убрать задание")} className="text-fg-subtle hover:text-fg">
                   <X className="size-4" />
                 </button>
               </li>
@@ -280,24 +284,24 @@ function Coach({
 
       <section>
         <h2 className="mb-3 font-medium">
-          Ученики {members && members.length > 0 && <span className="text-fg-subtle">{members.length}</span>}
+          {tr("Ученики")} {members && members.length > 0 && <span className="text-fg-subtle">{members.length}</span>}
         </h2>
         {!members ? (
           <Loader2 className="size-4 animate-spin text-fg-subtle" />
         ) : members.length === 0 ? (
-          <p className="text-fg-muted">Пока никто не вступил.</p>
+          <p className="text-fg-muted">{tr("Пока никто не вступил.")}</p>
         ) : (
           <Card className="overflow-x-auto">
             <table className="w-full text-left">
               <thead className="border-b border-border bg-bg-alt text-xs text-fg-muted">
                 <tr>
-                  <th className="px-4 py-2.5 font-normal">Ученик</th>
+                  <th className="px-4 py-2.5 font-normal">{tr("Ученик")}</th>
                   {tasks.map((t) => (
                     <th key={t.id} className="max-w-32 truncate px-3 py-2.5 font-normal" title={info.get(`${t.kind}:${t.ref}`)?.title}>
                       {info.get(`${t.kind}:${t.ref}`)?.title ?? t.ref}
                     </th>
                   ))}
-                  <th className="px-3 py-2.5 font-normal">Выполнено</th>
+                  <th className="px-3 py-2.5 font-normal">{tr("Выполнено")}</th>
                   <th className="px-3 py-2.5" />
                 </tr>
               </thead>
@@ -310,7 +314,7 @@ function Coach({
           </Card>
         )}
         <p className="mt-2 text-xs text-fg-subtle">
-          Считается по никам Codeforces и AtCoder из «Моего прогресса» ученика и его ручным отметкам. Задачи CSES и олимпиад ученик отмечает сам.
+          {tr("Считается по никам Codeforces и AtCoder из «Моего прогресса» ученика и его ручным отметкам. Задачи CSES и олимпиад ученик отмечает сам.")}
         </p>
       </section>
 
@@ -318,15 +322,15 @@ function Coach({
         {confirmDelete ? (
           <span className="flex items-center gap-3">
             <button type="button" onClick={deleteGroup} className="text-rose-500 hover:underline">
-              Удалить группу навсегда
+              {tr("Удалить группу навсегда")}
             </button>
             <button type="button" onClick={() => setConfirmDelete(false)} className="text-fg-muted hover:text-fg">
-              Отмена
+              {tr("Отмена")}
             </button>
           </span>
         ) : (
           <button type="button" onClick={() => setConfirmDelete(true)} className="text-fg-muted hover:text-fg">
-            Удалить группу
+            {tr("Удалить группу")}
           </button>
         )}
       </div>
@@ -335,6 +339,7 @@ function Coach({
 }
 
 function MemberRow({ m, s, tasks, info, onRemove }: { m: Member; s?: MemberSolved; tasks: GroupTask[]; info: Map<string, TaskInfo>; onRemove: () => void }) {
+  const tr = useT();
   const [confirm, setConfirm] = useState(false);
   const name = m.profile?.username ?? "?";
   const progress = tasks.map((t) => (s ? taskProgress(info.get(`${t.kind}:${t.ref}`), s.isSolved) : null));
@@ -345,14 +350,14 @@ function MemberRow({ m, s, tasks, info, onRemove }: { m: Member; s?: MemberSolve
           <Avatar name={name} url={m.profile?.avatar_url ?? null} size={22} />
           {name}
         </Link>
-        {s && !s.cf && !s.at && <span className="text-xs text-fg-subtle">ники не указаны</span>}
+        {s && !s.cf && !s.at && <span className="text-xs text-fg-subtle">{tr("ники не указаны")}</span>}
       </td>
       {progress.map((p, i) => (
         <td key={tasks[i].id} className="px-3 py-2.5 font-mono text-xs">
           {!p ? (
             <span className="text-fg-subtle">…</span>
           ) : tasks[i].kind === "problem" ? (
-            p.done ? <Check className="size-4 text-emerald-500" aria-label="решено" /> : <span className="text-fg-subtle">—</span>
+            p.done ? <Check className="size-4 text-emerald-500" aria-label={tr("решено")} /> : <span className="text-fg-subtle">—</span>
           ) : (
             <span className={p.done ? "text-emerald-500" : "text-fg-muted"}>
               {p.solved}/{p.total}
@@ -365,14 +370,14 @@ function MemberRow({ m, s, tasks, info, onRemove }: { m: Member; s?: MemberSolve
         {confirm ? (
           <span className="flex justify-end gap-2">
             <button type="button" onClick={onRemove} className="text-rose-500 hover:underline">
-              Исключить
+              {tr("Исключить")}
             </button>
             <button type="button" onClick={() => setConfirm(false)} className="text-fg-muted hover:text-fg">
-              Отмена
+              {tr("Отмена")}
             </button>
           </span>
         ) : (
-          <button type="button" onClick={() => setConfirm(true)} aria-label={`Исключить ${name}`} className="text-fg-subtle hover:text-fg">
+          <button type="button" onClick={() => setConfirm(true)} aria-label={tr("Исключить {0}", name)} className="text-fg-subtle hover:text-fg">
             <X className="size-4" />
           </button>
         )}
@@ -383,6 +388,7 @@ function MemberRow({ m, s, tasks, info, onRemove }: { m: Member; s?: MemberSolve
 
 // Добавить задание: тема из списка или задача поиском по названию.
 function AddTask({ paths, tasks, onAdd }: { paths: PathLite[]; tasks: GroupTask[]; onAdd: (kind: "path" | "problem", ref: string) => void }) {
+  const tr = useT();
   const [q, setQ] = useState("");
   const [found, setFound] = useState<{ q: string; list: { id: string; title: string; source: string | null }[] }>({ q: "", list: [] });
   const has = (kind: string, ref: string) => tasks.some((t) => t.kind === kind && t.ref === ref);
@@ -408,10 +414,10 @@ function AddTask({ paths, tasks, onAdd }: { paths: PathLite[]; tasks: GroupTask[
       <select
         value=""
         onChange={(e) => e.target.value && onAdd("path", e.target.value)}
-        aria-label="Добавить тему"
+        aria-label={tr("Добавить тему")}
         className="h-9 rounded-md border border-border bg-bg px-2"
       >
-        <option value="">Добавить тему…</option>
+        <option value="">{tr("Добавить тему…")}</option>
         {paths.map((p) => (
           <option key={p.slug} value={p.slug} disabled={has("path", p.slug)}>
             {p.title}
@@ -422,8 +428,8 @@ function AddTask({ paths, tasks, onAdd }: { paths: PathLite[]; tasks: GroupTask[
         <input
           value={q}
           onChange={(e) => setQ(e.target.value)}
-          placeholder="Добавить задачу: начните вводить название"
-          aria-label="Добавить задачу"
+          placeholder={tr("Добавить задачу: начните вводить название")}
+          aria-label={tr("Добавить задачу")}
           className="h-9 w-full rounded-md border border-border bg-bg px-3 text-fg placeholder:text-fg-subtle focus-visible:border-border-strong focus-visible:outline-none"
         />
         {list.length > 0 && (
