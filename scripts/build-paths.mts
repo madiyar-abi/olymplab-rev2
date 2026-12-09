@@ -15,7 +15,7 @@ type Topic = { slug: string; title: string; level: Level; description: string; t
 const order = [
   "basics", "sorting-greedy", "two-pointers", "constructive",
   "binary-search", "dp", "graphs", "number-theory", "bitmasks", "strings", "combinatorics", "games", "trees",
-  "dp-advanced", "range-queries", "dsu", "geometry", "interactive",
+  "dp-advanced", "graphs-advanced", "range-queries", "dsu", "geometry", "interactive",
 ];
 
 const topics: Topic[] = [
@@ -56,6 +56,10 @@ const handpicked: (Omit<Topic, "tag" | "lo" | "hi"> & { ids: string[] })[] = [
     description: "Две строки, отрезки, НВП за n log n, маски, профиль и цифровое ДП — раздел DP из CSES.",
     ids: ["cses-1746", "cses-1745", "cses-1093", "cses-1639", "cses-1744", "cses-1097",
       "cses-1145", "cses-1140", "cses-2413", "cses-1653", "cses-2181", "cses-2220"] },
+  { slug: "graphs-advanced", title: "Графы: продвинутые приёмы", level: "Продвинутый",
+    description: "Циклы, топологическая сортировка и ДП на DAG, Беллман — Форд, графы состояний, двоичные подъёмы.",
+    ids: ["cses-1669", "cses-1678", "cses-1679", "cses-1680", "cses-1681", "cses-1194",
+      "cses-1195", "cses-1202", "cses-1673", "cses-1197", "cses-1682", "cses-1750"] },
 ];
 
 // Ручные темы из seed.sql: первые `manual` задач подобраны руками, остальное добираем до 12.
