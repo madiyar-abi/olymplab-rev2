@@ -14,7 +14,7 @@ type Topic = { slug: string; title: string; level: Level; description: string; t
 // Порядок на странице «Темы»: сначала по уровню. Ручные темы (из seed.sql) тоже получают своё место.
 const order = [
   "basics", "sorting-greedy", "two-pointers", "constructive",
-  "binary-search", "dp", "graphs", "number-theory", "bitmasks", "strings", "combinatorics", "games", "trees",
+  "binary-search", "sorting-searching", "dp", "graphs", "number-theory", "bitmasks", "strings", "combinatorics", "games", "trees",
   // Продвинутый: сначала базовые темы, потом вторые ступени — каждая после своей базовой.
   "range-queries", "dsu", "dp-advanced", "graphs-advanced", "graphs-connectivity", "trees-advanced", "strings-advanced",
   "range-queries-advanced", "math-advanced", "geometry", "interactive", "techniques",
@@ -86,6 +86,10 @@ const handpicked: (Omit<Topic, "tag" | "lo" | "hi"> & { ids: string[] })[] = [
     description: "Встреча посередине, bitset, выпуклая оболочка прямых, оптимизации ДП, декартово дерево, FFT.",
     ids: ["cses-1628", "cses-2136", "cses-2137", "cses-2138", "cses-2143", "cses-2084",
       "cses-2085", "cses-2086", "cses-2087", "cses-2088", "cses-2072", "cses-2111"] },
+  { slug: "sorting-searching", title: "Сортировка и поиск: структуры и приёмы", level: "Средний",
+    description: "set и multiset, монотонный стек, префиксные суммы со словарём, скользящее окно и события.",
+    ids: ["cses-1074", "cses-2183", "cses-2216", "cses-1141", "cses-1073", "cses-1645",
+      "cses-1661", "cses-1662", "cses-1164", "cses-1163", "cses-3221", "cses-1076"] },
 ];
 
 // Ручные темы из seed.sql: первые `manual` задач подобраны руками, остальное добираем до 12.

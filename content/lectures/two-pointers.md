@@ -80,3 +80,4 @@ cout << ans << '\n';
 
 - [Two Pointers](https://usaco.guide/silver/two-pointers) — USACO Guide (англ.).
 - [Курсы Codeforces EDU](https://codeforces.com/edu/courses) — есть отдельный курс «Два указателя» с теорией на русском и задачами.
+- Следующая ступень — лекция [«Сортировка и поиск: структуры и приёмы»](/paths/sorting-searching/lecture).

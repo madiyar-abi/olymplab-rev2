@@ -82,3 +82,4 @@ cout << gondolas << '\n';
 
 - [Сортировки](https://algorithmica.org/ru/sorting) — Algorithmica.
 - [Intro to Greedy](https://usaco.guide/bronze/intro-greedy) и [Greedy with Sorting](https://usaco.guide/silver/greedy-sorting) — USACO Guide (англ.).
+- Следующая ступень — лекция [«Сортировка и поиск: структуры и приёмы»](/paths/sorting-searching/lecture).
