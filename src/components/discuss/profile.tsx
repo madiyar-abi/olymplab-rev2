@@ -14,11 +14,12 @@ import { PostList } from "@/components/blog/post-list";
 import { ProfileSolved, type PathLite } from "@/components/progress/profile-solved";
 import type { CatalogIndex } from "@/lib/stats";
 import { Avatar } from "./avatar";
+import { pickLang } from "@/lib/i18n-data";
 
 const select =
   "id, username, avatar_url, created_at, banned_at, github_login, bio, location, cf_handle, atcoder_handle, " +
   "posts!posts_user_id_fkey(id, title, body, created_at, post_likes(count), comments(count)), " +
-  "comments(id, body, created_at, problem:problems(id, title), post:posts(id, title))";
+  "comments(id, body, created_at, problem:problems(id, title, title_en), post:posts(id, title))";
 
 type Data = {
   id: string;
@@ -36,7 +37,7 @@ type Data = {
     id: number;
     body: string;
     created_at: string;
-    problem: { id: string; title: string } | null;
+    problem: { id: string; title: string; title_en: string } | null;
     post: { id: number; title: string } | null;
   }[];
 };
@@ -190,7 +191,7 @@ export function Profile({ params, index, paths }: { params: Promise<{ username: 
                   className="block px-4 py-3.5 transition-colors hover:bg-surface-hover"
                 >
                   <span className="flex items-baseline justify-between gap-3 text-xs">
-                    <span className="truncate text-fg">{c.problem?.title ?? c.post?.title}</span>
+                    <span className="truncate text-fg">{c.problem ? pickLang(t.lang, c.problem.title, c.problem.title_en) : c.post?.title}</span>
                     <time dateTime={c.created_at} className="shrink-0 text-fg-subtle">
                       {timeAgo(c.created_at, undefined, t.lang)}
                     </time>

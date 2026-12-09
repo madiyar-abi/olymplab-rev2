@@ -15,7 +15,7 @@ import { getT, getLang } from "@/lib/i18n-server";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/paths/[slug]">): Promise<Metadata> {
   const t = await getT();
-  const path = await getPath((await params).slug);
+  const path = await getPath((await params).slug, t.lang);
   if (!path) return {};
   return {
     title: path.title,
@@ -32,7 +32,7 @@ export async function generateStaticParams() {
 export default async function PathPage({ params }: PageProps<"/[lang]/paths/[slug]">) {
   const t = await getT();
   const { slug } = await params;
-  const [path, lecture, paths] = await Promise.all([getPath(slug), getLecture(slug), getPaths()]);
+  const [path, lecture, paths] = await Promise.all([getPath(slug, t.lang), getLecture(slug), getPaths(t.lang)]);
   if (!path) notFound();
   const index = paths.findIndex((p) => p.slug === slug);
   const next = index >= 0 ? paths[index + 1] : undefined;

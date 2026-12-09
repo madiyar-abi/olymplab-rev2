@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { supabaseBrowser } from "@/lib/supabase-browser";
 import type { Problem } from "@/lib/data";
+import { pickLang } from "@/lib/i18n-data";
 import { ProblemCard } from "@/components/ui";
 import { setBookmarks, useBookmarks } from "./bookmarks";
 import { useProgress } from "./provider";
@@ -24,15 +25,23 @@ export function Bookmarked() {
     let cancelled = false;
     supabaseBrowser()
       .from("problems")
-      .select("id, title, url, difficulty, tags, rating, platform:platforms!inner(id, name)")
+      .select("id, title, title_en, url, difficulty, tags, rating, platform:platforms!inner(id, name, name_en)")
       .in("id", key.split(","))
       .then(({ data }) => {
-        if (!cancelled && data) setLoaded({ key, rows: data as Problem[] });
+        if (!cancelled && data)
+          setLoaded({
+            key,
+            rows: data.map(({ title_en, platform: { name, name_en, ...pl }, ...p }) => ({
+              ...p,
+              title: pickLang(t.lang, p.title, title_en),
+              platform: { ...pl, name: pickLang(t.lang, name, name_en) },
+            })) as Problem[],
+          });
       });
     return () => {
       cancelled = true;
     };
-  }, [key]);
+  }, [key, t.lang]);
 
   if (!key || !loaded) return null;
   // Пока список догружается после добавления новой задачи, показываем то, что уже есть.

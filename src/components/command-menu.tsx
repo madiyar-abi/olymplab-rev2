@@ -58,7 +58,7 @@ export function CommandMenu() {
     const t = setTimeout(async () => {
       setLoading(true);
       try {
-        const res = await fetch(`/api/search?q=${encodeURIComponent(term)}`, { signal: ctrl.signal });
+        const res = await fetch(`/api/search?q=${encodeURIComponent(term)}&lang=${tr.lang}`, { signal: ctrl.signal });
         setResults(await res.json());
         setActive(0);
       } catch {
@@ -71,7 +71,7 @@ export function CommandMenu() {
       clearTimeout(t);
       ctrl.abort();
     };
-  }, [q]);
+  }, [q, tr.lang]);
 
   const items = useMemo<Item[]>(() => {
     const term = q.trim().toLowerCase();

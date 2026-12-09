@@ -4,6 +4,7 @@ import { createContext, useContext, useMemo, type ComponentProps } from "react";
 import NextLink from "next/link";
 import { usePathname, useRouter as useNextRouter } from "next/navigation";
 import { localHref, makeT, stripLang, type Lang } from "@/lib/i18n";
+import { sourceLabel, tagLabel } from "@/lib/i18n-data";
 
 const LangContext = createContext<Lang>("ru");
 
@@ -12,6 +13,10 @@ export function LangProvider({ lang, children }: { lang: Lang; children: React.R
 }
 
 export const useLang = () => useContext(LangContext);
+
+// Тег и источник задачи на языке страницы (в базе они русские).
+export const TagText = ({ tag }: { tag: string }) => tagLabel(tag, useLang());
+export const SourceText = ({ source }: { source: string }) => sourceLabel(source, useLang());
 
 export function useT() {
   const lang = useLang();

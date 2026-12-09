@@ -16,9 +16,9 @@ export const generateMetadata = () => pageMeta({ path: "/overview", title: "Об
 export default async function OverviewPage() {
   const t = await getT();
   const [featured, contests, paths, lectures] = await Promise.all([
-    getDailyProblems(),
+    getDailyProblems(t.lang),
     getUpcomingContests(),
-    getPaths(),
+    getPaths(t.lang),
     getLectureSlugs(),
   ]);
   const upcoming = contests.slice(0, 5);

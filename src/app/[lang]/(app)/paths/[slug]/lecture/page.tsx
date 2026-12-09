@@ -13,7 +13,7 @@ export async function generateMetadata({
   params,
 }: PageProps<"/[lang]/paths/[slug]/lecture">): Promise<Metadata> {
   const t = await getT();
-  const path = await getPath((await params).slug);
+  const path = await getPath((await params).slug, t.lang);
   if (!path) return {};
   return {
     title: t("{0}: лекция", path.title),
@@ -31,7 +31,7 @@ export default async function LecturePage({
 }: PageProps<"/[lang]/paths/[slug]/lecture">) {
   const t = await getT();
   const { slug } = await params;
-  const [path, lecture] = await Promise.all([getPath(slug), getLecture(slug)]);
+  const [path, lecture] = await Promise.all([getPath(slug, t.lang), getLecture(slug)]);
   if (!path || !lecture) notFound();
   const first = path.problems[0];
   const jsonLd = {

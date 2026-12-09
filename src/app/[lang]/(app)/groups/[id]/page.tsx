@@ -1,5 +1,5 @@
 import { Suspense } from "react";
-import { pageMeta } from "@/lib/i18n-server";
+import { getLang, pageMeta } from "@/lib/i18n-server";
 import { Loader2 } from "lucide-react";
 import { getPaths } from "@/lib/db";
 import { GroupView } from "@/components/groups/group-view";
@@ -9,7 +9,7 @@ export const instant = false;
 export const generateMetadata = () => pageMeta({ title: "Группа", noindex: true });
 
 export default async function GroupPage({ params }: PageProps<"/[lang]/groups/[id]">) {
-  const paths = await getPaths();
+  const paths = await getPaths(await getLang());
   return (
     <div className="max-w-5xl">
       <Suspense fallback={<Loader2 className="size-4 animate-spin text-fg-subtle" />}>

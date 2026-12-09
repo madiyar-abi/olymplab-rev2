@@ -30,8 +30,8 @@ const steps = [
 export default async function LandingPage() {
   const t = await getT();
   const [platforms, paths, histogram, contests] = await Promise.all([
-    getPlatforms(),
-    getPaths(),
+    getPlatforms(t.lang),
+    getPaths(t.lang),
     getRatingHistogram(),
     getUpcomingContests(),
   ]);

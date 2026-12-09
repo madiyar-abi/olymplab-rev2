@@ -74,6 +74,11 @@ const en: Record<string, string> = {
   "Темы": "Topics",
   "Маршруты по темам олимпиадного программирования: задачи в порядке решения.": "Competitive programming topics: problems in the order to solve them.",
   "Новичок": "Beginner",
+  // Уровни олимпиад из базы (olympiads.level).
+  "Международная": "International",
+  "Национальная": "National",
+  "Региональная": "Regional",
+  "Онлайн": "Online",
   "Средний": "Intermediate",
   "Продвинутый": "Advanced",
   "Маршруты по темам: задачи идут в том порядке, в котором их стоит решать.": "Topic paths: problems come in the order worth solving them.",

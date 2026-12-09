@@ -13,7 +13,7 @@ const levels = ["Новичок", "Средний", "Продвинутый"];
 
 export default async function PathsPage() {
   const t = await getT();
-  const [paths, lectures] = await Promise.all([getPaths(), getLectureSlugs()]);
+  const [paths, lectures] = await Promise.all([getPaths(t.lang), getLectureSlugs()]);
   return (
     <>
       <PageHeader title={t("Темы")} description={t("Маршруты по темам: задачи идут в том порядке, в котором их стоит решать.")} />

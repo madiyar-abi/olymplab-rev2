@@ -17,7 +17,7 @@ for (const id of ["usaco", "joi", "poi", "noi", "roi", "izho"]) sync[id] = sync.
 // Площадки, где в каталоге меньше 30 задач, без счётчика: по ним каталог не собран.
 export default async function PlatformsPage() {
   const t = await getT();
-  const platforms = await getPlatforms();
+  const platforms = await getPlatforms(t.lang);
   return (
     <>
       <PageHeader title={t("Платформы")} description={t("Где решать: архивы, раунды и онлайн-судьи.")} />

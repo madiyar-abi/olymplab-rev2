@@ -8,6 +8,7 @@ import type { ArchiveYear } from "@/lib/archive";
 import { isRunning, type PracticeSession } from "@/lib/practice";
 import { parseJson } from "@/lib/local-store";
 import { formatDuration } from "@/lib/data";
+import { sourceLabel } from "@/lib/i18n-data";
 import { SolvedMark } from "@/components/progress/solved-mark";
 import { useProgress } from "@/components/progress/provider";
 import { sessionStore } from "@/components/practice/history-store";
@@ -44,10 +45,10 @@ function TourRow({ tour }: { tour: ArchiveYear<Problem>["tours"][number] }) {
     if (isRunning(parseJson<PracticeSession | null>(sessionStore.get(), null), Date.now())) return setBusy(true);
     const session: PracticeSession = {
       level: 0,
-      title: tour.source,
+      title: sourceLabel(tour.source, tr.lang),
       minutes: tour.minutes,
       startedAt: Date.now(),
-      problems: tour.problems.map((p) => ({ id: p.id, title: p.title, url: p.url, rating: null, platform: p.source })),
+      problems: tour.problems.map((p) => ({ id: p.id, title: p.title, url: p.url, rating: null, platform: sourceLabel(p.source, tr.lang) })),
     };
     sessionStore.set(JSON.stringify(session));
     router.push("/practice");
@@ -57,7 +58,7 @@ function TourRow({ tour }: { tour: ArchiveYear<Problem>["tours"][number] }) {
     <li className="rounded-lg border border-border bg-surface px-4 py-3">
       <div className="flex items-center justify-between gap-3">
         <h3 className="font-medium">
-          {tour.label}
+          {sourceLabel(tour.label, tr.lang)}
           {solved > 0 && (
             <span className="ml-2 rounded bg-emerald-500/10 px-1.5 py-px text-xs font-normal text-emerald-600 dark:text-emerald-400">
               {solved} {tr("из")} {tour.problems.length}

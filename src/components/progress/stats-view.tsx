@@ -11,6 +11,7 @@ import { ProgressButton } from "./progress-button";
 import { PathProgress } from "./path-progress";
 import { ActivityHeatmap } from "./activity-heatmap";
 import { useProgress } from "./provider";
+import { tagLabel } from "@/lib/i18n-data";
 
 type PathLite = { slug: string; title: string; urls: string[] };
 
@@ -133,7 +134,7 @@ export function StatsView({ index, paths }: { index: CatalogIndex; paths: PathLi
             <ul className="flex flex-col gap-3">
               {stats.topTags.map((t) => (
                 <li key={t.tag} className="flex items-center gap-3">
-                  <span className="w-28 shrink-0 truncate text-fg-muted">{t.tag}</span>
+                  <span className="w-28 shrink-0 truncate text-fg-muted">{tagLabel(t.tag, tr.lang)}</span>
                   <Bar value={t.solved} max={maxTag} />
                   <span className="w-20 shrink-0 text-right font-mono text-xs text-fg-muted">{t.solved}</span>
                 </li>
@@ -152,7 +153,7 @@ export function StatsView({ index, paths }: { index: CatalogIndex; paths: PathLi
                     href={`/problems?tag=${encodeURIComponent(t.tag)}`}
                     className="group flex flex-1 items-center gap-3 py-2.5 transition-colors"
                   >
-                    <span className="flex-1 text-fg">{t.tag}</span>
+                    <span className="flex-1 text-fg">{tagLabel(t.tag, tr.lang)}</span>
                     <span className="text-xs text-fg-subtle">
                       {t.solved} {tr("из")} {tr.plural(t.total, ["задачи", "задач", "задач"])}
                     </span>
@@ -160,7 +161,7 @@ export function StatsView({ index, paths }: { index: CatalogIndex; paths: PathLi
                   </Link>
                   <Link
                     href={`/practice?tag=${encodeURIComponent(t.tag)}`}
-                    aria-label={tr("Тренировка по теме «{0}»", t.tag)}
+                    aria-label={tr("Тренировка по теме «{0}»", tagLabel(t.tag, tr.lang))}
                     title={tr("Тренировка по этой теме")}
                     className="rounded-md px-2 py-1 text-xs text-fg-muted transition-colors hover:bg-surface-hover hover:text-fg"
                   >

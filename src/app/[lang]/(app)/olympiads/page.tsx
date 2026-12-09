@@ -11,7 +11,7 @@ export const generateMetadata = () => pageMeta({ path: "/olympiads", title: "ÐžÐ
 
 export default async function OlympiadsPage() {
   const t = await getT();
-  const [olympiads, contests, recent, platforms] = await Promise.all([getOlympiads(), getUpcomingContests(), getRecentContests(), getPlatforms()]);
+  const [olympiads, contests, recent, platforms] = await Promise.all([getOlympiads(t.lang), getUpcomingContests(), getRecentContests(), getPlatforms(t.lang)]);
   const archives = platforms.filter((p) => ARCHIVE_PLATFORMS.includes(p.id) && p.problemCount > 0);
 
   return (
@@ -138,7 +138,7 @@ export default async function OlympiadsPage() {
                     </ExternalLink>
                     <div className="mt-0.5 text-xs text-fg-muted">{o.note}</div>
                   </td>
-                  <td className="px-4 py-3 text-fg-muted">{o.level}</td>
+                  <td className="px-4 py-3 text-fg-muted">{t(o.level)}</td>
                   <td className="whitespace-nowrap px-4 py-3 text-fg-muted">{o.periodNote}</td>
                 </tr>
               ))}

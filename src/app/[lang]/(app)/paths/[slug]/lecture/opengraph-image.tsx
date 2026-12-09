@@ -26,8 +26,9 @@ function snippet(blocks: NonNullable<Awaited<ReturnType<typeof getLecture>>>["bl
 
 export default async function Image({ params }: { params: Promise<{ lang: string; slug: string }> }) {
   const { lang, slug } = await params;
-  const t = makeT(isLang(lang) ? lang : "ru");
-  const [path, lecture] = await Promise.all([getPath(slug), getLecture(slug)]);
+  const l = isLang(lang) ? lang : "ru";
+  const t = makeT(l);
+  const [path, lecture] = await Promise.all([getPath(slug, l), getLecture(slug)]);
   const lines = lecture ? snippet(lecture.blocks) : [];
 
   return new ImageResponse(

@@ -2,6 +2,7 @@ import { ImageResponse } from "next/og";
 import { isLang, makeT } from "@/lib/i18n";
 import { getProblem } from "@/lib/db";
 import { difficultyLabel } from "@/lib/data";
+import { sourceLabel, tagLabel } from "@/lib/i18n-data";
 import { ogFonts, OgBrand, ogSize } from "@/lib/og";
 
 export const alt = "Задача на olymplab";
@@ -10,10 +11,11 @@ export const contentType = "image/png";
 
 export default async function Image({ params }: { params: Promise<{ lang: string; id: string }> }) {
   const { lang, id } = await params;
-  const t = makeT(isLang(lang) ? lang : "ru");
-  const p = await getProblem(id);
+  const l = isLang(lang) ? lang : "ru";
+  const t = makeT(l);
+  const p = await getProblem(id, l);
   const meta = p
-    ? [p.source ?? p.platform.name, p.rating ? t("рейтинг {0}", p.rating) : t(difficultyLabel[p.difficulty]).toLowerCase()].join(", ")
+    ? [p.source ? sourceLabel(p.source, l) : p.platform.name, p.rating ? t("рейтинг {0}", p.rating) : t(difficultyLabel[p.difficulty]).toLowerCase()].join(", ")
     : t("Задача");
   const topic = p?.paths[0];
 
@@ -45,9 +47,9 @@ export default async function Image({ params }: { params: Promise<{ lang: string
               {t("Тема «{0}»", topic.title)}
             </span>
           )}
-          {p?.tags.slice(0, 4).map((t) => (
-            <span key={t} style={{ padding: "8px 16px", borderRadius: 999, border: "1px solid #2e2e2e", color: "#a8a8a8" }}>
-              {t}
+          {p?.tags.slice(0, 4).map((tag) => (
+            <span key={tag} style={{ padding: "8px 16px", borderRadius: 999, border: "1px solid #2e2e2e", color: "#a8a8a8" }}>
+              {tagLabel(tag, l)}
             </span>
           ))}
         </div>

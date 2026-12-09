@@ -9,6 +9,7 @@ export type LuoguProblem = { pid: string; name: string; difficulty: number; tags
 export type QojRow = {
   id: string;
   title: string;
+  title_en: string;
   platform_id: string;
   url: string;
   difficulty: Difficulty;
@@ -205,8 +206,8 @@ function roiByPosition(problems: QojProblem[], luogu: LuoguProblem[]): Map<numbe
   return out;
 }
 
-// ru — переводы названий по id QOJ: «Османтусовое дерево (桂花树)», оригинал остаётся для поиска.
-export function qojRows(problems: QojProblem[], luogu: LuoguProblem[] = [], ru: Record<string, string> = {}): QojRow[] {
+// ru и en — переводы названий по id QOJ: «Османтусовое дерево (桂花树)», оригинал остаётся для поиска.
+export function qojRows(problems: QojProblem[], luogu: LuoguProblem[] = [], ru: Record<string, string> = {}, en: Record<string, string> = {}): QojRow[] {
   const findLuogu = luoguIndex(luogu);
   const roi = roiByPosition(problems, luogu);
   const matched = problems
@@ -224,6 +225,7 @@ export function qojRows(problems: QojProblem[], luogu: LuoguProblem[] = [], ru: 
     return {
       id: `qoj-${p.id}`,
       title: ru[p.id] ? `${ru[p.id]} (${p.title})` : p.title,
+      title_en: en[p.id] ? `${en[p.id]} (${p.title})` : "",
       platform_id: m.platform,
       url: `https://qoj.ac/problem/${p.id}`,
       difficulty: (lg && luoguDifficulty(lg.difficulty)) || (pos < m.medium ? "medium" : "hard"),
@@ -241,6 +243,7 @@ export const ojuzRows = (problems: OjuzProblem[]): QojRow[] =>
   problems.map((p) => ({
     id: `ojuz-${p.code.toLowerCase()}`,
     title: p.title,
+    title_en: "",
     platform_id: "izho",
     url: `https://oj.uz/problem/view/${p.code}`,
     difficulty: "hard",

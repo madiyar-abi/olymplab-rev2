@@ -7,6 +7,7 @@ import { difficultyLabel, type Difficulty, type Platform } from "@/lib/data";
 import { rankBands, rangeLabel } from "@/lib/ranks";
 import { filtersToQuery, type ProblemFilters as Filters } from "@/lib/catalog";
 import { useProgress } from "@/components/progress/provider";
+import { tagLabel } from "@/lib/i18n-data";
 
 // Вкладку открываем сразу по клику (иначе её заблокирует браузер), адрес подставляем после ответа.
 async function openRandomUnsolved(query: string, isSolved: (url: string) => boolean) {
@@ -135,7 +136,7 @@ export function ProblemFilters({ filters, platforms }: { filters: Filters; platf
           onClick={() => go({ tag: undefined })}
           className="inline-flex h-8 items-center gap-1.5 rounded-md border border-accent/40 bg-accent-soft px-2.5 text-fg transition-colors hover:border-accent"
         >
-          #{filters.tag}
+          #{tagLabel(filters.tag, tr.lang)}
           <X className="size-3.5" aria-label={tr("Убрать тег")} />
         </button>
       )}

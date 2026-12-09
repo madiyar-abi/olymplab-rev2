@@ -22,6 +22,7 @@ type Row = {
   tags: string[];
   rating: number | null;
   source?: string;
+  title_en?: string;
 };
 
 const UA = { "User-Agent": "olymplab-catalog-import" };
@@ -138,10 +139,10 @@ async function atcoder(): Promise<Row[]> {
 }
 
 // Олимпиады: снимок QOJ из scripts/fetch-qoj.mts (сам QOJ закрыт Cloudflare),
-// темы и сложность — из снимка Luogu (scripts/fetch-luogu.mts), русские названия китайских и японских задач — content/titles-ru.json.
+// темы и сложность — из снимка Luogu (scripts/fetch-luogu.mts), русские и английские названия китайских и японских задач — content/titles-ru.json и titles-en.json.
 async function qoj(): Promise<Row[]> {
   const read = (file: string) => JSON.parse(readFileSync(file, "utf8"));
-  return qojRows(read("content/qoj.json"), read("content/luogu.json"), read("content/titles-ru.json"));
+  return qojRows(read("content/qoj.json"), read("content/luogu.json"), read("content/titles-ru.json"), read("content/titles-en.json"));
 }
 
 // IZhO 2011–2014: снимок oj.uz из scripts/fetch-ojuz.mts.

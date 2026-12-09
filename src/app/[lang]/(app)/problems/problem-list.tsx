@@ -7,15 +7,17 @@ import { BookmarkButton } from "@/components/progress/bookmarks";
 import { UnlessHidden } from "@/components/progress/hide-solved";
 import { DiscussLink } from "@/components/discuss/discuss-link";
 import { getT } from "@/lib/i18n-server";
+import { sourceLabel, tagLabel } from "@/lib/i18n-data";
+import type { Lang } from "@/lib/i18n";
 
-function TagLink({ tag, filters }: { tag: string; filters: ProblemFilters }) {
+function TagLink({ tag, filters, lang }: { tag: string; filters: ProblemFilters; lang: Lang }) {
   return (
     <Link
       href={`/problems${filtersToQuery(filters, { tag, page: 1 })}`}
       scroll={false}
       className="rounded border border-border px-1.5 py-px font-mono text-[11px] text-fg-muted transition-colors hover:border-border-strong hover:text-fg"
     >
-      {tag}
+      {tagLabel(tag, lang)}
     </Link>
   );
 }
@@ -78,7 +80,7 @@ export async function ProblemList({ items, filters, total }: { items: Problem[];
                     <SolvedMark url={p.url} title={p.title} />
                     <span className="min-w-0">
                       <ExternalLink href={p.url}>{p.title}</ExternalLink>
-                      {p.source && <span className="mt-0.5 block text-xs text-fg-subtle">{p.source}</span>}
+                      {p.source && <span className="mt-0.5 block text-xs text-fg-subtle">{sourceLabel(p.source, tr.lang)}</span>}
                       {/* на телефоне колонки площадки и сложности скрыты — показываем их под названием */}
                       <span className="mt-0.5 flex items-center gap-2 text-xs text-fg-subtle sm:hidden">
                         {p.platform.name} <DifficultyBadge value={p.difficulty} />
@@ -98,7 +100,7 @@ export async function ProblemList({ items, filters, total }: { items: Problem[];
                 <td className="hidden px-4 py-3 md:table-cell">
                   <div className="flex flex-wrap gap-1.5">
                     {p.tags.map((t) => (
-                      <TagLink key={t} tag={t} filters={filters} />
+                      <TagLink key={t} tag={t} filters={filters} lang={tr.lang} />
                     ))}
                   </div>
                 </td>

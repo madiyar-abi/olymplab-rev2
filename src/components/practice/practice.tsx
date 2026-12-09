@@ -20,6 +20,7 @@ import { SolvedMark } from "@/components/progress/solved-mark";
 import { useProgress } from "@/components/progress/provider";
 import { bookmarksStore, parseBookmarks, setBookmarks, useBookmarks } from "@/components/progress/bookmarks";
 import { useT } from "@/components/i18n";
+import { tagLabel } from "@/lib/i18n-data";
 
 const levels = Array.from({ length: 17 }, (_, i) => 800 + i * 100);
 const durations = [60, 90, 120];
@@ -120,7 +121,7 @@ function Setup({ tags }: { tags: string[] }) {
             <option value="">{tr("любая")}</option>
             {tags.map((t) => (
               <option key={t} value={t}>
-                {t}
+                {tagLabel(t, tr.lang)}
               </option>
             ))}
           </select>
@@ -196,7 +197,7 @@ function Running({ session }: { session: Session }) {
           <p className="text-xs text-fg-subtle">
             {finished ? (session.title ? tr("Тур завершён") : tr("Тренировка завершена")) : tr("Осталось")},{" "}
             {session.title ?? tr("уровень {0}", session.level)}
-            {session.tag && tr(", тема «{0}»", session.tag)}
+            {session.tag && tr(", тема «{0}»", tagLabel(session.tag, tr.lang))}
           </p>
           <p className="font-mono text-3xl font-medium tracking-tight tabular-nums" aria-live="off">
             {finished ? tr("{0} из {1}", solved, session.problems.length) : formatClock(end - now)}
@@ -280,7 +281,7 @@ function History({ items }: { items: HistoryItem[] }) {
           <li key={h.startedAt} className="flex items-center justify-between gap-3 py-2.5">
             <span className="text-fg-muted">
               {new Date(h.startedAt).toLocaleDateString(tr.locale, { day: "numeric", month: "long" })}, {h.title ?? tr("уровень {0}", h.level)}
-              {h.tag && tr(", тема «{0}»", h.tag)}
+              {h.tag && tr(", тема «{0}»", tagLabel(h.tag, tr.lang))}
             </span>
             <span className="font-mono text-xs">
               {h.solved} / {h.total}

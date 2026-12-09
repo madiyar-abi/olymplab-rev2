@@ -1,7 +1,7 @@
 "use client";
 
 import { use, useCallback, useEffect, useMemo, useState } from "react";
-import { Link, useT } from "@/components/i18n";
+import { Link, SourceText, useT } from "@/components/i18n";
 import { useRouter } from "@/components/i18n";
 import { Check, Copy, Loader2, X } from "lucide-react";
 import { supabaseBrowser } from "@/lib/supabase-browser";
@@ -11,6 +11,7 @@ import { useProgress } from "@/components/progress/provider";
 import { SolvedMark } from "@/components/progress/solved-mark";
 import { Avatar } from "@/components/discuss/avatar";
 import { Card } from "@/components/ui";
+import { pickLang } from "@/lib/i18n-data";
 
 export type PathLite = { slug: string; title: string; urls: string[] };
 type Group = { id: number; name: string; owner_id: string; invite_code: string; owner: { username: string } | null };
@@ -35,10 +36,10 @@ export function GroupView({ params, paths }: { params: Promise<{ id: string }>; 
     setTasks(list);
     const ids = list.filter((t) => t.kind === "problem").map((t) => t.ref);
     if (ids.length) {
-      const { data: ps } = await sb.from("problems").select("id, title, url").in("id", ids);
-      setProblems(Object.fromEntries((ps ?? []).map((p) => [p.id, { title: p.title, url: p.url }])));
+      const { data: ps } = await sb.from("problems").select("id, title, title_en, url").in("id", ids);
+      setProblems(Object.fromEntries((ps ?? []).map((p) => [p.id, { title: pickLang(tr.lang, p.title, p.title_en), url: p.url }])));
     }
-  }, [id]);
+  }, [id, tr.lang]);
 
   useEffect(() => {
     if (!viewer || !Number.isFinite(id)) return;
@@ -390,7 +391,7 @@ function MemberRow({ m, s, tasks, info, onRemove }: { m: Member; s?: MemberSolve
 function AddTask({ paths, tasks, onAdd }: { paths: PathLite[]; tasks: GroupTask[]; onAdd: (kind: "path" | "problem", ref: string) => void }) {
   const tr = useT();
   const [q, setQ] = useState("");
-  const [found, setFound] = useState<{ q: string; list: { id: string; title: string; source: string | null }[] }>({ q: "", list: [] });
+  const [found, setFound] = useState<{ q: string; list: { id: string; title: string; title_en: string; source: string | null }[] }>({ q: "", list: [] });
   const has = (kind: string, ref: string) => tasks.some((t) => t.kind === kind && t.ref === ref);
 
   useEffect(() => {
@@ -399,8 +400,8 @@ function AddTask({ paths, tasks, onAdd }: { paths: PathLite[]; tasks: GroupTask[
     const t = setTimeout(() => {
       supabaseBrowser()
         .from("problems")
-        .select("id, title, source")
-        .ilike("title", `%${term}%`)
+        .select("id, title, title_en, source")
+        .or(`title.ilike.%${term}%,title_en.ilike.%${term}%`)
         .limit(8)
         .then(({ data }) => setFound({ q: term, list: data ?? [] }));
     }, 250);
@@ -445,8 +446,8 @@ function AddTask({ paths, tasks, onAdd }: { paths: PathLite[]; tasks: GroupTask[
                   }}
                   className="flex w-full flex-col rounded px-2.5 py-1.5 text-left hover:bg-surface-hover disabled:opacity-50"
                 >
-                  <span className="truncate">{p.title}</span>
-                  {p.source && <span className="text-xs text-fg-subtle">{p.source}</span>}
+                  <span className="truncate">{pickLang(tr.lang, p.title, p.title_en)}</span>
+                  {p.source && <span className="text-xs text-fg-subtle"><SourceText source={p.source} /></span>}
                 </button>
               </li>
             ))}

@@ -8,7 +8,7 @@ export const generateMetadata = () => pageMeta({ path: "/practice", title: "Тр
 // Темы для выбора: теги, где задач с рейтингом хотя бы 30, кроме сборного «разное».
 export default async function PracticePage() {
   const tr = await getT();
-  const index = await getCatalogIndex();
+  const index = await getCatalogIndex(tr.lang);
   const counts = new Map<number, number>();
   for (const [, , , tags, rating] of index.rows) if (rating !== undefined) for (const t of tags) counts.set(t, (counts.get(t) ?? 0) + 1);
   const tags = [...counts]

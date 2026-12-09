@@ -5,6 +5,7 @@ import { Link, useT } from "@/components/i18n";
 import { Heart, Loader2, MessagesSquare } from "lucide-react";
 import { supabaseBrowser } from "@/lib/supabase-browser";
 import { timeAgo } from "@/lib/data";
+import { pickLang } from "@/lib/i18n-data";
 import { commentPreview } from "@/lib/comment-format";
 import { Card } from "@/components/ui";
 import { useAuth } from "@/components/auth/auth-provider";
@@ -17,14 +18,14 @@ type Row = {
   body: string;
   created_at: string;
   author: { username: string; avatar_url: string | null } | null;
-  problem: { id: string; title: string; platform: { name: string } } | null;
+  problem: { id: string; title: string; title_en: string; platform: { name: string; name_en: string } } | null;
   post: { id: number; title: string } | null;
 };
 type Like = { post_id: number; user_id: string; created_at: string; author: Row["author"]; post: { id: number; title: string } | null };
 type Item = Row | Like;
 
 const fields =
-  "id, body, created_at, author:profiles(username, avatar_url), problem:problems(id, title, platform:platforms!inner(name)), post:posts(id, title)";
+  "id, body, created_at, author:profiles(username, avatar_url), problem:problems(id, title, title_en, platform:platforms!inner(name, name_en)), post:posts(id, title)";
 
 // Лента обсуждений: все последние комментарии или, для вошедших, уведомления: ответы на мои комментарии,
 // комментарии и лайки под моими постами.
@@ -142,8 +143,8 @@ function List({ rows }: { rows: Item[] }) {
                   <div className="flex flex-wrap items-baseline gap-x-2 text-xs text-fg-subtle">
                     <span className="font-medium text-fg">{name}</span>
                     {r.problem ? tr("в задаче") : tr("в посте")}
-                    <span className="text-fg">{r.problem?.title ?? r.post?.title}</span>
-                    {r.problem && <span>· {r.problem.platform.name}</span>}
+                    <span className="text-fg">{r.problem ? pickLang(tr.lang, r.problem.title, r.problem.title_en) : r.post?.title}</span>
+                    {r.problem && <span>· {pickLang(tr.lang, r.problem.platform.name, r.problem.platform.name_en)}</span>}
                     <time dateTime={r.created_at} className="ml-auto">
                       {timeAgo(r.created_at, undefined, tr.lang)}
                     </time>

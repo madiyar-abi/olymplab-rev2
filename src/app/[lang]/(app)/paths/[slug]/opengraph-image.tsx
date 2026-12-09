@@ -15,8 +15,9 @@ export async function generateStaticParams() {
 
 export default async function Image({ params }: { params: Promise<{ lang: string; slug: string }> }) {
   const { lang, slug } = await params;
-  const t = makeT(isLang(lang) ? lang : "ru");
-  const path = await getPath(slug);
+  const l = isLang(lang) ? lang : "ru";
+  const t = makeT(l);
+  const path = await getPath(slug, l);
   const first = path?.problems.slice(0, 4) ?? [];
 
   return new ImageResponse(

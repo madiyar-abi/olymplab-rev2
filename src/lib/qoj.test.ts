@@ -18,6 +18,7 @@ describe("qojRows", () => {
     expect(row(ps, 1)).toEqual({
       id: "qoj-1",
       title: "Flight Routes",
+      title_en: "",
       platform_id: "usaco",
       url: "https://qoj.ac/problem/1",
       difficulty: "hard",
@@ -118,9 +119,9 @@ describe("qojRows with Russian titles", () => {
       { id: 7, title: "Flight Routes", tags: ["USACO 2023 December Gold"] },
     ];
     const lg: LuoguProblem[] = [{ pid: "P9478", name: "[NOI2023] 桂花树", difficulty: 7, tags: ["动态规划 DP"] }];
-    const rows = qojRows(ps, lg, { "6756": "Османтусовое дерево" });
-    expect(rows.find((r) => r.id === "qoj-6756")).toMatchObject({ title: "Османтусовое дерево (桂花树)", tags: ["дп"] });
-    expect(rows.find((r) => r.id === "qoj-7")?.title).toBe("Flight Routes");
+    const rows = qojRows(ps, lg, { "6756": "Османтусовое дерево" }, { "6756": "Osmanthus Tree" });
+    expect(rows.find((r) => r.id === "qoj-6756")).toMatchObject({ title: "Османтусовое дерево (桂花树)", title_en: "Osmanthus Tree (桂花树)", tags: ["дп"] });
+    expect(rows.find((r) => r.id === "qoj-7")).toMatchObject({ title: "Flight Routes", title_en: "" });
   });
 });
 
@@ -208,6 +209,7 @@ describe("ojuzRows", () => {
       {
         id: "ojuz-izho14_bank",
         title: "Bank",
+        title_en: "",
         platform_id: "izho",
         url: "https://oj.uz/problem/view/IZhO14_bank",
         difficulty: "hard",

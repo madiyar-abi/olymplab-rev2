@@ -198,8 +198,11 @@ export type Database = {
           id: string
           level: string
           name: string
+          name_en: string
           note: string
+          note_en: string
           period_note: string
+          period_note_en: string
           typical_month: number
           url: string
         }
@@ -208,8 +211,11 @@ export type Database = {
           id: string
           level: string
           name: string
+          name_en?: string
           note?: string
+          note_en?: string
           period_note?: string
+          period_note_en?: string
           typical_month: number
           url: string
         }
@@ -217,8 +223,11 @@ export type Database = {
           id?: string
           level?: string
           name?: string
+          name_en?: string
           note?: string
+          note_en?: string
           period_note?: string
+          period_note_en?: string
           typical_month?: number
           url?: string
         }
@@ -261,51 +270,63 @@ export type Database = {
       paths: {
         Row: {
           description: string
+          description_en: string
           level: string
           slug: string
           sort: number
           title: string
+          title_en: string
         }
         ComputedFields: never
         Insert: {
           description?: string
+          description_en?: string
           level: string
           slug: string
           sort?: number
           title: string
+          title_en?: string
         }
         Update: {
           description?: string
+          description_en?: string
           level?: string
           slug?: string
           sort?: number
           title?: string
+          title_en?: string
         }
         Relationships: []
       }
       platforms: {
         Row: {
           description: string
+          description_en: string
           id: string
           lang: string
           name: string
+          name_en: string
           sort: number
           url: string
         }
         ComputedFields: never
         Insert: {
           description?: string
+          description_en?: string
           id: string
           lang?: string
           name: string
+          name_en?: string
           sort?: number
           url: string
         }
         Update: {
           description?: string
+          description_en?: string
           id?: string
           lang?: string
           name?: string
+          name_en?: string
           sort?: number
           url?: string
         }
@@ -393,6 +414,7 @@ export type Database = {
           source: string | null
           tags: string[]
           title: string
+          title_en: string
           url: string
         }
         ComputedFields: never
@@ -407,6 +429,7 @@ export type Database = {
           source?: string | null
           tags?: string[]
           title: string
+          title_en?: string
           url: string
         }
         Update: {
@@ -420,6 +443,7 @@ export type Database = {
           source?: string | null
           tags?: string[]
           title?: string
+          title_en?: string
           url?: string
         }
         Relationships: [
@@ -592,6 +616,7 @@ export type Database = {
           source: string | null
           tags: string[]
           title: string
+          title_en: string
           url: string
         }[]
         SetofOptions: {
@@ -601,8 +626,19 @@ export type Database = {
           isSetofReturn: true
         }
       }
-      delete_my_account: { Args: Record<PropertyKey, never>; Returns: undefined }
-      group_by_code: { Args: { code: string }; Returns: { id: number; joined: boolean; name: string; owner: string }[] }
+      delete_my_account: {
+        Args: Record<PropertyKey, never>
+        Returns: undefined
+      }
+      group_by_code: {
+        Args: { code: string }
+        Returns: {
+          id: number
+          joined: boolean
+          name: string
+          owner: string
+        }[]
+      }
       in_group: { Args: { g: number }; Returns: boolean }
       is_admin: { Args: Record<PropertyKey, never>; Returns: boolean }
       join_group: { Args: { code: string }; Returns: number }

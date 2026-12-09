@@ -3,6 +3,7 @@ import type { Problem } from "@/lib/data";
 import { DifficultyBadge } from "./difficulty-badge";
 import { SolvedMark } from "./progress/solved-mark";
 import { DiscussLink } from "./discuss/discuss-link";
+import { SourceText, TagText } from "./i18n";
 
 export function PageHeader({ title, description }: { title: string; description?: string }) {
   return (
@@ -55,12 +56,18 @@ export function ProblemCard({ problem: p }: { problem: Problem }) {
         </span>
         <span className="shrink-0 text-xs text-fg-subtle">{p.platform.name}</span>
       </div>
-      {p.source && <p className="-mt-1.5 text-xs text-fg-subtle">{p.source}</p>}
+      {p.source && (
+        <p className="-mt-1.5 text-xs text-fg-subtle">
+          <SourceText source={p.source} />
+        </p>
+      )}
       <div className="mt-auto flex items-end gap-2">
         <div className="flex flex-1 flex-wrap items-center gap-2">
           <DifficultyBadge value={p.difficulty} />
           {p.tags.map((t) => (
-            <Tag key={t}>{t}</Tag>
+            <Tag key={t}>
+              <TagText tag={t} />
+            </Tag>
           ))}
         </div>
         <DiscussLink id={p.id} title={p.title} />

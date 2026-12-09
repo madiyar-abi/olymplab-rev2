@@ -65,3 +65,21 @@ test("английская версия: /en, переключатель язы�
   await page.locator('a[href^="/en/paths/"]').first().click();
   await expect(page).toHaveURL(/\/en\/paths\/[a-z-]+$/);
 });
+
+test("английская версия: данные из базы на английском", async ({ page }) => {
+  await page.goto("/en/paths");
+  await expect(page.getByText("Basics and implementation")).toBeVisible();
+  await expect(page.getByText("Основы и реализация")).toHaveCount(0);
+  await page.goto("/en/paths/dp");
+  await expect(page.getByRole("heading", { level: 1, name: "Dynamic programming" })).toBeVisible();
+  await page.goto("/en/problems/cses-1633");
+  await expect(page.getByRole("link", { name: "dp", exact: true })).toHaveAttribute("href", /tag=%D0%B4%D0%BF/); // фильтр по-прежнему по русскому тегу
+  await page.goto("/en/olympiads/roi");
+  await expect(page.getByText(/Final Stage, Day 1/).first()).toBeVisible();
+  await page.goto("/en/olympiads/joi");
+  await expect(page.getByText("Paint Color (ペンキの色)")).toBeVisible();
+  await page.goto("/en/platforms");
+  await expect(page.getByText("A classic collection of 300+ problems by topic.")).toBeVisible();
+  await page.goto("/paths");
+  await expect(page.getByText("Основы и реализация")).toBeVisible();
+});

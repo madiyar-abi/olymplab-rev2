@@ -25,7 +25,7 @@ export default async function ProblemsPage({ searchParams }: PageProps<"/[lang]/
 async function Results({ searchParams }: { searchParams: PageProps<"/[lang]/problems">["searchParams"] }) {
   const t = await getT();
   const filters = parseFilters(await searchParams);
-  const [{ items, total }, platforms] = await Promise.all([getProblemsPage(filters), getPlatforms()]);
+  const [{ items, total }, platforms] = await Promise.all([getProblemsPage(filters, t.lang), getPlatforms(t.lang)]);
   const pages = Math.max(1, Math.ceil(total / PAGE_SIZE));
 
   return (

@@ -10,7 +10,8 @@ import { TourList } from "@/components/archive/tour-list";
 import { getT, getLang } from "@/lib/i18n-server";
 
 async function load(id: string) {
-  const [platforms, rows] = await Promise.all([getPlatforms(), getArchive(id)]);
+  const lang = await getLang();
+  const [platforms, rows] = await Promise.all([getPlatforms(lang), getArchive(id, lang)]);
   const platform = platforms.find((p) => p.id === id);
   if (!platform || rows.length === 0) return null;
   return { platform, rows, years: groupArchive(rows) };

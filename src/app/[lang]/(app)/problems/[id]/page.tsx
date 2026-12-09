@@ -15,15 +15,16 @@ import { getLectureSlugs, getWalkthroughs } from "@/lib/lectures";
 import { getHint } from "@/lib/hints";
 import { Hint } from "@/components/problem/hint";
 import { getT, getLang } from "@/lib/i18n-server";
+import { sourceLabel, tagLabel } from "@/lib/i18n-data";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/problems/[id]">): Promise<Metadata> {
   const tr = await getT();
-  const p = await getProblem((await params).id);
+  const p = await getProblem((await params).id, tr.lang);
   if (!p) return {};
   return {
     title: `${p.title} (${p.platform.name})`,
     alternates: alternates(await getLang(), `/problems/${p.id}`),
-    description: tr("Задача «{0}» на {1}: {2}{3}. Обсуждение и разборы на olymplab.", p.title, p.platform.name, tr(difficultyLabel[p.difficulty]).toLowerCase(), p.tags.length ? `, ${p.tags.join(", ")}` : ""),
+    description: tr("Задача «{0}» на {1}: {2}{3}. Обсуждение и разборы на olymplab.", p.title, p.platform.name, tr(difficultyLabel[p.difficulty]).toLowerCase(), p.tags.length ? `, ${p.tags.map((t) => tagLabel(t, tr.lang)).join(", ")}` : ""),
   };
 }
 
@@ -34,9 +35,9 @@ export async function generateStaticParams() {
 
 export default async function ProblemPage({ params }: PageProps<"/[lang]/problems/[id]">) {
   const tr = await getT();
-  const p = await getProblem((await params).id);
+  const p = await getProblem((await params).id, tr.lang);
   if (!p) notFound();
-  const [similar, lectures, walkthroughs] = await Promise.all([getSimilarProblems(p), getLectureSlugs(), getWalkthroughs()]);
+  const [similar, lectures, walkthroughs] = await Promise.all([getSimilarProblems(p, tr.lang), getLectureSlugs(), getWalkthroughs()]);
   const walkthrough = walkthroughs[p.id];
   const hint = getHint(p.id);
 
@@ -55,7 +56,7 @@ export default async function ProblemPage({ params }: PageProps<"/[lang]/problem
           <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-fg-muted">
             {p.source ? (
               <Link href={`/olympiads/${p.platform.id}#y${tourYear(p.source)}`} className="hover:text-fg hover:underline">
-                {p.source}
+                {sourceLabel(p.source, tr.lang)}
               </Link>
             ) : (
               <span>{p.platform.name}</span>
@@ -74,7 +75,7 @@ export default async function ProblemPage({ params }: PageProps<"/[lang]/problem
               href={`/problems?tag=${encodeURIComponent(t)}`}
               className="rounded border border-border px-1.5 py-px font-mono text-[11px] text-fg-muted transition-colors hover:border-border-strong hover:text-fg"
             >
-              {t}
+              {tagLabel(t, tr.lang)}
             </Link>
           ))}
         </div>
@@ -140,7 +141,7 @@ export default async function ProblemPage({ params }: PageProps<"/[lang]/problem
       {similar.length > 0 && (
         <section className="mt-12">
           <h2 className="font-medium">{tr("Похожие задачи")}</h2>
-          <p className="mb-3 text-xs text-fg-subtle">{tr("Тег «{0}», та же сложность", p.tags[0])}</p>
+          <p className="mb-3 text-xs text-fg-subtle">{tr("Тег «{0}», та же сложность", tagLabel(p.tags[0], tr.lang))}</p>
           <Card className="overflow-hidden">
             <ul className="divide-y divide-border">
               {similar.map((s) => (

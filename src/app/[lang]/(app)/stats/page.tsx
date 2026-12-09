@@ -7,7 +7,7 @@ export const generateMetadata = () => pageMeta({ path: "/stats", title: "Ста�
 
 export default async function StatsPage() {
   const t = await getT();
-  const [index, paths] = await Promise.all([getCatalogIndex(), getPaths()]);
+  const [index, paths] = await Promise.all([getCatalogIndex(t.lang), getPaths(t.lang)]);
   return (
     <>
       <PageHeader title={t("Статистика")} description={t("Считается по никам и ручным отметкам из «Мой прогресс». Видна только вам.")} />
