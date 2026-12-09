@@ -90,3 +90,4 @@ for (int len : lens) cout << len << ' ' << cnt[len] << '\n';
 - [Хеши строк](http://e-maxx.ru/algo/string_hashes), [префикс-функция](http://e-maxx.ru/algo/prefix_function) и [Z-функция](http://e-maxx.ru/algo/z_function) — e-maxx.
 - [Хеширование](https://algorithmica.org/ru/hashing) и [поиск подстроки](https://algorithmica.org/ru/string-searching) — Algorithmica.
 - [String Hashing](https://usaco.guide/gold/hashing) — USACO Guide (англ.).
+- Следующая ступень — лекция [«Строки: продвинутые приёмы»](/paths/strings-advanced/lecture).

@@ -83,3 +83,4 @@ O(n·W). При `n = 100` и `W = 10⁵` это 10⁷ операций, что �
 
 - [Introduction to DP](https://usaco.guide/gold/intro-dp) — USACO Guide (англ.).
 - [Competitive Programmer's Handbook](https://cses.fi/book/book.pdf) — глава 7 про ДП, к ней подобраны задачи CSES (англ.).
+- Следующая ступень — лекция [«ДП: продвинутые приёмы»](/paths/dp-advanced/lecture).

@@ -139,3 +139,4 @@ if (how[B.first][B.second] == -1) {
 - [Обход в ширину](http://e-maxx.ru/algo/bfs), [в глубину](http://e-maxx.ru/algo/dfs), [Дейкстра](http://e-maxx.ru/algo/dijkstra) и [Флойд](http://e-maxx.ru/algo/floyd_warshall_algorithm) — e-maxx.
 - [Кратчайшие пути](https://algorithmica.org/ru/shortest-paths) и [обход в глубину](https://algorithmica.org/ru/dfs) — Algorithmica.
 - [Graph Traversal](https://usaco.guide/silver/graph-traversal) и [Shortest Paths](https://usaco.guide/gold/shortest-paths) — USACO Guide (англ.).
+- Следующая ступень — лекция [«Графы: продвинутые приёмы»](/paths/graphs-advanced/lecture).
