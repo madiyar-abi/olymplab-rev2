@@ -14,8 +14,10 @@ type Topic = { slug: string; title: string; level: Level; description: string; t
 // Порядок на странице «Темы»: сначала по уровню. Ручные темы (из seed.sql) тоже получают своё место.
 const order = [
   "basics", "sorting-greedy", "two-pointers", "constructive",
-  "binary-search", "dp", "graphs", "number-theory", "bitmasks", "strings", "combinatorics", "games", "trees", "trees-advanced",
-  "dp-advanced", "graphs-advanced", "strings-advanced", "range-queries", "range-queries-advanced", "dsu", "geometry", "interactive",
+  "binary-search", "dp", "graphs", "number-theory", "bitmasks", "strings", "combinatorics", "games", "trees",
+  // Продвинутый: сначала базовые темы, потом вторые ступени — каждая после своей базовой.
+  "range-queries", "dsu", "dp-advanced", "graphs-advanced", "trees-advanced", "strings-advanced",
+  "range-queries-advanced", "geometry", "interactive",
 ];
 
 const topics: Topic[] = [
