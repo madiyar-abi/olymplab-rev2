@@ -11,7 +11,7 @@ import { DiscussingNow } from "@/components/discuss/discussing-now";
 import { LocalTime } from "@/components/local-time";
 import { ExternalLink, PageHeader, ProblemCard } from "@/components/ui";
 
-export const metadata: Metadata = { title: "Обзор" };
+export const metadata: Metadata = { alternates: { canonical: "/overview" }, title: "Обзор" };
 
 export default async function OverviewPage() {
   const [featured, contests, paths, lectures] = await Promise.all([

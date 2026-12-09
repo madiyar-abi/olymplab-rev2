@@ -4,6 +4,7 @@ import { Practice } from "@/components/practice/practice";
 import { getCatalogIndex } from "@/lib/db";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/practice" },
   title: "Тренировка",
   description: "Мини-контест под ваш уровень: четыре нерешённые задачи и таймер.",
 };

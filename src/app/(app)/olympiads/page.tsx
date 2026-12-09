@@ -6,7 +6,7 @@ import { Card, ExternalLink, PageHeader } from "@/components/ui";
 import { LocalTime } from "@/components/local-time";
 import { ContestSolved } from "@/components/progress/contest-solved";
 
-export const metadata: Metadata = { title: "Олимпиады", description: "Ближайшие раунды Codeforces и главные олимпиады по информатике." };
+export const metadata: Metadata = { alternates: { canonical: "/olympiads" }, title: "Олимпиады", description: "Ближайшие раунды Codeforces и главные олимпиады по информатике." };
 
 export default async function OlympiadsPage() {
   const [olympiads, contests, recent] = await Promise.all([getOlympiads(), getUpcomingContests(), getRecentContests()]);

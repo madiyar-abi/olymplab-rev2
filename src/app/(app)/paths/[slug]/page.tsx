@@ -16,6 +16,7 @@ export async function generateMetadata({ params }: PageProps<"/paths/[slug]">): 
   if (!path) return {};
   return {
     title: path.title,
+    alternates: { canonical: `/paths/${path.slug}` },
     description: `${path.description} ${plural(path.problemCount, ["задача", "задачи", "задач"])} по порядку.`,
   };
 }

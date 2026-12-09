@@ -4,7 +4,7 @@ import { plural } from "@/lib/data";
 import { getPlatforms } from "@/lib/db";
 import { Card, ExternalLink, PageHeader } from "@/components/ui";
 
-export const metadata: Metadata = { title: "Платформы", description: "Где решать задачи: архивы, раунды и онлайн-судьи." };
+export const metadata: Metadata = { alternates: { canonical: "/platforms" }, title: "Платформы", description: "Где решать задачи: архивы, раунды и онлайн-судьи." };
 
 // Как решённые задачи попадают в прогресс.
 const sync: Record<string, string> = {

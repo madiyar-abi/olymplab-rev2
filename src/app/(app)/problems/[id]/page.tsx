@@ -16,6 +16,7 @@ export async function generateMetadata({ params }: PageProps<"/problems/[id]">):
   if (!p) return {};
   return {
     title: `${p.title} (${p.platform.name})`,
+    alternates: { canonical: `/problems/${p.id}` },
     description: `Задача «${p.title}» на ${p.platform.name}: ${difficultyLabel[p.difficulty].toLowerCase()}${
       p.tags.length ? `, ${p.tags.join(", ")}` : ""
     }. Обсуждение и разборы на olymplab.`,

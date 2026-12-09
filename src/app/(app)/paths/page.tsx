@@ -8,7 +8,7 @@ import { Card, PageHeader } from "@/components/ui";
 import { PathProgress } from "@/components/progress/path-progress";
 import { LectureReadMark } from "@/components/progress/lecture-read";
 
-export const metadata: Metadata = { title: "Темы", description: "Маршруты по темам олимпиадного программирования: задачи в порядке решения." };
+export const metadata: Metadata = { alternates: { canonical: "/paths" }, title: "Темы", description: "Маршруты по темам олимпиадного программирования: задачи в порядке решения." };
 
 const levels = ["Новичок", "Средний", "Продвинутый"];
 

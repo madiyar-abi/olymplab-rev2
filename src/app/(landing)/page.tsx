@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { getPaths, getPlatforms, getRatingHistogram, getUpcomingContests } from "@/lib/db";
@@ -7,6 +8,8 @@ import { ThemeToggle } from "@/components/theme-toggle";
 import { LocalTime } from "@/components/local-time";
 import { RatingLadder } from "@/components/rating-ladder";
 import { ContinueButton } from "@/components/landing/continue-button";
+
+export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 const levels = ["Новичок", "Средний", "Продвинутый"];
 

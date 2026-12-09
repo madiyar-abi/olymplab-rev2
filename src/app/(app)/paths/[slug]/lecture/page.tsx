@@ -14,6 +14,7 @@ export async function generateMetadata({
   if (!path) return {};
   return {
     title: `${path.title}: лекция`,
+    alternates: { canonical: `/paths/${path.slug}/lecture` },
     description: `Конспект темы «${path.title}»: идеи, шаблоны кода и типичные ошибки.`,
   };
 }

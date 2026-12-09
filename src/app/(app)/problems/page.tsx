@@ -9,7 +9,7 @@ import { ProblemList } from "./problem-list";
 import { Pagination } from "./pagination";
 import { HideSolvedToggle } from "@/components/progress/hide-solved";
 
-export const metadata: Metadata = { title: "Задачи", description: "Каталог задач Codeforces, AtCoder и CSES с фильтрами по сложности, площадке и тегам." };
+export const metadata: Metadata = { alternates: { canonical: "/problems" }, title: "Задачи", description: "Каталог задач Codeforces, AtCoder и CSES с фильтрами по сложности, площадке и тегам." };
 
 export default function ProblemsPage({ searchParams }: PageProps<"/problems">) {
   return (

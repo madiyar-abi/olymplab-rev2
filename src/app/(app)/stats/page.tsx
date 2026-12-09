@@ -4,6 +4,7 @@ import { getCatalogIndex, getPaths } from "@/lib/db";
 import { StatsView } from "@/components/progress/stats-view";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/stats" },
   title: "Статистика",
   description: "Сколько задач решено по сложности, площадкам, темам и тегам.",
 };
