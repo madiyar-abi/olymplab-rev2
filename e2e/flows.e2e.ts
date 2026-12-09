@@ -141,7 +141,7 @@ test("блоги: без входа редактор просит войти, ч
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Блоги");
 
   await page.goto("/blog/new");
-  await expect(page.getByText("Войдите через GitHub, чтобы писать посты.")).toBeVisible();
+  await expect(page.getByText("Войдите, чтобы писать посты.")).toBeVisible();
 
   // Несуществующий пост: 404 (при стриминге — метка noindex).
   const res = await page.goto("/blog/999999999");

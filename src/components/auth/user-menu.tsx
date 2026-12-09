@@ -15,15 +15,41 @@ function GithubIcon({ className }: { className?: string }) {
   );
 }
 
-export function SignInButton({ className = "" }: { className?: string }) {
-  const { signIn } = useAuth();
+function GoogleIcon({ className }: { className?: string }) {
   return (
-    <button
-      type="button"
-      onClick={signIn}
-      className={`inline-flex h-8 items-center gap-2 rounded-md border border-border px-2.5 text-fg-muted transition-colors hover:bg-surface-hover hover:text-fg ${className}`}
-    >
-      <GithubIcon className="size-4" />
+    <svg viewBox="0 0 24 24" aria-hidden className={className}>
+      <path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.4h6.5a5.6 5.6 0 0 1-2.4 3.6v3h3.9c2.3-2.1 3.5-5.2 3.5-8.7z" />
+      <path fill="#34A853" d="M12 24c3.2 0 6-1.1 8-2.9l-3.9-3c-1.1.7-2.5 1.2-4.1 1.2-3.1 0-5.8-2.1-6.7-5H1.3v3.1A12 12 0 0 0 12 24z" />
+      <path fill="#FBBC05" d="M5.3 14.3a7.2 7.2 0 0 1 0-4.6V6.6H1.3a12 12 0 0 0 0 10.8l4-3.1z" />
+      <path fill="#EA4335" d="M12 4.8c1.8 0 3.3.6 4.6 1.8l3.4-3.4A12 12 0 0 0 1.3 6.6l4 3.1c.9-2.8 3.6-4.9 6.7-4.9z" />
+    </svg>
+  );
+}
+
+const providerInfo = { github: { label: "GitHub", Icon: GithubIcon }, google: { label: "Google", Icon: GoogleIcon } };
+const buttonClass =
+  "inline-flex h-8 items-center gap-2 rounded-md border border-border px-2.5 text-fg-muted transition-colors hover:bg-surface-hover hover:text-fg";
+
+// Один провайдер — сразу кнопка; два — «Войти» раскрывается на месте в «GitHub» и «Google».
+export function SignInButton({ className = "" }: { className?: string }) {
+  const { signIn, providers } = useAuth();
+  const [choosing, setChoosing] = useState(false);
+  if (providers.length === 1 || choosing)
+    return (
+      <span className={`inline-flex gap-2 ${className}`}>
+        {providers.map((p) => {
+          const { label, Icon } = providerInfo[p];
+          return (
+            <button key={p} type="button" onClick={() => signIn(p)} className={buttonClass}>
+              <Icon className="size-4" />
+              {providers.length === 1 ? "Войти" : label}
+            </button>
+          );
+        })}
+      </span>
+    );
+  return (
+    <button type="button" onClick={() => setChoosing(true)} className={`${buttonClass} ${className}`}>
       Войти
     </button>
   );

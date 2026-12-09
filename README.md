@@ -81,7 +81,14 @@ node scripts/build-paths.mts
 1. На https://github.com/settings/applications/new создайте OAuth App. В поле callback URL укажите `https://<project-ref>.supabase.co/auth/v1/callback`.
 2. В `supabase/config.toml`, в секции `[auth.external.github]`, поставьте `enabled = true`. Затем выполните `SUPABASE_AUTH_EXTERNAL_GITHUB_CLIENT_ID=… SUPABASE_AUTH_EXTERNAL_GITHUB_SECRET=… supabase config push`. Можно и проще: вставить ключи в Supabase Dashboard, в разделе Authentication → Sign In / Providers → GitHub.
 
-Профиль создаётся триггером при первом входе. Ник берётся только из данных GitHub. Регистрация по email выключена, так что подделать ник нельзя. RLS даёт читать всем, а писать и удалять только свои комментарии. Лимит: 10 комментариев за 10 минут.
+Профиль создаётся триггером при первом входе. Ник берётся из GitHub (если занят — с хвостом из id), у вошедших через Google — `user-<id>`; сменить ник можно в профиле (латиница, цифры, `-` и `_`, 3–24 знака, уникален без учёта регистра). Ссылка на GitHub хранится отдельно (`github_login`), админы определяются по id (`admins.user_id`), так что смена ника прав не даёт. Регистрация по email выключена.
+
+### Вход через Google
+
+1. Google Cloud Console → APIs & Services → Credentials → Create credentials → OAuth client ID, тип Web application.
+2. Authorized redirect URI: `https://dzwuqgdovfuijlxjleip.supabase.co/auth/v1/callback`. На экране согласия (OAuth consent screen) — название olymplab и домен olymplab.dev.
+3. Client ID и Client secret — в `.env.local` как `SUPABASE_AUTH_EXTERNAL_GOOGLE_CLIENT_ID` и `SUPABASE_AUTH_EXTERNAL_GOOGLE_SECRET`.
+4. В `supabase/config.toml` поставить `enabled = true` у `[auth.external.google]` и выполнить `supabase config push` с этими переменными (и переменными GitHub). Кнопка «Google» появится сама: сайт читает список включённых провайдеров у Supabase. RLS даёт читать всем, а писать и удалять только свои комментарии. Лимит: 10 комментариев за 10 минут.
 
 Модерация: ники GitHub из таблицы `admins` могут удалять любые комментарии (функция `is_admin()` и RLS-политика). Добавить модератора:
 

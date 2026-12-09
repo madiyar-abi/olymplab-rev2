@@ -377,8 +377,8 @@ export function Comments({ target }: { target: CommentTarget }) {
           <div className="signin-prompt flex flex-col items-start gap-3 rounded-lg border border-border bg-bg-alt p-4 sm:flex-row sm:items-center">
             <p className="flex-1 text-fg-muted">
               {canSignIn
-                ? "Войдите через GitHub, чтобы написать комментарий."
-                : "Писать комментарии можно будет совсем скоро — подключаем вход через GitHub."}
+                ? "Войдите, чтобы написать комментарий."
+                : "Вход временно выключен, комментарии пока только для чтения."}
             </p>
             {canSignIn && <SignInButton />}
           </div>

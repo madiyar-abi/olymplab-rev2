@@ -54,7 +54,7 @@ export function PostEditor({ id }: { id?: number }) {
     return (
       <div className="flex flex-col items-start gap-3 rounded-lg border border-border bg-bg-alt p-4 sm:flex-row sm:items-center">
         <p className="flex-1 text-fg-muted">
-          {canSignIn ? "Войдите через GitHub, чтобы писать посты." : "Вход через GitHub временно выключен."}
+          {canSignIn ? "Войдите, чтобы писать посты." : "Вход временно выключен."}
         </p>
         {canSignIn && <SignInButton />}
       </div>

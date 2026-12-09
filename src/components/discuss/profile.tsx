@@ -16,7 +16,7 @@ import type { CatalogIndex } from "@/lib/stats";
 import { Avatar } from "./avatar";
 
 const select =
-  "id, username, avatar_url, created_at, banned_at, bio, location, cf_handle, atcoder_handle, " +
+  "id, username, avatar_url, created_at, banned_at, github_login, bio, location, cf_handle, atcoder_handle, " +
   "posts!posts_user_id_fkey(id, title, body, created_at, post_likes(count), comments(count)), " +
   "comments(id, body, created_at, problem:problems(id, title), post:posts(id, title))";
 
@@ -26,6 +26,7 @@ type Data = {
   avatar_url: string | null;
   created_at: string;
   banned_at: string | null;
+  github_login: string | null;
   bio: string;
   location: string;
   cf_handle: string;
@@ -46,7 +47,8 @@ const field =
 
 export function Profile({ params, index, paths }: { params: Promise<{ username: string }>; index: CatalogIndex; paths: PathLite[] }) {
   const username = decodeURIComponent(use(params).username);
-  const { viewer } = useAuth();
+  const { viewer, refreshViewer } = useAuth();
+  const router = useRouter();
   const [state, setState] = useState<{ for: string; data: Data | null; failed: boolean } | null>(null);
   const [editing, setEditing] = useState(false);
 
@@ -68,7 +70,7 @@ export function Profile({ params, index, paths }: { params: Promise<{ username: 
     return (
       <div className="flex flex-col items-start gap-3">
         <h1 className="text-xl font-semibold tracking-tight">Нет такого пользователя</h1>
-        <p className="text-fg-muted">Профиль появляется после первого входа на сайт через GitHub.</p>
+        <p className="text-fg-muted">Профиль появляется после первого входа на сайт. Если ник сменили, старая ссылка не работает.</p>
         <Link href="/discuss" className="text-fg underline underline-offset-2">
           К обсуждениям
         </Link>
@@ -102,7 +104,17 @@ export function Profile({ params, index, paths }: { params: Promise<{ username: 
             )}
           </div>
           {editing ? (
-            <ProfileForm data={p} onSaved={(patch) => (update(patch), setEditing(false))} onCancel={() => setEditing(false)} />
+            <ProfileForm
+              data={p}
+              onSaved={(patch) => {
+                setEditing(false);
+                if (patch.username === p.username) return update(patch);
+                // Новый ник — новый адрес профиля; меню тоже показывает ник.
+                refreshViewer();
+                router.replace(`/u/${encodeURIComponent(patch.username)}`);
+              }}
+              onCancel={() => setEditing(false)}
+            />
           ) : (
             <>
               {p.bio && <p className="mt-1 whitespace-pre-wrap break-words text-fg">{p.bio}</p>}
@@ -118,9 +130,11 @@ export function Profile({ params, index, paths }: { params: Promise<{ username: 
                     AtCoder: <span className="text-fg">{p.atcoder_handle}</span>
                   </a>
                 )}
-                <a href={`https://github.com/${p.username}`} target="_blank" rel="noreferrer" className="hover:text-fg">
-                  GitHub
-                </a>
+                {p.github_login && (
+                  <a href={`https://github.com/${p.github_login}`} target="_blank" rel="noreferrer" className="hover:text-fg">
+                    GitHub
+                  </a>
+                )}
               </div>
               <p className="mt-1 text-xs text-fg-subtle">
                 На сайте с {new Date(p.created_at).toLocaleDateString("ru-RU", { day: "numeric", month: "long", year: "numeric" })}
@@ -212,10 +226,12 @@ function CodeforcesHandle({ handle }: { handle: string }) {
   );
 }
 
-type Editable = Pick<Data, "bio" | "location" | "cf_handle" | "atcoder_handle">;
+type Editable = Pick<Data, "username" | "bio" | "location" | "cf_handle" | "atcoder_handle">;
+const USERNAME_RE = /^[A-Za-z0-9_-]{3,24}$/;
 
 function ProfileForm({ data, onSaved, onCancel }: { data: Data; onSaved: (patch: Editable) => void; onCancel: () => void }) {
   const [v, setV] = useState<Editable>({
+    username: data.username,
     bio: data.bio,
     location: data.location,
     cf_handle: data.cf_handle,
@@ -228,20 +244,39 @@ function ProfileForm({ data, onSaved, onCancel }: { data: Data; onSaved: (patch:
 
   async function save(e: React.FormEvent) {
     e.preventDefault();
-    const patch = { bio: v.bio.trim(), location: v.location.trim(), cf_handle: v.cf_handle.trim(), atcoder_handle: v.atcoder_handle.trim() };
+    const patch = {
+      username: v.username.trim(),
+      bio: v.bio.trim(),
+      location: v.location.trim(),
+      cf_handle: v.cf_handle.trim(),
+      atcoder_handle: v.atcoder_handle.trim(),
+    };
+    if (!USERNAME_RE.test(patch.username)) return setError("Ник на сайте: от 3 до 24 знаков, латиница, цифры, дефис и подчёркивание.");
     if (!HANDLE_RE.test(patch.cf_handle) || !HANDLE_RE.test(patch.atcoder_handle))
       return setError("В нике только латиница, цифры, точка, дефис и подчёркивание.");
     setSaving(true);
     setError("");
     const { error } = await supabaseBrowser().from("profiles").update(patch).eq("id", data.id);
     setSaving(false);
-    if (error) return setError(error.message.includes("banned") ? "Ваш аккаунт заблокирован модератором." : "Не удалось сохранить. Попробуйте ещё раз.");
+    if (error)
+      return setError(
+        error.message.includes("banned")
+          ? "Ваш аккаунт заблокирован модератором."
+          : error.code === "23505"
+            ? "Этот ник уже занят."
+            : "Не удалось сохранить. Попробуйте ещё раз.",
+      );
     onSaved(patch);
   }
 
   return (
     <>
     <form onSubmit={save} className="mt-3 flex flex-col gap-3">
+      <label className="flex flex-col gap-1 text-xs text-fg-muted">
+        Ник на сайте
+        <input value={v.username} onChange={set("username", 24)} className={`${field} text-sm`} />
+        <span className="text-fg-subtle">После смены старая ссылка на профиль перестанет работать.</span>
+      </label>
       <label className="flex flex-col gap-1 text-xs text-fg-muted">
         О себе
         <textarea value={v.bio} onChange={set("bio", 300)} rows={3} placeholder="Класс, любимые темы, к чему готовитесь" className={`${field} text-sm`} />

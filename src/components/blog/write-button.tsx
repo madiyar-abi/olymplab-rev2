@@ -5,7 +5,7 @@ import { PenLine } from "lucide-react";
 import { useAuth } from "@/components/auth/auth-provider";
 import { SignInButton } from "@/components/auth/user-menu";
 
-// «Написать пост» для вошедших; остальным — вход через GitHub.
+// «Написать пост» для вошедших; остальным — вход.
 export function WriteButton() {
   const { viewer, ready, canSignIn } = useAuth();
   if (!ready) return null;

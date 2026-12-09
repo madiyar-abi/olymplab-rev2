@@ -16,14 +16,17 @@ export type Database = {
     Tables: {
       admins: {
         Row: {
-          username: string
+          user_id: string
+          username: string | null
         }
         ComputedFields: never
         Insert: {
-          username: string
+          user_id: string
+          username?: string | null
         }
         Update: {
-          username?: string
+          user_id?: string
+          username?: string | null
         }
         Relationships: []
       }
@@ -337,6 +340,7 @@ export type Database = {
           bio: string
           cf_handle: string
           created_at: string
+          github_login: string | null
           id: string
           location: string
           username: string
@@ -349,6 +353,7 @@ export type Database = {
           bio?: string
           cf_handle?: string
           created_at?: string
+          github_login?: string | null
           id: string
           location?: string
           username: string
@@ -360,6 +365,7 @@ export type Database = {
           bio?: string
           cf_handle?: string
           created_at?: string
+          github_login?: string | null
           id?: string
           location?: string
           username?: string
