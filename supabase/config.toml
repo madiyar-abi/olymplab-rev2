@@ -327,7 +327,7 @@ secret = "env(SUPABASE_AUTH_EXTERNAL_GITHUB_SECRET)"
 # Вход через Google: ключи из Google Cloud (OAuth client, тип Web) лежат в .env.local, не в git.
 # Включается после того, как ключи появятся (см. README, раздел «Вход через Google»).
 [auth.external.google]
-enabled = false
+enabled = true
 client_id = "env(SUPABASE_AUTH_EXTERNAL_GOOGLE_CLIENT_ID)"
 secret = "env(SUPABASE_AUTH_EXTERNAL_GOOGLE_SECRET)"
 
