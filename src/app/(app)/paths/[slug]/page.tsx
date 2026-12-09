@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, BookOpen, Lightbulb } from "lucide-react";
+import { ArrowLeft, ArrowRight, BookOpen, Lightbulb } from "lucide-react";
 import { getPath, getPaths } from "@/lib/db";
 import { getLecture } from "@/lib/lectures";
 import { plural } from "@/lib/data";
@@ -29,8 +29,10 @@ export async function generateStaticParams() {
 
 export default async function PathPage({ params }: PageProps<"/paths/[slug]">) {
   const { slug } = await params;
-  const [path, lecture] = await Promise.all([getPath(slug), getLecture(slug)]);
+  const [path, lecture, paths] = await Promise.all([getPath(slug), getLecture(slug), getPaths()]);
   if (!path) notFound();
+  const index = paths.findIndex((p) => p.slug === slug);
+  const next = index >= 0 ? paths[index + 1] : undefined;
 
   return (
     <>
@@ -84,6 +86,18 @@ export default async function PathPage({ params }: PageProps<"/paths/[slug]">) {
           ))}
         </ol>
       </Card>
+      {next && (
+        <Link
+          href={`/paths/${next.slug}`}
+          className="group mt-6 flex items-center gap-3 rounded-lg border border-border p-4 transition-colors hover:border-border-strong hover:bg-surface-hover"
+        >
+          <span className="flex-1">
+            <span className="block text-fg-muted">Следующая тема</span>
+            <span className="font-medium text-fg">{next.title}</span>
+          </span>
+          <ArrowRight className="size-4 shrink-0 text-fg-subtle transition-colors group-hover:text-fg" />
+        </Link>
+      )}
     </>
   );
 }

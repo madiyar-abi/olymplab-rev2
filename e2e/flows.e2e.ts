@@ -75,3 +75,11 @@ test("задача, разобранная в лекции, ссылается �
   await expect(page).toHaveURL(/\/paths\/graphs\/lecture#/);
   expect(decodeURIComponent(new URL(page.url()).hash)).toBe("#разбор-labyrinth");
 });
+
+test("тема ведёт к следующей по порядку изучения, у последней ссылки нет", async ({ page }) => {
+  await page.goto("/paths/basics");
+  await page.getByRole("link", { name: /Следующая тема/ }).click();
+  await expect(page).toHaveURL(/\/paths\/brute-force$/);
+  await page.goto("/paths/techniques");
+  await expect(page.getByRole("link", { name: /Следующая тема/ })).toHaveCount(0);
+});
