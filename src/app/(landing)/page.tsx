@@ -197,6 +197,9 @@ export default async function LandingPage() {
             <Link href="/stats" className="hover:text-fg">
               Статистика
             </Link>
+            <Link href="/privacy" className="hover:text-fg">
+              Персональные данные
+            </Link>
           </nav>
         </div>
       </footer>

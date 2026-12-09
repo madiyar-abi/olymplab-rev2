@@ -2,6 +2,7 @@
 
 import { use, useEffect, useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { Loader2, MapPin } from "lucide-react";
 import { supabaseBrowser } from "@/lib/supabase-browser";
 import { plural, timeAgo } from "@/lib/data";
@@ -235,6 +236,7 @@ function ProfileForm({ data, onSaved, onCancel }: { data: Data; onSaved: (patch:
   }
 
   return (
+    <>
     <form onSubmit={save} className="mt-3 flex flex-col gap-3">
       <label className="flex flex-col gap-1 text-xs text-fg-muted">
         О себе
@@ -269,5 +271,53 @@ function ProfileForm({ data, onSaved, onCancel }: { data: Data; onSaved: (patch:
         {error && <span className="text-rose-500">{error}</span>}
       </div>
     </form>
+    <DeleteAccount />
+    </>
+  );
+}
+
+// Удаление аккаунта: профиль, посты, комментарии, лайки и облачный прогресс. Прогресс в этом браузере остаётся.
+function DeleteAccount() {
+  const { signOut } = useAuth();
+  const router = useRouter();
+  const [step, setStep] = useState<"idle" | "confirm" | "deleting" | "failed">("idle");
+
+  async function remove() {
+    setStep("deleting");
+    const { error } = await supabaseBrowser().rpc("delete_my_account");
+    if (error) return setStep("failed");
+    await signOut();
+    router.push("/overview");
+  }
+
+  if (step === "idle")
+    return (
+      <button type="button" onClick={() => setStep("confirm")} className="mt-6 self-start text-xs text-fg-subtle hover:text-rose-500">
+        Удалить аккаунт
+      </button>
+    );
+  return (
+    <div className="mt-6 rounded-md border border-rose-500/40 p-3">
+      <p className="text-fg">Удалить аккаунт навсегда?</p>
+      <p className="mt-1 text-fg-muted">
+        Исчезнут профиль, посты, комментарии (вместе с ответами на них), лайки и прогресс в аккаунте. Вернуть их будет нельзя. Прогресс в
+        этом браузере останется.
+      </p>
+      <div className="mt-3 flex items-center gap-3">
+        <button
+          type="button"
+          onClick={remove}
+          disabled={step === "deleting"}
+          className="inline-flex h-8 items-center gap-1.5 rounded-md bg-rose-600 px-3 font-medium text-white transition-opacity hover:opacity-90 disabled:opacity-60"
+        >
+          {step === "deleting" && <Loader2 className="size-3.5 animate-spin" />}
+          Удалить навсегда
+        </button>
+        <button type="button" onClick={() => setStep("idle")} className="text-fg-muted hover:text-fg">
+          Отмена
+        </button>
+        {step === "failed" && <span className="text-rose-500">Не удалось удалить. Попробуйте ещё раз.</span>}
+      </div>
+    </div>
   );
 }

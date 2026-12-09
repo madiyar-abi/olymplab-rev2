@@ -6,6 +6,7 @@ import { AxeBuilder } from "@axe-core/playwright";
 const pages = [
   ["/", "Олимпиадное программирование"],
   ["/overview", "Обзор"],
+  ["/privacy", "Персональные данные"],
   ["/paths", "Темы"],
   ["/paths/dp", "Динамическое программирование"],
   ["/paths/graphs/lecture", "Графы"],

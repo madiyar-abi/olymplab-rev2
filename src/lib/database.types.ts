@@ -439,6 +439,7 @@ export type Database = {
           isSetofReturn: true
         }
       }
+      delete_my_account: { Args: Record<PropertyKey, never>; Returns: undefined }
       is_admin: { Args: Record<PropertyKey, never>; Returns: boolean }
     }
     Enums: {

@@ -1,7 +1,11 @@
 "use client";
 
+import { useEffect } from "react";
+import { reportError } from "@/lib/report-error";
+
 // Ошибка внутри раздела: шапка и меню остаются, вместо страницы — сообщение и повтор.
-export default function Error({ retry }: { error: unknown; retry: () => void }) {
+export default function Error({ error, retry }: { error: unknown; retry: () => void }) {
+  useEffect(() => reportError(error, "page"), [error]);
   return (
     <div className="grid min-h-[50vh] place-items-center text-center">
       <div className="flex flex-col items-center gap-3">

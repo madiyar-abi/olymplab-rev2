@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import { Inter, Geist_Mono, JetBrains_Mono } from "next/font/google";
 import { preconnect } from "react-dom";
+import { Analytics } from "@vercel/analytics/next";
+import { SpeedInsights } from "@vercel/speed-insights/next";
+import { ErrorReporter } from "@/components/error-reporter";
 import "./globals.css";
 
 const inter = Inter({
@@ -44,7 +47,18 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
-      <body className="h-full font-sans text-sm">{children}</body>
+      <body className="h-full font-sans text-sm">
+        {children}
+        {/* Посещения и скорость без cookie; скрипты отдаёт только Vercel, поэтому локально и в CI их нет. */}
+        {process.env.VERCEL && (
+          <>
+            <Analytics />
+            <SpeedInsights />
+          </>
+        )}
+        {/* Ошибки браузера — в логи. */}
+        <ErrorReporter />
+      </body>
     </html>
   );
 }

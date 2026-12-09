@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { LogOut, NotebookPen, UserRound } from "lucide-react";
+import { LogOut, NotebookPen, ShieldCheck, UserRound } from "lucide-react";
 import { Avatar } from "@/components/discuss/avatar";
 import { useAuth } from "./auth-provider";
 
@@ -59,6 +59,7 @@ export function UserMenu() {
         {[
           { href: `/u/${encodeURIComponent(viewer.username)}`, label: "Мой профиль", Icon: UserRound },
           { href: "/blog/new", label: "Написать пост", Icon: NotebookPen },
+          { href: "/privacy", label: "Персональные данные", Icon: ShieldCheck },
         ].map(({ href, label, Icon }) => (
           <Link
             key={href}

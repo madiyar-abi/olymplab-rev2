@@ -1,7 +1,11 @@
 "use client";
 
+import { useEffect } from "react";
+import { reportError } from "@/lib/report-error";
+
 // Последний рубеж: сломался сам корневой layout. Стили приложения сюда не доходят — всё inline.
-export default function GlobalError({ retry }: { error: unknown; retry: () => void }) {
+export default function GlobalError({ error, retry }: { error: unknown; retry: () => void }) {
+  useEffect(() => reportError(error, "root"), [error]);
   return (
     <html lang="ru">
       <body
