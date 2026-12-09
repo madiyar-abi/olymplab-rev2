@@ -111,6 +111,19 @@ describe("qojRows", () => {
   });
 });
 
+describe("qojRows with Russian titles", () => {
+  it("puts the translation first and keeps the original for search; the Luogu match still uses the original", () => {
+    const ps: QojProblem[] = [
+      { id: 6756, title: "桂花树", tags: ["NOI 2023 Day 1"] },
+      { id: 7, title: "Flight Routes", tags: ["USACO 2023 December Gold"] },
+    ];
+    const lg: LuoguProblem[] = [{ pid: "P9478", name: "[NOI2023] 桂花树", difficulty: 7, tags: ["动态规划 DP"] }];
+    const rows = qojRows(ps, lg, { "6756": "Османтусовое дерево" });
+    expect(rows.find((r) => r.id === "qoj-6756")).toMatchObject({ title: "Османтусовое дерево (桂花树)", tags: ["дп"] });
+    expect(rows.find((r) => r.id === "qoj-7")?.title).toBe("Flight Routes");
+  });
+});
+
 describe("qojRows with Luogu", () => {
   const lg = (pid: string, name: string, difficulty: number, tags: string[]): LuoguProblem => ({ pid, name, difficulty, tags });
 

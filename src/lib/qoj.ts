@@ -205,7 +205,8 @@ function roiByPosition(problems: QojProblem[], luogu: LuoguProblem[]): Map<numbe
   return out;
 }
 
-export function qojRows(problems: QojProblem[], luogu: LuoguProblem[] = []): QojRow[] {
+// ru — переводы названий по id QOJ: «Османтусовое дерево (桂花树)», оригинал остаётся для поиска.
+export function qojRows(problems: QojProblem[], luogu: LuoguProblem[] = [], ru: Record<string, string> = {}): QojRow[] {
   const findLuogu = luoguIndex(luogu);
   const roi = roiByPosition(problems, luogu);
   const matched = problems
@@ -222,7 +223,7 @@ export function qojRows(problems: QojProblem[], luogu: LuoguProblem[] = []): Qoj
     if (p.tags.some((t) => t === "Interactive" || t === "Communication")) tags.add("интерактив");
     return {
       id: `qoj-${p.id}`,
-      title: p.title,
+      title: ru[p.id] ? `${ru[p.id]} (${p.title})` : p.title,
       platform_id: m.platform,
       url: `https://qoj.ac/problem/${p.id}`,
       difficulty: (lg && luoguDifficulty(lg.difficulty)) || (pos < m.medium ? "medium" : "hard"),

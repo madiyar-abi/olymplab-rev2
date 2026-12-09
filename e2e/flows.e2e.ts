@@ -19,6 +19,15 @@ test("поиск по олимпиаде находит задачи с исто
   await expect(page.getByRole("link", { name: "дп", exact: true })).toHaveAttribute("href", /tag=/);
 });
 
+test("китайская задача ищется по русскому названию и по оригиналу", async ({ page }) => {
+  await page.goto("/problems");
+  const search = page.getByPlaceholder("Задача или олимпиада");
+  await search.fill("Османтусовое");
+  await expect(page.getByRole("link", { name: "Османтусовое дерево (桂花树)" }).first()).toBeVisible();
+  await search.fill("桂花树");
+  await expect(page.getByRole("link", { name: "Османтусовое дерево (桂花树)" }).first()).toBeVisible();
+});
+
 test("⌘K находит раздел лекции и ведёт к нему", async ({ page }) => {
   await page.goto("/problems");
   await page.getByRole("button", { name: /Поиск/ }).click();
