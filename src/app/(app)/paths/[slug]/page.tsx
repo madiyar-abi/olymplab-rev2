@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, BookOpen } from "lucide-react";
+import { ArrowLeft, BookOpen, Lightbulb } from "lucide-react";
 import { getPath, getPaths } from "@/lib/db";
 import { getLecture } from "@/lib/lectures";
 import { plural } from "@/lib/data";
@@ -10,6 +10,7 @@ import { SolvedMark } from "@/components/progress/solved-mark";
 import { PathProgress } from "@/components/progress/path-progress";
 import { LectureReadMark } from "@/components/progress/lecture-read";
 import { DiscussLink } from "@/components/discuss/discuss-link";
+import { getHint } from "@/lib/hints";
 
 export async function generateMetadata({ params }: PageProps<"/paths/[slug]">): Promise<Metadata> {
   const path = await getPath((await params).slug);
@@ -66,6 +67,18 @@ export default async function PathPage({ params }: PageProps<"/paths/[slug]">) {
                 <DifficultyBadge value={p.difficulty} />
               </span>
               <span className="hidden w-20 text-right text-xs text-fg-subtle sm:inline">{p.platform.name}</span>
+              {getHint(p.id) ? (
+                <Link
+                  href={`/problems/${p.id}#hint`}
+                  aria-label={`Подсказка: ${p.title}`}
+                  title="Подсказка"
+                  className="inline-flex size-7 shrink-0 items-center justify-center rounded-md text-fg-subtle transition-colors hover:bg-surface-hover hover:text-fg"
+                >
+                  <Lightbulb className="size-3.5" />
+                </Link>
+              ) : (
+                <span className="size-7 shrink-0" aria-hidden />
+              )}
               <DiscussLink id={p.id} title={p.title} />
             </li>
           ))}

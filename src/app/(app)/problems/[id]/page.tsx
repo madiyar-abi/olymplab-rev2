@@ -10,6 +10,8 @@ import { SolvedMark } from "@/components/progress/solved-mark";
 import { BookmarkButton } from "@/components/progress/bookmarks";
 import { Comments } from "@/components/discuss/comments";
 import { getLectureSlugs } from "@/lib/lectures";
+import { getHint } from "@/lib/hints";
+import { Hint } from "@/components/problem/hint";
 
 export async function generateMetadata({ params }: PageProps<"/problems/[id]">): Promise<Metadata> {
   const p = await getProblem((await params).id);
@@ -32,6 +34,7 @@ export default async function ProblemPage({ params }: PageProps<"/problems/[id]"
   const p = await getProblem((await params).id);
   if (!p) notFound();
   const [similar, lectures] = await Promise.all([getSimilarProblems(p), getLectureSlugs()]);
+  const hint = getHint(p.id);
 
   return (
     <div className="max-w-3xl">
@@ -79,6 +82,8 @@ export default async function ProblemPage({ params }: PageProps<"/problems/[id]"
         </a>
         <BookmarkButton id={p.id} title={p.title} />
       </div>
+
+      {hint && <Hint text={hint} />}
 
       {p.paths.map((path) => (
         <div

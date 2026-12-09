@@ -46,3 +46,17 @@ test("тренировка по теме из адреса", async ({ page }) =>
   await page.goto("/practice?tag=графы");
   await expect(page.getByLabel("Тема")).toHaveValue("графы");
 });
+
+test("подсказка: из списка темы открыта сразу, на странице задачи раскрывается", async ({ page }) => {
+  await page.goto("/paths/dp");
+  await page.getByRole("link", { name: "Подсказка: Dice Combinations" }).click();
+  await expect(page).toHaveURL(/\/problems\/cses-1633#hint$/);
+  await expect(page.locator("details#hint")).toHaveAttribute("open", "");
+  await expect(page.getByText("dp[s] = dp[s−1]")).toBeVisible();
+
+  await page.goto("/problems/cses-1634");
+  const hint = page.locator("details#hint");
+  await expect(hint).not.toHaveAttribute("open", "");
+  await hint.locator("summary").click();
+  await expect(hint).toHaveAttribute("open", "");
+});
