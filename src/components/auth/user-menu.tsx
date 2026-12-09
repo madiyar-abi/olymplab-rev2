@@ -1,6 +1,7 @@
 "use client";
 
-import { LogOut } from "lucide-react";
+import Link from "next/link";
+import { LogOut, NotebookPen, UserRound } from "lucide-react";
 import { Avatar } from "@/components/discuss/avatar";
 import { useAuth } from "./auth-provider";
 
@@ -55,6 +56,19 @@ export function UserMenu() {
         <p className="truncate px-2.5 py-2 text-xs text-fg-muted">
           Вы вошли как <span className="text-fg">{viewer.username}</span>
         </p>
+        {[
+          { href: `/u/${encodeURIComponent(viewer.username)}`, label: "Мой профиль", Icon: UserRound },
+          { href: "/blog/new", label: "Написать пост", Icon: NotebookPen },
+        ].map(({ href, label, Icon }) => (
+          <Link
+            key={href}
+            href={href}
+            onClick={() => document.getElementById("user-menu")?.hidePopover()}
+            className="flex w-full items-center gap-2 rounded-md px-2.5 py-2 text-fg-muted transition-colors hover:bg-surface-hover hover:text-fg"
+          >
+            <Icon className="size-4" /> {label}
+          </Link>
+        ))}
         <button
           type="button"
           onClick={signOut}
