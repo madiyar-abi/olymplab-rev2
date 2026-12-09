@@ -4,6 +4,7 @@ import { getOlympiads, getRecentContests, getUpcomingContests } from "@/lib/db";
 import { CalendarPlus } from "lucide-react";
 import { Card, ExternalLink, PageHeader } from "@/components/ui";
 import { LocalTime } from "@/components/local-time";
+import { ContestSolved } from "@/components/progress/contest-solved";
 
 export const metadata: Metadata = { title: "Олимпиады", description: "Ближайшие раунды Codeforces и главные олимпиады по информатике." };
 
@@ -81,7 +82,9 @@ export default async function OlympiadsPage() {
                   <ExternalLink href={c.url} className="min-w-0">
                     <span className="truncate">{c.name}</span>
                   </ExternalLink>
-                  <span className="block text-xs text-fg-subtle">{c.platform}</span>
+                  <span className="flex items-center gap-2 text-xs text-fg-subtle">
+                    {c.platform} <ContestSolved id={c.id} />
+                  </span>
                 </span>
                 <span className="shrink-0 font-mono text-xs text-fg-muted">
                   <LocalTime iso={c.start} />

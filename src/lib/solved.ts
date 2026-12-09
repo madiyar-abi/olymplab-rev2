@@ -40,3 +40,14 @@ export function solvedKeysFromAtcoder(json: unknown): string[] {
   }
   return [...keys];
 }
+
+// Сколько задач раунда решено: id раунда как в contests.ts (cf-2287, atcoder-abc487).
+// У AtCoder id задачи — «<контест>_<буква>», дефисы в id контеста заменяются на «_».
+export function countSolvedInContest(keys: Iterable<string>, contestId: string): number {
+  const m = /^(cf|atcoder)-(.+)$/.exec(contestId);
+  if (!m) return 0;
+  const prefix = m[1] === "cf" ? `cf:${m[2]}/` : `at:${m[2].replace(/-/g, "_")}_`;
+  let n = 0;
+  for (const k of keys) if (k.startsWith(prefix)) n++;
+  return n;
+}

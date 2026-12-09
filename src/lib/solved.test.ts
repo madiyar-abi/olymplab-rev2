@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { problemKey, solvedKeysFromAtcoder, solvedKeysFromCodeforces } from "./solved";
+import { countSolvedInContest, problemKey, solvedKeysFromAtcoder, solvedKeysFromCodeforces } from "./solved";
 
 describe("problemKey", () => {
   it("maps each platform to a stable key", () => {
@@ -44,3 +44,14 @@ describe("solvedKeysFromAtcoder", () => {
   });
   it("returns [] for a malformed response", () => expect(solvedKeysFromAtcoder({})).toEqual([]));
 });
+
+describe("countSolvedInContest", () => {
+  const keys = ["cf:2287/A", "cf:2287/B1", "cf:228/A", "at:abc487_a", "at:abc487_c", "at:abc4870_a", "cses:1068"];
+  it("counts keys of the round's problems", () => {
+    expect(countSolvedInContest(keys, "cf-2287")).toBe(2);
+    expect(countSolvedInContest(keys, "atcoder-abc487")).toBe(2);
+    expect(countSolvedInContest(keys, "atcoder-arc200")).toBe(0);
+    expect(countSolvedInContest(keys, "unknown")).toBe(0);
+  });
+});
+

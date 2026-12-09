@@ -1,7 +1,7 @@
 "use client";
 
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, useSyncExternalStore } from "react";
-import { problemKey } from "@/lib/solved";
+import { countSolvedInContest, problemKey } from "@/lib/solved";
 import * as store from "./store";
 import { daysFromHours, localOffset } from "@/lib/activity";
 
@@ -12,6 +12,7 @@ type Progress = {
   saveHandles: (h: store.Handles) => void;
   isSolved: (url: string) => boolean;
   isManual: (url: string) => boolean;
+  solvedInContest: (contestId: string) => number; // id как в contests.ts: cf-2287, atcoder-abc487
   toggleManual: (url: string) => void;
   syncedCount: number;
   manualCount: number;
@@ -70,6 +71,7 @@ export function ProgressProvider({ children }: { children: React.ReactNode }) {
       },
       isSolved: (url) => synced.has(keyOf(url)) || manualSet.has(keyOf(url)),
       isManual: (url) => manualSet.has(keyOf(url)) && !synced.has(keyOf(url)),
+      solvedInContest: (id) => countSolvedInContest(new Set([...synced, ...manualSet]), id),
       toggleManual: (url) => {
         const k = keyOf(url);
         store.setManual(manualSet.has(k) ? manual.filter((x) => x !== k) : [...manual, k]);
