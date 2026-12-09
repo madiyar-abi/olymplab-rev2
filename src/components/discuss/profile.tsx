@@ -335,9 +335,14 @@ function DeleteAccount() {
 
   if (step === "idle")
     return (
-      <button type="button" onClick={() => setStep("confirm")} className="mt-6 self-start text-xs text-fg-subtle hover:text-rose-500">
-        {t("Удалить аккаунт")}
-      </button>
+      <div className="mt-6 flex items-center gap-4 text-xs text-fg-subtle">
+        <button type="button" onClick={() => setStep("confirm")} className="hover:text-rose-500">
+          {t("Удалить аккаунт")}
+        </button>
+        <Link href="/privacy" className="hover:text-fg">
+          {t("Персональные данные")}
+        </Link>
+      </div>
     );
   return (
     <div className="mt-6 rounded-md border border-rose-500/40 p-3">

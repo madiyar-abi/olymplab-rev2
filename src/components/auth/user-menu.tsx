@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { Link, useT } from "@/components/i18n";
-import { Flag, LogOut, NotebookPen, ShieldCheck, UserRound, Users } from "lucide-react";
+import { Flag, LogOut, NotebookPen, UserRound, Users } from "lucide-react";
 import { supabaseBrowser } from "@/lib/supabase-browser";
 import { Avatar } from "@/components/discuss/avatar";
 import { useAuth } from "./auth-provider";
@@ -90,7 +90,6 @@ export function UserMenu() {
           { href: `/u/${encodeURIComponent(viewer.username)}`, label: t("Мой профиль"), Icon: UserRound },
           { href: "/groups", label: t("Мои группы"), Icon: Users },
           { href: "/blog/new", label: t("Написать пост"), Icon: NotebookPen },
-          { href: "/privacy", label: t("Персональные данные"), Icon: ShieldCheck },
         ].map(({ href, label, Icon }) => (
           <Link
             key={href}
