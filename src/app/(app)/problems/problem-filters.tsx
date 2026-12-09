@@ -6,6 +6,23 @@ import { LayoutGrid, List, Search, Shuffle, X } from "lucide-react";
 import { difficultyLabel, type Difficulty, type Platform } from "@/lib/data";
 import { rankBands, rangeLabel } from "@/lib/ranks";
 import { filtersToQuery, type ProblemFilters as Filters } from "@/lib/catalog";
+import { useProgress } from "@/components/progress/provider";
+
+// Вкладку открываем сразу по клику (иначе её заблокирует браузер), адрес подставляем после ответа.
+async function openRandomUnsolved(query: string, isSolved: (url: string) => boolean) {
+  const tab = window.open("about:blank", "_blank");
+  if (tab) tab.opener = null;
+  try {
+    const { urls } = (await fetch(`/api/random${query}`).then((r) => r.json())) as { urls: string[] };
+    const pool = urls.filter((u) => !isSolved(u));
+    const from = pool.length ? pool : urls;
+    const url = from[Math.floor(Math.random() * from.length)];
+    if (url && tab) tab.location.href = url;
+    else tab?.close();
+  } catch {
+    tab?.close();
+  }
+}
 
 const control =
   "h-8 rounded-md border border-border bg-transparent px-3 text-fg outline-none transition-colors hover:border-border-strong focus:border-border-strong";
@@ -14,6 +31,7 @@ export function ProblemFilters({ filters, platforms }: { filters: Filters; platf
   const router = useRouter();
   const pathname = usePathname();
   const [pending, startTransition] = useTransition();
+  const { isSolved } = useProgress();
   const [query, setQuery] = useState(filters.q ?? "");
   const [pushedQ, setPushedQ] = useState(filters.q ?? "");
   const [seenQ, setSeenQ] = useState(filters.q ?? "");
@@ -142,9 +160,14 @@ export function ProblemFilters({ filters, platforms }: { filters: Filters; platf
           })}
         </div>
         <a
-          href={`/api/random${filtersToQuery(filters, { page: 1, view: "list" })}`}
+          href={`/api/random${filtersToQuery(filters, { page: 1, view: "list" }) || "?"}&go=1`}
           target="_blank"
           rel="noreferrer"
+          onClick={(e) => {
+            e.preventDefault();
+            openRandomUnsolved(filtersToQuery(filters, { page: 1, view: "list" }), isSolved);
+          }}
+          title="Случайная нерешённая задача под текущие фильтры"
           className="inline-flex h-8 items-center gap-2 rounded-md bg-accent px-3 font-medium text-accent-fg transition-[opacity,transform] hover:opacity-90 active:scale-95"
         >
           <Shuffle className="size-3.5" />

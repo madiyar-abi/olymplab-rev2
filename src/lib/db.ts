@@ -93,12 +93,14 @@ export async function getProblemsPage(f: ProblemFilters): Promise<{ items: Probl
 }
 
 // Случайная задача под фильтры (для кнопки «Случайная»). Не кэшируется.
-export async function getRandomProblemUrl(f: Omit<ProblemFilters, "page" | "view">): Promise<string | null> {
+// Случайное окно из n задач под фильтры (в порядке mix — md5 от id, то есть перемешанном).
+// Браузер выбирает из него нерешённую.
+export async function getRandomProblemUrls(f: Omit<ProblemFilters, "page" | "view">, n = 50): Promise<string[]> {
   const { count } = await applyFilters(supabase.from("problems").select("id", { count: "exact", head: true }), f);
-  if (!count) return null;
-  const offset = Math.floor(Math.random() * count);
-  const { data } = await applyFilters(supabase.from("problems").select("url"), f).order("id").range(offset, offset);
-  return data?.[0]?.url ?? null;
+  if (!count) return [];
+  const offset = Math.floor(Math.random() * Math.max(1, count - n + 1));
+  const { data } = await applyFilters(supabase.from("problems").select("url"), f).order("mix").range(offset, offset + n - 1);
+  return (data ?? []).map((p) => p.url);
 }
 
 // «Подборка на сегодня»: одинакова для всех в течение суток (см. функцию daily_problems в БД).
