@@ -233,3 +233,19 @@ export function qojRows(problems: QojProblem[], luogu: LuoguProblem[] = [], ru: 
     };
   });
 }
+
+// IZhO 2011–2014 с oj.uz (content/ojuz.json): на QOJ их нет. Дней в источнике нет, задачи — все сложные, как у IZhO с QOJ.
+export type OjuzProblem = { code: string; title: string; year: number };
+
+export const ojuzRows = (problems: OjuzProblem[]): QojRow[] =>
+  problems.map((p) => ({
+    id: `ojuz-${p.code.toLowerCase()}`,
+    title: p.title,
+    platform_id: "izho",
+    url: `https://oj.uz/problem/view/${p.code}`,
+    difficulty: "hard",
+    tags: [],
+    rating: null,
+    source: `IZhO ${p.year}`,
+  }));
+

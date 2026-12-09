@@ -1,0 +1,147 @@
+[
+ {
+  "code": "IZhO11_triangle",
+  "title": "Star triangles",
+  "year": 2011
+ },
+ {
+  "code": "IZhO11_hyper",
+  "title": "Hyper-minimum",
+  "year": 2011
+ },
+ {
+  "code": "IZhO11_turtle",
+  "title": "Energetic turtle",
+  "year": 2011
+ },
+ {
+  "code": "IZhO11_stones",
+  "title": "Weighting stones",
+  "year": 2011
+ },
+ {
+  "code": "IZhO11_oddeven",
+  "title": "Odd-even",
+  "year": 2011
+ },
+ {
+  "code": "IZhO11_skyline",
+  "title": "Skyline",
+  "year": 2011
+ },
+ {
+  "code": "IZhO11_collider",
+  "title": "Collider",
+  "year": 2011
+ },
+ {
+  "code": "IZhO11_kthpath",
+  "title": "K-th path",
+  "year": 2011
+ },
+ {
+  "code": "IZhO12_train",
+  "title": "New Year Train",
+  "year": 2012
+ },
+ {
+  "code": "IZhO12_beauty",
+  "title": "Beautiful row",
+  "year": 2012
+ },
+ {
+  "code": "IZhO12_xor",
+  "title": "XOR",
+  "year": 2012
+ },
+ {
+  "code": "IZhO12_biochips",
+  "title": "Biochips",
+  "year": 2012
+ },
+ {
+  "code": "IZhO12_ants",
+  "title": "Ants",
+  "year": 2012
+ },
+ {
+  "code": "IZhO12_apple",
+  "title": "Monkey and Apple-trees",
+  "year": 2012
+ },
+ {
+  "code": "IZhO12_route",
+  "title": "Mountain Trek Route",
+  "year": 2012
+ },
+ {
+  "code": "IZhO13_expgorl",
+  "title": "Experiments with Gorlum",
+  "year": 2013
+ },
+ {
+  "code": "IZhO13_riddicks",
+  "title": "Riddick's Cube",
+  "year": 2013
+ },
+ {
+  "code": "IZhO13_school",
+  "title": "Schools",
+  "year": 2013
+ },
+ {
+  "code": "IZhO13_specialg",
+  "title": "Special graph",
+  "year": 2013
+ },
+ {
+  "code": "IZhO13_crazy",
+  "title": "Crazy old lady",
+  "year": 2013
+ },
+ {
+  "code": "IZhO13_burrow",
+  "title": "Luxury burrow",
+  "year": 2013
+ },
+ {
+  "code": "IZhO13_rowords",
+  "title": "Round words",
+  "year": 2013
+ },
+ {
+  "code": "IZhO13_trading",
+  "title": "Trading",
+  "year": 2013
+ },
+ {
+  "code": "IZhO14_divide",
+  "title": "Divide and conquer",
+  "year": 2014
+ },
+ {
+  "code": "IZhO14_bank",
+  "title": "Bank",
+  "year": 2014
+ },
+ {
+  "code": "IZhO14_shymbulak",
+  "title": "Shymbulak",
+  "year": 2014
+ },
+ {
+  "code": "IZhO14_ufo",
+  "title": "UFO",
+  "year": 2014
+ },
+ {
+  "code": "IZhO14_blocks",
+  "title": "K blocks",
+  "year": 2014
+ },
+ {
+  "code": "IZhO14_marriage",
+  "title": "Marriage questions",
+  "year": 2014
+ }
+]

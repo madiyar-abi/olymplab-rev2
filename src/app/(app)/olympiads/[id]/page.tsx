@@ -43,7 +43,7 @@ export default async function ArchivePage({ params }: PageProps<"/olympiads/[id]
       </Link>
       <PageHeader
         title={`Архив ${platform.name}`}
-        description={`${plural(tours, ["тур", "тура", "туров"])} и ${plural(rows.length, ["задача", "задачи", "задач"])}. Условия и проверка решений на QOJ, решённые отмечайте кружком. Виртуальный тур запускает задачи тура с таймером на его настоящую длительность.`}
+        description={`${plural(tours, ["тур", "тура", "туров"])} и ${plural(rows.length, ["задача", "задачи", "задач"])}. Условия и проверка решений на ${rows.some((r) => r.url.startsWith("https://oj.uz/")) ? "QOJ и oj.uz" : "QOJ"}, решённые отмечайте кружком. Виртуальный тур запускает задачи тура с таймером на его настоящую длительность.`}
       />
       <nav aria-label="Годы" className="mb-8 flex flex-wrap gap-1.5">
         {years.map((y) => (

@@ -117,7 +117,8 @@ async function allProblems(): Promise<Row[]> {
     const { data, error } = await supabase
       .from("problems")
       .select("id, tags, rating, difficulty, platform_id")
-      .not("url", "like", "https://qoj.ac/%") // задачи олимпиад с QOJ в автоподбор тем не берём
+      .not("url", "like", "https://qoj.ac/%") // задачи олимпиад (QOJ, oj.uz) в автоподбор тем не берём
+      .not("url", "like", "https://oj.uz/%")
       .order("id")
       .range(from, from + 999);
     if (error) throw error;

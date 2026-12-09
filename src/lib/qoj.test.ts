@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { qojRows, type LuoguProblem, type QojProblem } from "./qoj";
+import { ojuzRows, qojRows, type LuoguProblem, type QojProblem } from "./qoj";
 
 const row = (problems: QojProblem[], id: number) => qojRows(problems).find((r) => r.id === `qoj-${id}`);
 
@@ -201,3 +201,21 @@ describe("qojRows with Luogu", () => {
     expect(rows[0]).toMatchObject({ difficulty: "hard", tags: ["дп"] });
   });
 });
+
+describe("ojuzRows", () => {
+  it("turns an oj.uz IZhO problem into a catalog row linking to oj.uz", () => {
+    expect(ojuzRows([{ code: "IZhO14_bank", title: "Bank", year: 2014 }])).toEqual([
+      {
+        id: "ojuz-izho14_bank",
+        title: "Bank",
+        platform_id: "izho",
+        url: "https://oj.uz/problem/view/IZhO14_bank",
+        difficulty: "hard",
+        tags: [],
+        rating: null,
+        source: "IZhO 2014",
+      },
+    ]);
+  });
+});
+

@@ -38,7 +38,10 @@ function tourKey(source: string): number[] {
   return [stage, month, division(source), dayOf(source)];
 }
 
-const qojNumber = (id: string) => Number(id.replace(/\D/g, ""));
+const qojNumber = (id: string) => Number(id.slice(4));
+// Задачи QOJ — по номеру (так они идут в турах), остальные (oj.uz) — по названию.
+const compareProblems = (a: ArchiveProblem, b: ArchiveProblem) =>
+  a.id.startsWith("qoj-") && b.id.startsWith("qoj-") ? qojNumber(a.id) - qojNumber(b.id) : a.title.localeCompare(b.title);
 
 function compareKeys(a: number[], b: number[]): number {
   for (let i = 0; i < a.length; i++) if (a[i] !== b[i]) return a[i] - b[i];
@@ -51,7 +54,7 @@ export function groupArchive<P extends ArchiveProblem>(problems: P[]): ArchiveYe
   for (const p of problems) bySource.set(p.source, [...(bySource.get(p.source) ?? []), p]);
   const years = new Map<number, Tour<P>[]>();
   for (const [source, list] of bySource) {
-    const tour = { source, label: tourLabel(source), minutes: tourMinutes(source), problems: list.sort((a, b) => qojNumber(a.id) - qojNumber(b.id)) };
+    const tour = { source, label: tourLabel(source), minutes: tourMinutes(source), problems: list.sort(compareProblems) };
     const y = tourYear(source);
     years.set(y, [...(years.get(y) ?? []), tour]);
   }

@@ -6,7 +6,7 @@ import { readFileSync } from "node:fs";
 import { createClient } from "@supabase/supabase-js";
 import { normalizeProblemUrl, ratingToDifficulty, translateTag } from "../src/lib/catalog.ts";
 import type { Difficulty } from "../src/lib/data.ts";
-import { qojRows } from "../src/lib/qoj.ts";
+import { ojuzRows, qojRows } from "../src/lib/qoj.ts";
 
 process.loadEnvFile(".env.local");
 const supabase = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.SUPABASE_SECRET_KEY!, {
@@ -144,6 +144,11 @@ async function qoj(): Promise<Row[]> {
   return qojRows(read("content/qoj.json"), read("content/luogu.json"), read("content/titles-ru.json"));
 }
 
+// IZhO 2011–2014: снимок oj.uz из scripts/fetch-ojuz.mts.
+async function ojuz(): Promise<Row[]> {
+  return ojuzRows(JSON.parse(readFileSync("content/ojuz.json", "utf8")));
+}
+
 async function upsert(rows: Row[]) {
   for (let i = 0; i < rows.length; i += 500) {
     const { error } = await supabase.from("problems").upsert(rows.slice(i, i + 500), { onConflict: "url" });
@@ -156,6 +161,7 @@ for (const [name, load] of [
   ["CSES", cses],
   ["AtCoder", atcoder],
   ["QOJ", qoj],
+  ["OJUZ", ojuz],
 ] as const) {
   if (process.argv[2] && process.argv[2] !== name) continue;
   const rows = await load();
