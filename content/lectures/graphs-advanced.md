@@ -139,3 +139,4 @@ cout << d[n][1] << '\n';
 - [Топологическая сортировка](http://e-maxx.ru/algo/topological_sort), [Форд — Беллман](http://e-maxx.ru/algo/ford_bellman) и [поиск отрицательного цикла](http://e-maxx.ru/algo/finding_negative_cycle_in_graph) — e-maxx.
 - [Topological sorting](https://cp-algorithms.com/graph/topological-sort.html), [Bellman-Ford](https://cp-algorithms.com/graph/bellman_ford.html) и [LCA: binary lifting](https://cp-algorithms.com/graph/lca_binary_lifting.html) — cp-algorithms (англ.).
 - [Topological Sort](https://usaco.guide/gold/toposort) и [Binary Jumping](https://usaco.guide/plat/binary-jump) — USACO Guide (англ.).
+- Следующая ступень — лекция [«Графы: компоненты, эйлеровы пути, потоки»](/paths/graphs-connectivity/lecture).

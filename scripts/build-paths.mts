@@ -16,7 +16,7 @@ const order = [
   "basics", "sorting-greedy", "two-pointers", "constructive",
   "binary-search", "dp", "graphs", "number-theory", "bitmasks", "strings", "combinatorics", "games", "trees",
   // Продвинутый: сначала базовые темы, потом вторые ступени — каждая после своей базовой.
-  "range-queries", "dsu", "dp-advanced", "graphs-advanced", "trees-advanced", "strings-advanced",
+  "range-queries", "dsu", "dp-advanced", "graphs-advanced", "graphs-connectivity", "trees-advanced", "strings-advanced",
   "range-queries-advanced", "math-advanced", "geometry", "interactive",
 ];
 
@@ -78,6 +78,10 @@ const handpicked: (Omit<Topic, "tag" | "lo" | "hi"> & { ids: string[] })[] = [
     description: "Степень в степени, матрицы, включения-исключения, суммы по блокам, Бернсайд и матожидание.",
     ids: ["cses-1095", "cses-1712", "cses-1079", "cses-1717", "cses-2064", "cses-1722",
       "cses-1096", "cses-1082", "cses-2185", "cses-2417", "cses-2209", "cses-1727"] },
+  { slug: "graphs-connectivity", title: "Графы: компоненты, эйлеровы пути, потоки", level: "Продвинутый",
+    description: "Сильная связность и 2-SAT, мосты и точки сочленения, эйлеровы пути, максимальный поток и паросочетания.",
+    ids: ["cses-1683", "cses-1686", "cses-2076", "cses-2077", "cses-1691", "cses-1693",
+      "cses-1692", "cses-1684", "cses-1694", "cses-1695", "cses-1696", "cses-1711"] },
 ];
 
 // Ручные темы из seed.sql: первые `manual` задач подобраны руками, остальное добираем до 12.
