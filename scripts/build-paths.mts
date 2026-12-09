@@ -17,7 +17,7 @@ const order = [
   "binary-search", "dp", "graphs", "number-theory", "bitmasks", "strings", "combinatorics", "games", "trees",
   // Продвинутый: сначала базовые темы, потом вторые ступени — каждая после своей базовой.
   "range-queries", "dsu", "dp-advanced", "graphs-advanced", "graphs-connectivity", "trees-advanced", "strings-advanced",
-  "range-queries-advanced", "math-advanced", "geometry", "interactive",
+  "range-queries-advanced", "math-advanced", "geometry", "interactive", "techniques",
 ];
 
 const topics: Topic[] = [
@@ -82,6 +82,10 @@ const handpicked: (Omit<Topic, "tag" | "lo" | "hi"> & { ids: string[] })[] = [
     description: "Сильная связность и 2-SAT, мосты и точки сочленения, эйлеровы пути, максимальный поток и паросочетания.",
     ids: ["cses-1683", "cses-1686", "cses-2076", "cses-2077", "cses-1691", "cses-1693",
       "cses-1692", "cses-1684", "cses-1694", "cses-1695", "cses-1696", "cses-1711"] },
+  { slug: "techniques", title: "Продвинутые техники", level: "Продвинутый",
+    description: "Встреча посередине, bitset, выпуклая оболочка прямых, оптимизации ДП, декартово дерево, FFT.",
+    ids: ["cses-1628", "cses-2136", "cses-2137", "cses-2138", "cses-2143", "cses-2084",
+      "cses-2085", "cses-2086", "cses-2087", "cses-2088", "cses-2072", "cses-2111"] },
 ];
 
 // Ручные темы из seed.sql: первые `manual` задач подобраны руками, остальное добираем до 12.
