@@ -101,7 +101,7 @@ export default async function ProblemPage({ params }: PageProps<"/problems/[id]"
             {lectures.includes(path.slug) && (
               <Link
                 href={`/paths/${path.slug}/lecture`}
-                className="block text-xs text-fg-muted underline-offset-2 hover:text-fg hover:underline sm:ml-3 sm:inline"
+                className="block py-1 text-xs text-fg-muted underline-offset-2 hover:text-fg hover:underline sm:ml-3 sm:inline sm:py-0"
               >
                 Лекция по теме
               </Link>
