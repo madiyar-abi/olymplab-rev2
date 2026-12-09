@@ -1,0 +1,39 @@
+import { expect, test } from "@playwright/test";
+import { AxeBuilder } from "@axe-core/playwright";
+
+// Каждая основная страница открывается, без ошибок в консоли, без горизонтальной прокрутки
+// и без серьёзных нарушений доступности.
+const pages = [
+  ["/", "Олимпиадное программирование"],
+  ["/overview", "Обзор"],
+  ["/paths", "Темы"],
+  ["/paths/dp", "Динамическое программирование"],
+  ["/paths/graphs/lecture", "Графы"],
+  ["/problems", "Задачи"],
+  ["/practice", "Тренировка"],
+  ["/olympiads", "Олимпиады"],
+  ["/platforms", "Платформы"],
+  ["/discuss", "Обсуждения"],
+  ["/stats", "Статистика"],
+] as const;
+
+for (const [path, heading] of pages) {
+  test(`страница ${path}`, async ({ page }) => {
+    const errors: string[] = [];
+    page.on("pageerror", (e) => errors.push(e.message));
+    page.on("console", (m) => m.type() === "error" && errors.push(m.text()));
+    const res = await page.goto(path);
+    expect(res?.status()).toBe(200);
+    await expect(page.locator("h1:visible").first()).toContainText(heading);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(0);
+    const axe = await new AxeBuilder({ page }).analyze();
+    const serious = axe.violations.filter((v) => v.impact === "serious" || v.impact === "critical").map((v) => v.id);
+    expect(serious).toEqual([]);
+    expect(errors).toEqual([]);
+  });
+}
+
+test("несуществующая страница отдаёт 404", async ({ page }) => {
+  const res = await page.goto("/nope");
+  expect(res?.status()).toBe(404);
+});

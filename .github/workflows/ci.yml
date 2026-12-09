@@ -19,3 +19,27 @@ jobs:
       # Типы маршрутов (PageProps) генерирует Next.js.
       - run: npx next typegen && npx tsc --noEmit
       - run: npm test
+
+  # Дымовые e2e-тесты против production-сборки. Нужны только публичные значения
+  # Supabase (они и так попадают в клиентский бандл), секреты не используются.
+  e2e:
+    runs-on: ubuntu-latest
+    env:
+      NEXT_PUBLIC_SUPABASE_URL: https://dzwuqgdovfuijlxjleip.supabase.co
+      NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: sb_publishable_i1vh77ie_Kxi63NcQMzlxg_SfGZTLGI
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: npx playwright install --with-deps chromium
+      - run: npm run e2e
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: playwright-traces
+          path: test-results/
+          retention-days: 7
